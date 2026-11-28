@@ -1,0 +1,12 @@
+{
+  "id": "wu-c-r32",
+  "wu": "WU-C",
+  "subject": "scene C gallery with real third work: W1 筆 writing-order, W2 深解 structural parts, W3 飛白 from real-AE decomposed 無 (mincho)",
+  "frames": [
+    { "file": "verification/cur16/f210.png", "frame": 210, "note": "W1 mid-writing" },
+    { "file": "verification/cur16/f245.png", "frame": 245, "note": "W2 depth parts" },
+    { "file": "verification/cur16/c262.png", "frame": 262, "note": "W3 飛白 arrival start" },
+    { "file": "verification/cur16/c272.png", "frame": 272, "note": "W3 mid arrival" },
+    { "file": "verification/cur16/c280.png", "frame": 280, "note": "W3 flourish/end" }
+  ]
+}

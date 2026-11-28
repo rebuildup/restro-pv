@@ -1,0 +1,11 @@
+{
+  "id": "wu-b-r32",
+  "wu": "WU-B",
+  "subject": "scene B accordion rebuild on branch 23 WIP: AEP-measured tab cards/slots, lens magnifier, STEP draft glyph, grid background continuity",
+  "frames": [
+    { "file": "verification/cur16/f110.png", "frame": 110, "note": "B early: accordion tabs + first card" },
+    { "file": "verification/cur16/f140.png", "frame": 140, "note": "B mid: step transition region" },
+    { "file": "verification/cur16/f165.png", "frame": 165, "note": "B late: final step active" },
+    { "file": "verification/cur16/f185.png", "frame": 185, "note": "B end: fude release" }
+  ]
+}
