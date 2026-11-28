@@ -762,8 +762,9 @@ export const SceneB: React.FC<{ t: number }> = ({ t }) => {
     const [dx, dy] = d.displace[i] ?? [0, 0];
     return `translate(${dx}px, ${dy}px)`;
   };
-  // The body recedes once the split owns the frame.
-  const bodyFade = 1 - 0.55 * splitGate;
+  // The body keeps its tone in step 4: the split is ADDED to the drawing,
+  // it does not replace it. (Fading the body would reveal the black base
+  // shape underneath and darken the character instead of quieting it.)
 
   // real vertex dots: outline anchor points ride the outline's own ghost
   // schedule; extend joints ride the extend hold. In step2 the blue solver
@@ -804,9 +805,12 @@ export const SceneB: React.FC<{ t: number }> = ({ t }) => {
     boost = 1,
     filterId = "scene-b-ink-inset",
     line = false,
+    bodyBoost = 1,
   ) => (
     <>
-      {/* the black base shape (the AEP's "FUDE outline base") */}
+      {/* the black base shape (the AEP's "FUDE outline base") — the
+          character's silhouette; it stays solid so the drawing never
+          dissolves, even when the body recedes for the step-4 split */}
       <CharPaths
         contours={d.outlineBaseContours}
         fill={line ? "#1B1F26" : "#000000"}
@@ -821,7 +825,7 @@ export const SceneB: React.FC<{ t: number }> = ({ t }) => {
           fill={STEP_FILL[k]}
           inset
           filterId={filterId}
-          opacity={Math.min(1, appear * boost)}
+          opacity={Math.min(1, appear * boost * bodyBoost)}
         />
       )}
     </>
@@ -832,6 +836,7 @@ export const SceneB: React.FC<{ t: number }> = ({ t }) => {
     boost = 1,
     filterId = "scene-b-ink-inset",
     line = false,
+    bodyBoost = 1,
   ) => (
     <svg
       width={1080}
@@ -839,7 +844,7 @@ export const SceneB: React.FC<{ t: number }> = ({ t }) => {
       viewBox="0 0 1080 1080"
       style={{ position: "absolute", left: 0, top: 0, overflow: "visible" }}
     >
-      {charPaths(k, boost, filterId, line)}
+      {charPaths(k, boost, filterId, line, bodyBoost)}
     </svg>
   );
 
@@ -1000,8 +1005,17 @@ export const SceneB: React.FC<{ t: number }> = ({ t }) => {
       <DrawnContours
         comp={d.comp}
         contours={d.splitContours}
+        color="#FFFFFF"
+        width={6}
+        itemOpacity={() => Math.min(1, splitGate)}
+        itemTransform={splitTransform}
+        itemProgress={drawSplit}
+      />
+      <DrawnContours
+        comp={d.comp}
+        contours={d.splitContours}
         color={STEP_INK[3]}
-        width={2.6}
+        width={3}
         itemOpacity={() => Math.min(1, splitGate)}
         itemTransform={splitTransform}
         itemProgress={drawSplit}
@@ -1142,7 +1156,7 @@ export const SceneB: React.FC<{ t: number }> = ({ t }) => {
         )}
         {/* the character: quiet body + black contour, no card clip (the
             glyph keeps the AEP's bleed past the card and off the frame) */}
-        {charLayers(cur, bodyFade, "scene-b-ink-inset-cur")}
+        {charLayers(cur, 1, "scene-b-ink-inset-cur")}
         {analysisLayers("cur")}
         {/* the lens: the AEP "Lens magnifier" — a 420px display circle
             showing the master region around the focal magnified 300%,
@@ -1161,7 +1175,7 @@ export const SceneB: React.FC<{ t: number }> = ({ t }) => {
                 height: lensDisp.h,
                 borderRadius: "50%",
                 overflow: "hidden",
-                background: "rgba(255,255,255,0.96)",
+                background: "#ffffff",
                 opacity: lensAlpha,
               }}
             >

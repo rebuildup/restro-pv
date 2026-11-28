@@ -28,7 +28,7 @@ const OUT_DIR = "docs/design/prototypes/scene-a2-kai";
 const FRAME_DIR = join(OUT_DIR, "frames");
 const W = 1080;
 const H = 1080;
-const CLIP_LEFT = 460; // production hero container clip (left column guard)
+const CLIP_LEFT = 480; // production hero container clip (the stage's left edge)
 
 const INK: [number, number, number] = [0.08, 0.08, 0.09];
 const ACCENT: [number, number, number] = [0.84, 0.27, 0.13]; // SceneA2 ACCENT #D64520系
