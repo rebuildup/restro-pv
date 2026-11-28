@@ -152,9 +152,9 @@ interface GlyphData {
   vertContours: ContourPath[]; // vertical stroke boundary at rest pose
   vertBbox: [number, number, number, number];
   hiddenBand: { x0: number; y0: number; x1: number; y1: number };
-  ghostComp: CompSpec; // PV glyph A2
-  ghostContours: ContourPath[][]; // outline-base contours per ghost stroke
-  ghostCss: string; // reconstruction layer matrix, ghost comp -> PV-A2 space
+  // the 元輪郭 line-art: the hero strokes' own contours at the rest pose,
+  // so it registers with the ink exactly
+  ghostContours: ContourPath[][];
 }
 
 let cached: GlyphData | null = null;
@@ -199,49 +199,18 @@ export function glyphData(): GlyphData {
     y1: Math.max(h015.bbox[3], h017.bbox[3]),
   };
 
-  // ---- ghost (PV glyph A2 comp space -> PV-A2 space via reconstruction,
-  //      then -> master space via the measured REG2 similarity) ----
-  const ghostCompName = "PV glyph A2";
-  const { comp: gcompSpec, strokes: graw } = compStrokes(ghostCompName, {
-    indices: [2, 2], // FUDE outline base only — the 元輪郭 line-art source
-    poseT: 0.5,
-  });
-  const a2scene = compByNameSafe("PV A2");
-  const rec = a2scene?.layers[0];
-  if (!rec) throw new Error("PV A2 reconstruction layer missing");
-  const w = worldMatrix(rec, a2scene.layers, GHOST_COMP_T, new Map());
-  const m = w.matrix;
-  const ghostCss = `matrix(${m[0].toFixed(6)},${m[1].toFixed(6)},${m[4].toFixed(
-    6,
-  )},${m[5].toFixed(6)},${m[12].toFixed(6)},${m[13].toFixed(6)})`;
-  // Contour line-art of the outline strokes; paths[] and rings[] share
-  // traversal order, so each path's ring gives a comp-space bbox
-  // (ghost comp -> ghostCss -> REG2) used to keep ONLY the local 元輪郭
-  // around the crossings.
-  const ghostContours = graw.map((s) => {
-    const paths = strokeContours(gcompSpec, s, 0.5);
-    const rings = strokeRings(gcompSpec, s, 0.5);
-    const a = m[0], b = m[1], c = m[4], d = m[5], e = m[12], f = m[13];
-    return paths.filter((_, i) => {
-      const ring = rings[i];
-      if (!ring || ring.length === 0) return false;
-      let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
-      for (const [gx, gy] of ring) {
-        const px = a * gx + c * gy + e;
-        const py = b * gx + d * gy + f;
-        const cx = REG_S * px + REG_TX;
-        const cy = REG_S * py + REG_TY;
-        if (cx < x0) x0 = cx;
-        if (cx > x1) x1 = cx;
-        if (cy < y0) y0 = cy;
-        if (cy > y1) y1 = cy;
-      }
-      return (
-        x1 >= GHOST_ZONE.x0 && x0 <= GHOST_ZONE.x1 &&
-        y1 >= GHOST_ZONE.y0 && y0 <= GHOST_ZONE.y1
-      );
-    });
-  });
+  // ---- ghost (元輪郭) ----
+  // The outline the restored strokes came from: the same strokes, at the
+  // rest pose, drawn as line-art. Deriving it from the ink's own geometry
+  // makes the registration exact by construction.
+  //
+  // It used to be sourced from the "PV glyph A2" comp's "FUDE outline
+  // base" and placed with a hand-measured similarity (REG2). That source
+  // is a different rendition of a different character: measured against
+  // the master's hero strokes it was 10% too small and offset by
+  // (+28, -32) master px, so the outline could not land on the strokes it
+  // was supposed to trace (docs/design/07-motion-design.md §3.1).
+  const ghostContours = clean.map((s) => strokeContours(comp, s, POSE_T));
 
   cached = {
     comp,
@@ -250,9 +219,7 @@ export function glyphData(): GlyphData {
     vertContours,
     vertBbox,
     hiddenBand,
-    ghostComp: gcompSpec,
     ghostContours,
-    ghostCss,
   };
   return cached;
 }
@@ -265,7 +232,7 @@ function compByNameSafe(name: string): CompSpec {
 
 export const SceneA2: React.FC<{ t: number }> = ({ t }) => {
   if (t < T0 || t >= T1) return null;
-  const { comp, strokes, byName, vertContours, vertBbox, hiddenBand, ghostComp, ghostContours, ghostCss } =
+  const { comp, strokes, byName, vertContours, vertBbox, hiddenBand, ghostContours } =
     glyphData();
   const rel = t - T0;
   const choreo = createA2Choreo(strokes);
@@ -340,13 +307,11 @@ export const SceneA2: React.FC<{ t: number }> = ({ t }) => {
           transformOrigin: "0 0",
         }}
       >
-        {/* ghost first (under everything): PV glyph A2 "FUDE outline
-            base" contour line-art, confined by a soft radial mask to the
-            crossing neighbourhood. ghostCss = dumped reconstruction
-            matrix (ghost comp -> PV-A2 space); REG2 = measured
-            registration similarity (PV-A2 space -> master space);
-            fieldTransform = shared comp->screen zoom+drift. The mask div
-            is comp-sized so the gradient tracks the zoomed crossing. */}
+        {/* ghost first (under everything): the 元輪郭 line-art of the
+            restored strokes at their rest pose, confined by a soft radial
+            mask to the crossing neighbourhood. It is derived from the
+            ink's own geometry, so it registers exactly; the mask div is
+            comp-sized so the gradient tracks the zoomed crossing. */}
         <div
           style={{
             position: "absolute",
@@ -358,37 +323,13 @@ export const SceneA2: React.FC<{ t: number }> = ({ t }) => {
             maskImage: GHOST_MASK,
           }}
         >
-        <div
-          style={{
-            position: "absolute",
-            left: 0,
-            top: 0,
-            width: ghostComp.width,
-            height: ghostComp.height,
-            transform: REG_CSS,
-            transformOrigin: "0 0",
-          }}
-        >
-          <div
-            style={{
-              position: "absolute",
-              left: 0,
-              top: 0,
-              width: ghostComp.width,
-              height: ghostComp.height,
-              transform: ghostCss,
-              transformOrigin: "0 0",
-            }}
-          >
-            <ContourField
-              comp={ghostComp}
-              contours={ghostContours}
-              color={GHOST_CSS}
-              width={3}
-              opacity={0.62 * ghostIn}
-            />
-          </div>
-        </div>
+          <ContourField
+            comp={comp}
+            contours={ghostContours}
+            color={GHOST_CSS}
+            width={3}
+            opacity={0.62 * ghostIn}
+          />
         </div>
         <StrokeField
           comp={comp}
