@@ -33,7 +33,7 @@
 | WU-A | A1〜A3 導入 | **独立レビュー合格（wu-a-r8: 9/9 PASS）** | v11指摘（縦画が画面に収まらない・ゴースト対応不明瞭）を再設計で解消: 交差クラスタ構図、runs4 014除去（SPEC指定は015/016/017）、元輪郭ghostを交差近傍に局所化＋実測登録行列、尾fade加速でA3へクリーンに受け渡し |
 | WU-B | B 工程 | **独立レビュー合格（wu-b-r18: 8/8 PASS）** | v11指摘（逆算幾何・薄い輪郭・小レンズ・工程帯組版不良）を解消: 実Restro処理中間情報（スキャンライン・延長A/B・推定頂点・ソルバ点）へ置換、レンズを画面内へ、f101から実輪郭シルエットを表示 |
 | WU-C | C 作品例 | **独立レビュー合格（wu-c-r18: 9/9 PASS、6R）** | v11指摘（説明文切断・稚拙さ・囲み/余白不適切）を解消: W3エンブレムを真の左右対称二翼へ再構築、transit脚を圧縮し筆画が飛行中に見える構成、説明文切断は masterPatch の caption fit pass で中央対応 |
-| WU-D | D 実操作録画 | **独立レビュー合格（wu-d-r33: 10/10 PASS）** | r29-r32 で判読性を反復後、全タイムラインスキャンで実行証拠を発見: ae-decompose-ops source f161-190 に「Executing Script」ダイアログ（t6.7-7.9s、Restroパネル表示中）— 分解実行のトリガー。W1 を clip A（実行dialog PiP）→clip B（検証済みf886 before→after ジャンプカット）へ再構成。正直証拠原則: 3録画全走査でクリック/押下状態は存在しないと確認し、シーンは script-execution→result のみを主張。W4結果のコントラスト/ROI、PiP拡大、W2ジャンプ識別も修正 |
+| WU-D | D 実操作録画 | **実機収録テイクを2窓フェーズ編集で組込済み（現行版のWUレビューは未実施）** | r33 の script-execution 設計は wu-d-r33 で 10/10 PASS だったが、その後 `ae-decompose-ui.mp4`（2560×1440/16.8s）の実収録テイクへ全面置換（`42b1385`）。現行は押下→生成→ドラッグの3フェーズで窓ROIを切替える構成。最新の wu-d-r32 FAIL はプレースホルダ時代のもので現行版には適用されない |
 | WU-E | E 商品 | **独立レビュー合格（wu-e-r17: 9/9 PASS）** | v11指摘（小さすぎるタイル・無駄な余白・製品名重複・販売階層不足）を解消: 回収を実B/C/Dスチルのハードカットスロット化、hero筆画復元、組版ロックアップ＋分離したBOOTH/URL販売群。統合後に mask 撤去・closing line をブランド下へ移動し r17 で再PASS |
 | WU-Q | 独立レビュー基盤 | 技術検証済（v2.1 / criteria 2026-11-25.3） | exemption guard 追加: manifest の subject/context に評価除外文言（do not fail / exempt / 忠実 / 不合格としない 等）があると wu-review.ts が拒否。CMN-1..4 全WU自動マージ、manualGates で静止画不可証明条件を別証拠必須化 |
 | WU-INT | シーン境界の統合検証 | **独立レビュー合格（wu-int-r6: 7/7 PASS）** | v12統合ツリーで23フレームのシーム再検証 PASS。修正済み: description comp caption fit pass（fontSize縮小＋端anchor中央寄せ、切断解消をf220で確認）、E-section dumped copy 全層zero化、tagline を15.44sでclamp、SceneE mask撤去でブランドロックアップ復帰（f375確認）、closing line のブランド重なり解消（f460確認）。SceneD r33 変更後の D→E 境界は wu-d-r33 の密フレーム（f371-390）で再確認済 |
@@ -46,7 +46,7 @@
 | WU-A | 基準 PASS 9/9（wu-a-r12）・全編批評で要再確認 | hero bleed/hold-fit/bridge 残存修正済。A→B シームは f98 二重露出を解消し M3 PASS 確認 |
 | WU-B | **独立レビュー PASS 8/8**（wu-b-v21-r1） | v20（1a7c28c）は wu-b-v20-r1 で FAIL 5/8（レンズleader画面外逸脱・マーカー未snap・工程色重なり・青lead/黄塗り同居）。v21 で LENS を VIEW パネル内へ移動（540,972 r46 zoom1.8、probe-lens.ts でインク0件確認）・ゴースト脱色ランプを段階ハンドオフ化・青lead細線化。PASS 確認済（30770a7） |
 | WU-C | **PASS 9/9**（wu-c-v13-r2） | ギャラリー化完了。v14 で作品名に「作例」prefix追加（製品名との混同解消） |
-| WU-D | **実操作録画を自動取得済み（SceneD 組込は未了）** | 実操作経路を確立: 常駐 AE + `-r` 委譲実行 + `.tmp/wu-d-go` ゲート + WGC ウィンドウキャプチャ（GPU viewer も取得可・occlusion 不問）。`verification/wu-d-live/` に実収録 mp4（実 Decompose 実行中の workspace ウィンドウ）と restro.reply.v1 ログ（items=13 created=13, STROKE_* 13層）を保存。手順は同ディレクトリ CAPTURE-NOTES.md。SceneD の ROI/CLIPS をこの実素材に合わせる作業と再レビューが残る。暫定素材（ae-stroke-animate.mp4）はまだ使用中 — 「実操作録画」とは呼ばないこと |
+| WU-D | **実機収録を組込済み・現行版レビュー待ち** | `assets/rec/ae-decompose-ui.mp4`（実機 AE の Decompose クリック→13 `STROKE_*` 生成→4画シフト選択→ドラッグ、同一テイク 16.8s）を `SceneD.tsx` の2窓フェーズ編集で使用中。ROI・イベント時刻は `verification/rec-d/decompose-log.txt` で実測済み。収録経路の記録は `verification/rec-d/`・`verification/wu-d-live/CAPTURE-NOTES.md`。現行編集への WU 再レビューは未実施 |
 | WU-E | **PASS 9/9**（wu-e-v13-r5） | ペイオフ回収+正規 Logo comp 終了カード。v14 で終了カード中の左ロックアップを消去（重複解消・M3確認済） |
 | WU-INT | シーム全4箇所 M3 PASS | A→B(f98修正), B→C, C→D, D→E を v13 ツリーで検証済 |
 | WU-Q | 運用中 | 評価モデル M3 既定化 + thinking disabled で安定化 |
@@ -109,10 +109,9 @@ WU-D が暫定素材（ae-stroke-animate.mp4、実操作録画ではない）の
 
 ## 次のアクション
 
-1. SceneD を WGC 実収録（verification/wu-d-live/wu-d-live-capture.mp4）へ
-   差替え: ROI/CLIPS を実測し、タイムライン STROKE_* 層が読める構図に。
-   「D — 操作」等のシーン文字・コラージュ体裁を除去
+1. ~~SceneD を実収録素材へ差替え~~ — 済（`ae-decompose-ui.mp4`、2窓フェーズ編集）。
+   残る確認: 現行編集版への WU-D 再レビュー
 2. CTA（BOOTH URL）のコントラスト・配置を修正、連続重複フレームの再カット
-3. WU-D 差替え後に個別レビュー + 全編 M3 再評価（最終判定）
+3. 全編の最終レンダーを固定コミットから作成し、実映像の目視受入へ
 4. ユーザーによる実映像の目視受入待ち。PR #27 は Draft 維持。
    release 統合はユーザー承認待ち
