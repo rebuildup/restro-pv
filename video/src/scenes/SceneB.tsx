@@ -29,6 +29,8 @@ import {
   MASTER_GRID,
   buildSceneBAccordionRig,
 } from "../design/rig.ts";
+import { easeInOutCubic, seg } from "../design/timeScore.ts";
+import { STEP_INFERRED_FILL } from "../design/tokens.ts";
 
 // Scene B [3.9, 7.96) per SPEC §5 B.
 //
@@ -104,7 +106,7 @@ const STEP_COLORS = ["#FF3B30", "#34C759", "#007AFF", "#FFCC00"];
 const STEP_FILL = ["#E99A95", "#8EBFA1", "#8DB3E3", "#D7BF88"];
 // The analysis ink: a deeper version of each step hue, saturated enough to
 // read on the pale body and on the white lens disc.
-const STEP_INK = ["#D8271C", "#0E7A38", "#0B5FCB", "#7A5600"];
+const STEP_INK = ["#D8271C", "#0E7A38", "#007AFF", "#7A5600"];
 // Tab typography: one bold run, number + label + inline state suffix.
 // The AEP renders the running state as "…中・" and the finished state as
 // "…した"; pending rows are the 55% grey #8D8D8D.
@@ -113,7 +115,10 @@ const STATE_DONE = "した";
 const TAB_TEXT_ACTIVE = "#111111";
 const TAB_TEXT_PENDING = "#8D8D8D";
 // The solver's vertex markers keep the AEP's vertex-blue role.
-const VERTEX_BLUE = "#0B5FCB";
+// The solver's markers are the step-3 inference colour from the token
+// set (docs/design/01-theme-tokens.md): the registered blue, not a
+// darker one invented for the implementation.
+const VERTEX_BLUE = "#007AFF";
 const MARKER_HALO = "#101418";
 const TAB_FONT_SIZE = 25;
 // the card's own height: the label must sit inside the card, not on
@@ -690,7 +695,12 @@ export const SceneB: React.FC<{ t: number }> = ({ t }) => {
   // fill at f170-178). Fade now runs 6.80->6.96 — fully drawn inferred
   // boundary holds ~0.1s, then hands off to the gray ghosts as the first
   // strokes start at 6.95.
-  const analysisGate = 1 - ramp(t, STEP_T[3] - 0.15, STEP_T[3] + 0.01);
+  // The analysis recedes over half a second while the split is drawn on
+  // top of it. It used to be removed in four frames, which read as the
+  // evidence being deleted rather than as one drawing becoming another
+  // (SPEC section 5 B: the accumulation is about what is added, and the
+  // subject must stay legible throughout).
+  const analysisGate = 1 - easeInOutCubic(seg(t, STEP_T[3] - 0.35, STEP_T[3] + 0.15));
 
   // real scanline sweep: visible only through the 輪郭を解析 window
   const scanOp =
@@ -963,7 +973,7 @@ export const SceneB: React.FC<{ t: number }> = ({ t }) => {
               key={`${j}-${k}`}
               d={cp.d}
               transform={cp.matrix}
-              fill={STEP_INK[2]}
+              fill={STEP_INFERRED_FILL}
               fillOpacity={0.16}
               stroke="none"
               opacity={Math.min(1, inferOp)}
@@ -1095,7 +1105,11 @@ export const SceneB: React.FC<{ t: number }> = ({ t }) => {
   // earlier window as the band "suddenly vanishing" around f182; the
   // slower ramp dissolves the rows across ~10 frames ending just
   // before the C cut at 7.96, so no chrome pops off mid-hold.
-  const bandOut = 1 - ramp(t, 7.5, 7.9);
+  // The tab band is the explanation's history and stays on screen to
+  // the end of the scene (SPEC section 5 B: the step labels' history is
+  // kept). It used to retire at 7.5-7.9 s, so the last thing the audience
+  // saw was the band dissolving before the cut.
+  const bandOut = 1 - ramp(t, 7.94, 7.96);
 
   // The lens content is the master region around the focal, magnified 3x
   // and centred on the disc: the transform maps the master focal onto the

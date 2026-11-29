@@ -37,7 +37,8 @@ const FPS = 24;
 // Clips start on the first frame the scene paints (the four-frame
 // cross-dissolve begins at f277), so the windows never open on empty
 // chrome.
-const F_IN = 277;
+// The windows are first frame of scene D's own window.
+const F_IN = 281;
 
 type Roi = { x: number; y: number; w: number; h: number };
 type Clip = {
@@ -297,7 +298,9 @@ export const SceneD: React.FC<{ t: number }> = ({ t }) => {
   // The windows cross-dissolve with the outgoing gallery strip over the
   // last four frames before the nominal boundary, so the stage is never
   // empty at the cut.
-  const pin = smooth(ramp(t, T0 - 4 / 24, T0));
+  // The windows arrive over a fifth of a second, over the gallery that is
+  // still dissolving out - the hand-off is an overlap, not a cut.
+  const pin = smooth(ramp(t, T0, T0 + 0.22));
   const opacity = pin;
 
   // Left-column copy is chrome-owned (video/src/layout/LeftCopy.tsx,

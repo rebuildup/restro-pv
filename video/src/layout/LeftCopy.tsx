@@ -13,7 +13,9 @@ import {
 // During Scene E (t >= 371/24), the matte closes (h=337->27) and restored Heading [15]
 // (y=746..812) + Logo [18] (y=435..695) return cleanly via P 5..12 without overlay collision.
 
-const JP = "'Noto Sans JP', 'Hiragino Sans', sans-serif";
+import { COLOR, TYPE } from "../design/tokens.ts";
+
+const JP = TYPE.uiFont;
 const T0_D = 281 / 24;
 const T1_D = 371 / 24;
 
@@ -68,13 +70,13 @@ export const LeftCopy: React.FC<{ t: number }> = ({ t }) => {
         >
           AE WORKFLOW
         </div>
-        <div style={{ fontSize: 34, fontWeight: 800, lineHeight: 1.3, letterSpacing: 0.4 }}>
+        <div style={{ fontSize: TYPE.scale.heading, fontWeight: TYPE.uiBold, lineHeight: 1.3, letterSpacing: 0.4 }}>
           After Effectsで、
         </div>
-        <div style={{ fontSize: 34, fontWeight: 800, lineHeight: 1.3, letterSpacing: 0.4 }}>
+        <div style={{ fontSize: TYPE.scale.heading, fontWeight: TYPE.uiBold, lineHeight: 1.3, letterSpacing: 0.4 }}>
           そのまま動かせる。
         </div>
-        <div style={{ marginTop: 14, fontSize: 18, fontWeight: 500, color: "#444", lineHeight: 1.5 }}>
+        <div style={{ marginTop: 14, fontSize: TYPE.scale.body, fontWeight: TYPE.uiRegular, color: COLOR.inkSoft, lineHeight: 1.5 }}>
           分解した筆画がレイヤーとして動く
         </div>
       </div>

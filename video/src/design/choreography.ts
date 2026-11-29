@@ -104,7 +104,8 @@ export const SCENE_A2 = {
   /** The cluster is the subject, so the settle drift is vertical only:
    *  a horizontal drift would walk the cluster into the frame edge. */
   DRIFT_IN: [0, 18] as [number, number],
-  DRIFT_UP: 170,
+  /** How far the group travels as it leaves, so the departure is seen. */
+  DRIFT_UP: 300,
   // ---- jolt & settle (replaces peel cascade) ----
   /** Simultaneous attack window (rel s) — the original's instant hit. */
   JOLT_ATTACK: [0.2, 0.42] as [number, number],
@@ -170,7 +171,16 @@ export const SCENE_A2 = {
   ZOOM_PUSH: [0.0, 0.45] as [number, number],
   DRIFT_IN_T: [0.15, 0.5] as [number, number],
   DRIFT_UP_T: [1.95, 2.29] as [number, number],
-  SCENE_FADE: [1.85, 1.97] as [number, number],
+  /**
+   * The exit fade, at the END of the departure.
+   *
+   * It used to run 1.85-1.97, which is before the settle (1.92-2.24) and
+   * the drift up (1.95-2.29) - so the scene was fully transparent before
+   * the movement that was meant to hand over to scene B had moved at all,
+   * and the designed hand-off never rendered. The departure is carried by
+   * the motion; the fade only closes what is left of it.
+   */
+  SCENE_FADE: [2.14, 2.33] as [number, number],
 } as const;
 
 export interface A2StrokeGeom {

@@ -1062,7 +1062,10 @@ export const SceneC: React.FC<{ t: number }> = ({ t }) => {
   const sy = scrollY(rel, scrollWaypoints(works.length));
   // the strip dissolves into the D scene over the last four frames, so
   // the stage is never empty at the cut
-  const sceneOpacity = 1 - seg(rel, 3.583, 3.75);
+  // The gallery dissolves into scene D's opening: it holds through the
+  // boundary and fades over the fifth of a second in which D's windows
+  // arrive, so the stage is never empty at the cut.
+  const sceneOpacity = 1 - seg(rel, 3.583, 3.97);
 
   return (
     <div

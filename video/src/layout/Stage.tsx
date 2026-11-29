@@ -28,12 +28,18 @@ export const STAGE_SCENES: readonly StageScene[] = [
   // B principle scene (SPEC §5 B): overlaps A2 tail intentionally
   { id: "B", window: [3.9, 7.96], Component: SceneB },
   // C works strip (SPEC §5 C): [7.958, 11.708)
-  { id: "C", window: [191 / 24, 281 / 24], Component: SceneC },
+  // Scene C reaches a fifth of a second past its own boundary so it can
+  // dissolve into scene D's opening instead of leaving the stage empty.
+  { id: "C", window: [191 / 24, 281 / 24 + 0.22], Component: SceneC },
   // D real-AE-operation proof (SPEC §5 D): [11.708, 15.458)
   // Scene D starts four frames before its nominal boundary so its windows
   // can cross-dissolve with the outgoing gallery strip instead of the
   // stage going empty for a frame at the cut.
-  { id: "D", window: [277 / 24, 371 / 24], Component: SceneD },
+  // Scene D opens on the AEP's own boundary (11.708 s), which is 92 ms
+  // before the track's accent at 11.80 s. The gallery holds through the
+  // hand-off (its window reaches past the boundary) so the stage is never
+  // empty at the cut.
+  { id: "D", window: [281 / 24, 371 / 24], Component: SceneD },
   // E closing + product card (SPEC §5 E): [15.458, 20)
   { id: "E", window: [371 / 24, 20], Component: SceneE },
 ];

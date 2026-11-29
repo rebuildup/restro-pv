@@ -58,6 +58,9 @@ export interface SceneCWork {
 export const SHEET_WORK: SceneCWork = {
   ground: "sheet",
   motion: "write",
+  // the sheet sits high and left of centre, its lower edge running
+  // toward the stage's bottom edge: the page occupies the height it is
+  // given instead of leaving a band of slack underneath
   anchor: [334, 375],
   fitW: 320,
   base: "#241f1a",
@@ -70,7 +73,9 @@ export const SHEET_WORK: SceneCWork = {
 export const STAGE_WORK: SceneCWork = {
   ground: "stage",
   motion: "separate",
-  anchor: [272, 245],
+  // the structure hangs right of centre, above the horizon, with the
+  // floor running to the bottom of the stage
+  anchor: [262, 250],
   fitW: 372,
   base: "#0b0d12",
   titleInk: "#eceae2",
@@ -82,7 +87,9 @@ export const STAGE_WORK: SceneCWork = {
 export const FIELD_WORK: SceneCWork = {
   ground: "field",
   motion: "drift",
-  anchor: [250, 250],
+  // the strokes fly in from the left over the field, the departing
+  // stroke crossing the empty right third
+  anchor: [240, 250],
   fitW: 420,
   base: "#121821",
   titleInk: "#e8e6df",

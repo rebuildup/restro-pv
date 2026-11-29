@@ -92,11 +92,16 @@ import { STAGE_MIN_X } from "../layout/zones.ts";
 //
 const { t0: T0, t1: T1, poseT: POSE_T } = SCENE_A2;
 
-const ACCENT: [number, number, number] = [0.84, 0.27, 0.13]; // #D64520系
+// The film's red is one value: the logo's measured brand red, and the
+// accent that marks the restored stroke in scene A2, the seal in scene C
+// and the spine in scene E are the same red (docs/design/01-theme-tokens.md).
+const ACCENT: [number, number, number] = [0.898, 0.082, 0.082]; // #E51515
 const ACCENT_CSS = `rgb(${ACCENT.map((v) => Math.round(v * 255)).join(",")})`;
-const INK: [number, number, number] = [0.08, 0.08, 0.09];
+const INK: [number, number, number] = [0, 0, 0];
 // Ghost contour tone: a LIGHT warm grey. The 元輪郭 is a "before"
 // whisper; it must never read as a peer of the ink or of the accent.
+// the 元輪郭 line-art: present enough to read as the original outline,
+// quiet enough that the ink stays the subject
 const GHOST_RGB: [number, number, number] = [0.66, 0.64, 0.6];
 const GHOST_CSS = `rgb(${GHOST_RGB.map((v) => Math.round(v * 255)).join(",")})`;
 // Crossing cluster: SPEC §5 A2 runs4 016/015/017 only (014 removed in r8 —
@@ -135,7 +140,6 @@ const REG_CSS = `matrix(${REG_S},0,0,${REG_S},${REG_TX},${REG_TY})`;
 // paths whose ring bbox intersects this rect survive. The whole-char
 // outline rendered as one field read as a gray wash (wu-a-r8 FAIL); the
 // proof only needs the 元輪郭 around the two measured crossings.
-const GHOST_ZONE = SCENE_A2.ghostZone;
 
 // Ghost spatial mask: 元輪郭 confined to the crossing neighbourhood, soft
 // radial falloff — no panel edge. The zone filter keeps the paths whose
