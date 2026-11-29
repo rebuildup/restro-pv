@@ -4,10 +4,10 @@
 
 | 対象 | 値 |
 | --- | --- |
-| 制作コミット（映像） | `faee23b`（branch `23` / PR #27 Draft） |
+| 制作コミット（映像） | `d726cbc`（branch `23` / PR #27 Draft）。直前は `faee23b` |
 | 制作コミット（記録） | `48d6e68`（SPEC §15） |
 | 素材 | `assets/`（17 ファイル）と `public/assets/`（レンダー対象）の整合を `verification/render-assets.json` に記録（ファイル名・サイズ・SHA-256 前16桁） |
-| レンダー | `verification/pv-final-faee23b.mp4`（1080×1080 / 24fps / 20.01s / h264+aac） |
+| レンダー | `verification/pv-final-d726cbc.mp4`（1080×1080 / 24fps / 20.01s / h264+aac）。直前は `pv-final-faee23b.mp4` |
 | 評価記録 | 本書（映像そのものの測定）と `verification/review-2026-11-29-independent.md`（第二稿レビュー） |
 | 実機採取 | `assets/rec/ae-decompose-ui.mp4`（2560×1440 / 24fps / 403f）、`verification/rec-d/decompose-log.txt` |
 
@@ -46,7 +46,7 @@
 
 - **Scene B**: 工程タブのラベルがカード上下の罫に干渉していた（32px / 29px のカード）→ カード 34px、ラベル 25px とし内側に収める。推定頂点の装飾（1点4重のリング）を 1 重＋芯に簡略化。
 - **Scene D**: 編集区間がクリックより後（5.3s 開始）から始められていたため、f300 で既に 13 レイヤーが出ていた。実収録を測って 4.4s 開始へ修正し、生成は 5.6s から続投。副窓は窓の縦横比に合わせた Decompose ボタンへ。
-- **Scene E**: 終盤の出口を平坦なディゾルブから**書き順どおりの分解**へ（各画が浮いて消え、朱のアクセントが最後）。購入導線はその空いた場所に入る。
+- **Scene E**: 終盤の出口を平坦なディゾルブから**書き順どおりの分解**へ（各画が浮いて消え、朱のアクセントが最後）。購入導線はその空いた場所に入る。**初版は退場の式が逆向きで、画が退場の瞬間に消えてから戻，沉む向きになっていた（`d726cbc` で修正）**。
 - **制作環境**: `tools/sync-assets.ts` による素材同期とレンダー入力の記録（`verification/render-assets.json`）、webpack キャッシュの D: 化、容量の確保。
 
 ## 4. 残存課題（公開前に残すもの）
