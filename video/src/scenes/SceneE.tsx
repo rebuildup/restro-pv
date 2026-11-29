@@ -56,11 +56,11 @@ const CARD_IN = 17.8125;
 // is aligned to it rather than to an arbitrary offset, and the card's
 // top edge sits on the confirmed row boundary (row 10 = 468).
 const CARD_LEFT = 546;
-const CARD_TOP = 468;
+const CARD_TOP = 480;
 // the plate spans the confirmed stage column and is centred on the left
-// column lockup optical centre (y ~565)
+// column's lockup optical centre (y ~565)
 const CARD_W = 502;
-const CARD_H = 194;
+const CARD_H = 170;
 
 const INK: [number, number, number] = [0.07, 0.07, 0.08];
 // vermilion — the same accent as the seal of scene C's work 01
@@ -257,8 +257,8 @@ export const SceneE: React.FC<{ t: number }> = ({ t }) => {
         >
           <div
             style={{
-              fontSize: 34,
-              fontWeight: 700,
+              fontSize: 52,
+              fontWeight: 800,
               color: "#1a1a1f",
               letterSpacing: 2,
               lineHeight: 1.2,
@@ -270,12 +270,12 @@ export const SceneE: React.FC<{ t: number }> = ({ t }) => {
           </div>
           <div
             style={{
-              fontSize: 22,
-              fontWeight: 400,
+              fontSize: 25,
+              fontWeight: 500,
               // darkened from the confirmed #666670 (2.25:1 on white) so
               // the actionable line stays legible
               color: "#2f2f36",
-              letterSpacing: 1.2,
+              letterSpacing: 0.8,
               lineHeight: 1.3,
               opacity: urlP / Math.max(cardP, 0.001),
               transform: `translateY(${(1 - urlP) * 10}px)`,

@@ -226,13 +226,17 @@ export interface FieldGround {
 }
 
 export const FIELD_GROUND: FieldGround = {
-  skyTop: "#111721",
-  skyLow: "#414c5a",
-  groundFar: "#4e5866",
-  groundNear: "#1c222a",
+  // A pale, hazy late-day field rather than a night one: the strokes
+  // are deep ink and must read as silhouettes. Against the previous dark
+  // sky the character and the sky differed by ~15 levels, so the subject
+  // of work 03 was unreadable while its cast shadow was not.
+  skyTop: "#b6b1a6",
+  skyLow: "#f2e5cd",
+  groundFar: "#ded1b8",
+  groundNear: "#b3a48b",
   horizon: 540,
-  sun: "rgba(255,196,132,0.26)",
-  sunGlow: "rgba(255,178,110,0.10)",
+  sun: "rgba(255,222,168,0.75)",
+  sunGlow: "rgba(255,214,150,0.38)",
 };
 
 /**

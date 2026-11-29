@@ -101,10 +101,10 @@ const STEP_LABELS = [
 const STEP_COLORS = ["#FF3B30", "#34C759", "#007AFF", "#FFCC00"];
 // The character's body: the AEP's own inset fill (#F7F7F7) with a 10% step
 // tint so the running step still whispers, without competing with the ink.
-const STEP_FILL = ["#F8E4E3", "#E4F2E7", "#DEEAF8", "#F8F3DE"];
+const STEP_FILL = ["#E99A95", "#8EBFA1", "#8DB3E3", "#D7BF88"];
 // The analysis ink: a deeper version of each step hue, saturated enough to
 // read on the pale body and on the white lens disc.
-const STEP_INK = ["#D8271C", "#0E7A38", "#0B5FCB", "#B07A00"];
+const STEP_INK = ["#D8271C", "#0E7A38", "#0B5FCB", "#7A5600"];
 // Tab typography: one bold run, number + label + inline state suffix.
 // The AEP renders the running state as "…中・" and the finished state as
 // "…した"; pending rows are the 55% grey #8D8D8D.

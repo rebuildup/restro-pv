@@ -43,8 +43,12 @@ type Roi = { x: number; y: number; w: number; h: number };
 type Clip = {
   srcStart: number; // seconds into the source at clip start
   dur: number; // window frames this clip occupies
+  // per-phase focus override; falls back to the window's roi
+  roi?: Roi;
+  // per-clip fit: the panel column is tall and narrow, so it is fitted
+  // (letterboxed) rather than cropped
+  fit?: "cover" | "contain";
   playbackRate?: number; // source seconds per screen second (default 1)
-  roi?: Roi; // per-phase focus override; falls back to the window's roi
 };
 
 const SRC_W = 2560;
@@ -66,7 +70,7 @@ const SRC_H = 1440;
 //             panels and the Restro button stack (Decompose ~y525,
 //             Merge ~y710, Refine ~y896), cover-fit so all three buttons
 //             sit inside the crop and the cursor lands on Decompose.
-const ROI_PANEL: Roi = { x: 1900, y: 350, w: 660, h: 740 };
+const ROI_PANEL: Roi = { x: 2360, y: 430, w: 200, h: 520 };
 const ROI_TIMELINE: Roi = { x: 25, y: 950, w: 520, h: 280 };
 const ROI_VIEWER: Roi = { x: 795, y: 195, w: 770, h: 690 };
 
@@ -86,8 +90,15 @@ const ROI_VIEWER: Roi = { x: 795, y: 195, w: 770, h: 690 };
 //       the drag runs ~12.2-13.0s and the separated result holds. W_main
 //       cuts to the comp viewer for the payoff; W_inset returns to the
 //       timeline, where the moved strokes' rows stay selected.
-const PHASES = [
-  { srcStart: 5.3, dur: 24, rate: 1.2, main: ROI_TIMELINE, inset: ROI_PANEL },
+const PHASES: {
+  srcStart: number;
+  dur: number;
+  rate: number;
+  main: Roi;
+  inset: Roi;
+  insetFit?: "cover" | "contain";
+}[] = [
+  { srcStart: 5.3, dur: 24, rate: 1.2, main: ROI_TIMELINE, inset: ROI_PANEL, insetFit: "contain" },
   { srcStart: 8.3, dur: 22, rate: 1.64, main: ROI_TIMELINE, inset: ROI_VIEWER },
   { srcStart: 11.0, dur: 48, rate: 1.6, main: ROI_VIEWER, inset: ROI_TIMELINE },
 ] as const;
@@ -124,6 +135,7 @@ const toClips = (which: "main" | "inset"): Clip[] =>
     dur: p.dur,
     playbackRate: p.rate,
     roi: p[which],
+    fit: which === "inset" ? p.insetFit : undefined,
   }));
 
 const WIN_MAIN: WindowSpec = {
@@ -185,7 +197,7 @@ const WindowFootage: React.FC<{ win: WindowSpec }> = ({ win }) => {
       {clips.map((clip, i) => {
         const from = F_IN + clips.slice(0, i).reduce((a, c) => a + c.dur, 0);
         const roi = clip.roi ?? win.roi!;
-        const vb = coverBox(roi, innerW, innerH, win.fit);
+        const vb = coverBox(roi, innerW, innerH, clip.fit ?? win.fit);
         return (
           <Sequence key={i} from={from} durationInFrames={clip.dur} layout="none">
             <div
