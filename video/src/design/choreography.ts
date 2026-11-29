@@ -362,7 +362,10 @@ export const SCENE_B_DESIGN = {
   windowStart: 101 / 24, // 4.2083s
   windowEnd: 191 / 24, // 7.9583s
   /** Comp-time step boundaries matching 05-master.ts STEP_REVEAL & P19..22 keys */
-  stepTimes: [4.25, 5.05, 5.9, 6.8] as const,
+  // The step boundaries answer the track: step 1 lands on the first
+  // burst at 4.455s, the later steps run through the thinning texture
+  // between it and the gallery's entry at 8.040s.
+  stepTimes: [4.455, 5.05, 5.9, 6.8] as const,
   tabTransitionDur: 0.22,
   /** Direct AE expression window from 06-PV glyph / Baseline: easeOut(time, 7.142, 7.611, 0, 1) */
   fudeReleaseStart: 7.142,

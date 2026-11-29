@@ -48,7 +48,8 @@ import { STAGE_MIN_X } from "../layout/zones.ts";
 const T0 = 371 / 24; // 15.4583 — first E frame
 
 // --- hero ---
-const HERO_IN: [number, number] = [15.46, 15.78];
+// The artwork returns on the track's burst at 15.560s.
+const HERO_IN: [number, number] = [15.56, 15.88];
 const HERO_OUT: [number, number] = [17.34, 17.75];
 
 // --- end card ---

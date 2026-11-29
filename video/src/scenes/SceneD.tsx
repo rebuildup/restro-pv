@@ -1,4 +1,5 @@
 import React from "react";
+import { AE_UI, COLOR } from "../design/tokens.ts";
 import { Sequence, Video, staticFile } from "remotion";
 import { STAGE_MIN_X } from "../layout/zones.ts";
 
@@ -114,7 +115,7 @@ const PHASES: {
 // Frame + label spec (05 §3 / runbook §3.4): 1.5-2px dark frame
 // (#18181b / #3f3f46 — the old #ebebf0 matte disappears on the #f7f7f7
 // recording background) plus a modest coordinate label per window.
-const FRAME_COLOR = "#3f3f46";
+const FRAME_COLOR = COLOR.chrome;
 const FRAME_W = 2;
 
 interface WindowSpec {
@@ -244,7 +245,7 @@ const WindowPlaceholder: React.FC<{ win: WindowSpec }> = ({ win }) => (
       top: FRAME_W,
       width: win.w - FRAME_W * 2,
       height: win.h - FRAME_W * 2,
-      background: "#f2f2f4",
+      background: AE_UI.placeholder,
     }}
   />
 );
@@ -276,7 +277,7 @@ const DWindow: React.FC<{ win: WindowSpec }> = ({ win }) => {
             width: win.w - FRAME_W * 2,
             height: win.h - FRAME_W * 2,
             overflow: "hidden",
-            background: "#0c0c0c",
+            background: AE_UI.backing,
           }}
         >
           {hasFootage ? <WindowFootage win={win} /> : <WindowPlaceholder win={win} />}

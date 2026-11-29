@@ -37,6 +37,10 @@ export const COLOR = {
   chrome: "#3f3f46",
   /** a hairline rule drawn on the canvas */
   rule: "#9a9aa2",
+  /** secondary text that is present but not active */
+  muted: "#8d8d8d",
+  /** the dark halo that carries a marker over both grounds */
+  halo: "#101418",
 } as const;
 
 export const TYPE = {
@@ -115,6 +119,10 @@ export const AE_UI = {
   panelAlt: "#232323",
   text: "#c8c8c8",
   selection: "#3d7bd6",
+  /** the window's own backing, so the window reads as a screen */
+  backing: "#0c0c0c",
+  /** the placeholder shown before a recording exists */
+  placeholder: "#f2f2f4",
 } as const;
 
 /** Scene E's CTA hierarchy, measured from 49-PV end. */

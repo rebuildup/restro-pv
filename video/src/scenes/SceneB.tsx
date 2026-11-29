@@ -31,7 +31,7 @@ import {
 } from "../design/rig.ts";
 import { easeInOutCubic, seg } from "../design/timeScore.ts";
 import { bEntry } from "../design/world.ts";
-import { STEP_INFERRED_FILL } from "../design/tokens.ts";
+import { COLOR, STEP, STEP_INFERRED_FILL } from "../design/tokens.ts";
 
 // Scene B [3.9, 7.96) per SPEC §5 B.
 //
@@ -101,26 +101,27 @@ const STEP_LABELS = [
   "一画ずつに分割",
 ];
 // AEP step hues (the STEP draft "FUDE outline inset" fills).
-const STEP_COLORS = ["#FF3B30", "#34C759", "#007AFF", "#FFCC00"];
+// The four step colours are the design package's registered ones.
+const STEP_COLORS = [STEP.s1.outline, STEP.s2.outline, STEP.s3.outline, STEP.s4.outline];
 // The character's body: the AEP's own inset fill (#F7F7F7) with a 10% step
 // tint so the running step still whispers, without competing with the ink.
-const STEP_FILL = ["#E99A95", "#8EBFA1", "#8DB3E3", "#D7BF88"];
+const STEP_FILL = [STEP.s1.fill, STEP.s2.fill, STEP.s3.fill, STEP.s4.fill];
 // The analysis ink: a deeper version of each step hue, saturated enough to
 // read on the pale body and on the white lens disc.
-const STEP_INK = ["#D8271C", "#0E7A38", "#007AFF", "#7A5600"];
+const STEP_INK = [STEP.s1.ink, STEP.s2.ink, STEP.s3.ink, STEP.s4.ink];
 // Tab typography: one bold run, number + label + inline state suffix.
 // The AEP renders the running state as "…中・" and the finished state as
 // "…した"; pending rows are the 55% grey #8D8D8D.
 const STATE_RUN = "中・";
 const STATE_DONE = "した";
-const TAB_TEXT_ACTIVE = "#111111";
-const TAB_TEXT_PENDING = "#8D8D8D";
+const TAB_TEXT_ACTIVE = COLOR.ink;
+const TAB_TEXT_PENDING = COLOR.muted;
 // The solver's vertex markers keep the AEP's vertex-blue role.
 // The solver's markers are the step-3 inference colour from the token
 // set (docs/design/01-theme-tokens.md): the registered blue, not a
 // darker one invented for the implementation.
-const VERTEX_BLUE = "#007AFF";
-const MARKER_HALO = "#101418";
+const VERTEX_BLUE = STEP.s3.ink;
+const MARKER_HALO = COLOR.halo;
 const TAB_FONT_SIZE = 25;
 // the card's own height: the label must sit inside the card, not on
 // its rules (the AEP's 29px card with a 30px label did not)
@@ -851,7 +852,7 @@ export const SceneB: React.FC<{ t: number }> = ({ t }) => {
           dissolves, even when the body recedes for the step-4 split */}
       <CharPaths
         contours={d.outlineBaseContours}
-        fill={line ? "#1B1F26" : "#000000"}
+        fill={line ? COLOR.ink : COLOR.frame}
         line={line}
         lineWidth={1.6}
         opacity={Math.min(1, appear * boost)}
@@ -908,7 +909,7 @@ export const SceneB: React.FC<{ t: number }> = ({ t }) => {
               cy={p[1]}
               r={4}
               fill="none"
-              stroke="#111111"
+              stroke={COLOR.ink}
               strokeWidth={2.2}
               strokeDasharray="3 2.5"
               opacity={Math.min(1, vertBaseOp * 0.8)}
@@ -959,7 +960,7 @@ export const SceneB: React.FC<{ t: number }> = ({ t }) => {
               cy={p[1]}
               r={3.6}
               fill="none"
-              stroke="#111111"
+              stroke={COLOR.ink}
               strokeWidth={2}
               opacity={Math.min(1, vertExtendOp * 0.8)}
             />
@@ -1021,7 +1022,7 @@ export const SceneB: React.FC<{ t: number }> = ({ t }) => {
       <DrawnContours
         comp={d.comp}
         contours={inferItems}
-        color="#FFFFFF"
+        color={COLOR.card}
         width={7}
         itemOpacity={() =>
           Math.min(1, stepVal(t, [0, 0, 1, 0]) * appear * analysisGate * 0.9)
@@ -1043,7 +1044,7 @@ export const SceneB: React.FC<{ t: number }> = ({ t }) => {
       <DrawnContours
         comp={d.comp}
         contours={d.splitContours}
-        color="#FFFFFF"
+        color={COLOR.card}
         width={6}
         itemOpacity={() => Math.min(1, splitGate)}
         itemTransform={splitTransform}
@@ -1210,7 +1211,7 @@ export const SceneB: React.FC<{ t: number }> = ({ t }) => {
                 height: lensDisp.h,
                 borderRadius: "50%",
                 overflow: "hidden",
-                background: "#ffffff",
+                background: COLOR.card,
                 opacity: lensAlpha,
               }}
             >
@@ -1241,7 +1242,7 @@ export const SceneB: React.FC<{ t: number }> = ({ t }) => {
                 cy={LENS_CY}
                 r={LENS_R}
                 fill="none"
-                stroke="#000000"
+                stroke={COLOR.frame}
                 strokeWidth={4}
                 opacity={lensAlpha}
               />
@@ -1252,7 +1253,7 @@ export const SceneB: React.FC<{ t: number }> = ({ t }) => {
                 cy={SRC_CY}
                 r={SRC_R}
                 fill="none"
-                stroke="#000000"
+                stroke={COLOR.frame}
                 strokeWidth={2.5}
                 strokeDasharray="10 8"
                 opacity={lensAlpha}
@@ -1327,9 +1328,9 @@ export const SceneB: React.FC<{ t: number }> = ({ t }) => {
                   y={c.y + 2}
                   width={c.w - 2}
                   height={TAB_STRIP_H}
-                  fill="#ffffff"
+                  fill={COLOR.card}
                 />
-                <g fill="#000000">
+                <g fill={COLOR.frame}>
                   <rect x={c.x} y={c.y} width={c.w} height={2} />
                   <rect x={c.x} y={c.y + TAB_CARD_H - 1} width={c.w} height={1} />
                   <rect x={c.x} y={c.y} width={1} height={TAB_CARD_H} />
