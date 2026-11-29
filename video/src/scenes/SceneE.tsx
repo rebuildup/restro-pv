@@ -1,4 +1,5 @@
 import React from "react";
+import { COLOR, CTA, TYPE } from "../design/tokens.ts";
 import {
   clamp01,
   compStrokes,
@@ -56,11 +57,14 @@ const CARD_IN = 17.8125;
 // is aligned to it rather than to an arbitrary offset, and the card's
 // top edge sits on the confirmed row boundary (row 10 = 468).
 const CARD_LEFT = 546;
-const CARD_TOP = 480;
-// the plate spans the confirmed stage column and is centred on the left
-// column's lockup optical centre (y ~565)
+// The plate is the right column's counterpart to the confirmed left
+// lockup: the same top and bottom (the lockup block is y 435..695), so
+// the closing frame reads as two composed columns of equal weight rather
+// than a heavy lockup and a small label. It stands on the confirmed
+// stage column.
+const CARD_TOP = 435;
 const CARD_W = 502;
-const CARD_H = 170;
+const CARD_H = 260;
 
 const INK: [number, number, number] = [0.07, 0.07, 0.08];
 // vermilion — the same accent as the seal of scene C's work 01
@@ -189,8 +193,9 @@ export const SceneE: React.FC<{ t: number }> = ({ t }) => {
       ? easeOutCubic(seg(t, CARD_IN + delay, CARD_IN + delay + dur))
       : 0;
   const ctaP = itemP(0.0, 0.42);
-  const urlP = itemP(0.34, 0.34);
-  const cardP = Math.max(ctaP, urlP);
+  const urlP = itemP(0.3, 0.34);
+  const enP = itemP(0.56, 0.34);
+  const cardP = Math.max(ctaP, urlP, enP);
 
   const cardOn = cardP > 0;
   if (heroP <= 0 && !cardOn) return null;
@@ -256,22 +261,24 @@ export const SceneE: React.FC<{ t: number }> = ({ t }) => {
             width: CARD_W,
             height: CARD_H,
             boxSizing: "border-box",
-            background: "#ffffff",
-            border: "1px solid #1a1a1f",
-            fontFamily: "'Noto Sans JP', 'Hiragino Sans', sans-serif",
+            background: COLOR.card,
+            border: `1px solid ${COLOR.frame}`,
+            fontFamily: TYPE.uiFont,
+            // the sheet is laid down on the table rather than dissolved in
+            transform: `translateY(${((1 - cardP) * 34).toFixed(2)}px)`,
             opacity: cardP,
             display: "flex",
             flexDirection: "column",
             alignItems: "center",
             justifyContent: "center",
-            gap: 18,
+            gap: 20,
           }}
         >
           <div
             style={{
-              fontSize: 52,
-              fontWeight: 800,
-              color: "#1a1a1f",
+              fontSize: TYPE.scale.display,
+              fontWeight: TYPE.uiBold,
+              color: CTA.primary,
               letterSpacing: 2,
               lineHeight: 1.2,
               opacity: ctaP / Math.max(cardP, 0.001),
@@ -282,11 +289,9 @@ export const SceneE: React.FC<{ t: number }> = ({ t }) => {
           </div>
           <div
             style={{
-              fontSize: 25,
-              fontWeight: 500,
-              // darkened from the confirmed #666670 (2.25:1 on white) so
-              // the actionable line stays legible
-              color: "#2f2f36",
+              fontSize: 28,
+              fontWeight: TYPE.uiRegular,
+              color: CTA.actionable,
               letterSpacing: 0.8,
               lineHeight: 1.3,
               opacity: urlP / Math.max(cardP, 0.001),
@@ -294,6 +299,20 @@ export const SceneE: React.FC<{ t: number }> = ({ t }) => {
             }}
           >
             361do.booth.pm/items/9029239
+          </div>
+
+          <div
+            style={{
+              fontSize: TYPE.scale.meta + 7,
+              fontWeight: TYPE.uiRegular,
+              color: CTA.secondary,
+              letterSpacing: 0.6,
+              lineHeight: 1.3,
+              opacity: enP / Math.max(cardP, 0.001),
+              transform: `translateY(${(1 - enP) * 10}px)`,
+            }}
+          >
+            Stroke Reconstruction for After Effects
           </div>
         </div>
       )}

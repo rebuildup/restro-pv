@@ -35,6 +35,8 @@ export const COLOR = {
   frame: "#000000",
   /** The scene D window chrome on the shared canvas. */
   chrome: "#3f3f46",
+  /** a hairline rule drawn on the canvas */
+  rule: "#9a9aa2",
 } as const;
 
 export const TYPE = {
@@ -119,4 +121,7 @@ export const AE_UI = {
 export const CTA = {
   primary: "#1a1a1f",
   secondary: "#666670",
+  /** the actionable line (the URL): the confirmed secondary tone measures
+   *  2.25:1 on white, so it is darkened to stay readable */
+  actionable: "#2f2f36",
 } as const;

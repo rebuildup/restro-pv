@@ -1,4 +1,5 @@
 import React from "react";
+import { COLOR, TYPE } from "../design/tokens.ts";
 import {
   clamp01,
   cleanShapes,
@@ -512,14 +513,6 @@ const SheetCell: React.FC<{ pack: WorkPack; rel: number }> = ({
 
   return (
     <>
-      {/* the desk the sheet lies on */}
-      <div
-        style={{
-          position: "absolute",
-          inset: 0,
-          background: `radial-gradient(120% 92% at 16% 4%, ${G.deskLight} 0%, ${G.desk} 52%, #15120e 100%)`,
-        }}
-      />
       {/* the sheet */}
       <div
         style={{
@@ -929,28 +922,6 @@ const FieldCell: React.FC<{ pack: WorkPack; rel: number }> = ({
 
   return (
     <>
-      {/* the sky */}
-      <div
-        style={{
-          position: "absolute",
-          left: 0,
-          top: 0,
-          width: WIN_W,
-          height: G.horizon,
-          background: `linear-gradient(to bottom, ${G.skyTop} 0%, ${G.skyLow} 100%)`,
-        }}
-      />
-      {/* the field */}
-      <div
-        style={{
-          position: "absolute",
-          left: 0,
-          top: G.horizon,
-          width: WIN_W,
-          height: ART_H - G.horizon,
-          background: `linear-gradient(to bottom, ${G.groundFar} 0%, ${G.groundNear} 100%)`,
-        }}
-      />
       {/* the low sun at the left of the horizon: the light direction */}
       <div
         style={{
@@ -1005,7 +976,15 @@ const Footer: React.FC<{ work: SceneCWork; index: number; title: string }> = ({
   work,
   index,
   title,
-}) => (
+}) => {
+  // The footer sits on whatever the work stands on: the enclosed stage
+  // has its own dark ground and keeps the work's ink, while the works on
+  // the drafting grid read in the film's own ink.
+  const onStage = work.ground === "stage";
+  const rule = onStage ? work.ruleInk : COLOR.rule;
+  const indexInk = onStage ? work.titleInk : COLOR.inkSoft;
+  const titleInk = onStage ? work.titleInk : COLOR.ink;
+  return (
   <>
     <div
       style={{
@@ -1014,7 +993,7 @@ const Footer: React.FC<{ work: SceneCWork; index: number; title: string }> = ({
         top: ART_H,
         width: WIN_W,
         height: 1,
-        background: work.ruleInk,
+        background: rule,
         opacity: 0.7,
       }}
     />
@@ -1030,30 +1009,31 @@ const Footer: React.FC<{ work: SceneCWork; index: number; title: string }> = ({
     >
       <span
         style={{
-          fontFamily: "'Noto Sans JP', 'Hiragino Sans', sans-serif",
-          fontSize: 15,
-          fontWeight: 500,
-          letterSpacing: 1.5,
-          color: work.titleInk,
-          opacity: 0.5,
+          fontFamily: TYPE.uiFont,
+          fontSize: TYPE.scale.meta,
+          fontWeight: TYPE.uiBold,
+          letterSpacing: 2.6,
+          color: indexInk,
+          opacity: 0.8,
         }}
       >
         作例 {String(index).padStart(2, "0")}
       </span>
       <span
         style={{
-          fontFamily: "'Noto Sans JP', 'Hiragino Sans', sans-serif",
-          fontSize: 30,
+          fontFamily: TYPE.uiFont,
+          fontSize: TYPE.scale.heading,
           fontWeight: 700,
           letterSpacing: 3,
-          color: work.titleInk,
+          color: titleInk,
         }}
       >
         {title}
       </span>
     </div>
   </>
-);
+  );
+};
 
 export const SceneC: React.FC<{ t: number }> = ({ t }) => {
   if (t < T0 || t >= T1) return null;
@@ -1107,7 +1087,10 @@ export const SceneC: React.FC<{ t: number }> = ({ t }) => {
                   top: CELL_TOPS[w],
                   width: WIN_W,
                   height: CELL_H,
-                  background: work.base,
+                  // The gallery stands in the film's space: the sheet
+                  // lies on the drafting grid and the strokes fly over it.
+                  // Only the enclosed stage work keeps a world of its own.
+                  background: work.ground === "stage" ? work.base : "transparent",
                   overflow: "hidden",
                 }}
               >
@@ -1126,18 +1109,6 @@ export const SceneC: React.FC<{ t: number }> = ({ t }) => {
           })}
         </div>
       </div>
-      {/* window frame */}
-      <div
-        style={{
-          position: "absolute",
-          left: WIN_X - 2,
-          top: WIN_Y - 2,
-          width: WIN_W + 4,
-          height: WIN_H + 4,
-          border: "1.5px solid #111",
-          pointerEvents: "none",
-        }}
-      />
     </div>
   );
 };
