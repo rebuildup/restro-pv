@@ -165,14 +165,19 @@ export const SceneE: React.FC<{ t: number }> = ({ t }) => {
     const amp = BREATH_MIN + (i % 3) * ((BREATH_MAX - BREATH_MIN) / 2);
     const breath = Math.sin(t * 1.1 + rank[i] * 1.7) * amp;
     const [cx, cy] = s.center;
-    const lift = (1 - exitP(i)) * 26;
+    const lift = exitP(i) * 26;
     return (
       `translate(${breath}px,${-breath * 0.6 - lift}px)` +
       ` translate(${cx}px,${cy}px)` +
       ` translate(${-cx}px,${-cy}px)`
     );
   };
-  const strokeOpacity = (_s: StrokeItem, i: number) => entryP(i) * exitP(i);
+  // The exit fades the strokes OUT as they rise: exitP runs 0 -> 1 over
+  // the exit, so the opacity has to fall with it and the lift has to
+  // grow with it. (Written the other way round, the strokes blinked out
+  // at the exit's start and then faded back in while settling down.)
+  const strokeOpacity = (_s: StrokeItem, i: number) =>
+    entryP(i) * (1 - exitP(i));
 
   // --- end card ---
   // The CTA is the only new information in the closing frame, so it is
