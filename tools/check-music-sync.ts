@@ -1,17 +1,18 @@
-// Music sync check, without circularity.
+// The film's music analysis: the tempo, the sections and where the film's
+// events land relative to the track's own events.
 //
-// The earlier version fitted the onset grid to the film's cut positions
-// and then measured the cuts against that grid, which proves nothing.
-// Here the grid comes from the MUSIC ALONE: the onset train is detected
-// in the rendered audio, and the (period, phase) that best explains
-// those onsets is fitted. Only then are the film's cut positions
-// measured against it.
+// Nothing here looks at the film's cut positions when it decides what the
+// music is: the onset train is detected in the rendered audio, the pulse
+// is fitted to those onsets, and only afterwards are the film's event
+// times measured against the result. The distance to the nearest onset is
+// reported as well, because that measure needs no model of the beat at
+// all.
 import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 
 const FF = "C:/Program Files (x86)/Common Files/Adobe/CEP/extensions/Aeviewer/bin/Win/ffmpeg.exe";
-const mp4 = process.argv[2] ?? "verification/pv-final-faee23b.mp4";
-const tmp = "D:/pv-tmp/sync-check.pcm";
+const mp4 = process.argv[2] ?? "verification/pv-final-d726cbc.mp4";
+const tmp = "D:/pv-tmp/music-analysis.pcm";
 
 execFileSync(FF, ["-hide_banner", "-loglevel", "error", "-i", mp4, "-vn", "-ac", "1", "-ar", "22050", "-f", "s16le", "-y", tmp]);
 const raw = readFileSync(tmp);
@@ -19,7 +20,6 @@ const sr = 22050;
 const hop = Math.round(sr * 0.005);
 const n = Math.floor(raw.length / 2 / hop);
 
-// 1. the energy envelope and its positive difference
 const env = new Float64Array(n);
 for (let i = 0; i < n; i++) {
   let s = 0;
@@ -29,7 +29,6 @@ for (let i = 0; i < n; i++) {
 const flux = new Float64Array(n);
 for (let i = 1; i < n; i++) flux[i] = Math.max(0, env[i] - env[i - 1]);
 
-// 2. onsets: local maxima above a moving threshold, 10ms apart minimum
 const onsets: number[] = [];
 let last = -1e9;
 for (let i = 3; i < n - 3; i++) {
@@ -44,90 +43,78 @@ for (let i = 3; i < n - 3; i++) {
   last = i;
 }
 
-// 3. the grid, from the MUSIC ALONE. The period is the dominant
-//    periodicity of the onset train (a comb score over the onset
-//    positions), and the phase is the onset that aligns best with it.
-//    Nothing here sees the film's cut positions, so measuring the cuts
-//    against the result is not circular.
+// the pulse: the dominant periodicity of the onset train, and the phase
+// that aligns with it. Fitted to the onsets only.
 let bestP = 0;
 let bestScore = -1;
 for (let P = 0.10; P <= 0.80; P += 0.0005) {
   let score = 0;
-  for (const o of onsets) {
-    for (let k = 1; k <= 4; k++) {
-      const idx = Math.round((o + k * P) / 0.005);
-      if (idx >= 0 && idx < n) score += flux[idx];
-    }
+  for (const o of onsets) for (let k = 1; k <= 4; k++) {
+    const idx = Math.round((o + k * P) / 0.005);
+    if (idx >= 0 && idx < n) score += flux[idx];
   }
   if (score > bestScore) { bestScore = score; bestP = P; }
 }
-const combAt = (phase: number, P: number) => {
+const combAt = (phase0: number, P: number) => {
   let score = 0;
   for (let k = 0; k <= 400; k++) {
-    const idx = Math.round((phase + k * P) / 0.005);
+    const idx = Math.round((phase0 + k * P) / 0.005);
     if (idx >= 0 && idx < n) score += flux[idx];
   }
   return score;
 };
-let bestPhase = 0;
+let phase = 0;
 let bestComb = -1;
-for (const o of onsets) {
-  const s = combAt(o, bestP);
-  if (s > bestComb) { bestComb = s; bestPhase = o; }
-}
-const TOL = 0.025;
-let hits = 0;
-for (const o of onsets) {
-  let d = ((o - bestPhase) % bestP + bestP) % bestP;
-  if (d > bestP / 2) d -= bestP;
-  if (Math.abs(d) <= TOL) hits++;
+for (const o of onsets) { const s = combAt(o, bestP); if (s > bestComb) { bestComb = s; phase = o; } }
+
+// the energy contour: where the track is loud and where it rests
+const win = Math.round(sr * 0.25);
+const contour: string[] = [];
+for (let s = 0; s + win <= n; s += win) {
+  let sum = 0;
+  for (let i = s; i < s + win; i++) sum += env[i];
+  contour.push(`${(s / sr).toFixed(2)}:${(20 * Math.log10(sum / win + 1e-9)).toFixed(0)}`);
 }
 
-// 4. the film's cut positions, measured against that grid
-const cuts: [string, number][] = [
-  ["A1 -> A2", 45 / 24],
-  ["A2 -> B", 101 / 24],
-  ["B -> C", 191 / 24],
+// the film's own events
+const events: [string, number][] = [
+  ["A1 title", 0],
+  ["A2 crossing", 45 / 24],
+  ["B step 1", 4.25],
+  ["B step 2", 5.05],
+  ["B step 3", 5.9],
+  ["B step 4", 6.8],
+  ["C work 1", 191 / 24],
   ["C page turn 1", 191 / 24 + 1.40625],
   ["C page turn 2", 191 / 24 + 2.8125],
-  ["C -> D", 281 / 24],
-  ["D -> E", 371 / 24],
-  ["E card lands", 17.8125],
-  ["end", 19.958],
+  ["C work 3", 191 / 24 + 3.28125],
+  ["D windows", 277 / 24],
+  ["E hero", 371 / 24],
+  ["E end card", 17.8125],
 ];
-// the same measurement against the track's BEAT (the design's 128 BPM
-// grid, 0.46875s), with the phase still taken from the onsets alone
-const BEAT = 0.46875;
-let beatPhase = 0;
-let beatComb = -1;
-for (const o of onsets) {
-  const s = combAt(o, BEAT);
-  if (s > beatComb) { beatComb = s; beatPhase = o; }
-}
-const P = bestP, phase = bestPhase;
-console.log(`onsets detected: ${onsets.length}`);
 
-console.log(`grid from the music alone: period ${P.toFixed(4)}s (${(60 / P).toFixed(1)}/min), phase ${phase.toFixed(4)}s`);
-console.log(`  ${hits}/${onsets.length} onsets within ${TOL * 1000}ms of a grid line`);
-console.log("cut                t        grid offset");
-const errs: number[] = [];
-for (const [name, t] of cuts) {
-  let d = ((t - phase) % P + P) % P;
-  if (d > P / 2) d -= P;
-  errs.push(Math.abs(d));
-  console.log(`${name.padEnd(18)} ${t.toFixed(3)}  ${(d * 1000).toFixed(0).padStart(5)} ms`);
+const nearest = (t: number) => {
+  let bd = 1e9;
+  let at = 0;
+  for (const o of onsets) { const d = Math.abs(o - t); if (d < bd) { bd = d; at = o; } }
+  return { d: bd, at };
+};
+
+const spacing = (() => { const d = onsets.slice(1).map((t, i) => t - onsets[i]).filter((x) => x > 0.15 && x < 0.8).sort((a, b) => a - b); return d[Math.floor(d.length / 2)] ?? 0; })();
+console.log(`onsets: ${onsets.length}, median spacing ${spacing.toFixed(3)}s`);
+console.log(`pulse: period ${bestP.toFixed(4)}s (${(60 / bestP).toFixed(1)}/min), phase ${phase.toFixed(3)}s`);
+console.log(`\nenergy contour (dB RMS, 0.25s windows):\n  ${contour.join("  ")}`);
+console.log("\nevent              t        nearest onset        pulse offset");
+const nd: number[] = [];
+const po: number[] = [];
+for (const [name, t] of events) {
+  const n0 = nearest(t);
+  let d = ((t - phase) % bestP + bestP) % bestP;
+  if (d > bestP / 2) d -= bestP;
+  nd.push(n0.d);
+  po.push(Math.abs(d));
+  console.log(`${name.padEnd(18)} ${t.toFixed(3)}  ${n0.at.toFixed(3)} (${(n0.d * 1000).toFixed(0)}ms)  ${(d * 1000).toFixed(0).padStart(6)} ms`);
 }
-const rms = Math.sqrt(errs.reduce((a, b) => a + b * b, 0) / errs.length);
-console.log(`rms ${(rms * 1000).toFixed(1)} ms  (max ${(Math.max(...errs) * 1000).toFixed(0)} ms)`);
-console.log("");
-console.log("against the 128 BPM beat (0.46875s), phase from the onsets alone:");
-console.log("cut                t        beat offset");
-const berrs: number[] = [];
-for (const [name, t2] of cuts) {
-  let d = ((t2 - beatPhase) % BEAT + BEAT) % BEAT;
-  if (d > BEAT / 2) d -= BEAT;
-  berrs.push(Math.abs(d));
-  console.log(`${name.padEnd(18)} ${t2.toFixed(3)}  ${(d * 1000).toFixed(0).padStart(5)} ms`);
-}
-const brms = Math.sqrt(berrs.reduce((a, b) => a + b * b, 0) / berrs.length);
-console.log(`rms ${(brms * 1000).toFixed(1)} ms  (max ${(Math.max(...berrs) * 1000).toFixed(0)} ms)`);
+const rms = (a: number[]) => Math.sqrt(a.reduce((x, y) => x + y * y, 0) / a.length) * 1000;
+console.log(`\nnearest onset: rms ${rms(nd).toFixed(1)}ms, max ${(Math.max(...nd) * 1000).toFixed(0)}ms  (the track's median onset spacing is ${(spacing * 1000).toFixed(0)}ms)`);
+console.log(`pulse phase:   rms ${rms(po).toFixed(1)}ms, max ${(Math.max(...po) * 1000).toFixed(0)}ms`);
