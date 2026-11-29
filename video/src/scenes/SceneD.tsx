@@ -70,7 +70,10 @@ const SRC_H = 1440;
 //             panels and the Restro button stack (Decompose ~y525,
 //             Merge ~y710, Refine ~y896), cover-fit so all three buttons
 //             sit inside the crop and the cursor lands on Decompose.
-const ROI_PANEL: Roi = { x: 2360, y: 430, w: 200, h: 520 };
+// The Restro panel's Decompose button, cropped to the window's own
+// aspect (1.51) so the button, the cursor and the busy state fill the
+// inset instead of a tall column being letterboxed into a wide window.
+const ROI_BUTTON: Roi = { x: 2330, y: 444, w: 230, h: 152 };
 const ROI_TIMELINE: Roi = { x: 25, y: 950, w: 520, h: 280 };
 const ROI_VIEWER: Roi = { x: 795, y: 195, w: 770, h: 690 };
 
@@ -78,14 +81,18 @@ const ROI_VIEWER: Roi = { x: 795, y: 195, w: 770, h: 690 };
 // F_IN; src seconds are the audited event windows in
 // verification/rec-d/decompose-log.txt):
 //
-//   p1  src 5.3-6.5 @1.2x — cursor arrives on Decompose, the click lands
-//       ~5.9s and the busy spinner shows while the plugin works. W_main
-//       is on the timeline (the "before": SOURCE 筆 + [BG]); W_inset is
-//       on the panel so the pressed button itself is seen.
-//   p2  src 8.3-9.8 @1.64x — the thirteen STROKE_* rows appear in one
-//       step at ~8.67s and hold. W_main stays on the timeline (the
-//       proof); W_inset cuts to the comp viewer — the character the
-//       layers compose, which does not change.
+//   p1  src 4.4-5.6 @1.2x — the cursor travels to the Restro panel and
+//       presses Decompose. Measured on the take: the button shows the
+//       plugin's busy state at 5.3s and is idle again from 5.9s, and the
+//       timeline's layer rows are filled by 6.0s — so the click lands
+//       before 5.3s and the previous cut (which started at 5.3s) opened
+//       after the press and never showed it. W_main is on the timeline
+//       (the "before": SOURCE 筆 + [BG]); W_inset is cropped to the
+//       Decompose button itself, in the window's own aspect.
+//   p2  src 5.6-7.2 @1.64x — the thirteen STROKE_* rows cascade into the
+//       timeline. W_main stays on the timeline (the proof); W_inset cuts
+//       to the comp viewer — the character the layers compose, which does
+//       not change.
 //   p3  src 11.0-14.2 @1.6x — four stroke rows are already selected;
 //       the drag runs ~12.2-13.0s and the separated result holds. W_main
 //       cuts to the comp viewer for the payoff; W_inset returns to the
@@ -98,8 +105,8 @@ const PHASES: {
   inset: Roi;
   insetFit?: "cover" | "contain";
 }[] = [
-  { srcStart: 5.3, dur: 24, rate: 1.2, main: ROI_TIMELINE, inset: ROI_PANEL, insetFit: "contain" },
-  { srcStart: 8.3, dur: 22, rate: 1.64, main: ROI_TIMELINE, inset: ROI_VIEWER },
+  { srcStart: 4.4, dur: 24, rate: 1.2, main: ROI_TIMELINE, inset: ROI_BUTTON },
+  { srcStart: 5.6, dur: 22, rate: 1.64, main: ROI_TIMELINE, inset: ROI_VIEWER },
   { srcStart: 11.0, dur: 48, rate: 1.6, main: ROI_VIEWER, inset: ROI_TIMELINE },
 ] as const;
 
@@ -160,7 +167,7 @@ const WIN_INSET: WindowSpec = {
   // The same take cropped per phase: Restro panel for the press, comp
   // viewer while the layers generate, timeline selection during the drag.
   file: "ae-decompose-ui.mp4",
-  roi: ROI_PANEL,
+  roi: ROI_BUTTON,
   clips: toClips("inset"),
 };
 

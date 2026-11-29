@@ -1,0 +1,92 @@
+{
+  "syncedAt": "2026-11-29T05:06:58.432Z",
+  "source": "assets/",
+  "renderTarget": "public/assets/",
+  "files": [
+    {
+      "path": "audio/drums-and-somps-background-music-458414.mp3",
+      "bytes": 481533,
+      "sha256_16": "d3f9cac6cf2285e4"
+    },
+    {
+      "path": "footage/【黒】グランジテクスチャー素材.mp4",
+      "bytes": 33229276,
+      "sha256_16": "defcd9cdd19354c8"
+    },
+    {
+      "path": "images/Ae.png",
+      "bytes": 5088,
+      "sha256_16": "97fecd60cc921c11"
+    },
+    {
+      "path": "images/samune-v1-master.png",
+      "bytes": 141303,
+      "sha256_16": "fcaffafc942b26cf"
+    },
+    {
+      "path": "images/samune-v1.png",
+      "bytes": 32255,
+      "sha256_16": "233094c5c2effab7"
+    },
+    {
+      "path": "rec/ae-decompose-auto.mp4",
+      "bytes": 305976,
+      "sha256_16": "9667685fcdd1a645"
+    },
+    {
+      "path": "rec/ae-decompose-ops.mp4",
+      "bytes": 1921790,
+      "sha256_16": "8927b5b11dd61a1a"
+    },
+    {
+      "path": "rec/ae-decompose-ui.mp4",
+      "bytes": 699822,
+      "sha256_16": "0e4107b472920691"
+    },
+    {
+      "path": "rec/ae-reprocess.mp4",
+      "bytes": 1867004,
+      "sha256_16": "29e310c9d1145b4f"
+    },
+    {
+      "path": "rec/ae-stroke-animate.mp4",
+      "bytes": 2119771,
+      "sha256_16": "266859f2c6598b43"
+    },
+    {
+      "path": "rec/e-band-b.png",
+      "bytes": 38353,
+      "sha256_16": "9cc8d642eef59c80"
+    },
+    {
+      "path": "rec/e-band-c.png",
+      "bytes": 19869,
+      "sha256_16": "e58af7236906b23e"
+    },
+    {
+      "path": "rec/e-band-d.png",
+      "bytes": 5775,
+      "sha256_16": "e402c2db41fc8ce3"
+    },
+    {
+      "path": "rec/e-tile-b.png",
+      "bytes": 77100,
+      "sha256_16": "891e24254bc22de6"
+    },
+    {
+      "path": "rec/e-tile-c.png",
+      "bytes": 22576,
+      "sha256_16": "58549bf0dbba5c38"
+    },
+    {
+      "path": "rec/e-tile-d.png",
+      "bytes": 594773,
+      "sha256_16": "f98e88bda6ef22dd"
+    },
+    {
+      "path": "rec/pv-proof-decompose.mp4",
+      "bytes": 161406,
+      "sha256_16": "8f99604cd460d9c0"
+    }
+  ]
+}

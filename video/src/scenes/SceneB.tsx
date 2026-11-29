@@ -115,7 +115,11 @@ const TAB_TEXT_PENDING = "#8D8D8D";
 // The solver's vertex markers keep the AEP's vertex-blue role.
 const VERTEX_BLUE = "#0B5FCB";
 const MARKER_HALO = "#101418";
-const TAB_FONT_SIZE = 32;
+const TAB_FONT_SIZE = 25;
+// the card's own height: the label must sit inside the card, not on
+// its rules (the AEP's 29px card with a 30px label did not)
+const TAB_CARD_H = 34;
+const TAB_STRIP_H = 30;
 const TAB_TEXT_X = 560;
 
 // ---- master -> screen placement of the glyph --------------------------------
@@ -1030,7 +1034,7 @@ export const SceneB: React.FC<{ t: number }> = ({ t }) => {
         {d.points.map((p, j) => {
           const op = markerOp(j);
           if (op <= 0) return null;
-          const r = 8 + 3 * op;
+          const r = 5 + 1.5 * op;
           return (
             <g key={j} opacity={op}>
               {/* dark halo ring: the marker must read on the pale body AND
@@ -1038,10 +1042,10 @@ export const SceneB: React.FC<{ t: number }> = ({ t }) => {
               <circle
                 cx={p[0]}
                 cy={p[1]}
-                r={r + 2.5}
+                r={r + 1.6}
                 fill="none"
                 stroke={MARKER_HALO}
-                strokeWidth={3}
+                strokeWidth={1.6}
               />
               {/* double ring + solid core: reads as "inferred vertex",
                   distinct from the hollow measured-point dots */}
@@ -1051,17 +1055,10 @@ export const SceneB: React.FC<{ t: number }> = ({ t }) => {
                 r={r}
                 fill="none"
                 stroke={VERTEX_BLUE}
-                strokeWidth={3}
+                strokeWidth={1.8}
               />
-              <circle
-                cx={p[0]}
-                cy={p[1]}
-                r={r * 0.55}
-                fill="none"
-                stroke={VERTEX_BLUE}
-                strokeWidth={2}
-              />
-              <circle cx={p[0]} cy={p[1]} r={3.5} fill={VERTEX_BLUE} />
+
+              <circle cx={p[0]} cy={p[1]} r={2.2} fill={VERTEX_BLUE} />
             </g>
           );
         })}
@@ -1291,14 +1288,14 @@ export const SceneB: React.FC<{ t: number }> = ({ t }) => {
                   x={c.x + 1}
                   y={c.y + 2}
                   width={c.w - 2}
-                  height={26}
+                  height={TAB_STRIP_H}
                   fill="#ffffff"
                 />
                 <g fill="#000000">
                   <rect x={c.x} y={c.y} width={c.w} height={2} />
-                  <rect x={c.x} y={c.y + 28} width={c.w} height={1} />
-                  <rect x={c.x} y={c.y} width={1} height={29} />
-                  <rect x={c.x + c.w - 1} y={c.y} width={1} height={29} />
+                  <rect x={c.x} y={c.y + TAB_CARD_H - 1} width={c.w} height={1} />
+                  <rect x={c.x} y={c.y} width={1} height={TAB_CARD_H} />
+                  <rect x={c.x + c.w - 1} y={c.y} width={1} height={TAB_CARD_H} />
                 </g>
               </g>
             </svg>
@@ -1306,7 +1303,7 @@ export const SceneB: React.FC<{ t: number }> = ({ t }) => {
               style={{
                 position: "absolute",
                 left: TAB_TEXT_X,
-                top: c.y - 6,
+                top: c.y + 4,
                 fontFamily: "'Noto Sans JP', 'Hiragino Sans', sans-serif",
                 fontSize: TAB_FONT_SIZE,
                 fontWeight: 700,

@@ -48,7 +48,7 @@ const T0 = 371 / 24; // 15.4583 — first E frame
 
 // --- hero ---
 const HERO_IN: [number, number] = [15.46, 15.78];
-const HERO_OUT: [number, number] = [17.34, 17.64];
+const HERO_OUT: [number, number] = [17.34, 17.75];
 
 // --- end card ---
 const CARD_IN = 17.8125;
@@ -147,8 +147,14 @@ export const SceneE: React.FC<{ t: number }> = ({ t }) => {
 
   // --- hero ---
   const heroIn = easeOutCubic(seg(t, HERO_IN[0], HERO_IN[1]));
-  const heroOut = 1 - easeInOutCubic(seg(t, HERO_OUT[0], HERO_OUT[1]));
-  const heroP = clamp01(Math.min(heroIn, heroOut));
+  // The exit is a form, not a dissolve: each stroke leaves in the
+  // writing order, lifting as it goes, so the character breaks into the
+  // independent strokes the film has been claiming. The accent (the last
+  // stroke) goes last.
+  const exitDur = HERO_OUT[1] - HERO_OUT[0];
+  const exitP = (i: number) =>
+    clamp01((t - (HERO_OUT[0] + rank[i] * 0.006)) / exitDur);
+  const heroP = heroIn;
   // per-stroke entry, staggered along the writing order
   const entryP = (i: number) =>
     clamp01((t - (HERO_IN[0] + 0.04 + rank[i] * 0.01)) / 0.24);
@@ -159,13 +165,14 @@ export const SceneE: React.FC<{ t: number }> = ({ t }) => {
     const amp = BREATH_MIN + (i % 3) * ((BREATH_MAX - BREATH_MIN) / 2);
     const breath = Math.sin(t * 1.1 + rank[i] * 1.7) * amp;
     const [cx, cy] = s.center;
+    const lift = (1 - exitP(i)) * 26;
     return (
-      `translate(${breath}px,${-breath * 0.6}px)` +
+      `translate(${breath}px,${-breath * 0.6 - lift}px)` +
       ` translate(${cx}px,${cy}px)` +
       ` translate(${-cx}px,${-cy}px)`
     );
   };
-  const strokeOpacity = (_s: StrokeItem, i: number) => heroP * entryP(i);
+  const strokeOpacity = (_s: StrokeItem, i: number) => entryP(i) * exitP(i);
 
   // --- end card ---
   // The CTA is the only new information in the closing frame, so it is
