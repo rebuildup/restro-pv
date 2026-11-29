@@ -167,10 +167,10 @@ export const SCENE_A2 = {
     y1: number;
   },
   // ---- envelopes (rel seconds) ----
-  SETTLE_IN: [1.92, 2.24] as [number, number],
+  SETTLE_IN: [1.8, 2.1] as [number, number],
   ZOOM_PUSH: [0.0, 0.45] as [number, number],
   DRIFT_IN_T: [0.15, 0.5] as [number, number],
-  DRIFT_UP_T: [1.95, 2.29] as [number, number],
+  DRIFT_UP_T: [1.78, 2.12] as [number, number],
   /**
    * The exit fade, at the END of the departure.
    *
@@ -180,7 +180,7 @@ export const SCENE_A2 = {
    * and the designed hand-off never rendered. The departure is carried by
    * the motion; the fade only closes what is left of it.
    */
-  SCENE_FADE: [2.14, 2.33] as [number, number],
+  SCENE_FADE: [1.9, 2.167] as [number, number],
 } as const;
 
 export interface A2StrokeGeom {

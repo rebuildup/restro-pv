@@ -30,6 +30,7 @@ import {
   buildSceneBAccordionRig,
 } from "../design/rig.ts";
 import { easeInOutCubic, seg } from "../design/timeScore.ts";
+import { bEntry } from "../design/world.ts";
 import { STEP_INFERRED_FILL } from "../design/tokens.ts";
 
 // Scene B [3.9, 7.96) per SPEC §5 B.
@@ -65,7 +66,7 @@ import { STEP_INFERRED_FILL } from "../design/tokens.ts";
 //    y 357..416). The active card only spans master x 546..1048 and its
 //    vertical window MOVES with the accordion, so the glyph used to be
 //    cropped by the card and the analysis was cut in half. The glyph is now
-//    placed by an explicit master->screen transform (GLYPH_TRANSFORM) that
+//    placed by an explicit master->screen transform (glyphTransform(t)) that
 //    puts the whole analysis envelope inside the card in every step, and
 //    the card no longer clips the glyph — the glyph keeps the AEP's bleed
 //    (it runs past the card's right edge and off the frame).
@@ -135,24 +136,47 @@ const TAB_TEXT_X = 560;
 // active card of EVERY step: the card's window moves down 38.667px per
 // step, so the envelope has to fit the intersection of the four windows
 // (master y 339.5..844.5 at 0.82 scale) with room to spare.
-const GLYPH_SCALE = 0.82;
-const GLYPH_ORIGIN: [number, number] = [660, 340]; // screen px
+// The character is placed by the shared world (video/src/design/world.ts):
+// it arrives on the crossing scene A2 left on screen, at the crossing's
+// size, and the camera then travels back to the analysis framing. The
+// analysis geometry is in the master's coordinates and is mapped through
+// the same placement, so the overlays travel with the character.
 const GLYPH_ANCHOR: [number, number] = [690, 357]; // master px (analysis top-left)
-const GLYPH_TRANSFORM = `translate(${GLYPH_ORIGIN[0]}px, ${GLYPH_ORIGIN[1]}px) scale(${GLYPH_SCALE}) translate(${-GLYPH_ANCHOR[0]}px, ${-GLYPH_ANCHOR[1]}px)`;
+/** The character's current placement on screen, from the shared world. */
+const placement = (t: number) => {
+  const p = bEntry(t);
+  return {
+    scale: p.scale,
+    origin: [
+      p.origin[0] + p.scale * GLYPH_ANCHOR[0],
+      p.origin[1] + p.scale * GLYPH_ANCHOR[1],
+    ] as [number, number],
+  };
+};
+
+/** The character's transform, from the shared world. */
+const glyphTransform = (t: number) => {
+  const pl = placement(t);
+  return `translate(${pl.origin[0]}px, ${pl.origin[1]}px) scale(${pl.scale}) translate(-${GLYPH_ANCHOR[0]}px, -${GLYPH_ANCHOR[1]}px)`;
+};
 
 /** master px -> screen px */
-function gx(x: number): number {
-  return GLYPH_ORIGIN[0] + GLYPH_SCALE * (x - GLYPH_ANCHOR[0]);
+function gx(x: number, t: number): number {
+  const pl = placement(t);
+  return pl.origin[0] + pl.scale * (x - GLYPH_ANCHOR[0]);
 }
-function gy(y: number): number {
-  return GLYPH_ORIGIN[1] + GLYPH_SCALE * (y - GLYPH_ANCHOR[1]);
+function gy(y: number, t: number): number {
+  const pl = placement(t);
+  return pl.origin[1] + pl.scale * (y - GLYPH_ANCHOR[1]);
 }
 /** screen px -> master px */
-function mx(x: number): number {
-  return GLYPH_ANCHOR[0] + (x - GLYPH_ORIGIN[0]) / GLYPH_SCALE;
+function mx(x: number, t: number): number {
+  const pl = placement(t);
+  return GLYPH_ANCHOR[0] + (x - pl.origin[0]) / pl.scale;
 }
-function my(y: number): number {
-  return GLYPH_ANCHOR[1] + (y - GLYPH_ORIGIN[1]) / GLYPH_SCALE;
+function my(y: number, t: number): number {
+  const pl = placement(t);
+  return GLYPH_ANCHOR[1] + (y - pl.origin[1]) / pl.scale;
 }
 
 // Accordion stage geometry is OWNED by the recovered AEP rig
@@ -644,8 +668,8 @@ export const SceneB: React.FC<{ t: number }> = ({ t }) => {
   // master space for the rig, so the disc keeps the AEP's 420px / 3x
   // relation to the 140px source ring while sitting in its new place.
   const LENS_DISPLAY_CENTER: [number, number] = [
-    mx(LENS_SCREEN_CENTER[0]),
-    my(LENS_SCREEN_CENTER[1]),
+    mx(LENS_SCREEN_CENTER[0], t),
+    my(LENS_SCREEN_CENTER[1], t),
   ];
   const rig = buildSceneBAccordionRig(SCENE_B_GRID, {
     activeStep,
@@ -805,7 +829,7 @@ export const SceneB: React.FC<{ t: number }> = ({ t }) => {
   // The STEP draft comp space IS master space (the dumped FUDE geometry
   // measures (602,297.1)-(1290.5,994.1) in master px), so the character is
   // drawn with NO fit transform of its own and mapped to the screen by
-  // GLYPH_TRANSFORM.
+  // glyphTransform(t).
   //
   // The AEP paints the character as two stacked vector layers: the black
   // "FUDE outline base" shape and the "FUDE outline inset" shape, the
@@ -1137,7 +1161,7 @@ export const SceneB: React.FC<{ t: number }> = ({ t }) => {
           top: 0,
           width: 1080,
           height: 1080,
-          transform: GLYPH_TRANSFORM,
+          transform: glyphTransform(t),
           transformOrigin: "0 0",
         }}
       >
