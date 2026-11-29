@@ -154,3 +154,11 @@ TEMP=/d/pv-tmp/render TMPDIR=/d/pv-tmp/render \
 
 - **消してよい**: `AppData\Local\Temp` の `DiagOutputDir` 等の診断出力、`%TEMP%` の作業用フレーム、`D:\pv-tmp` 配下の生フレーム（製品物へ移した後）。
 - **消してはいけない**: `pv/generated/`（ダンプ正本）、`verification/` の証跡、`assets/` の素材、`.tmp` 内の**未使用の成果物**（実機収録の生フレームなど、移す前に必ず `D:\pv-tmp` へ退避する）。作業中に落ちた AE の成果は `verification/rec-*/` に退避してから掃除する。
+
+### 9.4 レンダーのキャッシュ（2026-11-29 追記）
+
+Remotion の webpack キャッシュは `video/node_modules/.cache` に溜まり、**一回のレンダーで 6.4GB まで肥大化する**（C: を 100% まで圧迫し、レンダーが `screenshotTask` で落ちる原因になった）。この worktree では `node_modules/.cache` を `D:\pv-tmp\nm-cache` へのジャンクションにして、C: を消費しない構成にした。
+
+同様に `public/assets` は**実体ではなく `assets/` へのジャンクション**でなければならない。コピーのままだと、`assets/` を直PlatCloneした素材（今回は BGM マスター）が反映されず、片方だけが古いままレンダーされる（今回は古い BGM がそのまま焼き込まれた）。
+
+- 確認: `ls public/assets/audio` の更新時刻が `assets/audio` と一致すること。
