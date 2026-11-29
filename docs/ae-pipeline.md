@@ -159,6 +159,6 @@ TEMP=/d/pv-tmp/render TMPDIR=/d/pv-tmp/render \
 
 Remotion の webpack キャッシュは `video/node_modules/.cache` に溜まり、**一回のレンダーで 6.4GB まで肥大化する**（C: を 100% まで圧迫し、レンダーが `screenshotTask` で落ちる原因になった）。この worktree では `node_modules/.cache` を `D:\pv-tmp\nm-cache` へのジャンクションにして、C: を消費しない構成にした。
 
-同様に `public/assets` は**実体ではなく `assets/` へのジャンクション**でなければならない。コピーのままだと、`assets/` を直PlatCloneした素材（今回は BGM マスター）が反映されず、片方だけが古いままレンダーされる（今回は古い BGM がそのまま焼き込まれた）。
+同様に `public/assets` は**実体のコピーでなければならない**（Remotion の bundler はジャンクションを `symlink` できず `EISDIR` で失敗する）。コピーのままだと `assets/` を更新しても反映されないので、**レンダー前に実体を同期**すること。今回は BGM マスターを更新して、それだけ古い BGM が焼き込まれた。
 
 - 確認: `ls public/assets/audio` の更新時刻が `assets/audio` と一致すること。
