@@ -497,12 +497,12 @@ export const C_WINDOW: [number, number] = [7.96, 11.71];
 // Heading at the top of the frame (f57-89). Hide them with the rest of
 // the replaced A2 material; their window [2.38,3.71] sits inside A2.
 export const A2_HIDDEN = new Set([11, 192, 193, 235, 236, 242]); // PV A2 ghost + kai-zoom x2 + orphaned callouts + STROKE_014_runs4
-// 242 = STROKE_014_runs4: the dumped layer's own tail animation drifts a
-// ~34px vertical sliver into the stage's left edge around 2.25s while
-// SceneA2's cluster-framed hero renders the same stroke off-frame — the
-// two copies never coincide, so the dumped one read as a detached black
-// rectangle (r4/r5 independent reviews). SceneA2 already excludes this
-// stroke from its ink; hiding the dumped layer removes the leak.
+// 242 = STROKE_014_runs4: initially suspected as the r4/r5 2.25s sliver
+// source, but r23 frame-bisection proved the dumped master layers render
+// clean at that timestamp (PV-Chrome f54 has no sliver) — the real source
+// was SceneA2's own ink stroke STROKE_004_runs4 (see SceneA2.tsx). Kept
+// hidden defensively: its dumped tail animation does drift fragments
+// toward the stage's left edge.
 export const A2_WINDOW: [number, number] = [1.875, 3.92];
 // bunkai (232) is the A3 bridge zoom. v15: hidden until 3.9s — its
 // opacity fade was retimed to 3.92-4.1 above so it arrives exactly as

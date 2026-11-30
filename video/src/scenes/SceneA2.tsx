@@ -192,13 +192,21 @@ export function glyphData(): GlyphData {
   const pickedAll = all.filter((s) => /^STROKE_\d+_runs[456]$/.test(s.name));
   // r21: STROKE_014_runs4 never reads as a stroke in this scene — the
   // cluster-framed field parks it almost entirely off the stage's left
-  // edge, so the only thing it ever paints is an ~11-26px vertical sliver
-  // clipped at x=480 that reads as a detached black rectangle (r4
-  // independent review, 2.25s; verified by tools/design/probe-a2-sliver
-  // screen-bBox sweep: max visible width 26px at rel 0, <=13px after the
-  // jolt). It stays in the ghost set (its 元輪郭 contributes where the
-  // crossing-zone mask keeps it) but is not painted as ink.
-  const picked = pickedAll.filter((s) => s.name !== "STROKE_014_runs4");
+  // edge, so the only thing it ever paints is clipped fragments at x=480
+  // (originally suspected as the r4 2.25s sliver; r23 bisection showed the
+  // real source was STROKE_004_runs4 — see below). It stays in the ghost
+  // set (its 元輪郭 contributes where the crossing-zone mask keeps it)
+  // but is not painted as ink.
+  // r23: STROKE_004_runs4 is the REAL source of the 2.25s sliver — bisected
+  // by per-stroke opacity probes (tools/design/probe-a2-sliver*): with only
+  // this stroke visible the solid ~25x73px black rectangle at screen
+  // x[480,505] y[292,365] is fully present. Its measured anchor bbox sits
+  // entirely left of the stage clip (max screen x ~340), so its only
+  // on-stage contribution is clipped fragments of its curved outline —
+  // the same failure class as STROKE_014_runs4. It stays in the ghost set.
+  const picked = pickedAll.filter(
+    (s) => s.name !== "STROKE_014_runs4" && s.name !== "STROKE_004_runs4",
+  );
   const cleanStroke = (s: (typeof all)[number]) => {
     const layer: LayerSpec = {
       ...s.layer,
