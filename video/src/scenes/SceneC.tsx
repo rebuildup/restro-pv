@@ -511,6 +511,16 @@ const SheetCell: React.FC<{ pack: WorkPack; rel: number }> = ({
     done: orderDone.get(order) ?? false,
   }));
 
+  // the sheet is already on the desk when the scene opens, but it is
+  // still settling: a small drop-and-right that finishes inside the
+  // first half-second, so the gallery entrance has a landing instead of
+  // reading as a cut to a card. The writing is under way throughout —
+  // the brush does not wait for the paper.
+  const settle = easeOutCubic(seg(rel, 0, 0.5));
+  const settleDy = (1 - settle) * 22;
+  const settleRot = (1 - settle) * 2.4;
+  const settleScale = 0.982 + 0.018 * settle;
+
   return (
     <>
       {/* the sheet */}
@@ -521,7 +531,7 @@ const SheetCell: React.FC<{ pack: WorkPack; rel: number }> = ({
           top: sy,
           width: G.width,
           height: G.height,
-          transform: `rotate(${G.tilt}deg)`,
+          transform: `translateY(${settleDy.toFixed(2)}px) rotate(${(G.tilt + settleRot).toFixed(2)}deg) scale(${settleScale.toFixed(4)})`,
           transformOrigin: "50% 50%",
           background: `linear-gradient(112deg, ${G.paperHi} 0%, ${G.paper} 46%, ${G.paperLo} 100%)`,
           boxShadow: G.shadow,

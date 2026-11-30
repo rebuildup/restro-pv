@@ -1,5 +1,5 @@
 {
-  "verifiedAt": "2026-11-28T03:36:31.245Z",
+  "verifiedAt": "2026-11-30T02:33:53.612Z",
   "methodology": "Strict unified unclipped coordinate-space pixel IoU from composition JSONs AND registered individual SVGs via video/src/design/assetRegistry.ts.",
   "fude": {
     "restPoseComp06": {

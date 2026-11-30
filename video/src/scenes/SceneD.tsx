@@ -300,9 +300,14 @@ export const SceneD: React.FC<{ t: number }> = ({ t }) => {
   // last four frames before the nominal boundary, so the stage is never
   // empty at the cut.
   // The windows arrive over a fifth of a second, over the gallery that is
-  // still dissolving out - the hand-off is an overlap, not a cut.
-  const pin = smooth(ramp(t, T0, T0 + 0.22));
+  // still dissolving out - the hand-off is an overlap, not a cut. The two
+  // windows land a beat apart (inset last) so the stage assembles in
+  // depth order instead of popping as one card, and the whole rig keeps a
+  // slow push through the hold so the recording never reads as a frozen
+  // screenshot.
+  const pin = smooth(ramp(t, T0, T0 + 0.16));
   const opacity = pin;
+  const push = 0.016 * smooth(ramp(t, T0 + 1.1, T1 - 0.3));
 
   // Left-column copy is chrome-owned (video/src/layout/LeftCopy.tsx,
   // Issue #30) — scenes never paint the left information column.
@@ -315,13 +320,27 @@ export const SceneD: React.FC<{ t: number }> = ({ t }) => {
             position: "absolute",
             inset: 0,
             opacity,
-            transform: `translateY(${(1 - pin) * 12}px) scale(${0.985 + 0.015 * pin})`,
+            transform: `translateY(${(1 - pin) * 10}px) scale(${(0.985 + 0.015 * pin) * (1 + push)})`,
             transformOrigin: "50% 50%",
           }}
         >
-          {WINDOWS.map((win) => (
-            <DWindow key={win.id} win={win} />
-          ))}
+          {WINDOWS.map((win, i) => {
+            const wi = smooth(ramp(t, T0 + i * 0.09, T0 + i * 0.09 + 0.2));
+            return (
+              <div
+                key={win.id}
+                style={{
+                  position: "absolute",
+                  inset: 0,
+                  opacity: wi,
+                  transform: `translateY(${(1 - wi) * 16}px) scale(${0.972 + 0.028 * wi})`,
+                  transformOrigin: "50% 50%",
+                }}
+              >
+                <DWindow win={win} />
+              </div>
+            );
+          })}
         </div>
       )}
     </div>

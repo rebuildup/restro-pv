@@ -11,6 +11,7 @@ import {
   type StrokeItem,
 } from "./glyph.tsx";
 import { deriveFudeRoles } from "../design/strokeSemantics.ts";
+import { eEntry } from "../design/world.ts";
 import { STAGE_MIN_X } from "../layout/zones.ts";
 
 // Scene E [15.458, 20) — the closing (frames 371-479).
@@ -48,8 +49,14 @@ import { STAGE_MIN_X } from "../layout/zones.ts";
 const T0 = 371 / 24; // 15.4583 — first E frame
 
 // --- hero ---
-// The artwork returns on the track's burst at 15.560s.
-const HERO_IN: [number, number] = [15.56, 15.88];
+// The artwork returns on the track's burst at 15.560s. Its ENTRY is the
+// shared world's eEntry: the character arrives at the size and place it
+// had inside the real After Effects viewer (the D take's ROI) and the
+// camera grows it out of that window into the film's own framing — the
+// D->E hand-off is a change of scale in one space, not a cut to a new
+// picture. The ink box lands on SHOTS.artwork, which measures within a
+// few px of the framing this scene used before.
+const HERO_IN: [number, number] = [15.458, 15.72];
 const HERO_OUT: [number, number] = [17.34, 17.75];
 
 // --- end card ---
@@ -71,19 +78,20 @@ const INK: [number, number, number] = [0.07, 0.07, 0.08];
 // vermilion — the same accent as the seal of scene C's work 01
 const ACCENT: [number, number, number] = [0.78, 0.16, 0.12];
 
-// On-screen width of the character's INK. The AEP's own end card shows
-// the 筆 fully inside the frame (measured in verification/beats/beat-037
-// and beat-038: ink x524..1047, y169..786, with the grid visible to the
-// right of the character) — the `x=1080 はみ出し` behaviour belongs to the
-// 1400-wide scene-C glyph, not to this hero. So the hero is framed, not
-// cropped.
-const HERO_TARGET_W = 523;
-// stage-local x of the character's left edge (the hero div starts at the
-// stage's left edge, screen x = 480, so screen x 524 is local 44)
-const HERO_LEFT = 44;
-const HERO_CY = 477; // screen y of the character's centre
-// The AEP's end card breathes the assembled character by ±5..20px; the
-// strokes are never pulled apart here, so nothing can leave the frame.
+// The hero's placement comes from the shared world (eEntry): master-px
+// stroke geometry -> screen px. The strokes' comp coordinates ARE the
+// master's (verified: PV glyph FUDE bbox == STEP3 FUDE bbox), so the
+// placement maps them directly. The stage-local x subtracts the stage's
+// own left edge.
+const heroTransform = (t: number): string => {
+  const p = eEntry(t);
+  // once the camera lands, the artwork keeps a slow rise toward the
+  // purchase plate — the hold is a move, not a freeze
+  const rise = 9 * easeInOutCubic(clamp01(seg(t, 16.4, 17.3)));
+  return `translate(${(p.origin[0] - STAGE_MIN_X).toFixed(2)}px, ${(p.origin[1] - rise).toFixed(2)}px) scale(${p.scale.toFixed(5)})`;
+};
+// The held character breathes by a few px — never pulled apart, so the
+// strokes can never leave the shot box.
 const BREATH_MIN = 4;
 const BREATH_MAX = 10;
 
@@ -92,7 +100,6 @@ let cached: {
   strokes: StrokeItem[];
   inkStrokes: StrokeItem[];
   accentIndex: number;
-  heroFit: string;
   rank: number[];
 } | null = null;
 
@@ -103,20 +110,6 @@ function buildData() {
     poseT: 2,
   });
   if (!strokes.length) throw new Error("PV glyph FUDE strokes not found");
-  let minX = 1e9,
-    minY = 1e9,
-    maxX = -1e9,
-    maxY = -1e9;
-  for (const s of strokes)
-    for (const [x, y] of s.points) {
-      if (x < minX) minX = x;
-      if (x > maxX) maxX = x;
-      if (y < minY) minY = y;
-      if (y > maxY) maxY = y;
-    }
-  const cx = (minX + maxX) / 2;
-  const cy = (minY + maxY) / 2;
-  const charW = maxX - minX;
 
   // Writing order comes from the same derivation scene C uses (the AEP's
   // own S-numbers are an extraction index, not a writing order).
@@ -129,11 +122,6 @@ function buildData() {
     if (r.order > roles[accentIndex].order) accentIndex = i;
   });
 
-  const heroS = HERO_TARGET_W / charW;
-  const heroFit = `translate(${HERO_LEFT - minX * heroS}px,${
-    HERO_CY - cy * heroS
-  }px) scale(${heroS})`;
-
   cached = {
     comp,
     strokes,
@@ -141,14 +129,13 @@ function buildData() {
       i === accentIndex ? ACCENT : INK,
     ),
     accentIndex,
-    heroFit,
     rank,
   };
   return cached;
 }
 
 export const SceneE: React.FC<{ t: number }> = ({ t }) => {
-  const { comp, inkStrokes, heroFit, rank } = buildData();
+  const { comp, inkStrokes, accentIndex, rank } = buildData();
 
   // --- hero ---
   const heroIn = easeOutCubic(seg(t, HERO_IN[0], HERO_IN[1]));
@@ -158,7 +145,7 @@ export const SceneE: React.FC<{ t: number }> = ({ t }) => {
   // stroke) goes last.
   const exitDur = HERO_OUT[1] - HERO_OUT[0];
   const exitP = (i: number) =>
-    clamp01((t - (HERO_OUT[0] + rank[i] * 0.006)) / exitDur);
+    clamp01((t - (HERO_OUT[0] + rank[i] * 0.012)) / exitDur);
   const heroP = heroIn;
   // per-stroke entry, staggered along the writing order
   const entryP = (i: number) =>
@@ -170,10 +157,17 @@ export const SceneE: React.FC<{ t: number }> = ({ t }) => {
     const amp = BREATH_MIN + (i % 3) * ((BREATH_MAX - BREATH_MIN) / 2);
     const breath = Math.sin(t * 1.1 + rank[i] * 1.7) * amp;
     const [cx, cy] = s.center;
-    const lift = exitP(i) * 26;
+    // the accent stroke answers the claim: it lifts free of the
+    // character and settles back while the rest hold still — the film's
+    // last motion before the purchase plate lands
+    const free =
+      i === accentIndex
+        ? Math.sin(Math.PI * clamp01(seg(t, 16.55, 17.3)))
+        : 0;
+    const lift = exitP(i) * (18 + rank[i] * 2) - 26 * free;
     return (
       `translate(${breath}px,${-breath * 0.6 - lift}px)` +
-      ` translate(${cx}px,${cy}px)` +
+      ` translate(${cx}px,${cy}px) rotate(${(3 * free).toFixed(2)}deg)` +
       ` translate(${-cx}px,${-cy}px)`
     );
   };
@@ -224,7 +218,7 @@ export const SceneE: React.FC<{ t: number }> = ({ t }) => {
               top: 0,
               width: comp.width,
               height: comp.height,
-              transform: heroFit,
+              transform: heroTransform(t),
               transformOrigin: "0 0",
             }}
           >
@@ -265,8 +259,10 @@ export const SceneE: React.FC<{ t: number }> = ({ t }) => {
             background: COLOR.card,
             border: `1px solid ${COLOR.frame}`,
             fontFamily: TYPE.uiFont,
-            // the sheet is laid down on the table rather than dissolved in
-            transform: `translateY(${((1 - cardP) * 34).toFixed(2)}px)`,
+            // the sheet is laid down on the table rather than dissolved
+            // in; once landed it keeps a slow breath so the closing hold
+            // never freezes
+            transform: `translateY(${((1 - cardP) * 34 + Math.sin((t - CARD_IN) * 0.9) * 2.5 * cardP).toFixed(2)}px)`,
             opacity: cardP,
             display: "flex",
             flexDirection: "column",
