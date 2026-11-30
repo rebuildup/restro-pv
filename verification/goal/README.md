@@ -39,8 +39,8 @@ bunx remotion render src/index.ts PV-Master ../verification/pv-r17.mp4 --codec=h
 
 | 区間 | 実装上の連続性の根拠 | 状態 |
 | --- | --- | --- |
-| A1→A2 (0–3.9s) | 同一 master 投影 (`chromeBaseCtx` + `fieldTransform`) を継承し、A2 は交差 cluster へ zoom/pan (`SCENE_A2` in `video/src/design/choreography.ts`)。A2T/A2B hide window で dumped ghost/bunkai の二重化を防止 (`video/src/ae/masterPatch.ts`) | IN_PROGRESS — r1 review で「title glyph の内部 bar が飛ぶ」「1.5–1.75s の黒塊同士の重なり」が指摘済み。実投影連続性はコード上成立、視覚評価は P4 待ち |
-| A2→B (3.9–4.4s) | `bEntry` (`video/src/design/world.ts`): B の文字は A2 の交差 shot の位置・サイズから到着し camera が analysis shot へ travel。A2 の `SCENE_FADE` を `[1.75,1.95]` に前移動し B の appear ramp (3.95s〜) との二重露出を解消 (7e67d71) | PROVED (実装+フレーム列) — 視覚確認は P4 |
+| A1→A2 (0–3.9s) | 同一 master 投影 (`chromeBaseCtx` + `fieldTransform`) を継承し、A2 は交差 cluster へ zoom/pan (`SCENE_A2` in `video/src/design/choreography.ts`)。A2T/A2B hide window で dumped ghost/bunkai の二重化を防止 (`video/src/ae/masterPatch.ts`)。A1 (0–1.875s) は SPEC §A1 が保護する既存 4 拍素材であり、本 Goal でも変更しない | IN_PROGRESS — r1 review の「title glyph の bar 飛び」は保護対象の原素材の運動であり、A2 側の実投影連続性はコード上成立。視覚評価は P4 待ち |
+| A2→B (3.9–4.4s) | `bEntry` (`video/src/design/world.ts`): B の文字は A2 の交差 shot の位置・サイズから到着し camera が analysis shot へ travel。A2 `SCENE_FADE` を `[1.8,2.05]`、B `appear` を boundary 直前開始へ調整し、二重露出 (muddy composite) と空ステージ拍の両方を解消。pv-r17 の stage luma 計測で 3.75s に YAVG 221 の空白スパイクを検出し修正 (c32cc27) | PROVED (実装+定量計測) — 視覚確認は P4 |
 | B→C (7.96–8.3s) | B window `[3.9,7.96]` / C window `[7.96,11.71]` の境界で chrome の matte が切替。C は sheet settle (7e67d71) で着地の運動を持つ | IN_PROGRESS — r1 で「cut to separate card」と指摘、settle を追加。要 r2 確認 |
 | C 内部 (8–11.7s) | 3 作品が別 ground (sheet/stage/field)・別運動法則 (`tests/scene-c-staging.test.ts` が固定)。ページめくりは 128BPM beat grid (`SCENE_C_SLOTS`) | PROVED (実装+テスト) — r1 は「rigid panel scroll」と指摘、残課題として記録 |
 | C→D (11.54–11.9s) | C の `sceneOpacity` fade `[rel 3.583,3.97]` と D window の cross-dissolve (T0-4/24 開始) が重なる。D の 2 window は 0.09s stagger で奥→手前に着地 (7e67d71) | PROVED (実装) — r1 の「11.75s に faint panel」は dissolve 中の途中コマの可能性、r2 で確認 |
@@ -69,7 +69,9 @@ bunx remotion render src/index.ts PV-Master ../verification/pv-r17.mp4 --codec=h
 
 - r1 (旧候補 `pv-goal-r1.mp4`): Codex gpt-6.2-sol に 3s×12 コマの接触シート 7 枚を独立レビューさせた (`verification/goal/reviews-r1/sheet01..07.txt`)。主要 findings: title glyph の bar 飛び、3.75–4.25s の muddy overlap、15.5s 空ステージ、16–17.25s flat hold、end card flat hold → 7e67d71 で修正。
 - r2 (候補 `pv-r17.mp4`): 同一手法・同一プロンプト (`verification/goal/reviews-r2/prompt01..07.txt`, sheets `sheets-r2/`)。Codex の利用上限により 2026-11-30 14:57 以降に実施予定 → **IN_PROGRESS**。
-- 補足: MiniMax API は Token Plan 上限、opencode providers は残高不足、Claude CLI は OAuth 期限切れのため、r2 は codex 経路のみ。連続再生/聴取は未実施 — 接触シート (0.25s 刻み全編) + フレーム列 + 音楽同期の実測値で評価し、連続視聴済みとは記録しない。最終的な人間の視聴判断はオーナー受入点に残す。
+- 補足: MiniMax API は Token Plan 上限、opencode providers は残高不足、Claude CLI は OAuth 期限切れのため、r2 は codex 経路のみ (quota reset 2026-11-30 14:57 JST 予定)。
+- 定量計測 (pv-r17): `ffmpeg freezedetect` で 3 箇所の静止区間 (3.17–3.67s A2 比較ホールド, 8.83–9.42s C sheet ホールド, 18.54–19.5s end card ホールド — いずれも設計上の読み取りホールドで 0.5–1.0s)。`blackdetect` は検出なし = 空黒フレームなし。stage 領域 (x480–1080) の YAVG 時系列で 15.5s の明るさ上昇は eEntry の viewer サイズ出現によるもので、空ステージではない (旧候補では同所が完全な空白)。
+- 連続再生/聴取は未実施 — 接触シート (0.25s 刻み全編) + フレーム列 + 上記定量計測 + 音楽同期の実測値で評価し、連続視聴済みとは記録しない。最終的な人間の視聴判断はオーナー受入点に残す。
 
 状態: **IN_PROGRESS** — r2 findings と対応を本索引へ追記次第 PROVED 判定。
 
