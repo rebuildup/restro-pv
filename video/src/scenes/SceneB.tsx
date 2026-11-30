@@ -333,6 +333,19 @@ interface BData {
   // per-piece fill for the split: one tight gold family with a lightness
   // stair, so overlapping pieces still read as separate strokes
   pieceFills: string[];
+  // lens focal anchors (comp space): where each step's analysis actually
+  // happens, so the loupe follows the running work instead of parking on
+  // one junction (r4 review: "the inset covers part of the glyph without
+  // following the action")
+  extendCentroid: [number, number];
+  inferCentroid: [number, number];
+  // step-2 solver markers in angular propagation order + their mean
+  // radius around the glyph centroid — the loupe's focal rides the
+  // frontier of the marker wave
+  markerAngles: number[];
+  markerRadius: number;
+  // step-4 split pieces' centroids in strokes[] order
+  splitCenters: [number, number][];
   finalItems: StrokeItem[];
   edgeColors: string[]; // darker per-stroke edge tone matching finalItems
   selIndex: number;
@@ -515,6 +528,29 @@ function glyphData(): BData {
     rankOf,
     displace,
     glyphCenter,
+    extendCentroid: (() => {
+      let x = 0, y = 0;
+      for (const p of extendVerts) { x += p[0]; y += p[1]; }
+      return extendVerts.length ? ([x / extendVerts.length, y / extendVerts.length] as [number, number]) : glyphCenter;
+    })(),
+    inferCentroid: (() => {
+      let x = 0, y = 0;
+      for (const p of points) { x += p[0]; y += p[1]; }
+      return points.length ? ([x / points.length, y / points.length] as [number, number]) : glyphCenter;
+    })(),
+    markerAngles: (() => {
+      // same angular propagation order the markers pop in (component's
+      // markerRank): sorted by atan2 around the glyph centroid
+      const sorted = points
+        .map((p) => Math.atan2(p[1] - glyphCenter[1], p[0] - glyphCenter[0]))
+        .sort((a, b) => a - b);
+      return sorted;
+    })(),
+    markerRadius: (() => {
+      const rs = points.map((p) => Math.hypot(p[0] - glyphCenter[0], p[1] - glyphCenter[1]));
+      return rs.length ? rs.reduce((a, b) => a + b, 0) / rs.length : 0;
+    })(),
+    splitCenters: strokes.map((s) => s.center as [number, number]),
   };
   return cached;
 }
@@ -829,7 +865,7 @@ export const SceneB: React.FC<{ t: number }> = ({ t }) => {
 
   // real scanline sweep: visible only through the 輪郭を解析 window
   const scanOp =
-    ramp(t, 4.28, 4.42) * (1 - ramp(t, 4.95, 5.4)) * appear;
+    ramp(t, 4.28, 4.42) * (1 - ramp(t, 4.7, 4.94)) * appear;
 
   // ---- per-step draw-on schedules ---------------------------------------
   // Each step's real intermediate geometry draws along its own path across
@@ -1233,18 +1269,72 @@ export const SceneB: React.FC<{ t: number }> = ({ t }) => {
   const LENS_CY = lensDisp.y + lensDisp.h / 2;
   const LENS_R = lensDisp.w / 2; // 210 master px (420px display diameter)
   const LENS_ZOOM = 3.0; // display/source = 3 (the AEP's own magnification)
-  const focalRect = rect("lensFocalPoint");
-  const LENS_FX = focalRect.x;
-  const LENS_FY = focalRect.y;
-  const srcRing = rect("lensSourceRing");
-  const SRC_CX = srcRing.x + srcRing.w / 2;
-  const SRC_CY = srcRing.y + srcRing.h / 2;
-  const SRC_R = srcRing.w / 2; // 70
 
   const lensAlpha =
     ramp(t, LENS_FADE_IN[0], LENS_FADE_IN[1]) *
     (1 - ramp(t, LENS_OUT - 0.06, LENS_OUT));
   const lensStep = lensStepIndex(t);
+  // arrival scale for the loupe (see the wrapper in the JSX below)
+  const lensPop =
+    0.55 +
+    0.45 *
+      easeOutBack(
+        clamp01((t - LENS_FADE_IN[0]) / (LENS_FADE_IN[1] - LENS_FADE_IN[0] + 0.12)),
+      );
+
+  // The loupe follows the running step's work (r4 review: a fixed focal
+  // "covers part of the glyph without following the action"). Each step
+  // gets a content-derived anchor; inside step 2 the focal rides the
+  // solver-marker wave's angular frontier, and inside step 3 it tracks
+  // the centroid of the split pieces currently drawing on. Transitions
+  // blend from the previous anchor so the pan never pops.
+  const stepAnchor = (k: number): [number, number] =>
+    k <= 0
+      ? d.glyphCenter
+      : k === 1
+        ? d.extendCentroid
+        : d.inferCentroid;
+  const lensFocal: [number, number] = (() => {
+    const k = lensStep;
+    let tx = stepAnchor(k)[0];
+    let ty = stepAnchor(k)[1];
+    if (k === 2 && d.markerAngles.length) {
+      const propU = clamp01((t - (STEP_T[2] + 0.1)) / 0.62);
+      const m = Math.min(
+        d.markerAngles.length - 1,
+        Math.floor(propU * d.markerAngles.length),
+      );
+      const a = d.markerAngles[m] ?? 0;
+      const r = d.markerRadius * 0.55;
+      const ox = d.glyphCenter[0] + Math.cos(a) * r;
+      const oy = d.glyphCenter[1] + Math.sin(a) * r;
+      // once the wave has landed, relax back to the inferred centroid so
+      // the boundary draw-on is magnified at its own centre
+      const back = easeInOutCubic(seg(t, STEP_T[3] - 0.5, STEP_T[3] - 0.05));
+      tx = ox + (d.inferCentroid[0] - ox) * back;
+      ty = oy + (d.inferCentroid[1] - oy) * back;
+    } else if (k === 3) {
+      let sx = 0, sy = 0, sw = 0;
+      d.splitCenters.forEach((c, i) => {
+        const w = drawSplit(i);
+        sx += c[0] * w;
+        sy += c[1] * w;
+        sw += w;
+      });
+      if (sw > 0.001) {
+        tx = sx / sw;
+        ty = sy / sw;
+      }
+    }
+    const blend =
+      k > 0 ? easeInOutCubic(seg(t, STEP_T[k], STEP_T[k] + 0.3)) : 1;
+    const px = stepAnchor(k - 1)[0];
+    const py = stepAnchor(k - 1)[1];
+    return [px + (tx - px) * blend, py + (ty - py) * blend];
+  })();
+  const LENS_FX = lensFocal[0];
+  const LENS_FY = lensFocal[1];
+  const SRC_R = 70; // the AEP's 140px source ring radius (master px)
 
   // viewport face fades in as the A3 bridge exits (~f100); it is rendered
   // UNDER the clipped glyph so the glyph's own `appear` ramp is unaffected
@@ -1447,6 +1537,21 @@ export const SceneB: React.FC<{ t: number }> = ({ t }) => {
             pointerEvents: "none",
           }}
         >
+          {/* the loupe arrives as a magnifier, not a wipe: the disc and
+              its rim scale up around the disc centre while fading in, so
+              the pale face never reads as a blank strip crossing the
+              glyph (r4 review, ~5.0s) */}
+          <div
+            style={{
+              position: "absolute",
+              left: 0,
+              top: 0,
+              width: 1080,
+              height: 1080,
+              transform: `scale(${lensPop.toFixed(4)})`,
+              transformOrigin: `${LENS_CX}px ${LENS_CY}px`,
+            }}
+          >
           <div
             style={{
               position: "absolute",
@@ -1508,10 +1613,12 @@ export const SceneB: React.FC<{ t: number }> = ({ t }) => {
               opacity={lensAlpha}
             />
             {/* the AEP's dashed 140px source ring — the region the disc
-                magnifies, and the ring the disc is tangent to */}
+                magnifies. It rides the same content-derived focal as the
+                magnified content, so the ring always marks the spot the
+                loupe is actually reading. */}
             <circle
-              cx={SRC_CX}
-              cy={SRC_CY}
+              cx={LENS_FX}
+              cy={LENS_FY}
               r={SRC_R}
               fill="none"
               stroke={COLOR.frame}
@@ -1520,6 +1627,7 @@ export const SceneB: React.FC<{ t: number }> = ({ t }) => {
               opacity={lensAlpha}
             />
           </svg>
+          </div>
         </div>
       )}
     </div>

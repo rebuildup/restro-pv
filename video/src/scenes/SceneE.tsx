@@ -102,8 +102,8 @@ const URL_WEIGHT = 600;
 // arrangement, eased a little apart from the core. It is deliberately
 // quiet (about 190px, ink at 0.85) so it reads as a signature beside the
 // plate, not as a second subject competing with the brand lockup.
-const REPRISE_AT = 17.98;
-const REPRISE_SCALE = 0.28;
+const REPRISE_AT = 17.9;
+const REPRISE_SCALE = 0.32;
 const REPRISE_ORIGIN: [number, number] = [838, 196];
 const REPRISE_STAGGER = 0.06;
 const REPRISE_DUR = 0.45;
@@ -312,11 +312,14 @@ export const SceneE: React.FC<{ t: number }> = ({ t }) => {
     const isAccent = i === accentIndex;
     const own = isAccent ? lift : -0.22 * lift * m.near;
     const tiltA = isAccent ? (lift / 36) * 3.4 : 0;
-    // the exit: each stroke leaves in its own direction and time
+    // the exit: each stroke leaves in its own direction and time — far
+    // enough that the departure reads as the strokes parting, not as a
+    // dissolve (r4 review: "fade at different rates with little
+    // separation in space")
     const p = exitProg(i);
-    const ex = m.dir[0] * (16 + m.rank * 2.2) * p;
-    const ey = m.dir[1] * (16 + m.rank * 2.2) * p - (24 + m.rank * 2.4) * p;
-    const erot = (2.2 + m.rank * 0.45) * p;
+    const ex = m.dir[0] * (34 + m.rank * 4.5) * p;
+    const ey = m.dir[1] * (34 + m.rank * 4.5) * p - (52 + m.rank * 5) * p;
+    const erot = (3.4 + m.rank * 0.7) * p;
     const [cx, cy] = s.center;
     return (
       `translate(${(dx + bx + ex).toFixed(2)}px,${(dy + by + ey - own).toFixed(2)}px)` +
@@ -481,7 +484,7 @@ export const SceneE: React.FC<{ t: number }> = ({ t }) => {
             fontFamily: TYPE.uiFont,
             // the sheet is laid down on the table rather than dissolved
             // in, and it settles with a hair of overshoot
-            transform: `translateY(${((1 - plateS) * 42).toFixed(2)}px) scale(${(0.962 + 0.038 * plateS).toFixed(4)})`,
+            transform: `translateY(${((1 - plateS) * 64).toFixed(2)}px) scale(${(0.94 + 0.06 * plateS).toFixed(4)})`,
             transformOrigin: "50% 50%",
             opacity: plateOpacity,
             display: "flex",

@@ -189,15 +189,26 @@ export function glyphData(): GlyphData {
     indices: [239, 254], // "▾ (A) stroke runs4" group, A1's hero layers
     poseT: POSE_T,
   });
-  const picked = all.filter((s) => /^STROKE_\d+_runs[456]$/.test(s.name));
-  const clean = picked.map((s) => {
+  const pickedAll = all.filter((s) => /^STROKE_\d+_runs[456]$/.test(s.name));
+  // r21: STROKE_014_runs4 never reads as a stroke in this scene — the
+  // cluster-framed field parks it almost entirely off the stage's left
+  // edge, so the only thing it ever paints is an ~11-26px vertical sliver
+  // clipped at x=480 that reads as a detached black rectangle (r4
+  // independent review, 2.25s; verified by tools/design/probe-a2-sliver
+  // screen-bBox sweep: max visible width 26px at rel 0, <=13px after the
+  // jolt). It stays in the ghost set (its 元輪郭 contributes where the
+  // crossing-zone mask keeps it) but is not painted as ink.
+  const picked = pickedAll.filter((s) => s.name !== "STROKE_014_runs4");
+  const cleanStroke = (s: (typeof all)[number]) => {
     const layer: LayerSpec = {
       ...s.layer,
       shapes: cleanShapes(s.layer.shapes),
     };
     recolorShapes(layer.shapes as PropNode, INK);
     return { ...s, layer };
-  });
+  };
+  const clean = picked.map(cleanStroke);
+  const cleanAll = pickedAll.map(cleanStroke);
   const byName = new Map(clean.map((s) => [s.name, s]));
   const vert = byName.get(VERT_NAME);
   if (!vert) throw new Error("STROKE_016_runs4 missing from master hero");
@@ -230,7 +241,7 @@ export function glyphData(): GlyphData {
   // the master's hero strokes it was 10% too small and offset by
   // (+28, -32) master px, so the outline could not land on the strokes it
   // was supposed to trace (docs/design/07-motion-design.md §3.1).
-  const ghostContours = clean.map((s) => strokeContours(comp, s, POSE_T));
+  const ghostContours = cleanAll.map((s) => strokeContours(comp, s, POSE_T));
 
   cached = {
     comp,
