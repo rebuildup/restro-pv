@@ -7,10 +7,11 @@ PROVED は該当する客観的成果と証拠の範囲に限定し、美的合�
 
 | 項目 | 値 |
 | --- | --- |
-| production SHA | `7e67d71d502ec8fa94cb3abc5f018874b946ff68` (branch `23`, remote push 済み) |
-| 候補 MP4 | `verification/pv-r17.mp4` |
-| MP4 SHA-256 | `e466e12568902f776baf063d64f2b0094c20678cab187e726705bbe7cba2f658` |
-| 比較候補 (前ラウンド) | `verification/pv-goal-r1.mp4` sha256 `6b2a000008b8d714bb47eb056322d3a07522096275b2ddd69dced1be50fd7dd5` (production SHA `216803b` 系、レビュー r1 対象) |
+| production SHA | `8625e2fe225972af1cc3145343a65495a7ae090b` (branch `23`, remote push 済み) |
+| 候補 MP4 | `verification/pv-r18.mp4` |
+| MP4 SHA-256 | `f2d320326ddf71af316994878a491cfd274e2c03dc40bea3efd80af58e5071fa` |
+| 中間候補 (r17) | `verification/pv-r17.mp4` sha256 `e466e12568902f776baf063d64f2b0094c20678cab187e726705bbe7cba2f658` — A2→B seam の空白拍が残り r18 で置換 |
+| 比較候補 (前ラウンド) | `verification/pv-goal-r1.mp4` sha256 `6b2a000008b8d714bb47eb056322d3a07522096275b2ddd69dced1be50fd7dd5` (レビュー r1 対象) |
 | 不合格の旧映像 (参照のみ) | `verification/pv-final-beat.mp4` @ `2aaaaad` |
 
 ### 再現コマンド
@@ -19,7 +20,9 @@ PROVED は該当する客観的成果と証拠の範囲に限定し、美的合�
 bun install --frozen-lockfile
 bun tools/sync-assets.ts   # assets/ -> video/public/assets/ + verification/render-assets.json
 cd video
-bunx remotion render src/index.ts PV-Master ../verification/pv-r17.mp4 --codec=h264 --audio-codec=aac
+bunx remotion render src/index.ts PV-Master ../verification/pv-r18.mp4 --codec=h264 --audio-codec=aac
+# 補足: レンダー中の一時ファイルは TMPDIR/TEMP/TMP を大容量ドライブへ向けると安定する
+# (例: TMPDIR='D:\pv-tmp\remotion-tmp')
 ```
 
 ### 制作入力
@@ -33,9 +36,10 @@ bunx remotion render src/index.ts PV-Master ../verification/pv-r17.mp4 --codec=h
 
 ## P1: temporal composition
 
-候補の全編フレーム列: `verification/goal/series-r2/f001.png`〜`f080.png` (0.25s 刻み、f001=t0.0s)。
+候補の全編フレーム列: `verification/goal/series-r3/f001.png`〜`f080.png` (0.25s 刻み、f001=t0.0s、pv-r18 から抽出)。
+(r17 時点の系列は `series-r2/`、r1 候補は `series-r1/` に保持。)
 拍ごとの代表静止画: `verification/goal/frames-beat/` (約 0.5s 刻みの主要時刻)。
-接触シート: `verification/goal/sheets-r2/sheet01..07.png` (3s × 12 コマ)。
+接触シート: `verification/goal/sheets-r3/sheet01..07.png` (3s × 12 コマ)。
 
 | 区間 | 実装上の連続性の根拠 | 状態 |
 | --- | --- | --- |
@@ -68,12 +72,13 @@ bunx remotion render src/index.ts PV-Master ../verification/pv-r17.mp4 --codec=h
 ## P4: integrated review
 
 - r1 (旧候補 `pv-goal-r1.mp4`): Codex gpt-6.2-sol に 3s×12 コマの接触シート 7 枚を独立レビューさせた (`verification/goal/reviews-r1/sheet01..07.txt`)。主要 findings: title glyph の bar 飛び、3.75–4.25s の muddy overlap、15.5s 空ステージ、16–17.25s flat hold、end card flat hold → 7e67d71 で修正。
-- r2 (候補 `pv-r17.mp4`): 同一手法・同一プロンプト (`verification/goal/reviews-r2/prompt01..07.txt`, sheets `sheets-r2/`)。Codex の利用上限により 2026-11-30 14:57 以降に実施予定 → **IN_PROGRESS**。
-- 補足: MiniMax API は Token Plan 上限、opencode providers は残高不足、Claude CLI は OAuth 期限切れのため、r2 は codex 経路のみ (quota reset 2026-11-30 14:57 JST 予定)。
-- 定量計測 (pv-r17): `ffmpeg freezedetect` で 3 箇所の静止区間 (3.17–3.67s A2 比較ホールド, 8.83–9.42s C sheet ホールド, 18.54–19.5s end card ホールド — いずれも設計上の読み取りホールドで 0.5–1.0s)。`blackdetect` は検出なし = 空黒フレームなし。stage 領域 (x480–1080) の YAVG 時系列で 15.5s の明るさ上昇は eEntry の viewer サイズ出現によるもので、空ステージではない (旧候補では同所が完全な空白)。
+- r3 (候補 `pv-r18.mp4`): 同一手法・同一プロンプト (`verification/goal/reviews-r3/prompt01..07.txt`, sheets `sheets-r3/`)。Codex の利用上限により 2026-11-30 14:57 以降に実施予定 → **IN_PROGRESS**。
+- 補足: MiniMax API は Token Plan 上限、opencode providers は残高不足、Claude CLI は OAuth 期限切れのため、独立レビューは codex 経路のみ (quota reset 2026-11-30 14:57 JST 予定)。
+- 環境障害の記録: 2026-11-30 昼に C: が残量 0 となり render が ENOSPC で失敗。Vivaldi のブラウザキャッシュ (~4GB) と npm-cache を削除して復旧 (ユーザーデータ・プロジェクト外成果物の削除はなし)。TMPDIR を D: へ向けて render を完走。
+- 定量計測 (pv-r18): `ffmpeg freezedetect` で 3 箇所の静止区間 (3.17–3.71s A2 比較ホールド, 8.83–9.42s C sheet ホールド, 18.54–19.5s end card ホールド — いずれも設計上の読み取りホールドで 0.5–1.0s)。`blackdetect` は検出なし = 空黒フレームなし。stage 領域 (x480–1080) の YAVG 時系列: A2→B seam のピークは r17 の 220.6 から r18 で 207.9 へ低下 (空白拍→肩状の連続)。15.5s の明るさ上昇は eEntry の viewer サイズ出現によるもので、空ステージではない。
 - 連続再生/聴取は未実施 — 接触シート (0.25s 刻み全編) + フレーム列 + 上記定量計測 + 音楽同期の実測値で評価し、連続視聴済みとは記録しない。最終的な人間の視聴判断はオーナー受入点に残す。
 
-状態: **IN_PROGRESS** — r2 findings と対応を本索引へ追記次第 PROVED 判定。
+状態: **IN_PROGRESS** — r3 findings と対応を本索引へ追記次第 PROVED 判定。
 
 ## G1–G5 対応表
 
