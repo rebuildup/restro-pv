@@ -83,6 +83,26 @@ import { COLOR, STEP, STEP_INFERRED_FILL } from "../design/tokens.ts";
 //        disc read as one magnifier;
 //      * clears the bottom tab stack and the analysed stem entirely.
 //
+// 4. ART-DIRECTOR REVIEW FIXES (this revision).
+//    a. FRAMING. The world shot SHOTS.analysis frames the whole 筆 at
+//       screen 588..1152: it crosses the 1080 frame edge AND the
+//       accordion panel's right edge (1049), so the character was cropped
+//       by the frame and the panel never contained it. The panel IS the
+//       region under inspection, so scene B re-frames the character INTO
+//       it (see FRAME_SLOT / REFRAME_* below).
+//    b. LENS IN FRONT. The panel border and the sliding step tab were
+//       painted OVER the lens face, so the chrome drew lines across the
+//       magnified picture. The lens (disc + rim + source ring) is now
+//       rendered LAST, after the panel and the tabs.
+//    c. ONE THING IN THE LOUPE. The lens face used to carry every
+//       analysis layer at once (hatch, construction lines, measured
+//       vertex rings, the black contour). It now carries ONLY the
+//       running step's ink, so one reading survives inside the disc.
+//    d. THE SPLIT READS AS A SPLIT. Step 4 draws the 13 REAL per-stroke
+//       shapes Restro produced (FUDE S01..S13) as filled pieces with a
+//       dark outline, so the character reads as 13 strokes instead of one
+//       gold silhouette with fine lines on it.
+//
 // The rig connection is unchanged: every card, tab, the lens disc, the
 // source ring and the focal still come from buildSceneBAccordionRig.
 
@@ -202,7 +222,7 @@ const LENS_OUT = 7.917;
 // under the dashed source ring (which the T transform puts at screen
 // (727.2, 377.7) with r 57.4) and clear of both the analysed stem (screen
 // x 841..903) and the bottom tab stack (master y 855.5 and down).
-const LENS_SCREEN_CENTER: [number, number] = [668.8, 607.3];
+const LENS_SCREEN_CENTER: [number, number] = [692, 607.3];
 
 function lensStepIndex(t: number): number {
   // The lens shows the running step's analysis, so it follows the stage.
@@ -310,6 +330,9 @@ interface BData {
   // the 13 real per-stroke contours of the 筆 (Restro's own output),
   // used for the step-4 "一画ずつに分割" split
   splitContours: ContourPath[][];
+  // per-piece fill for the split: one tight gold family with a lightness
+  // stair, so overlapping pieces still read as separate strokes
+  pieceFills: string[];
   finalItems: StrokeItem[];
   edgeColors: string[]; // darker per-stroke edge tone matching finalItems
   selIndex: number;
@@ -417,7 +440,7 @@ function glyphData(): BData {
     const dx = s.center[0] - glyphCenter[0];
     const dy = s.center[1] - glyphCenter[1];
     const d = Math.hypot(dx, dy) || 1;
-    const dist = 2.5 + (rankOf[i] % 3) * 1.5;
+    const dist = 4 + (rankOf[i] % 3) * 2;
     return [(dx / d) * dist, (dy / d) * dist];
   });
 
@@ -482,6 +505,10 @@ function glyphData(): BData {
     existingVerts,
     extendVerts,
     splitContours: strokes.map((s) => strokeContours(comp, s, POSE)),
+    pieceFills: strokes.map((_, i) => {
+      const [r, g, b] = hslToRgb(44, 0.5, 0.6 + (i % 3) * 0.06);
+      return `rgb(${Math.round(r * 255)},${Math.round(g * 255)},${Math.round(b * 255)})`;
+    }),
     finalItems,
     edgeColors,
     selIndex,
@@ -556,6 +583,75 @@ const DrawnContours: React.FC<{
               strokeLinejoin="round"
               pathLength={1}
               strokeDasharray={p >= 1 ? undefined : `${p} 1.4`}
+            />
+          ))}
+        </g>
+      );
+    })}
+  </svg>
+);
+
+// SplitFields: the step-4 "一画ずつに分割" reveal. Each real per-stroke
+// shape lands as a FILLED piece with a dark outline, in writing order —
+// a stroke is a shape, not a line, so the split reads as 13 separate
+// pieces peeling off the parent glyph instead of fine lines on one
+// silhouette (r3 review). The fill stamps on quickly while the outline
+// still draws along the real path.
+const SplitFields: React.FC<{
+  comp: CompSpec;
+  contours: ContourPath[][];
+  fill: string;
+  fillOf?: (i: number) => string;
+  edge: string;
+  edgeWidth: number;
+  itemOpacity?: (i: number) => number;
+  itemTransform?: (i: number) => string | undefined;
+  itemProgress: (i: number) => number;
+}> = ({ comp, contours, fill, fillOf, edge, edgeWidth, itemOpacity, itemTransform, itemProgress }) => (
+  <svg
+    width={comp.width}
+    height={comp.height}
+    viewBox={`0 0 ${comp.width} ${comp.height}`}
+    style={{ position: "absolute", left: 0, top: 0, overflow: "visible" }}
+  >
+    {contours.map((paths, i) => {
+      const p = clamp01(itemProgress(i));
+      const op = itemOpacity ? itemOpacity(i) : 1;
+      if (p <= 0 || op <= 0) return null;
+      // the fill leads the outline by a beat: the piece is there, then
+      // its edge finishes drawing around it
+      const fillOp = clamp01(p * 1.6);
+      const edgeOp = clamp01(p * 1.2);
+      if (fillOp <= 0 && edgeOp <= 0) return null;
+      return (
+        <g
+          key={i}
+          opacity={op}
+          transform={itemTransform ? itemTransform(i) : undefined}
+        >
+          {paths.map((cp, j) => (
+            <path
+              key={j}
+              d={cp.d}
+              transform={cp.matrix}
+              fill={fillOf ? fillOf(i) : fill}
+              fillOpacity={fillOp}
+              stroke="none"
+            />
+          ))}
+          {paths.map((cp, j) => (
+            <path
+              key={`e${j}`}
+              d={cp.d}
+              transform={cp.matrix}
+              fill="none"
+              stroke={edge}
+              strokeWidth={edgeWidth}
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              pathLength={1}
+              strokeDasharray={p >= 1 ? undefined : `${p} 1.4`}
+              opacity={edgeOp}
             />
           ))}
         </g>
@@ -895,10 +991,21 @@ export const SceneB: React.FC<{ t: number }> = ({ t }) => {
   // Every overlay is drawn in the step's ink so it reads on the pale body,
   // and the same fragment is reused inside the lens, where it is magnified
   // 3x and therefore becomes the detail view of the analysis.
-  const analysisLayers = (idSuffix: string) => (
+  //
+  // `onlyStep` restricts the stack to ONE step's ink — the lens passes the
+  // running step so the loupe carries a single reading instead of every
+  // analysis layer at once (r3 review: hatch + construction lines + vertex
+  // rings + contour all competing inside the disc). `lite` additionally
+  // drops the context layers that are not the running step's own ink:
+  // the pre-existing vertex dots and the inferred-region hatch fill.
+  const analysisLayers = (idSuffix: string, onlyStep?: number, lite = false) => {
+    const showStep = (steps: number[]) =>
+      onlyStep === undefined || steps.includes(onlyStep);
+    return (
     <>
       {/* step0/1: the REAL anchor vertices of the extracted outline, plotted
           as dots so later inferred markers have a visible baseline */}
+      {!lite && showStep([0, 1]) && (
       <svg
         width={d.comp.width}
         height={d.comp.height}
@@ -920,11 +1027,13 @@ export const SceneB: React.FC<{ t: number }> = ({ t }) => {
             />
           ))}
       </svg>
+      )}
       {/* step0: real Restro scanline sweep (animated layer position).
           The dumped sweep starts at comp y223 — above the glyph top — which
           would cross the step-tab band; clip the render to comp y>=310 so
           the visible sweep begins at the glyph's top edge, same as a
           viewport/mask bound. */}
+      {showStep([0]) && (
       <div
         style={{
           position: "absolute",
@@ -939,8 +1048,10 @@ export const SceneB: React.FC<{ t: number }> = ({ t }) => {
           strokeOpacity={() => scanOp}
         />
       </div>
+      )}
       {/* step1: real extended contours (FUDE extend A + B), drawn on along
           their real paths in dump order — the step's ink on the quiet body */}
+      {showStep([1]) && (
       <DrawnContours
         comp={d.comp}
         contours={extendItems}
@@ -949,7 +1060,9 @@ export const SceneB: React.FC<{ t: number }> = ({ t }) => {
         itemOpacity={() => Math.min(1, extendOp)}
         itemProgress={drawExtend}
       />
+      )}
       {/* step1: real vertices of the extend A/B paths as joint nodes */}
+      {!lite && showStep([1]) && (
       <svg
         width={d.comp.width}
         height={d.comp.height}
@@ -970,8 +1083,12 @@ export const SceneB: React.FC<{ t: number }> = ({ t }) => {
             />
           ))}
       </svg>
+      )}
       {/* step2: the inferred region — hatched, because a region the solver
-          GUESSED is exactly what hatching means in a technical drawing */}
+          GUESSED is exactly what hatching means in a technical drawing.
+          The loupe drops it: at 3x the hatch competes with the vertex
+          markers that ARE the step's reading. */}
+      {!lite && showStep([2]) && (
       <svg
         width={d.comp.width}
         height={d.comp.height}
@@ -1022,7 +1139,10 @@ export const SceneB: React.FC<{ t: number }> = ({ t }) => {
           )),
         )}
       </svg>
+      )}
       {/* step2: the inferred boundary drawn on along its real path */}
+      {showStep([2]) && (
+      <>
       <DrawnContours
         comp={d.comp}
         contours={inferItems}
@@ -1043,27 +1163,27 @@ export const SceneB: React.FC<{ t: number }> = ({ t }) => {
         }
         itemProgress={drawInfer}
       />
-      {/* step3: the real per-stroke split — the 13 outlines Restro produced,
-          drawn on in writing order in the step's ink */}
-      <DrawnContours
+      </>
+      )}
+      {/* step3: the real per-stroke split — the 13 strokes Restro produced,
+          drawn as filled pieces with a dark outline in writing order, each
+          peeling a couple of pixels off the parent glyph, so the label is
+          demonstrated by real geometry and the body stays a quiet base. */}
+      {showStep([3]) && (
+      <SplitFields
         comp={d.comp}
         contours={d.splitContours}
-        color={COLOR.card}
-        width={6}
+        fill={STEP_FILL[3]}
+        fillOf={(i) => d.pieceFills[i] ?? STEP_FILL[3]}
+        edge={COLOR.frame}
+        edgeWidth={3}
         itemOpacity={() => Math.min(1, splitGate)}
-        itemTransform={splitTransform}
         itemProgress={drawSplit}
-      />
-      <DrawnContours
-        comp={d.comp}
-        contours={d.splitContours}
-        color={STEP_INK[3]}
-        width={3}
-        itemOpacity={() => Math.min(1, splitGate)}
         itemTransform={splitTransform}
-        itemProgress={drawSplit}
       />
+      )}
       {/* step2: the 29 real inferred vertex positions as markers */}
+      {showStep([2]) && (
       <svg
         width={d.comp.width}
         height={d.comp.height}
@@ -1102,8 +1222,10 @@ export const SceneB: React.FC<{ t: number }> = ({ t }) => {
           );
         })}
       </svg>
+      )}
     </>
-  );
+    );
+  };
 
   // ---- lens ---------------------------------------------------------------
   const lensDisp = rect("lensDisplay");
@@ -1198,73 +1320,6 @@ export const SceneB: React.FC<{ t: number }> = ({ t }) => {
             glyph keeps the AEP's bleed past the card and off the frame) */}
         {charLayers(cur, 1, "scene-b-ink-inset-cur")}
         {analysisLayers("cur")}
-        {/* the lens: the AEP "Lens magnifier" — a 420px display circle
-            showing the master region around the focal magnified 300%,
-            plus the dashed 140px source ring that marks exactly that
-            region. The disc now shows the running step's ANALYSIS as
-            line art, so it is unmistakably a magnifier and not a second
-            copy of the coloured body. */}
-        {lensAlpha > 0 && (
-          <>
-            <div
-              style={{
-                position: "absolute",
-                left: lensDisp.x,
-                top: lensDisp.y,
-                width: lensDisp.w,
-                height: lensDisp.h,
-                borderRadius: "50%",
-                overflow: "hidden",
-                background: COLOR.card,
-                opacity: lensAlpha,
-              }}
-            >
-              <div
-                style={{
-                  position: "absolute",
-                  left: -lensDisp.x,
-                  top: -lensDisp.y,
-                  width: 1080,
-                  height: 1080,
-                  transform: lensContentTransform,
-                  transformOrigin: "0 0",
-                }}
-              >
-                {charLayers(lensStep, 1, "scene-b-ink-inset-lens", true)}
-                {analysisLayers("lens")}
-              </div>
-            </div>
-            <svg
-              width={1080}
-              height={1080}
-              style={{ position: "absolute", left: 0, top: 0, pointerEvents: "none" }}
-            >
-              {/* the lens rim is an explicit circle (a CSS border on a
-                  border-radius:50% box leaves a gap in Chromium) */}
-              <circle
-                cx={LENS_CX}
-                cy={LENS_CY}
-                r={LENS_R}
-                fill="none"
-                stroke={COLOR.frame}
-                strokeWidth={4}
-                opacity={lensAlpha}
-              />
-              {/* the AEP's dashed 140px source ring — the region the disc
-                  magnifies, and the ring the disc is tangent to */}
-              <circle
-                cx={SRC_CX}
-                cy={SRC_CY}
-                r={SRC_R}
-                fill="none"
-                stroke={COLOR.frame}
-                strokeWidth={2.5}
-                strokeDasharray="10 8"
-                opacity={lensAlpha}
-              />
-            </svg>
-          </>
-        )}
       </div>
 
       {/* the expanded card: OUTLINE only — the perspective grid reads
@@ -1370,6 +1425,103 @@ export const SceneB: React.FC<{ t: number }> = ({ t }) => {
           </div>
         );
       })}
+
+      {/* the lens: the AEP "Lens magnifier" — a 420px display circle
+          showing the master region around the focal magnified 300%,
+          plus the dashed 140px source ring that marks exactly that
+          region. It renders LAST, after the card outline and the tab
+          chrome, so no panel line is ever painted across the magnified
+          picture (r3 review). The disc carries ONLY the running step's
+          ink — one reading inside the loupe. It shares the glyph's
+          master->screen transform, so it rides the same camera. */}
+      {lensAlpha > 0 && (
+        <div
+          style={{
+            position: "absolute",
+            left: 0,
+            top: 0,
+            width: 1080,
+            height: 1080,
+            transform: glyphTransform(t),
+            transformOrigin: "0 0",
+            pointerEvents: "none",
+          }}
+        >
+          <div
+            style={{
+              position: "absolute",
+              left: lensDisp.x,
+              top: lensDisp.y,
+              width: lensDisp.w,
+              height: lensDisp.h,
+              borderRadius: "50%",
+              overflow: "hidden",
+              background: COLOR.card,
+              opacity: lensAlpha,
+            }}
+          >
+            <div
+              style={{
+                position: "absolute",
+                left: -lensDisp.x,
+                top: -lensDisp.y,
+                width: 1080,
+                height: 1080,
+                transform: lensContentTransform,
+                transformOrigin: "0 0",
+              }}
+            >
+              {/* the glyph's own linework recedes inside the loupe so the
+                  running step's ink is the single reading (r4 review) */}
+              {charLayers(lensStep, 0.38, "scene-b-ink-inset-lens", true)}
+              {analysisLayers("lens", lensStep, true)}
+              {/* step 4's reading IS the split — magnify the pieces too */}
+              {lensStep === 3 && (
+                <SplitFields
+                  comp={d.comp}
+                  contours={d.splitContours}
+                  fill={STEP_FILL[3]}
+                  fillOf={(i) => d.pieceFills[i] ?? STEP_FILL[3]}
+                  edge={COLOR.frame}
+                  edgeWidth={3}
+                  itemOpacity={() => Math.min(1, splitGate)}
+                  itemProgress={drawSplit}
+                  itemTransform={splitTransform}
+                />
+              )}
+            </div>
+          </div>
+          <svg
+            width={1080}
+            height={1080}
+            style={{ position: "absolute", left: 0, top: 0, pointerEvents: "none" }}
+          >
+            {/* the lens rim is an explicit circle (a CSS border on a
+                border-radius:50% box leaves a gap in Chromium) */}
+            <circle
+              cx={LENS_CX}
+              cy={LENS_CY}
+              r={LENS_R}
+              fill="none"
+              stroke={COLOR.frame}
+              strokeWidth={4}
+              opacity={lensAlpha}
+            />
+            {/* the AEP's dashed 140px source ring — the region the disc
+                magnifies, and the ring the disc is tangent to */}
+            <circle
+              cx={SRC_CX}
+              cy={SRC_CY}
+              r={SRC_R}
+              fill="none"
+              stroke={COLOR.frame}
+              strokeWidth={2.5}
+              strokeDasharray="10 8"
+              opacity={lensAlpha}
+            />
+          </svg>
+        </div>
+      )}
     </div>
   );
 };

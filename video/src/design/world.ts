@@ -47,8 +47,16 @@ export const SHOTS = {
   title: { at: 0, screen: { x0: 543, y0: 150, x1: 1079, y1: 915 } },
   /** scene A2's proof: the crossing, close, centred on the stage */
   crossing: { at: 1.875, screen: { x0: 528, y0: 276, x1: 1029, y1: 860 } },
-  /** scene B: the whole character, with the analysis envelope in the card */
-  analysis: { at: 4.042, screen: { x0: 588, y0: 291, x1: 1152, y1: 862 } },
+  /**
+   * scene B: the whole character, framed INSIDE the accordion panel.
+   * The panel's stage band is screen x 546..1048; the previous box ran to
+   * x=1152, cropping the glyph at the frame edge and across the panel's
+   * right rule, so the region under inspection never contained its
+   * subject. The box now keeps the whole 筆 inside the panel with margin:
+   * the tab chrome occupies screen y 196..341 (top stack) and y 856..962
+   * (pending bottom stack), so the glyph's y-span lands ~359..843.
+   */
+  analysis: { at: 4.042, screen: { x0: 556, y0: 359, x1: 1036, y1: 844 } },
   /** scene E: the artwork returned to the film, at 1:1 */
   artwork: { at: 15.458, screen: { x0: 523, y0: 214, x1: 1046, y1: 742 } },
 } as const;
