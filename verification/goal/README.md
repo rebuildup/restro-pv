@@ -82,7 +82,7 @@ bunx remotion render src/index.ts PV-Master ../verification/pv-r20.mp4 --codec=h
 - r4 (候補 `pv-r20.mp4`): 同一手法・同一プロンプト (`verification/goal/reviews-r4/prompt01..07.txt`, sheets `sheets-r20/`)。Scene B の中間 stills レビュー (`reviews-r4/stills.txt`) で tab クリップ解消と 7.92s の split 13 piece 判読を確認したが、loupe の残存競合が指摘され、glyph linework 減光・step4 split の lens 内表示・fill 階調拡大・lens 位置修正を追加適用 (未レビュー、`6b5123e` に含む)。2 回目の stills レビューは Codex quota 切れ (`stills2.txt`) で未実施。全編レビューは Codex quota reset (2026-12-01 00:42 JST 予定) 後に実施 → **IN_PROGRESS**。
 - 補足: MiniMax API は Token Plan 上限、opencode providers は残高不足、Claude CLI は OAuth 期限切れのため、独立レビューは codex 経路のみ。
 - 環境障害の記録: 2026-11-30 昼に C: が残量 0 となり render が ENOSPC で失敗。Vivaldi のブラウザキャッシュ (~4GB) と npm-cache を削除して復旧 (ユーザーデータ・プロジェクト外成果物の削除はなし)。TMPDIR を D: へ向けて render を完走。
-- 定量計測 (pv-r20): `ffmpeg freezedetect` で 2 箇所の静止区間 (3.17–3.71s A2 比較ホールド — r18 と同一、18.54s–末尾の end card ホールド)。r18 で検出された 8.83–9.42s の C sheet 静止は caption fade/lift 追加で検出閾値を上回る微動になり消失。`blackdetect` は検出なし = 空黒フレームなし。stage 領域の YAVG 計測は r18 の値を参照 (A2→B seam 207.9、r17 の 220.6 から改善)。15.5s の明るさ上昇は eEntry の viewer サイズ出現によるもので、空ステージではない。
+- 定量計測 (pv-r20): `ffmpeg freezedetect` で 4 箇所の静止区間 (3.17–3.71s A2 比較ホールド — r18 と同一、5.29–5.92s と 6.21–6.83s の Scene B step 間読み取りホールド各 ~0.63s、18.04s–末尾の end card ホールド)。B の 2 箇所は draw-on 完了後〜次 step 開始前の保持で、フレーム差分は検出閾値 (-50dB) 未満の微動のみ (f127/f134/f142 の md5 は相異なる)。r18 で検出された 8.83–9.42s の C sheet 静止は caption fade/lift 追加で検出閾値を上回る微動になり消失。`blackdetect` は検出なし = 空黒フレームなし。stage 領域の YAVG 計測は r18 の値を参照 (A2→B seam 207.9、r17 の 220.6 から改善)。15.5s の明るさ上昇は eEntry の viewer サイズ出現によるもので、空ステージではない。
 - 連続再生/聴取は未実施 — 接触シート (0.25s 刻み全編) + フレーム列 + 上記定量計測 + 音楽同期の実測値で評価し、連続視聴済みとは記録しない。最終的な人間の視聴判断はオーナー受入点に残す。
 
 状態: **IN_PROGRESS** — r3 findings と対応を本索引へ追記次第 PROVED 判定。
