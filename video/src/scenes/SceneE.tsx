@@ -4,6 +4,7 @@ import {
   clamp01,
   compStrokes,
   easeInOutCubic,
+  easeOutBack,
   easeOutCubic,
   seg,
   StrokeField,
@@ -16,18 +17,23 @@ import { STAGE_MIN_X } from "../layout/zones.ts";
 
 // Scene E [15.458, 20) — the closing (frames 371-479).
 //
-// Structure (2026-11-28 rework):
+// Structure:
 //
-//   Beat 1 — ARTWORK RETURN (f371..f422). The 筆 comes back framed inside
+//   Beat 1 — ARTWORK RETURN (f371..f424). The 筆 comes back framed inside
 //     the right stage — the way the original AEP's `PV end` comp shows it
-//     (ink x524..1047, y169..786 in beat-037/038) — with one vermilion
-//     accent stroke (the central vertical, i.e. the last stroke of the
-//     true writing order — the character's spine). While it is held, each
-//     stroke breathes a few px on its own phase, the way the AEP's end
-//     card does; the strokes are never pulled apart, so none can leave
-//     the frame.
-//   Beat 2 — PURCHASE PATH (f403..f479). The artwork withdraws and the CTA
-//     takes the stage: where to buy, and the URL. Nothing else.
+//     — with one vermilion accent stroke (the central vertical, i.e. the
+//     last stroke of the true writing order — the character's spine).
+//     The artwork is NOT faded in: at the cut it already stands where the
+//     character stood inside the real After Effects viewer, at that
+//     viewer's size, and the camera carries it out of that window into the
+//     film's own framing (world.ts `eEntry`). While it is held, every
+//     stroke moves on its own frequency, phase and lifetime: they drift
+//     apart from the core in a slow bloom, the spine crouches, lifts free
+//     and settles back, and its neighbours answer the lift.
+//   Beat 2 — PURCHASE PATH (f421..f479). The strokes leave along the
+//     writing order and the plate lands on the confirmed stage column,
+//     with the closing frame keeping a last look at the separated strokes
+//     above the plate.
 //
 // Two things were removed on purpose:
 //
@@ -49,51 +55,101 @@ import { STAGE_MIN_X } from "../layout/zones.ts";
 const T0 = 371 / 24; // 15.4583 — first E frame
 
 // --- hero ---
-// The artwork returns on the track's burst at 15.560s. Its ENTRY is the
-// shared world's eEntry: the character arrives at the size and place it
-// had inside the real After Effects viewer (the D take's ROI) and the
-// camera grows it out of that window into the film's own framing — the
-// D->E hand-off is a change of scale in one space, not a cut to a new
-// picture. The ink box lands on SHOTS.artwork, which measures within a
-// few px of the framing this scene used before.
-const HERO_IN: [number, number] = [15.458, 15.72];
-const HERO_OUT: [number, number] = [17.34, 17.75];
+// The artwork's ENTRY is the shared world's eEntry: the character arrives
+// at the size and place it had inside the real After Effects viewer (the
+// D take's ROI) and the camera grows it out of that window into the
+// film's own framing — the D->E hand-off is a change of scale in one
+// space, not a cut to a new picture.
+//
+// It is present from the first frame of the scene. A fade here is what the
+// art review caught as "a faint partial 筆 at 15.50s" and a pop at
+// 15.75s: the stage dipped toward empty and the glyph then arrived louder
+// than the interface it came from. Nothing about the hand-off needs a
+// fade — the character was already on screen, inside the viewer.
+const HERO_FROM = T0;
+
+// The strokes leave before the purchase plate lands: the plate has the
+// frame to itself when it arrives (the art review: "the outgoing artwork
+// still has more visual weight than the purchase message").
+const EXIT_START = 17.26;
+// The ink strokes leave over this window, in writing order.
+const EXIT_SPREAD = 0.22;
+// Each stroke has its own lifetime, so they do not fade together.
+const EXIT_DUR = 0.2;
+const ACCENT_EXIT_DUR = 0.2;
 
 // --- end card ---
-const CARD_IN = 17.8125;
-// The confirmed stage column starts at x=546 (grid column 6) — the CTA
-// is aligned to it rather than to an arbitrary offset, and the card's
-// top edge sits on the confirmed row boundary (row 10 = 468).
+// The confirmed stage column starts at x=546 (grid column 6, width 502)
+// and the confirmed row boundary is y=468 (row 10): the plate stands on
+// both, so the closing frame is composed against the grid rather than
+// against an arbitrary offset.
+const CARD_IN = 17.8125; // 128 BPM, beat 38
 const CARD_LEFT = 546;
-// The plate is the right column's counterpart to the confirmed left
-// lockup: the same top and bottom (the lockup block is y 435..695), so
-// the closing frame reads as two composed columns of equal weight rather
-// than a heavy lockup and a small label. It stands on the confirmed
-// stage column.
-const CARD_TOP = 435;
+const CARD_TOP = 468;
 const CARD_W = 502;
-const CARD_H = 260;
+const CARD_H = 200;
+// The confirmed specimen's panel: white paper with a 1px #d4d4d8 keyline
+// (docs/design/assets/individual/scene-c-d-e/e-cta-typography.svg).
+const CARD_BORDER = "#d4d4d8";
+// The specimen sets the URL at 20px/600 — heavier than the caption under
+// it, because the URL is the actionable line. The art review found the
+// opposite ("the white card pulls attention toward the sales headline and
+// away from the thin purchase URL"), so the URL carries the weight.
+const URL_WEIGHT = 600;
+
+// The closing frame's last look: the character returns above the
+// purchase plate as a small mark — the same strokes, in the same
+// arrangement, eased a little apart from the core. It is deliberately
+// quiet (about 190px, ink at 0.85) so it reads as a signature beside the
+// plate, not as a second subject competing with the brand lockup.
+const REPRISE_AT = 17.98;
+const REPRISE_SCALE = 0.28;
+const REPRISE_ORIGIN: [number, number] = [838, 196];
+const REPRISE_STAGGER = 0.06;
+const REPRISE_DUR = 0.45;
 
 const INK: [number, number, number] = [0.07, 0.07, 0.08];
 // vermilion — the same accent as the seal of scene C's work 01
 const ACCENT: [number, number, number] = [0.78, 0.16, 0.12];
 
-// The hero's placement comes from the shared world (eEntry): master-px
-// stroke geometry -> screen px. The strokes' comp coordinates ARE the
-// master's (verified: PV glyph FUDE bbox == STEP3 FUDE bbox), so the
-// placement maps them directly. The stage-local x subtracts the stage's
-// own left edge.
-const heroTransform = (t: number): string => {
-  const p = eEntry(t);
-  // once the camera lands, the artwork keeps a slow rise toward the
-  // purchase plate — the hold is a move, not a freeze
-  const rise = 9 * easeInOutCubic(clamp01(seg(t, 16.4, 17.3)));
-  return `translate(${(p.origin[0] - STAGE_MIN_X).toFixed(2)}px, ${(p.origin[1] - rise).toFixed(2)}px) scale(${p.scale.toFixed(5)})`;
+/**
+ * anticipation → action → settle.
+ *
+ * Every element that arrives in this scene (the plate, its three lines,
+ * the closing marks) moves against its travel first, then arrives, then
+ * overshoots a hair and comes to rest. A plain ease reads as a value
+ * changing; this reads as a thing being set down — which is what the art
+ * review asked for instead of "text switching on".
+ */
+const settle = (u: number): number => {
+  if (u <= 0) return 0;
+  const ANTICIPATE = 0.16;
+  if (u < ANTICIPATE) return -0.14 * (u / ANTICIPATE);
+  return easeOutBack((u - ANTICIPATE) / (1 - ANTICIPATE));
 };
-// The held character breathes by a few px — never pulled apart, so the
-// strokes can never leave the shot box.
-const BREATH_MIN = 4;
-const BREATH_MAX = 10;
+
+/** One stroke's own life during the hold. */
+interface StrokeMotion {
+  /** writing order, 0-based */
+  rank: number;
+  /** own drift amplitude (comp px) */
+  amp: number;
+  /** own drift frequency (rad/s) */
+  freq: number;
+  /** own phase — the lead/lag down the character is folded in here */
+  phase: number;
+  /** own tilt amplitude (deg) */
+  tilt: number;
+  /** how far this stroke eases out of the core before it leaves (comp px) */
+  bloom: number;
+  /** unit vector from the character's core to this stroke */
+  dir: [number, number];
+  /** how strongly this stroke answers the spine's lift (0..1) */
+  near: number;
+  /** this stroke's own exit: when it starts, and how long it lives */
+  exitStart: number;
+  exitDur: number;
+}
 
 let cached: {
   comp: ReturnType<typeof compStrokes>["comp"];
@@ -101,6 +157,9 @@ let cached: {
   inkStrokes: StrokeItem[];
   accentIndex: number;
   rank: number[];
+  /** the character's core (comp space) — the point the strokes leave from */
+  core: [number, number];
+  motion: StrokeMotion[];
 } | null = null;
 
 function buildData() {
@@ -122,6 +181,75 @@ function buildData() {
     if (r.order > roles[accentIndex].order) accentIndex = i;
   });
 
+  // The character's core — the point the strokes ease away from, and the
+  // direction each one leaves in.
+  let x0 = 1e9,
+    y0 = 1e9,
+    x1 = -1e9,
+    y1 = -1e9;
+  for (const s of strokes) {
+    x0 = Math.min(x0, s.bbox[0]);
+    y0 = Math.min(y0, s.bbox[1]);
+    x1 = Math.max(x1, s.bbox[2]);
+    y1 = Math.max(y1, s.bbox[3]);
+  }
+  const core: [number, number] = [(x0 + x1) / 2, (y0 + y1) / 2];
+  const accentC = strokes[accentIndex].center;
+
+  // Every stroke gets its own drift, its own phase and its own direction
+  // out of the core. The phase carries the lead/lag: a stroke lower in the
+  // character starts later, so the hold breathes as a wave down the
+  // character instead of moving as one block (the art review: "the
+  // surrounding strokes give it little anticipation or follow-through").
+  const motion: StrokeMotion[] = strokes.map((s, i) => {
+    const r = rank[i];
+    const dx = s.center[0] - core[0];
+    const dy = s.center[1] - core[1];
+    const len = Math.hypot(dx, dy);
+    const dir: [number, number] = len > 40 ? [dx / len, dy / len] : [0, -1];
+    const dist = Math.hypot(
+      s.center[0] - accentC[0],
+      s.center[1] - accentC[1],
+    );
+    return {
+      rank: r,
+      amp: 7 + (r % 5) * 3.4,
+      freq: 0.52 + (r % 4) * 0.15,
+      phase: r * 1.93 + (s.center[1] - core[1]) * 0.002,
+      tilt: 0.3 + (r % 3) * 0.28,
+      bloom: 10 + (r % 4) * 5,
+      dir,
+      near: Math.exp(-dist / 240),
+      exitStart: 0,
+      exitDur: 0,
+    };
+  });
+
+  // The exit is a form, not a dissolve: the ink strokes leave along the
+  // writing order, each with its own start and its own lifetime, so the
+  // character breaks into the independent strokes the film has been
+  // claiming instead of fading as one silhouette.
+  //
+  // The vermilion spine goes FIRST: it is the film's most saturated
+  // element and the purchase plate lands under it, so it must be gone
+  // before the sales message arrives (the art review: "the lingering red
+  // stroke sits behind the faint 「BOOTH で販売中」 text").
+  const inkOrder = strokes
+    .map((_s, i) => i)
+    .filter((i) => i !== accentIndex)
+    .sort((a, b) => rank[a] - rank[b]);
+  inkOrder.forEach((i, o) => {
+    motion[i].exitStart =
+      EXIT_START +
+      0.04 +
+      (o / Math.max(1, inkOrder.length - 1)) * EXIT_SPREAD;
+    motion[i].exitDur = EXIT_DUR + (rank[i] % 3) * 0.025;
+  });
+  motion[accentIndex].exitStart = EXIT_START;
+  motion[accentIndex].exitDur = ACCENT_EXIT_DUR;
+
+  // The closing marks: every stroke, in the character's own arrangement,
+  // scaled down and eased apart from the core.
   cached = {
     comp,
     strokes,
@@ -130,76 +258,147 @@ function buildData() {
     ),
     accentIndex,
     rank,
+    core,
+    motion,
   };
   return cached;
 }
 
+// The hero's placement comes from the shared world (eEntry): master-px
+// stroke geometry -> screen px. The strokes' comp coordinates ARE the
+// master's (verified: PV glyph FUDE bbox == STEP3 FUDE bbox), so the
+// placement maps them directly. The stage-local x subtracts the stage's
+// own left edge.
+const heroTransform = (t: number): string => {
+  const p = eEntry(t);
+  // once the camera lands, the artwork keeps a slow rise toward the
+  // purchase plate — the hold is a move, not a freeze
+  const rise = 9 * easeInOutCubic(clamp01(seg(t, 16.4, 17.3)));
+  return `translate(${(p.origin[0] - STAGE_MIN_X).toFixed(2)}px, ${(p.origin[1] - rise).toFixed(2)}px) scale(${p.scale.toFixed(5)})`;
+};
+
 export const SceneE: React.FC<{ t: number }> = ({ t }) => {
-  const { comp, inkStrokes, accentIndex, rank } = buildData();
+  const { comp, inkStrokes, accentIndex, core, motion } = buildData();
 
   // --- hero ---
-  const heroIn = easeOutCubic(seg(t, HERO_IN[0], HERO_IN[1]));
-  // The exit is a form, not a dissolve: each stroke leaves in the
-  // writing order, lifting as it goes, so the character breaks into the
-  // independent strokes the film has been claiming. The accent (the last
-  // stroke) goes last.
-  const exitDur = HERO_OUT[1] - HERO_OUT[0];
-  const exitP = (i: number) =>
-    clamp01((t - (HERO_OUT[0] + rank[i] * 0.012)) / exitDur);
-  const heroP = heroIn;
-  // per-stroke entry, staggered along the writing order
-  const entryP = (i: number) =>
-    clamp01((t - (HERO_IN[0] + 0.04 + rank[i] * 0.01)) / 0.24);
+  const heroLive = t >= HERO_FROM;
+  // The bloom: the strokes ease out of the core before they leave. It
+  // starts well before the exit, so the separation is the film's last
+  // idea rather than a cut to the card.
+  const bloom = easeInOutCubic(clamp01(seg(t, 16.15, 17.28)));
+  // The spine's own action: it crouches (the anticipation), lifts free of
+  // the character, and settles back (the follow-through) before the exit.
+  const accentLift = (tt: number) => {
+    const crouch = -4 * Math.sin(Math.PI * clamp01(seg(tt, 16.18, 16.44)));
+    const up = 36 * easeOutCubic(seg(tt, 16.44, 16.88));
+    const back = -36 * easeInOutCubic(seg(tt, 16.96, 17.26));
+    return crouch + up + back;
+  };
+  const lift = accentLift(t);
+
+  const exitProg = (i: number) =>
+    clamp01((t - motion[i].exitStart) / motion[i].exitDur);
 
   const strokeTransform = (s: StrokeItem, i: number) => {
-    // the AEP's own end-card breath: a slow, small drift so the held
-    // character is never frozen, phased by writing order
-    const amp = BREATH_MIN + (i % 3) * ((BREATH_MAX - BREATH_MIN) / 2);
-    const breath = Math.sin(t * 1.1 + rank[i] * 1.7) * amp;
+    const m = motion[i];
+    // the hold: every stroke drifts on its own frequency and phase
+    const dx = Math.sin(t * m.freq + m.phase) * m.amp;
+    const dy = Math.sin(t * m.freq * 1.31 + m.phase * 1.7) * m.amp * 0.8;
+    const rot = Math.sin(t * m.freq * 0.79 + m.phase * 0.6) * m.tilt;
+    // the bloom: the strokes ease out of the core
+    const bx = m.dir[0] * bloom * m.bloom;
+    const by = m.dir[1] * bloom * m.bloom;
+    // the spine lifts and its neighbours answer it
+    const isAccent = i === accentIndex;
+    const own = isAccent ? lift : -0.22 * lift * m.near;
+    const tiltA = isAccent ? (lift / 36) * 3.4 : 0;
+    // the exit: each stroke leaves in its own direction and time
+    const p = exitProg(i);
+    const ex = m.dir[0] * (16 + m.rank * 2.2) * p;
+    const ey = m.dir[1] * (16 + m.rank * 2.2) * p - (24 + m.rank * 2.4) * p;
+    const erot = (2.2 + m.rank * 0.45) * p;
     const [cx, cy] = s.center;
-    // the accent stroke answers the claim: it lifts free of the
-    // character and settles back while the rest hold still — the film's
-    // last motion before the purchase plate lands
-    const free =
-      i === accentIndex
-        ? Math.sin(Math.PI * clamp01(seg(t, 16.55, 17.3)))
-        : 0;
-    const lift = exitP(i) * (18 + rank[i] * 2) - 26 * free;
     return (
-      `translate(${breath}px,${-breath * 0.6 - lift}px)` +
-      ` translate(${cx}px,${cy}px) rotate(${(3 * free).toFixed(2)}deg)` +
+      `translate(${(dx + bx + ex).toFixed(2)}px,${(dy + by + ey - own).toFixed(2)}px)` +
+      ` translate(${cx}px,${cy}px) rotate(${(rot + tiltA + erot).toFixed(3)}deg)` +
       ` translate(${-cx}px,${-cy}px)`
     );
   };
-  // The exit fades the strokes OUT as they rise: exitP runs 0 -> 1 over
-  // the exit, so the opacity has to fall with it and the lift has to
-  // grow with it. (Written the other way round, the strokes blinked out
-  // at the exit's start and then faded back in while settling down.)
-  const strokeOpacity = (_s: StrokeItem, i: number) =>
-    entryP(i) * (1 - exitP(i));
+  // The exit fades the strokes OUT as they rise: each stroke's opacity
+  // falls with its own progress, so the strokes leave one by one instead
+  // of dissolving together.
+  const strokeOpacity = (_s: StrokeItem, i: number) => 1 - exitProg(i);
 
   // --- end card ---
-  // The CTA is the only new information in the closing frame, so it is
-  // short and weighted: the purchase statement leads, the URL is the
-  // reference under it, and the confirmed English line lands last so the
-  // tail of the film is a conclusion rather than a timeout.
-  const itemP = (delay: number, dur = 0.4) =>
-    t >= CARD_IN + delay
-      ? easeOutCubic(seg(t, CARD_IN + delay, CARD_IN + delay + dur))
-      : 0;
-  const ctaP = itemP(0.0, 0.42);
-  const urlP = itemP(0.3, 0.34);
-  const enP = itemP(0.56, 0.34);
-  const cardP = Math.max(ctaP, urlP, enP);
+  // The plate is laid down from below with an anticipation and settles
+  // with a hair of overshoot; each line inside it arrives the same way.
+  const plateU = clamp01((t - CARD_IN) / 0.52);
+  const plateS = settle(plateU);
+  const plateOpacity = clamp01((t - CARD_IN) / 0.14);
+  const cardOn = t >= CARD_IN;
 
-  const cardOn = cardP > 0;
-  if (heroP <= 0 && !cardOn) return null;
+  // The purchase statement leads, the URL follows it (the actionable
+  // line), and the confirmed English caption lands LAST behind a rule —
+  // so it reads as a caption and not as a third line of the sale, and the
+  // tail of the film is a conclusion rather than a timeout.
+  const line = (delay: number, dur: number) => {
+    const u = clamp01((t - (CARD_IN + delay)) / dur);
+    return { u, s: settle(u), o: clamp01(u / 0.3) };
+  };
+  const cta = line(0.08, 0.46);
+  const url = line(0.24, 0.42);
+  const en = line(0.5, 0.4);
+
+  // The closing reprise arrives with the plate and is still by the time
+  // the caption lands, so the film ends on one composed, still frame.
+  const repriseU = (i: number) =>
+    clamp01(
+      (t - (REPRISE_AT + (motion[i].rank % 6) * REPRISE_STAGGER)) /
+        REPRISE_DUR,
+    );
+  const repriseTransform = (s: StrokeItem, i: number) => {
+    const m = motion[i];
+    const [cx, cy] = s.center;
+    const u = repriseU(i);
+    const st = settle(u);
+    // the mark keeps the character's arrangement, scaled down, and each
+    // stroke is eased a little apart from the core — the separated
+    // strokes, restated
+    const sep = 8 + (m.rank % 4) * 6;
+    const tx =
+      REPRISE_ORIGIN[0] +
+      (cx - core[0]) * REPRISE_SCALE +
+      m.dir[0] * sep;
+    const ty =
+      REPRISE_ORIGIN[1] +
+      (cy - core[1]) * REPRISE_SCALE +
+      m.dir[1] * sep +
+      (1 - st) * 26;
+    const rot = ((m.rank % 5) - 2) * 2.5 * (0.6 + 0.4 * st);
+    const sc = REPRISE_SCALE * (0.92 + 0.08 * st);
+    return (
+      `translate(${(tx - cx).toFixed(2)}px, ${(ty - cy).toFixed(2)}px)` +
+      ` rotate(${rot.toFixed(2)}deg)` +
+      ` scale(${sc.toFixed(4)})` +
+      ` translate(${(-cx).toFixed(2)}px, ${(-cy).toFixed(2)}px)`
+    );
+  };
+  const repriseOpacity = (_s: StrokeItem, i: number) => {
+    const o = clamp01(repriseU(i) / 0.32);
+    // the ink sits back a little; the vermilion spine comes forward
+    return o * (i === accentIndex ? 0.95 : 0.85);
+  };
+  const repriseLive = t >= REPRISE_AT;
+
+  if (!heroLive && !cardOn) return null;
 
   return (
     <div style={{ position: "absolute", inset: 0, pointerEvents: "none" }}>
-      {/* ---- artwork return: the 筆 at 1:1, bleeding off the right edge ----
-          clipped to the right stage so it cannot reach the left column ---- */}
-      {heroP > 0 && (
+      {/* ---- artwork return: the 筆 at 1:1, clipped to the right stage so
+          it cannot reach the left column. It is fully present from the
+          first frame of the scene: the cut from D lands on the character
+          that was inside the AE viewer, and the camera carries it out. */}
+      {heroLive && (
         <div
           style={{
             position: "absolute",
@@ -207,7 +406,6 @@ export const SceneE: React.FC<{ t: number }> = ({ t }) => {
             top: 0,
             width: 600,
             height: 1080,
-            opacity: heroP,
             overflow: "hidden",
           }}
         >
@@ -233,20 +431,42 @@ export const SceneE: React.FC<{ t: number }> = ({ t }) => {
         </div>
       )}
 
-      {/* ---- purchase path ----
-          The composition follows the AEP's own final frame
-          (verification/beats/beat-043.png): a bordered plate standing in
-          the right column, its type centred, with a rule separating the
-          purchase group. The plate is placed on the confirmed stage column
-          (x 546..1048) and centred on the left column's lockup optical
-          centre (y ≈ 565), so the two columns of the closing frame carry
-          their mass at the same height.
+      {/* ---- the closing reprise: the strokes that left, restated above
+          the purchase plate as a small separated mark. The last look at
+          what the product edits. ---- */}
+      {repriseLive && (
+        <div
+          style={{
+            position: "absolute",
+            left: 0,
+            top: 0,
+            width: comp.width,
+            height: comp.height,
+          }}
+        >
+          <StrokeField
+            comp={comp}
+            strokes={inkStrokes}
+            poseT={2}
+            strokeOpacity={repriseOpacity}
+            strokeTransform={repriseTransform}
+          />
+        </div>
+      )}
 
-          The AEP's plate also carried the brand block (Restro / 筆画復元 /
-          After Effects プラグイン). That is NOT repeated here — the left
-          column carries it for the whole film, and the duplicated logo was
-          the earlier rejection — so the plate holds only the purchase
-          path, which is the one thing the frame does not say yet. */}
+      {/* ---- purchase path ----
+          The composition follows the confirmed specimen
+          (docs/design/assets/individual/scene-c-d-e/e-cta-typography.svg):
+          a white plate with a 1px #d4d4d8 keyline, standing on the
+          confirmed stage column (x 546..1048) and on the confirmed row
+          boundary (y=468), with the purchase group above a rule and the
+          English caption below it.
+
+          The plate is lighter than the left column's black lockup on
+          purpose: the closing frame is two columns of DIFFERENT weight —
+          the brand mass on the left, a quiet purchase slip on the right.
+          The URL carries more weight than the caption, so the eye lands
+          on the actionable line. */}
       {cardOn && (
         <div
           style={{
@@ -257,56 +477,69 @@ export const SceneE: React.FC<{ t: number }> = ({ t }) => {
             height: CARD_H,
             boxSizing: "border-box",
             background: COLOR.card,
-            border: `1px solid ${COLOR.frame}`,
+            border: `1px solid ${CARD_BORDER}`,
             fontFamily: TYPE.uiFont,
             // the sheet is laid down on the table rather than dissolved
-            // in; once landed it keeps a slow breath so the closing hold
-            // never freezes
-            transform: `translateY(${((1 - cardP) * 34 + Math.sin((t - CARD_IN) * 0.9) * 2.5 * cardP).toFixed(2)}px)`,
-            opacity: cardP,
+            // in, and it settles with a hair of overshoot
+            transform: `translateY(${((1 - plateS) * 42).toFixed(2)}px) scale(${(0.962 + 0.038 * plateS).toFixed(4)})`,
+            transformOrigin: "50% 50%",
+            opacity: plateOpacity,
             display: "flex",
             flexDirection: "column",
             alignItems: "center",
             justifyContent: "center",
-            gap: 20,
+            padding: "0 40px",
           }}
         >
           <div
             style={{
-              fontSize: TYPE.scale.display,
+              fontSize: TYPE.scale.heading,
               fontWeight: TYPE.uiBold,
               color: CTA.primary,
-              letterSpacing: 2,
-              lineHeight: 1.2,
-              opacity: ctaP / Math.max(cardP, 0.001),
-              transform: `translateY(${(1 - ctaP) * 12}px)`,
+              letterSpacing: 0.5,
+              lineHeight: 1.15,
+              marginBottom: 12,
+              opacity: cta.o,
+              transform: `translateY(${((1 - cta.s) * 16).toFixed(2)}px) scale(${(1.03 - 0.03 * cta.s).toFixed(4)})`,
+              clipPath: `inset(0 0 ${((1 - easeOutCubic(cta.u)) * 100).toFixed(2)}% 0)`,
             }}
           >
             BOOTH で販売中
           </div>
           <div
             style={{
-              fontSize: 28,
-              fontWeight: TYPE.uiRegular,
+              fontSize: TYPE.scale.body,
+              fontWeight: URL_WEIGHT,
               color: CTA.actionable,
-              letterSpacing: 0.8,
+              letterSpacing: 0.2,
               lineHeight: 1.3,
-              opacity: urlP / Math.max(cardP, 0.001),
-              transform: `translateY(${(1 - urlP) * 10}px)`,
+              marginBottom: 20,
+              opacity: url.o,
+              transform: `translateY(${((1 - url.s) * 16).toFixed(2)}px) scale(${(1.03 - 0.03 * url.s).toFixed(4)})`,
+              clipPath: `inset(0 0 ${((1 - easeOutCubic(url.u)) * 100).toFixed(2)}% 0)`,
             }}
           >
             361do.booth.pm/items/9029239
           </div>
-
           <div
             style={{
-              fontSize: TYPE.scale.meta + 7,
+              width: 360,
+              height: 1,
+              background: CARD_BORDER,
+              marginBottom: 16,
+              opacity: en.o,
+            }}
+          />
+          <div
+            style={{
+              fontSize: TYPE.scale.body,
               fontWeight: TYPE.uiRegular,
               color: CTA.secondary,
-              letterSpacing: 0.6,
+              letterSpacing: 0.2,
               lineHeight: 1.3,
-              opacity: enP / Math.max(cardP, 0.001),
-              transform: `translateY(${(1 - enP) * 10}px)`,
+              opacity: en.o,
+              transform: `translateY(${((1 - en.s) * 16).toFixed(2)}px) scale(${(1.03 - 0.03 * en.s).toFixed(4)})`,
+              clipPath: `inset(0 0 ${((1 - easeOutCubic(en.u)) * 100).toFixed(2)}% 0)`,
             }}
           >
             Stroke Reconstruction for After Effects
