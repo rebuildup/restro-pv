@@ -89,7 +89,7 @@ import { COLOR, STEP, STEP_INFERRED_FILL } from "../design/tokens.ts";
 //       accordion panel's right edge (1049), so the character was cropped
 //       by the frame and the panel never contained it. The panel IS the
 //       region under inspection, so scene B re-frames the character INTO
-//       it (see FRAME_SLOT / REFRAME_* below).
+//       it (see SHOTS.analysis in design/world.ts).
 //    b. LENS IN FRONT. The panel border and the sliding step tab were
 //       painted OVER the lens face, so the chrome drew lines across the
 //       magnified picture. The lens (disc + rim + source ring) is now
