@@ -808,7 +808,7 @@ const StageCell: React.FC<{ pack: WorkPack; rel: number; t: number }> = ({
             inset: 0,
             transformOrigin: `50% ${G.horizon}px`,
             transform: "scaleY(-1)",
-            opacity: 0.12,
+            opacity: 0.08,
             filter: "blur(5px)",
           }}
         >
@@ -982,11 +982,12 @@ const FieldCell: React.FC<{ pack: WorkPack; rel: number }> = ({
 // The gallery footer — identical on every piece (label only).
 // ---------------------------------------------------------------------------
 
-const Footer: React.FC<{ work: SceneCWork; index: number; title: string }> = ({
-  work,
-  index,
-  title,
-}) => {
+const Footer: React.FC<{
+  work: SceneCWork;
+  index: number;
+  title: string;
+  op?: number;
+}> = ({ work, index, title, op = 1 }) => {
   // The footer sits on whatever the work stands on: the enclosed stage
   // has its own dark ground and keeps the work's ink, while the works on
   // the drafting grid read in the film's own ink.
@@ -1004,7 +1005,7 @@ const Footer: React.FC<{ work: SceneCWork; index: number; title: string }> = ({
         width: WIN_W,
         height: 1,
         background: rule,
-        opacity: 0.7,
+        opacity: 0.7 * op,
       }}
     />
     <div
@@ -1024,7 +1025,7 @@ const Footer: React.FC<{ work: SceneCWork; index: number; title: string }> = ({
           fontWeight: TYPE.uiBold,
           letterSpacing: 2.6,
           color: indexInk,
-          opacity: 0.8,
+          opacity: 0.8 * op,
         }}
       >
         作例 {String(index).padStart(2, "0")}
@@ -1036,6 +1037,7 @@ const Footer: React.FC<{ work: SceneCWork; index: number; title: string }> = ({
           fontWeight: 700,
           letterSpacing: 3,
           color: titleInk,
+          opacity: op,
         }}
       >
         {title}
@@ -1050,6 +1052,28 @@ export const SceneC: React.FC<{ t: number }> = ({ t }) => {
   const works = buildData();
   const rel = t - T0;
   const sy = scrollY(rel, scrollWaypoints(works.length));
+  // A work's caption belongs to the SETTLED page, not to the strip: it is
+  // fully legible while its cell is centred in the window and dissolves
+  // as the page turns, so a leaving work's label never sits under the
+  // incoming artwork claiming it (r3 review, ~11.0s).
+  const captionOp = (w: number): number => {
+    const d = Math.abs(sy - CELL_TOPS[w]);
+    return clamp01(1 - (d - 200) / 320);
+  };
+  // Anticipation before a page turn: the outgoing cell lifts a few pixels
+  // in the last beat of its slot, so the scroll reads as a page being
+  // taken rather than a cut (r3 review, ~9.0-9.25s). The third work has
+  // no outgoing turn inside the scene.
+  const TURN_START = [W1_END, W2_END, Number.POSITIVE_INFINITY];
+  const liftOf = (w: number): number => {
+    const ts = TURN_START[w];
+    if (!Number.isFinite(ts)) return 0;
+    // lift into the turn, release as the scroll carries the page away
+    return (
+      easeOutCubic(seg(rel, ts - 0.3, ts)) *
+      (1 - easeInOutCubic(seg(rel, ts + 0.04, ts + 0.3)))
+    );
+  };
   // the strip dissolves into the D scene over the last four frames, so
   // the stage is never empty at the cut
   // The gallery dissolves into scene D's opening: it holds through the
@@ -1088,6 +1112,7 @@ export const SceneC: React.FC<{ t: number }> = ({ t }) => {
         >
           {works.map((pack, w) => {
             const work = pack.src.staging;
+            const lift = liftOf(w);
             return (
               <div
                 key={w}
@@ -1097,6 +1122,11 @@ export const SceneC: React.FC<{ t: number }> = ({ t }) => {
                   top: CELL_TOPS[w],
                   width: WIN_W,
                   height: CELL_H,
+                  transform:
+                    lift > 0.001
+                      ? `translateY(${(-12 * lift).toFixed(2)}px) scale(${(1 + 0.02 * lift).toFixed(4)})`
+                      : undefined,
+                  transformOrigin: "50% 62%",
                   // The gallery stands in the film's space: the sheet
                   // lies on the drafting grid and the strokes fly over it.
                   // Only the enclosed stage work keeps a world of its own.
@@ -1113,7 +1143,12 @@ export const SceneC: React.FC<{ t: number }> = ({ t }) => {
                 {work.ground === "field" && (
                   <FieldCell pack={pack} rel={rel} />
                 )}
-                <Footer work={work} index={w + 1} title={pack.src.title} />
+                <Footer
+                  work={work}
+                  index={w + 1}
+                  title={pack.src.title}
+                  op={captionOp(w)}
+                />
               </div>
             );
           })}

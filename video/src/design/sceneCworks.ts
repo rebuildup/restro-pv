@@ -206,9 +206,9 @@ export const STAGE_PARTS: {
   rot: number;
   blur: number;
 }[] = [
-  { dx: -44, dy: -30, scale: 0.88, rot: -4, blur: 1.6 },
+  { dx: -66, dy: -48, scale: 0.84, rot: -6, blur: 1.8 },
   { dx: 4, dy: -8, scale: 1.0, rot: 1.5, blur: 0 },
-  { dx: 50, dy: 34, scale: 1.12, rot: 4, blur: 0 },
+  { dx: 74, dy: 52, scale: 1.16, rot: 5.5, blur: 0 },
 ];
 
 // ---------------------------------------------------------------------------
@@ -243,7 +243,7 @@ export const FIELD_GROUND: FieldGround = {
   groundNear: "#b3a48b",
   horizon: 540,
   sun: "rgba(255,222,168,0.75)",
-  sunGlow: "rgba(255,214,150,0.38)",
+  sunGlow: "rgba(255,214,150,0.3)",
 };
 
 /**
@@ -271,8 +271,8 @@ export const FIELD_SHADOW: FieldShadow = {
   far: 576,
   squash: 0.52,
   shear: 0.3,
-  opacity: 0.24,
-  blur: 11,
+  opacity: 0.19,
+  blur: 9,
 };
 
 export interface FieldFlight {
