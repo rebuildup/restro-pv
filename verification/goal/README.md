@@ -7,9 +7,10 @@ PROVED は該当する客観的成果と証拠の範囲に限定し、美的合�
 
 | 項目 | 値 |
 | --- | --- |
-| production SHA | `6501417` (branch `23`, remote push 済み — r23 生成コードを含む commit) |
-| 候補 MP4 | `verification/pv-r23.mp4` |
-| MP4 SHA-256 | `5f017830b2da7b7b4c38b6108a958186b74c6f56b501c90beab3e157564f8796` |
+| production SHA | `df82b23` (branch `23`, remote push 済み — r24 生成コードを含む commit) |
+| 候補 MP4 | `verification/pv-r24.mp4` |
+| MP4 SHA-256 | `e14cb324c00faf229b7d25831ddb0146b0df8a7ae33da3b70c0523dd844cd1b0` |
+| 中間候補 (r23, 未レビュー) | `verification/pv-r23.mp4` sha256 `5f017830b2da7b7b4c38b6108a958186b74c6f56b501c90beab3e157564f8796` — sliver 修正入り、E motion 微調整前のため r24 で置換 (レビュー未実施) |
 | 中間候補 (r22, 未レビュー) | `verification/pv-r22.mp4` sha256 `c2e4144c37f10c8094b6c62bfe2e48c50198ced46197d0230c18644ec344984b` — 2.25s sliver が残存すると frame-bisection で判明し r23 で置換 (レビュー未実施) |
 | 中間候補 (r21, r5 review 対象) | `verification/pv-r21.mp4` — r4 findings 修正入り、sliver 残存が判明し r22 で置換 |
 | 中間候補 (r20, r4 review 対象) | `verification/pv-r20.mp4` sha256 `21b717c3e75379f2b7488e0ec2538fd054f9761bcc7d248a0750cad7e384f6c6` |
@@ -25,7 +26,7 @@ PROVED は該当する客観的成果と証拠の範囲に限定し、美的合�
 bun install --frozen-lockfile
 bun tools/sync-assets.ts   # assets/ -> video/public/assets/ + verification/render-assets.json
 cd video
-bunx remotion render src/index.ts PV-Master ../verification/pv-r23.mp4 --codec=h264 --audio-codec=aac
+bunx remotion render src/index.ts PV-Master ../verification/pv-r24.mp4 --codec=h264 --audio-codec=aac
 # 補足: レンダー中の一時ファイルは TMPDIR/TEMP/TMP を大容量ドライブへ向けると安定する
 # (例: TMPDIR='D:\pv-tmp\remotion-tmp')
 ```
@@ -41,10 +42,10 @@ bunx remotion render src/index.ts PV-Master ../verification/pv-r23.mp4 --codec=h
 
 ## P1: temporal composition
 
-候補の全編フレーム列: `verification/goal/series-r23/f001.png`〜`f080.png` (0.25s 刻み、f001=t0.0s、pv-r23 から抽出)。
-(r22 時点の系列は `series-r22/`、r20 は `series-r20/`、r18 は `series-r3/`、r17 は `series-r2/`、r1 候補は `series-r1/` に保持。)
+候補の全編フレーム列: `verification/goal/series-r24/f001.png`〜`f080.png` (0.25s 刻み、f001=t0.0s、pv-r24 から抽出)。
+(r23 時点の系列は `series-r23/`、r22 は `series-r22/`、r20 は `series-r20/`、r18 は `series-r3/`、r17 は `series-r2/`、r1 候補は `series-r1/` に保持。)
 拍ごとの代表静止画: `verification/goal/frames-beat/` (約 0.5s 刻みの主要時刻)。
-接触シート: `verification/goal/sheets-r23/sheet01..07.png` (3s × 12 コマ)。
+接触シート: `verification/goal/sheets-r24/sheet01..07.png` (3s × 12 コマ)。
 
 | 区間 | 実装上の連続性の根拠 | 状態 |
 | --- | --- | --- |
@@ -70,7 +71,7 @@ bunx remotion render src/index.ts PV-Master ../verification/pv-r23.mp4 --codec=h
 - 実素材: `verification/render-assets.json` (17 ファイル hash)。Scene C の 3 作品は `video/src/design/sceneCworks.ts` 経由の実復元筆画 (`tests/scene-c-stroke-semantics.test.ts`: 筆=13 piece、解=角/刀/牛)。
 - Scene B の解析情報: dumped Restro stroke layer + `deriveFudeRoles` (`video/src/design/strokeSemantics.ts`) の導出筆順。捏造の解析表示なし。
 - Scene D: `assets/rec/ae-decompose-ui.mp4` の同一実テイクを ROI_TIMELINE/ROI_VIEWER/ROI_BUTTON で phase 別に crop (`SceneD.tsx` PHASES)。改変は crop/速度のみで内容の再構成なし — `video/src/scenes/SceneD.tsx` 冒頭コメントに監査結果。
-- 音楽同期: `bun tools/check-music-sync.ts verification/pv-r23.mp4` — pulse offset は全 13 イベントで ≤85ms。nearest onset は D windows のみ 247ms (pulse offset -15ms)、他は ≤82ms。cuts は onset の ~15–85ms 前に着地 (設計どおりの lead)。出力は本索引作成時の実測。
+- 音楽同期: `bun tools/check-music-sync.ts verification/pv-r24.mp4` — pulse offset は全 13 イベントで ≤85ms。nearest onset は D windows のみ 247ms (pulse offset -15ms)、他は ≤82ms。cuts は onset の ~15–85ms 前に着地 (設計どおりの lead)。出力は本索引作成時の実測。
 
 状態: **PROVED** (出所対応は既存証拠 `verification/rec-d/` 等を正確に参照して再利用)。
 
@@ -88,10 +89,11 @@ bunx remotion render src/index.ts PV-Master ../verification/pv-r23.mp4 --codec=h
   - E (15.5–20s): exit が fade 主体・空間分離不足 → 移動量を増やし opacity を移動後半へ後退。reprise を 17.9s/scale .32 へ前倒し、CTA plate の落下距離と行の到着を強化。
 - r5 (候補 `pv-r21.mp4`): sheets `sheets-r21/` → `reviews-r5/sheet01..07.txt`。上記修正の再審査。sliver が残存すると判明 → 当時は chromeBaseCtx 経由の dumped layer 242 と診断し `1782bfa` で `A2_HIDDEN` に追加 (`pv-r22.mp4`) が、後の frame-bisection で真因は SceneA2 ink の STROKE_004_runs4 と確定 (r23、下記)。lens focal revert・label z-order・scanline 早期終了・E exit opacity 後退・CTA 行短縮も同 commit。Scene C の「角/刀/牛 は構成要素分離で個別筆画ではない」は実 Restro 出力の製品的真実 (`scene-c-stroke-semantics.test.ts` が固定) であり仕様どおり。Scene D の holds/レイアウト跳躍は実テイク footage 由来で crop/速度以外の改変を行わない制約 (`SceneD.tsx` 監査コメント)。grid の左カラム透けは確定 AEP 背景であり全シーン共通の theme 要素として維持。
 - r5 追加検証 (pv-r22 生成前): r5/r4 で修正したはずの 2.25s sliver が pv-r22 の実フレーム (x[480,505] y[292,365] の ~25x73px 黒矩形) に残存すると判明。PV-Chrome f54 では非検出 = dumped master layers は無実で、SceneA2 自身の ink が原因と特定。strokeOpacity 白名单の二分探索 (`.probe/sliver/*` stills) で **STROKE_004_runs4** と確定 — anchor bbox は全て stage clip (x=480) の左 (最大 screen x≈340) にあり、可視貢献は clip された輪郭 fragment のみ。`picked` から除外 (ghost には残す) → `6501417` で `pv-r23.mp4`。masterPatch の layer-242 hide は診断誤りだったが防御的に維持 (コメント訂正済み)。
-- r6 (候補 `pv-r23.mp4`): sheets `sheets-r23/` → `reviews-r6/` で実施 → **IN_PROGRESS** (pv-r22 はレビュー前に上記欠陥が確定したため r23 へ差替え)。
+- r5 追加修正 (pv-r24): SceneE の hold 微動を増幅 (accent lift 36→46px/tilt 3.4→4.6°、ambient amp ~+25%/tilt ~+30%) し、exit opacity を「移動の半分まで不透明維持→最後の 3 割で急減」へ — r5 の「wobble too small」「strokes barely change」「gray ghosts」への対応 (`df82b23`)。
+- r6 (候補 `pv-r24.mp4`): sheets `sheets-r24/` → `reviews-r6/` で実施 → **IN_PROGRESS** (pv-r22 は sliver 残存、pv-r23 は E 微調整前のため、それぞれレビュー前に差替え)。
 - 補足: MiniMax API は Token Plan 上限、opencode providers は残高不足、Claude CLI は OAuth 期限切れのため、独立レビューは codex 経路のみ。
 - 環境障害の記録: 2026-11-30 昼に C: が残量 0 となり render が ENOSPC で失敗。Vivaldi のブラウザキャッシュ (~4GB) と npm-cache を削除して復旧 (ユーザーデータ・プロジェクト外成果物の削除はなし)。TMPDIR を D: へ向けて render を完走。
-- 定量計測 (pv-r23, `measurements-r23.json`): `ffmpeg freezedetect` で 4 箇所の静止区間 — 3.17s (A2 比較ホールド、r18/r20/r22 と同一)、5.33s と 6.21s (Scene B step 間の読み取りホールド、draw-on 完了後〜次 step 開始前の保持でフレーム差分は検出閾値未満の微動のみ)、18.08s–末尾 (end card ホールド)。`blackdetect` は検出なし = 空黒フレームなし (goal-evidence 実測: series 80 frames, sheets 7, black 0, freeze 4)。stage 領域の YAVG 連続計測は `measurements-r23.json` の `stageLuma` (480 samples)。r20 時点の計測メモ: r18 で検出された 8.83–9.42s の C sheet 静止は caption fade/lift 追加で検出閾値を上回る微動になり消失。A2→B seam の YAVG は r17 の 220.6 から 207.9 へ改善 (r18 計測)。15.5s の明るさ上昇は eEntry の viewer サイズ出現によるもので、空ステージではない。
+- 定量計測 (pv-r24, `measurements-r24.json`): `ffmpeg freezedetect` で 4 箇所の静止区間 — 3.17s (A2 比較ホールド、r18 以降同一)、5.33s と 6.21s (Scene B step 間の読み取りホールド、draw-on 完了後〜次 step 開始前の保持でフレーム差分は検出閾値未満の微動のみ)、18.08s–末尾 (end card ホールド)。`blackdetect` は検出なし = 空黒フレームなし (goal-evidence 実測: series 80 frames, sheets 7, black 0, freeze 4)。stage 領域の YAVG 連続計測は `measurements-r24.json` の `stageLuma` (480 samples)。r20 時点の計測メモ: r18 で検出された 8.83–9.42s の C sheet 静止は caption fade/lift 追加で検出閾値を上回る微動になり消失。A2→B seam の YAVG は r17 の 220.6 から 207.9 へ改善 (r18 計測)。15.5s の明るさ上昇は eEntry の viewer サイズ出現によるもので、空ステージではない。
 - 連続再生/聴取は未実施 — 接触シート (0.25s 刻み全編) + フレーム列 + 上記定量計測 + 音楽同期の実測値で評価し、連続視聴済みとは記録しない。最終的な人間の視聴判断はオーナー受入点に残す。
 
 状態: **IN_PROGRESS** — r3 findings と対応を本索引へ追記次第 PROVED 判定。
