@@ -45,10 +45,10 @@ bunx remotion render src/index.ts PV-Master ../verification/pv-r18.mp4 --codec=h
 | --- | --- | --- |
 | A1→A2 (0–3.9s) | 同一 master 投影 (`chromeBaseCtx` + `fieldTransform`) を継承し、A2 は交差 cluster へ zoom/pan (`SCENE_A2` in `video/src/design/choreography.ts`)。A2T/A2B hide window で dumped ghost/bunkai の二重化を防止 (`video/src/ae/masterPatch.ts`)。A1 (0–1.875s) は SPEC §A1 が保護する既存 4 拍素材であり、本 Goal でも変更しない | IN_PROGRESS — r1 review の「title glyph の bar 飛び」は保護対象の原素材の運動であり、A2 側の実投影連続性はコード上成立。視覚評価は P4 待ち |
 | A2→B (3.9–4.4s) | `bEntry` (`video/src/design/world.ts`): B の文字は A2 の交差 shot の位置・サイズから到着し camera が analysis shot へ travel。A2 `SCENE_FADE` を `[1.8,2.05]`、B `appear` を boundary 直前開始へ調整し、二重露出 (muddy composite) と空ステージ拍の両方を解消。pv-r17 の stage luma 計測で 3.75s に YAVG 221 の空白スパイクを検出し修正 (c32cc27) | PROVED (実装+定量計測) — 視覚確認は P4 |
-| B→C (7.96–8.3s) | B window `[3.9,7.96]` / C window `[7.96,11.71]` の境界で chrome の matte が切替。C は sheet settle (7e67d71) で着地の運動を持つ | IN_PROGRESS — r1 で「cut to separate card」と指摘、settle を追加。要 r2 確認 |
+| B→C (7.96–8.3s) | B window `[3.9,7.96]` / C window `[7.96,11.71]` の境界で chrome の matte が切替。C は sheet settle (7e67d71) で着地の運動を持つ | IN_PROGRESS — r1 で「cut to separate card」と指摘、settle を追加。要 r3 確認 |
 | C 内部 (8–11.7s) | 3 作品が別 ground (sheet/stage/field)・別運動法則 (`tests/scene-c-staging.test.ts` が固定)。ページめくりは 128BPM beat grid (`SCENE_C_SLOTS`) | PROVED (実装+テスト) — r1 は「rigid panel scroll」と指摘、残課題として記録 |
-| C→D (11.54–11.9s) | C の `sceneOpacity` fade `[rel 3.583,3.97]` と D window の cross-dissolve (T0-4/24 開始) が重なる。D の 2 window は 0.09s stagger で奥→手前に着地 (7e67d71) | PROVED (実装) — r1 の「11.75s に faint panel」は dissolve 中の途中コマの可能性、r2 で確認 |
-| D→E (15.44–16.4s) | `eEntry` (`world.ts`): E の hero は D の AE viewer ROI が持っていたサイズ・位置 (SUBJECT_BOX.aeViewer → SHOTS.artwork) から camera が grow。旧実装の「15.5s 空ステージ→15.75s faint 出現」を解消 (7e67d71) | PROVED (実装) — r2 で視覚確認 |
+| C→D (11.54–11.9s) | C の `sceneOpacity` fade `[rel 3.583,3.97]` と D window の cross-dissolve (T0-4/24 開始) が重なる。D の 2 window は 0.09s stagger で奥→手前に着地 (7e67d71) | PROVED (実装) — r1 の「11.75s に faint panel」は dissolve 中の途中コマの可能性、r3 で確認 |
+| D→E (15.44–16.4s) | `eEntry` (`world.ts`): E の hero は D の AE viewer ROI が持っていたサイズ・位置 (SUBJECT_BOX.aeViewer → SHOTS.artwork) から camera が grow。旧実装の「15.5s 空ステージ→15.75s faint 出現」を解消 (7e67d71) | PROVED (実装) — r3 で視覚確認 |
 | E 内部 (15.46–20s) | hero の entry (eEntry 0.9s) → hold 中の accent stroke 自由運動 (16.55–17.3s) → rank stagger の筆順 exit (17.34–17.75s) → CTA card の staged reveal + breath | PROVED (実装) — r1 の「flat hold」「empty stage」は本修正の対象 |
 
 ## P2: space & theme
@@ -65,7 +65,7 @@ bunx remotion render src/index.ts PV-Master ../verification/pv-r18.mp4 --codec=h
 - 実素材: `verification/render-assets.json` (17 ファイル hash)。Scene C の 3 作品は `video/src/design/sceneCworks.ts` 経由の実復元筆画 (`tests/scene-c-stroke-semantics.test.ts`: 筆=13 piece、解=角/刀/牛)。
 - Scene B の解析情報: dumped Restro stroke layer + `deriveFudeRoles` (`video/src/design/strokeSemantics.ts`) の導出筆順。捏造の解析表示なし。
 - Scene D: `assets/rec/ae-decompose-ui.mp4` の同一実テイクを ROI_TIMELINE/ROI_VIEWER/ROI_BUTTON で phase 別に crop (`SceneD.tsx` PHASES)。改変は crop/速度のみで内容の再構成なし — `video/src/scenes/SceneD.tsx` 冒頭コメントに監査結果。
-- 音楽同期: `bun tools/check-music-sync.ts verification/pv-r17.mp4` — 全 12 イベントで nearest onset ≤60ms (D windows のみ 247ms、pulse offset -15ms)。cuts は onset の ~15–85ms 前に着地 (設計どおりの lead)。出力は本索引作成時の実測。
+- 音楽同期: `bun tools/check-music-sync.ts verification/pv-r18.mp4` — pulse offset は全 13 イベントで ≤85ms。nearest onset は D windows のみ 247ms (pulse offset -15ms)、他は ≤82ms。cuts は onset の ~15–85ms 前に着地 (設計どおりの lead)。出力は本索引作成時の実測。
 
 状態: **PROVED** (出所対応は既存証拠 `verification/rec-d/` 等を正確に参照して再利用)。
 
@@ -84,8 +84,8 @@ bunx remotion render src/index.ts PV-Master ../verification/pv-r18.mp4 --codec=h
 
 | Goal | 主な実装 | 状態 |
 | --- | --- | --- |
-| G1 連続した運動 | world.ts の bEntry/eEntry、choreography.ts の drift/jolt/settle、masterPatch の hide window 階層 | IN_PROGRESS (r2 待ち) |
-| G2 lead-lag/相互作用 | SceneC 3 作品の別運動法則、SceneE accent 自由運動+rank stagger exit、SceneD window stagger+push | IN_PROGRESS (r2 待ち) |
+| G1 連続した運動 | world.ts の bEntry/eEntry、choreography.ts の drift/jolt/settle、masterPatch の hide window 階層 | IN_PROGRESS (r3 待ち) |
+| G2 lead-lag/相互作用 | SceneC 3 作品の別運動法則、SceneE accent 自由運動+rank stagger exit、SceneD window stagger+push | IN_PROGRESS (r3 待ち) |
 | G3 空間設計 | zones/Chrome 3 平面、world.ts SHOTS/SUBJECT_BOX、sheet の傾き+影 | PROVED (構造) / IN_PROGRESS (審美) |
 | G4 共有トークン | tokens.ts 単一消費、accent 色の統一、fade を補助に限定 (entry/exit は移動主体) | PROVED (構造) / IN_PROGRESS (審美) |
 | G5 製品の真実 | sceneCworks 実筆画、SceneD 実テイク ROI、音楽同期実測 | PROVED |
