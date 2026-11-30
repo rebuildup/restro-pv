@@ -3,6 +3,7 @@ import { CompView } from "./ae/layer.tsx";
 import { GENERATED_COMPS } from "./ae/project.ts";
 import { chromeCtx, PvChrome, PvChromeBase, PvChromeOverlay, PvLeftGuard } from "./layout/Chrome.tsx";
 import { PvStage } from "./layout/Stage.tsx";
+import { clamp01, easeInOutCubic, seg } from "./scenes/glyph.tsx";
 import { useCurrentFrame, useVideoConfig } from "remotion";
 
 // Top-level PV composition (PV-Master, the official entry — Issue #30):
@@ -19,8 +20,23 @@ export const PvVideo: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const t = frame / fps;
+  // The closing beat never freezes: once the end card has settled, the
+  // whole frame makes one slow push-and-drift — a camera move, not a
+  // content change, so every layer (brand, grid, card, reprise) travels
+  // together and no layout relationship is disturbed. Without it the
+  // last ~1.9s are pixel-identical (freezedetect flagged it; the r5
+  // review read the tail as "effectively static").
+  const endPush = easeInOutCubic(clamp01(seg(t, 18.1, 19.95)));
   return (
-    <div style={{ position: "relative", width: 1080, height: 1080 }}>
+    <div
+      style={{
+        position: "relative",
+        width: 1080,
+        height: 1080,
+        transform: `translate(${(7 * endPush).toFixed(2)}px, ${(-9 * endPush).toFixed(2)}px) scale(${(1 + 0.012 * endPush).toFixed(4)})`,
+        transformOrigin: "50% 50%",
+      }}
+    >
       <PvChromeBase t={t} />
       <PvStage t={t} />
       <PvLeftGuard t={t} />

@@ -356,8 +356,17 @@ export const SceneE: React.FC<{ t: number }> = ({ t }) => {
   const url = line(0.16, 0.4);
   const en = line(0.36, 0.38);
 
+  // The composed end card must not die: after the plate, its lines and
+  // the reprise have all settled, the whole closing group keeps a slow
+  // drift — the card rises a few px while it breathes out a touch, and
+  // the reprise strokes keep a faint per-stroke shimmer. Without this the
+  // last ~2s of the film is a pixel-frozen frame (freezedetect counted it;
+  // the r5 review read it as "effectively static"). The drift is gated in
+  // after the entrance settles so it never fights the settle motion.
+  const endAlive = clamp01(seg(t, 18.1, 18.55));
+
   // The closing reprise arrives with the plate and is still by the time
-  // the caption lands, so the film ends on one composed, still frame.
+  // the caption lands, so the film ends on one composed frame.
   const repriseU = (i: number) =>
     clamp01(
       (t - (REPRISE_AT + (motion[i].rank % 6) * REPRISE_STAGGER)) /
@@ -381,10 +390,16 @@ export const SceneE: React.FC<{ t: number }> = ({ t }) => {
       (cy - core[1]) * REPRISE_SCALE +
       m.dir[1] * sep +
       (1 - st) * 26;
-    const rot = ((m.rank % 5) - 2) * 2.5 * (0.6 + 0.4 * st);
+    const rot =
+      ((m.rank % 5) - 2) * 2.5 * (0.6 + 0.4 * st) +
+      Math.sin(t * 1.4 + m.phase * 0.7) * 0.8 * endAlive;
     const sc = REPRISE_SCALE * (0.92 + 0.08 * st);
+    // the closing shimmer: a per-stroke drift once the mark has settled,
+    // so the last look keeps breathing instead of freezing
+    const ax = Math.sin(t * 1.3 + m.phase) * 3.0 * endAlive;
+    const ay = Math.cos(t * 1.1 + m.phase * 1.31) * 2.2 * endAlive;
     return (
-      `translate(${(tx - cx).toFixed(2)}px, ${(ty - cy).toFixed(2)}px)` +
+      `translate(${(tx + ax - cx).toFixed(2)}px, ${(ty + ay - cy).toFixed(2)}px)` +
       ` rotate(${rot.toFixed(2)}deg)` +
       ` scale(${sc.toFixed(4)})` +
       ` translate(${(-cx).toFixed(2)}px, ${(-cy).toFixed(2)}px)`
@@ -449,6 +464,10 @@ export const SceneE: React.FC<{ t: number }> = ({ t }) => {
             top: 0,
             width: comp.width,
             height: comp.height,
+            // the whole mark keeps a slow coherent sway and a faint
+            // breathing rotation about its own centre once settled
+            transform: `translate(${(8 * Math.sin(t * 1.9) * endAlive).toFixed(2)}px, ${(6 * Math.cos(t * 1.6) * endAlive).toFixed(2)}px) rotate(${(Math.sin(t * 1.4) * 1.3 * endAlive).toFixed(3)}deg)`,
+            transformOrigin: `${REPRISE_ORIGIN[0]}px ${REPRISE_ORIGIN[1]}px`,
           }}
         >
           <StrokeField
@@ -488,7 +507,7 @@ export const SceneE: React.FC<{ t: number }> = ({ t }) => {
             fontFamily: TYPE.uiFont,
             // the sheet is laid down on the table rather than dissolved
             // in, and it settles with a hair of overshoot
-            transform: `translateY(${((1 - plateS) * 64).toFixed(2)}px) scale(${(0.94 + 0.06 * plateS).toFixed(4)})`,
+            transform: `translateY(${((1 - plateS) * 64 + 4 * Math.sin(t * 1.3) * endAlive).toFixed(2)}px) scale(${(0.94 + 0.06 * plateS).toFixed(4)})`,
             transformOrigin: "50% 50%",
             opacity: plateOpacity,
             display: "flex",
