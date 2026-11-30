@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-11-28T22:27:52.258Z",
+  "checkedAt": "2026-11-30T00:51:56.304Z",
   "sourceModules": [
     "video/src/design/rig.ts",
     "video/src/design/choreography.ts",
@@ -510,88 +510,6 @@
             "maxX": 1029.3,
             "minY": 557.7,
             "maxY": 647.1
-          }
-        }
-      },
-      {
-        "rel": 1.9,
-        "compFrame": 91,
-        "zoom": 1.38,
-        "scx": 745,
-        "scy": 500,
-        "opacity": 0.711,
-        "unionScreenBBox": {
-          "minX": 24.6,
-          "maxX": 1028.2,
-          "minY": -163,
-          "maxY": 898.1
-        },
-        "minStrokeScreenX": 24.6,
-        "clusterScreenBBox": {
-          "minX": 528.6,
-          "maxX": 1028.2,
-          "minY": 309.3,
-          "maxY": 898.1
-        },
-        "crossBoxes": {
-          "STROKE_015_runs4": {
-            "minX": 528.6,
-            "maxX": 919.6,
-            "minY": 335.9,
-            "maxY": 463.9
-          },
-          "STROKE_016_runs4": {
-            "minX": 699.3,
-            "maxX": 790.4,
-            "minY": 309.3,
-            "maxY": 898.1
-          },
-          "STROKE_017_runs4": {
-            "minX": 549.8,
-            "maxX": 1028.2,
-            "minY": 557.7,
-            "maxY": 647.1
-          }
-        }
-      },
-      {
-        "rel": 2.1,
-        "compFrame": 95,
-        "zoom": 1.34,
-        "scx": 745,
-        "scy": 441.6,
-        "opacity": 0,
-        "unionScreenBBox": {
-          "minX": 45.4,
-          "maxX": 987.5,
-          "minY": -202.2,
-          "maxY": 791.5
-        },
-        "minStrokeScreenX": 45.4,
-        "clusterScreenBBox": {
-          "minX": 522.9,
-          "maxX": 987.5,
-          "minY": 219.8,
-          "maxY": 791.5
-        },
-        "crossBoxes": {
-          "STROKE_015_runs4": {
-            "minX": 563.2,
-            "maxX": 936.7,
-            "minY": 294.1,
-            "maxY": 390.9
-          },
-          "STROKE_016_runs4": {
-            "minX": 700.7,
-            "maxX": 789.1,
-            "minY": 219.8,
-            "maxY": 791.5
-          },
-          "STROKE_017_runs4": {
-            "minX": 522.9,
-            "maxX": 987.5,
-            "minY": 497.7,
-            "maxY": 584.4
           }
         }
       }

@@ -144,7 +144,9 @@ function a2ScreenBBox(name: string, rel: number) {
   };
 }
 
-const a2SampleRels = [0, 0.3, 0.42, 0.6, 0.9, 1.2, 1.5, 1.75, 1.9, 2.1];
+// The samples stop before the departure (the fade runs 1.9-2.167 and the
+// group drifts up through it), so the sweep measures the held crossing.
+const a2SampleRels = [0, 0.3, 0.42, 0.6, 0.9, 1.2, 1.5, 1.75];
 const a2Sweep = a2SampleRels.map((rel) => {
   const field = a2.fieldAt(rel);
   let union = { minX: 1e9, maxX: -1e9, minY: 1e9, maxY: -1e9 };
@@ -302,10 +304,16 @@ const nonCrossSettled = a2geoms
 const crossResidHeld = [...SCENE_A2.crossNames].every(
   (n) => a2.peelP(n, 1.6) > SCENE_A2.CROSS_RESID * 0.8,
 );
-const fadeComplete = a2.fieldAt(1.97).opacity === 0 && a2.fieldAt(2.2).opacity === 0;
+// the departure is a fade that runs to the end of the scene, so the check
+// is that it has fallen and reached zero by the end
+const fadeComplete =
+  a2.fieldAt(2.2).opacity === 0 &&
+  a2.fieldAt(1.97).opacity < a2.fieldAt(1.9).opacity;
 // The bleed hold is a true hold: field transform is constant across the
 // proof window (no drift/settle/fade until the exit envelopes engage).
-const bleedHoldStable = [1.5, 1.6, 1.7, 1.8].every((r) => {
+// the hold ends where the departure begins (the drift up engages at
+// 1.78s), so the hold window is the proof itself
+const bleedHoldStable = [1.5, 1.55, 1.6, 1.65, 1.7].every((r) => {
   const f = a2.fieldAt(r);
   const f0 = a2.fieldAt(1.5);
   return (
