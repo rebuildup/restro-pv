@@ -327,10 +327,12 @@ export const SceneE: React.FC<{ t: number }> = ({ t }) => {
       ` translate(${-cx}px,${-cy}px)`
     );
   };
-  // The exit fades the strokes OUT as they rise: each stroke's opacity
-  // falls with its own progress, so the strokes leave one by one instead
-  // of dissolving together.
-  const strokeOpacity = (_s: StrokeItem, i: number) => 1 - exitProg(i);
+  // The exit travels FIRST and dissolves LAST: the first ~45% of each
+  // stroke's exit is pure motion (the parting the film claims), and the
+  // fade only closes what is left — otherwise the departure reads as a
+  // dissolve again (r5 review: "opacity does most of the work")
+  const strokeOpacity = (_s: StrokeItem, i: number) =>
+    1 - clamp01((exitProg(i) - 0.45) / 0.55);
 
   // --- end card ---
   // The plate is laid down from below with an anticipation and settles
@@ -348,9 +350,9 @@ export const SceneE: React.FC<{ t: number }> = ({ t }) => {
     const u = clamp01((t - (CARD_IN + delay)) / dur);
     return { u, s: settle(u), o: clamp01(u / 0.3) };
   };
-  const cta = line(0.08, 0.46);
-  const url = line(0.24, 0.42);
-  const en = line(0.5, 0.4);
+  const cta = line(0.04, 0.42);
+  const url = line(0.16, 0.4);
+  const en = line(0.36, 0.38);
 
   // The closing reprise arrives with the plate and is still by the time
   // the caption lands, so the film ends on one composed, still frame.

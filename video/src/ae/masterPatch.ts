@@ -496,7 +496,13 @@ export const C_WINDOW: [number, number] = [7.96, 11.71];
 // collide with the A-scene headline 「こんな文字分解」 and the giant
 // Heading at the top of the frame (f57-89). Hide them with the rest of
 // the replaced A2 material; their window [2.38,3.71] sits inside A2.
-export const A2_HIDDEN = new Set([11, 192, 193, 235, 236]); // PV A2 ghost + kai-zoom x2 + orphaned callouts
+export const A2_HIDDEN = new Set([11, 192, 193, 235, 236, 242]); // PV A2 ghost + kai-zoom x2 + orphaned callouts + STROKE_014_runs4
+// 242 = STROKE_014_runs4: the dumped layer's own tail animation drifts a
+// ~34px vertical sliver into the stage's left edge around 2.25s while
+// SceneA2's cluster-framed hero renders the same stroke off-frame — the
+// two copies never coincide, so the dumped one read as a detached black
+// rectangle (r4/r5 independent reviews). SceneA2 already excludes this
+// stroke from its ink; hiding the dumped layer removes the leak.
 export const A2_WINDOW: [number, number] = [1.875, 3.92];
 // bunkai (232) is the A3 bridge zoom. v15: hidden until 3.9s — its
 // opacity fade was retimed to 3.92-4.1 above so it arrives exactly as

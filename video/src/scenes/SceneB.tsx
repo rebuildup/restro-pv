@@ -216,7 +216,7 @@ const POSE = 6.0; // static rest pose for measurement/render of unkeyed layers
 // The lens fades in just after the first step starts (measured on the
 // original frames: absent at 4.6875, fully in by 5.156) and leaves with the
 // stage at 7.917.
-const LENS_FADE_IN = [4.967, 5.07];
+const LENS_FADE_IN = [4.94, 5.0];
 const LENS_OUT = 7.917;
 // The lens disc's centre ON SCREEN. Chosen so that the disc is tangent
 // under the dashed source ring (which the T transform puts at screen
@@ -1282,59 +1282,19 @@ export const SceneB: React.FC<{ t: number }> = ({ t }) => {
         clamp01((t - LENS_FADE_IN[0]) / (LENS_FADE_IN[1] - LENS_FADE_IN[0] + 0.12)),
       );
 
-  // The loupe follows the running step's work (r4 review: a fixed focal
-  // "covers part of the glyph without following the action"). Each step
-  // gets a content-derived anchor; inside step 2 the focal rides the
-  // solver-marker wave's angular frontier, and inside step 3 it tracks
-  // the centroid of the split pieces currently drawing on. Transitions
-  // blend from the previous anchor so the pan never pops.
-  const stepAnchor = (k: number): [number, number] =>
-    k <= 0
-      ? d.glyphCenter
-      : k === 1
-        ? d.extendCentroid
-        : d.inferCentroid;
-  const lensFocal: [number, number] = (() => {
-    const k = lensStep;
-    let tx = stepAnchor(k)[0];
-    let ty = stepAnchor(k)[1];
-    if (k === 2 && d.markerAngles.length) {
-      const propU = clamp01((t - (STEP_T[2] + 0.1)) / 0.62);
-      const m = Math.min(
-        d.markerAngles.length - 1,
-        Math.floor(propU * d.markerAngles.length),
-      );
-      const a = d.markerAngles[m] ?? 0;
-      const r = d.markerRadius * 0.55;
-      const ox = d.glyphCenter[0] + Math.cos(a) * r;
-      const oy = d.glyphCenter[1] + Math.sin(a) * r;
-      // once the wave has landed, relax back to the inferred centroid so
-      // the boundary draw-on is magnified at its own centre
-      const back = easeInOutCubic(seg(t, STEP_T[3] - 0.5, STEP_T[3] - 0.05));
-      tx = ox + (d.inferCentroid[0] - ox) * back;
-      ty = oy + (d.inferCentroid[1] - oy) * back;
-    } else if (k === 3) {
-      let sx = 0, sy = 0, sw = 0;
-      d.splitCenters.forEach((c, i) => {
-        const w = drawSplit(i);
-        sx += c[0] * w;
-        sy += c[1] * w;
-        sw += w;
-      });
-      if (sw > 0.001) {
-        tx = sx / sw;
-        ty = sy / sw;
-      }
-    }
-    const blend =
-      k > 0 ? easeInOutCubic(seg(t, STEP_T[k], STEP_T[k] + 0.3)) : 1;
-    const px = stepAnchor(k - 1)[0];
-    const py = stepAnchor(k - 1)[1];
-    return [px + (tx - px) * blend, py + (ty - py) * blend];
-  })();
-  const LENS_FX = lensFocal[0];
-  const LENS_FY = lensFocal[1];
-  const SRC_R = 70; // the AEP's 140px source ring radius (master px)
+  // r21 note: a content-derived focal was tried here (per-step anchors,
+  // marker-wave orbit, split-frontier centroid) and REVERTED after the r5
+  // review — moving the focal moved the dashed source ring away from the
+  // disc's tangent position ("target straddles the rim") and could park
+  // the loupe on empty grid ("lens is mostly empty grid"). The AEP's
+  // measured focal/ring pair is restored; the disc keeps its pop-in.
+  const focalRect = rect("lensFocalPoint");
+  const LENS_FX = focalRect.x;
+  const LENS_FY = focalRect.y;
+  const srcRing = rect("lensSourceRing");
+  const SRC_CX = srcRing.x + srcRing.w / 2;
+  const SRC_CY = srcRing.y + srcRing.h / 2;
+  const SRC_R = srcRing.w / 2; // 70
 
   // viewport face fades in as the A3 bridge exits (~f100); it is rendered
   // UNDER the clipped glyph so the glyph's own `appear` ramp is unaffected
@@ -1460,10 +1420,6 @@ export const SceneB: React.FC<{ t: number }> = ({ t }) => {
         const s = labelStates[i];
         const active = s.active && !s.done;
         const c = tabCards[i];
-        // AEP state suffix: "中・" while the step runs, "した" once it is
-        // finished, nothing at all while the step is still pending.
-        const suffix = s.done ? STATE_DONE : active ? STATE_RUN : "";
-        const color = active || s.done ? TAB_TEXT_ACTIVE : TAB_TEXT_PENDING;
         return (
           <div key={i}>
             <svg
@@ -1487,31 +1443,6 @@ export const SceneB: React.FC<{ t: number }> = ({ t }) => {
                 </g>
               </g>
             </svg>
-            <div
-              style={{
-                position: "absolute",
-                left: TAB_TEXT_X,
-                top: c.y + 4,
-                fontFamily: "'Noto Sans JP', 'Hiragino Sans', sans-serif",
-                fontSize: TAB_FONT_SIZE,
-                fontWeight: 700,
-                lineHeight: 1,
-                letterSpacing: "0.01em",
-                // the AEP's proportional Japanese face puts the label 55px
-                // after the number; Noto Sans JP needs +4.5px per space to
-                // land the label on the same column (measured 616 in the
-                // original frames)
-                wordSpacing: "4.5px",
-                color,
-                whiteSpace: "nowrap",
-                opacity: appear * bandOut,
-              }}
-            >
-              <span style={{ color: active ? STEP_INK[i] : color }}>
-                {String(i + 1).padStart(2, "0")}
-              </span>
-              {`  ${label}${suffix}`}
-            </div>
           </div>
         );
       })}
@@ -1613,12 +1544,10 @@ export const SceneB: React.FC<{ t: number }> = ({ t }) => {
               opacity={lensAlpha}
             />
             {/* the AEP's dashed 140px source ring — the region the disc
-                magnifies. It rides the same content-derived focal as the
-                magnified content, so the ring always marks the spot the
-                loupe is actually reading. */}
+                magnifies, tangent to the disc as measured */}
             <circle
-              cx={LENS_FX}
-              cy={LENS_FY}
+              cx={SRC_CX}
+              cy={SRC_CY}
               r={SRC_R}
               fill="none"
               stroke={COLOR.frame}
@@ -1630,6 +1559,48 @@ export const SceneB: React.FC<{ t: number }> = ({ t }) => {
           </div>
         </div>
       )}
+
+      {/* step labels render ABOVE the lens: the loupe's rim used to cut
+          through a sliding tab label and leave text fragments around the
+          disc edge (r4/r5 reviews). The card chrome stays under the
+          magnifier; only the label ink rides on top. */}
+      {STEP_LABELS.map((label, i) => {
+        const s = labelStates[i];
+        const active = s.active && !s.done;
+        const c = tabCards[i];
+        // AEP state suffix: "中・" while the step runs, "した" once it is
+        // finished, nothing at all while the step is still pending.
+        const suffix = s.done ? STATE_DONE : active ? STATE_RUN : "";
+        const color = active || s.done ? TAB_TEXT_ACTIVE : TAB_TEXT_PENDING;
+        return (
+          <div
+            key={`lbl-${i}`}
+            style={{
+              position: "absolute",
+              left: TAB_TEXT_X,
+              top: c.y + 4,
+              fontFamily: "'Noto Sans JP', 'Hiragino Sans', sans-serif",
+              fontSize: TAB_FONT_SIZE,
+              fontWeight: 700,
+              lineHeight: 1,
+              letterSpacing: "0.01em",
+              // the AEP's proportional Japanese face puts the label 55px
+              // after the number; Noto Sans JP needs +4.5px per space to
+              // land the label on the same column (measured 616 in the
+              // original frames)
+              wordSpacing: "4.5px",
+              color,
+              whiteSpace: "nowrap",
+              opacity: appear * bandOut,
+            }}
+          >
+            <span style={{ color: active ? STEP_INK[i] : color }}>
+              {String(i + 1).padStart(2, "0")}
+            </span>
+            {`  ${label}${suffix}`}
+          </div>
+        );
+      })}
     </div>
   );
 };
