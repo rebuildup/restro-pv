@@ -213,10 +213,10 @@ function buildData() {
     );
     return {
       rank: r,
-      amp: 7 + (r % 5) * 3.4,
+      amp: 9 + (r % 5) * 4.2,
       freq: 0.52 + (r % 4) * 0.15,
       phase: r * 1.93 + (s.center[1] - core[1]) * 0.002,
-      tilt: 0.3 + (r % 3) * 0.28,
+      tilt: 0.4 + (r % 3) * 0.36,
       bloom: 10 + (r % 4) * 5,
       dir,
       near: Math.exp(-dist / 240),
@@ -289,9 +289,9 @@ export const SceneE: React.FC<{ t: number }> = ({ t }) => {
   // The spine's own action: it crouches (the anticipation), lifts free of
   // the character, and settles back (the follow-through) before the exit.
   const accentLift = (tt: number) => {
-    const crouch = -4 * Math.sin(Math.PI * clamp01(seg(tt, 16.18, 16.44)));
-    const up = 36 * easeOutCubic(seg(tt, 16.44, 16.88));
-    const back = -36 * easeInOutCubic(seg(tt, 16.96, 17.26));
+    const crouch = -6 * Math.sin(Math.PI * clamp01(seg(tt, 16.18, 16.44)));
+    const up = 46 * easeOutCubic(seg(tt, 16.44, 16.88));
+    const back = -46 * easeInOutCubic(seg(tt, 16.96, 17.26));
     return crouch + up + back;
   };
   const lift = accentLift(t);
@@ -311,7 +311,7 @@ export const SceneE: React.FC<{ t: number }> = ({ t }) => {
     // the spine lifts and its neighbours answer it
     const isAccent = i === accentIndex;
     const own = isAccent ? lift : -0.22 * lift * m.near;
-    const tiltA = isAccent ? (lift / 36) * 3.4 : 0;
+    const tiltA = isAccent ? (lift / 46) * 4.6 : 0;
     // the exit: each stroke leaves in its own direction and time — far
     // enough that the departure reads as the strokes parting, not as a
     // dissolve (r4 review: "fade at different rates with little
@@ -327,12 +327,14 @@ export const SceneE: React.FC<{ t: number }> = ({ t }) => {
       ` translate(${-cx}px,${-cy}px)`
     );
   };
-  // The exit travels FIRST and dissolves LAST: the first ~45% of each
-  // stroke's exit is pure motion (the parting the film claims), and the
-  // fade only closes what is left — otherwise the departure reads as a
-  // dissolve again (r5 review: "opacity does most of the work")
+  // The exit travels FIRST and dissolves LAST: the first half of each
+  // stroke's exit is pure motion (the parting the film claims), then the
+  // ink holds full strength while it is still mostly on screen and only
+  // collapses over the last third — a late, steep fade instead of a long
+  // gray ghost (r5 review: "opacity does most of the work", "17.50 the
+  // remaining strokes read as gray ghosts")
   const strokeOpacity = (_s: StrokeItem, i: number) =>
-    1 - clamp01((exitProg(i) - 0.45) / 0.55);
+    1 - clamp01((exitProg(i) - 0.5) / 0.35);
 
   // --- end card ---
   // The plate is laid down from below with an anticipation and settles
