@@ -149,6 +149,22 @@ const REG_CSS = `matrix(${REG_S},0,0,${REG_S},${REG_TX},${REG_TY})`;
 const GHOST_MASK =
   "radial-gradient(130px 190px at 1064px 653px, #000 0px, #000 90px, transparent 195px)";
 
+// The camera's left crop for the A2 hero, in MASTER comp units.
+//
+// r19: with the field framed on the crossing, the character strokes that
+// live to the LEFT of the crossing cluster (解's 角/刀 components) were
+// still painted. Most of them sat off-frame, but two of them crossed the
+// stage's left edge during the jolt and read as a detached black sliver
+// that appeared and vanished inside the frame (r3 independent review,
+// 2.25s). Cropping the hero at the cluster's left edge keeps the strokes
+// that were actually on stage (the crossing trio and the ノ of 牛) and
+// removes the fragments that only ever peeked in.
+//
+// This is a CAMERA crop, not a content change: the surviving strokes keep
+// their comp coordinates and their dumped AEP motion, so the A1 -> A2
+// inheritance (same 解, same projection, same motion) still holds.
+const HERO_CROP_X = 862;
+
 interface GlyphData {
   comp: CompSpec; // master
   strokes: StrokeItem[]; // hero strokes, cleaned + ink
@@ -256,7 +272,14 @@ export const SceneA2: React.FC<{ t: number }> = ({ t }) => {
   const vertItem = byName.get(VERT_NAME);
   // Ghost (元輪郭) fades in as the "before" reference of the comparison
   // hold (f79〜89), never before.
-  const ghostIn = easeInOutCubic(seg(rel, 1.5, 1.7));
+  //
+  // r19: it used to start at rel 1.5 (t 3.375), which is AFTER the
+  // accent's arrival and 0.2s before the scene's own fade — the ghost
+  // and the accent were never on screen together, so the pairing the
+  // scene exists for (元の輪郭 と 隠れていた部分の対応) was never
+  // actually shown. The ghost now lands with the accent (rel 1.05) and
+  // stays through the comparison hold.
+  const ghostIn = easeInOutCubic(seg(rel, 1.05, 1.35));
 
   const strokeTransform = (item: StrokeItem): string | undefined => {
     const [sx, sy] = choreo.strokeDelta(item.name, rel);
@@ -394,6 +417,15 @@ export const SceneA2: React.FC<{ t: number }> = ({ t }) => {
               />
             </clipPath>
           </defs>
+          {/* the rail: the restored vertical's own outline, along its whole
+              length. It is what proves the stroke is ONE piece — the red
+              line crosses the black horizontals without a break. r19: it
+              was a 2.5px line at 65% opacity and read as plain black ink
+              in the render (r3 independent review: "the crossing itself
+              stays solid black, so the viewer can't see which contours
+              belong to each recovered stroke"). The proof has to be
+              readable at a glance, so the rail is now 4.5px at full
+              opacity. */}
           <g clipPath="url(#a2-rail-span)">
             {vertContours.map((p, i) => (
               <path
@@ -402,14 +434,31 @@ export const SceneA2: React.FC<{ t: number }> = ({ t }) => {
                 transform={p.matrix}
                 fill="none"
                 stroke={ACCENT_CSS}
-                strokeWidth={2.5}
+                strokeWidth={4.5}
                 strokeLinecap="round"
                 strokeLinejoin="round"
-                opacity={0.65}
               />
             ))}
           </g>
+          {/* the concealed stretch: the vertical's OWN shape, filled in the
+              accent and laid over the horizontals it used to hide behind.
+              This is the claim the scene has to make — that the part of
+              the stroke which was never visible was recovered too — and a
+              hairline cannot make it (SPEC §5 A2: 「交差で見えなかった
+              部分まで連続した一本の縦画として成立している」).
+              The fill is the vertical's real geometry, so it reads as the
+              same brush stroke, not as a slab laid on top. */}
           <g clipPath="url(#a2-hidden-band)">
+            {vertContours.map((p, i) => (
+              <path
+                key={`band-fill-${i}`}
+                d={p.d}
+                transform={p.matrix}
+                fill={ACCENT_CSS}
+                fillOpacity={0.78}
+                stroke="none"
+              />
+            ))}
             {vertContours.map((p, i) => (
               <path
                 key={`band-${i}`}
@@ -417,7 +466,7 @@ export const SceneA2: React.FC<{ t: number }> = ({ t }) => {
                 transform={p.matrix}
                 fill="none"
                 stroke={ACCENT_CSS}
-                strokeWidth={5}
+                strokeWidth={6}
                 strokeLinecap="round"
                 strokeLinejoin="round"
               />
