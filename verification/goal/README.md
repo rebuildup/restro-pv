@@ -7,9 +7,11 @@ PROVED は該当する客観的成果と証拠の範囲に限定し、美的合�
 
 | 項目 | 値 |
 | --- | --- |
-| production SHA | `8625e2fe225972af1cc3145343a65495a7ae090b` (branch `23`, remote push 済み) |
-| 候補 MP4 | `verification/pv-r18.mp4` |
-| MP4 SHA-256 | `f2d320326ddf71af316994878a491cfd274e2c03dc40bea3efd80af58e5071fa` |
+| production SHA | `8aeccbf0b4350eba32f4fa9d273bad4e663371c2` (branch `23`, remote push 済み) |
+| 候補 MP4 | `verification/pv-r20.mp4` |
+| MP4 SHA-256 | `21b717c3e75379f2b7488e0ec2538fd054f9761bcc7d248a0750cad7e384f6c6` |
+| 中間候補 (r19) | `verification/pv-r19.mp4` sha256 `c975224acc5258988a70c612d4ab56413d51e5258c340863415f60b2c99d7fde` — Scene B/E 修正入り、C 修正前のため r20 で置換 |
+| 中間候補 (r18, r3 review 対象) | `verification/pv-r18.mp4` sha256 `f2d320326ddf71af316994878a491cfd274e2c03dc40bea3efd80af58e5071fa` |
 | 中間候補 (r17) | `verification/pv-r17.mp4` sha256 `e466e12568902f776baf063d64f2b0094c20678cab187e726705bbe7cba2f658` — A2→B seam の空白拍が残り r18 で置換 |
 | 比較候補 (前ラウンド) | `verification/pv-goal-r1.mp4` sha256 `6b2a000008b8d714bb47eb056322d3a07522096275b2ddd69dced1be50fd7dd5` (レビュー r1 対象) |
 | 不合格の旧映像 (参照のみ) | `verification/pv-final-beat.mp4` @ `2aaaaad` |
@@ -20,7 +22,7 @@ PROVED は該当する客観的成果と証拠の範囲に限定し、美的合�
 bun install --frozen-lockfile
 bun tools/sync-assets.ts   # assets/ -> video/public/assets/ + verification/render-assets.json
 cd video
-bunx remotion render src/index.ts PV-Master ../verification/pv-r18.mp4 --codec=h264 --audio-codec=aac
+bunx remotion render src/index.ts PV-Master ../verification/pv-r20.mp4 --codec=h264 --audio-codec=aac
 # 補足: レンダー中の一時ファイルは TMPDIR/TEMP/TMP を大容量ドライブへ向けると安定する
 # (例: TMPDIR='D:\pv-tmp\remotion-tmp')
 ```
@@ -36,10 +38,10 @@ bunx remotion render src/index.ts PV-Master ../verification/pv-r18.mp4 --codec=h
 
 ## P1: temporal composition
 
-候補の全編フレーム列: `verification/goal/series-r3/f001.png`〜`f080.png` (0.25s 刻み、f001=t0.0s、pv-r18 から抽出)。
-(r17 時点の系列は `series-r2/`、r1 候補は `series-r1/` に保持。)
+候補の全編フレーム列: `verification/goal/series-r20/f001.png`〜`f080.png` (0.25s 刻み、f001=t0.0s、pv-r20 から抽出)。
+(r18 時点の系列は `series-r3/`、r17 は `series-r2/`、r1 候補は `series-r1/` に保持。)
 拍ごとの代表静止画: `verification/goal/frames-beat/` (約 0.5s 刻みの主要時刻)。
-接触シート: `verification/goal/sheets-r3/sheet01..07.png` (3s × 12 コマ)。
+接触シート: `verification/goal/sheets-r20/sheet01..07.png` (3s × 12 コマ)。
 
 | 区間 | 実装上の連続性の根拠 | 状態 |
 | --- | --- | --- |
@@ -65,17 +67,22 @@ bunx remotion render src/index.ts PV-Master ../verification/pv-r18.mp4 --codec=h
 - 実素材: `verification/render-assets.json` (17 ファイル hash)。Scene C の 3 作品は `video/src/design/sceneCworks.ts` 経由の実復元筆画 (`tests/scene-c-stroke-semantics.test.ts`: 筆=13 piece、解=角/刀/牛)。
 - Scene B の解析情報: dumped Restro stroke layer + `deriveFudeRoles` (`video/src/design/strokeSemantics.ts`) の導出筆順。捏造の解析表示なし。
 - Scene D: `assets/rec/ae-decompose-ui.mp4` の同一実テイクを ROI_TIMELINE/ROI_VIEWER/ROI_BUTTON で phase 別に crop (`SceneD.tsx` PHASES)。改変は crop/速度のみで内容の再構成なし — `video/src/scenes/SceneD.tsx` 冒頭コメントに監査結果。
-- 音楽同期: `bun tools/check-music-sync.ts verification/pv-r18.mp4` — pulse offset は全 13 イベントで ≤85ms。nearest onset は D windows のみ 247ms (pulse offset -15ms)、他は ≤82ms。cuts は onset の ~15–85ms 前に着地 (設計どおりの lead)。出力は本索引作成時の実測。
+- 音楽同期: `bun tools/check-music-sync.ts verification/pv-r20.mp4` — pulse offset は全 13 イベントで ≤85ms。nearest onset は D windows のみ 247ms (pulse offset -15ms)、他は ≤82ms。cuts は onset の ~15–85ms 前に着地 (設計どおりの lead)。出力は本索引作成時の実測。
 
 状態: **PROVED** (出所対応は既存証拠 `verification/rec-d/` 等を正確に参照して再利用)。
 
 ## P4: integrated review
 
 - r1 (旧候補 `pv-goal-r1.mp4`): Codex gpt-6.2-sol に 3s×12 コマの接触シート 7 枚を独立レビューさせた (`verification/goal/reviews-r1/sheet01..07.txt`)。主要 findings: title glyph の bar 飛び、3.75–4.25s の muddy overlap、15.5s 空ステージ、16–17.25s flat hold、end card flat hold → 7e67d71 で修正。
-- r3 (候補 `pv-r18.mp4`): 同一手法・同一プロンプト (`verification/goal/reviews-r3/prompt01..07.txt`, sheets `sheets-r3/`)。Codex の利用上限により 2026-11-30 14:57 以降に実施予定 → **IN_PROGRESS**。
-- 補足: MiniMax API は Token Plan 上限、opencode providers は残高不足、Claude CLI は OAuth 期限切れのため、独立レビューは codex 経路のみ (quota reset 2026-11-30 14:57 JST 予定)。
+- r3 (候補 `pv-r18.mp4`): 同一手法・同一プロンプト (`verification/goal/reviews-r3/prompt01..07.txt`, sheets `sheets-r3/`) → `reviews-r3/sheet01..07.txt` に結果保存済み。主要 findings と対応:
+  - A1/A2 (0–3.9s): title glyph の bar 飛び・交差部の jumpy handoff → `34fc21d` で A2 crossing proof を視認可能化
+  - B (3.9–8s): 分析 panel が glyph を crop、loupe 内の layer 競合、step4 split が 1 輪郭に読める → `6b5123e` で panel 再フレーム (`world.ts` SHOTS.analysis)、lens を running step の ink のみに限定+glyph linework を減光、split を 13 実 stroke の塗り piece 化
+  - C (8–11.7s): caption が去る作品を指し続ける、解の分離が弱い、無の抜けで影/光が競合、ページめくり前の anticipation なし → `a114b5c` で caption を settled page 連動に、STAGE_PARTS 分離拡大、FIELD_SHADOW/sunGlow 減光、turn 前 lift 追加
+  - D/E (11.7–20s): D は実テイク由来の footage 制約が主、E は r1 指摘の flat hold/empty stage → `28495c2` で Scene E を全面書換 (hero 即時提示、per-stroke motion、筆順 exit、reprise)
+- r4 (候補 `pv-r20.mp4`): 同一手法・同一プロンプト (`verification/goal/reviews-r4/prompt01..07.txt`, sheets `sheets-r20/`)。Scene B の中間 stills レビュー (`reviews-r4/stills.txt`) で tab クリップ解消と 7.92s の split 13 piece 判読を確認したが、loupe の残存競合が指摘され、glyph linework 減光・step4 split の lens 内表示・fill 階調拡大・lens 位置修正を追加適用 (未レビュー、`6b5123e` に含む)。2 回目の stills レビューは Codex quota 切れ (`stills2.txt`) で未実施。全編レビューは Codex quota reset (2026-12-01 00:42 JST 予定) 後に実施 → **IN_PROGRESS**。
+- 補足: MiniMax API は Token Plan 上限、opencode providers は残高不足、Claude CLI は OAuth 期限切れのため、独立レビューは codex 経路のみ。
 - 環境障害の記録: 2026-11-30 昼に C: が残量 0 となり render が ENOSPC で失敗。Vivaldi のブラウザキャッシュ (~4GB) と npm-cache を削除して復旧 (ユーザーデータ・プロジェクト外成果物の削除はなし)。TMPDIR を D: へ向けて render を完走。
-- 定量計測 (pv-r18): `ffmpeg freezedetect` で 3 箇所の静止区間 (3.17–3.71s A2 比較ホールド, 8.83–9.42s C sheet ホールド, 18.54–19.5s end card ホールド — いずれも設計上の読み取りホールドで 0.5–1.0s)。`blackdetect` は検出なし = 空黒フレームなし。stage 領域 (x480–1080) の YAVG 時系列: A2→B seam のピークは r17 の 220.6 から r18 で 207.9 へ低下 (空白拍→肩状の連続)。15.5s の明るさ上昇は eEntry の viewer サイズ出現によるもので、空ステージではない。
+- 定量計測 (pv-r20): `ffmpeg freezedetect` で 2 箇所の静止区間 (3.17–3.71s A2 比較ホールド — r18 と同一、18.54s–末尾の end card ホールド)。r18 で検出された 8.83–9.42s の C sheet 静止は caption fade/lift 追加で検出閾値を上回る微動になり消失。`blackdetect` は検出なし = 空黒フレームなし。stage 領域の YAVG 計測は r18 の値を参照 (A2→B seam 207.9、r17 の 220.6 から改善)。15.5s の明るさ上昇は eEntry の viewer サイズ出現によるもので、空ステージではない。
 - 連続再生/聴取は未実施 — 接触シート (0.25s 刻み全編) + フレーム列 + 上記定量計測 + 音楽同期の実測値で評価し、連続視聴済みとは記録しない。最終的な人間の視聴判断はオーナー受入点に残す。
 
 状態: **IN_PROGRESS** — r3 findings と対応を本索引へ追記次第 PROVED 判定。
