@@ -25,8 +25,12 @@ export interface StageScene {
 export const STAGE_SCENES: readonly StageScene[] = [
   // A2+A3 bridge (SPEC §5 A2/A3): [1.875, 4.208)
   { id: "A2", window: [45 / 24, 101 / 24], Component: SceneA2 },
-  // B principle scene (SPEC §5 B): overlaps A2 tail intentionally
-  { id: "B", window: [3.9, 7.96], Component: SceneB },
+  // B principle scene (SPEC §5 B): overlaps A2 tail intentionally.
+  // It mounts five frames before its nominal boundary so the glyph's
+  // entrance ramp is already under way when A2's fade tail ends —
+  // stage-luma measurement on pv-r17 showed a ~0.15s empty-stage beat
+  // at 3.85-4.0s without it.
+  { id: "B", window: [3.85, 7.96], Component: SceneB },
   // C works strip (SPEC §5 C): [7.958, 11.708)
   // Scene C reaches a fifth of a second past its own boundary so it can
   // dissolve into scene D's opening instead of leaving the stage empty.

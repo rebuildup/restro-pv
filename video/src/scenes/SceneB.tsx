@@ -656,15 +656,15 @@ const CharShape: React.FC<{
 );
 
 export const SceneB: React.FC<{ t: number }> = ({ t }) => {
-  if (t < T0 || t >= T1) return null;
+  // The stage mounts this scene from 3.85 (see STAGE_SCENES); the guard
+  // matches so the entrance ramp below is already running at mount.
+  if (t < 3.85 || t >= T1) return null;
   const d = glyphData();
   if (!d.strokes.length) return null;
 
-  // The entrance starts a hair before the nominal boundary so the stage
-  // is never empty between A2's fade tail and the glyph's arrival; at
-  // mount the ramp is already ~0.06, which reads as the glyph being
-  // there rather than as a dissolve.
-  const appear = ramp(t, T0 - 0.03, T0 + 0.45);
+  // The entrance is under way before the nominal boundary so the stage
+  // is never empty between A2's fade tail and the glyph's arrival.
+  const appear = ramp(t, 3.82, 4.3);
   const cur = stepIndex(t);
   // Accordion rig: fractional activeStep drives tab stacking AND the slot
   // position continuously (0.22s transitions), matching AEP P19..22.
