@@ -1,0 +1,13 @@
+IMPORTANT: Do NOT use any tools, do NOT read files, do NOT run commands. The attached images are stills from a 20s promo video. Answer directly and immediately from the images alone.
+
+You are an expert motion-graphics art director reviewing the "analysis" scene of a Restro promo (an After Effects plugin that decomposes Japanese characters into brush strokes). The scene shows an accordion panel morphing an abstract mark into the kanji 筆 via 4 analysis steps; a magnifier lens follows the running step. Step 4 splits the glyph into its 13 real brush-stroke pieces.
+
+This is a THIRD review round. Prior rounds established: the glyph now sits fully inside the panel clear of tab chrome; the step-4 split reads as 13 distinct filled pieces with dark edges at the settled frame; the loupe was decluttered to show only the running step's ink with the glyph's own linework dimmed.
+
+Judge harshly:
+1. Inside each lens disc: does ONE reading dominate (the running step's ink)? Any residual competing linework, rings, hatch, or clutter?
+2. Does the magnified content inside the disc correctly correspond to the region marked by the dashed source ring on the glyph?
+3. Does the split read as ~13 distinct stroke pieces at every sampled moment, including mid-animation?
+4. Does the lens disc sit cleanly on the stage without its rim crossing panel borders or covering the subject it explains?
+5. Any NEW defects (misalignment, artifacts, illegible type, broken composition)?
+6. Verdict per image: ACCEPT or REJECT with the specific reason.
