@@ -660,7 +660,11 @@ export const SceneB: React.FC<{ t: number }> = ({ t }) => {
   const d = glyphData();
   if (!d.strokes.length) return null;
 
-  const appear = ramp(t, T0 + 0.05, T0 + 0.5);
+  // The entrance starts a hair before the nominal boundary so the stage
+  // is never empty between A2's fade tail and the glyph's arrival; at
+  // mount the ramp is already ~0.06, which reads as the glyph being
+  // there rather than as a dissolve.
+  const appear = ramp(t, T0 - 0.03, T0 + 0.45);
   const cur = stepIndex(t);
   // Accordion rig: fractional activeStep drives tab stacking AND the slot
   // position continuously (0.22s transitions), matching AEP P19..22.

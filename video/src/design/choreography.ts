@@ -180,14 +180,16 @@ export const SCENE_A2 = {
    * and the designed hand-off never rendered. The departure is carried by
    * the motion; the fade only closes what is left of it.
    *
-   * r17: the fade now ends at rel 1.95 (abs ~3.83s), before scene B's
-   * content ramp begins (3.95s). The old window ran to 2.167, so the
-   * outgoing 解 and the incoming 筆 were both partially transparent over
-   * the same screen region for ~90ms and read as one muddy silhouette.
-   * The drift-up still carries the departure; its last ~0.15s travels
-   * under the fade's tail, which is what a hand-off looks like.
+   * r17: the fade now ends at rel 2.05 (abs ~3.93s), just before scene
+   * B's content ramp begins (3.95s). The old window ran to 2.167, so
+   * the outgoing 解 and the incoming 筆 were both partially transparent
+   * over the same screen region for ~90ms and read as one muddy
+   * silhouette; ending earlier still (1.95) opened a ~0.15s empty-stage
+   * beat (stage luma spike measured on pv-r17). The drift-up still
+   * carries the departure; its last fraction travels under the fade's
+   * tail, which is what a hand-off looks like.
    */
-  SCENE_FADE: [1.75, 1.95] as [number, number],
+  SCENE_FADE: [1.8, 2.05] as [number, number],
 } as const;
 
 export interface A2StrokeGeom {
