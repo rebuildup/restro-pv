@@ -12,7 +12,7 @@ import { readFileSync } from "node:fs";
 
 const FF = "C:/Program Files (x86)/Common Files/Adobe/CEP/extensions/Aeviewer/bin/Win/ffmpeg.exe";
 const mp4 = process.argv[2] ?? "verification/pv-final-d726cbc.mp4";
-const tmp = "D:/pv-tmp/music-analysis.pcm";
+const tmp = process.env.PV_TMP_PCM ?? "D:/pv-tmp/music-analysis.pcm";
 
 execFileSync(FF, ["-hide_banner", "-loglevel", "error", "-i", mp4, "-vn", "-ac", "1", "-ar", "22050", "-f", "s16le", "-y", tmp]);
 const raw = readFileSync(tmp);

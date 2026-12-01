@@ -227,11 +227,18 @@ export function glyphData(): GlyphData {
   // the hold it lands at screen x 482-711 / y -91-270, a detached curve
   // hanging against the TOP edge (r6 review, 2.0-2.75s). It is excluded
   // from the painted set too.
+  // r30: STROKE_010_runs4 is the same failure class at the top edge —
+  // probe-a2-s010 shows its only on-screen anchor is a single point
+  // grazing y≈3-40 near x≈742-791, so its painted contribution is a
+  // ~380px dark sliver clipped by the frame's top edge at 2.0-3.5s
+  // (b1 blind review + r29 top-edge probe). Excluded from ink; it stays
+  // in the ghost set like the other parked strokes.
   const picked = pickedAll.filter(
     (s) =>
       s.name !== "STROKE_014_runs4" &&
       s.name !== "STROKE_004_runs4" &&
-      s.name !== "STROKE_011_runs4",
+      s.name !== "STROKE_011_runs4" &&
+      s.name !== "STROKE_010_runs4",
   );
   const cleanStroke = (
     s: (typeof all)[number],
