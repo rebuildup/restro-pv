@@ -106,7 +106,10 @@ const URL_WEIGHT = 600;
 // leaving, so the exit bridges into the plate instead of leaving the
 // stage empty for a beat.
 const REPRISE_AT = 17.52;
-const REPRISE_SCALE = 0.42;
+// r36: reviewers read the mark as "snaps down to a tiny glyph" — it is
+// the film's callback to the restored character, so it must be big
+// enough to recognise as 筆, not a speck above the plate.
+const REPRISE_SCALE = 0.5;
 /** the mark's centre, on the stage column's axis, above the plate */
 const REPRISE_ORIGIN: [number, number] = [797, 250];
 /** the strokes are written in the character's own writing order, so the
@@ -290,7 +293,21 @@ const heroTransform = (t: number): string => {
   // once the camera lands, the artwork keeps a slow rise toward the
   // purchase plate — the hold is a move, not a freeze
   const rise = 9 * easeInOutCubic(clamp01(seg(t, 16.4, 17.3)));
-  return `translate(${(p.origin[0] - STAGE_MIN_X).toFixed(2)}px, ${(p.origin[1] - rise).toFixed(2)}px) scale(${p.scale.toFixed(5)})`;
+  // r36: the hold itself was still a held frame — six independent
+  // reviews read 15.5–17.25s as "the same composition, almost
+  // unchanged". The artwork now makes a slow push-in toward the stage
+  // centre while it is held, so the beat is a camera move the whole
+  // time, not a freeze between two events. The push is anchored at the
+  // stage centre (inner-div coords 300,540) so the character grows out
+  // of the frame's middle instead of sliding.
+  const push = 1 + 0.055 * easeInOutCubic(clamp01(seg(t, 15.7, 17.3)));
+  const k = p.scale * push;
+  const ox = p.origin[0] - STAGE_MIN_X;
+  const oy = p.origin[1] - rise;
+  return (
+    `translate(${(push * ox + (1 - push) * 300).toFixed(2)}px, ` +
+    `${(push * oy + (1 - push) * 540).toFixed(2)}px) scale(${k.toFixed(5)})`
+  );
 };
 
 export const SceneE: React.FC<{ t: number }> = ({ t }) => {
@@ -435,8 +452,10 @@ export const SceneE: React.FC<{ t: number }> = ({ t }) => {
     const st = settle(u);
     // the mark keeps the character's arrangement, scaled down, and each
     // stroke is eased a little apart from the core — the separated
-    // strokes, restated
-    const sep = 8 + (m.rank % 4) * 6;
+    // strokes, restated. r36: the separation does not freeze at settle —
+    // it keeps easing apart through the end card, so the last look is a
+    // move (the strokes still parting) rather than a held diagram.
+    const sep = 8 + (m.rank % 4) * 6 + 16 * endAlive * (0.5 + (m.rank % 4) * 0.25);
     const tx =
       REPRISE_ORIGIN[0] +
       (cx - core[0]) * REPRISE_SCALE +

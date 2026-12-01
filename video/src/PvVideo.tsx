@@ -43,7 +43,12 @@ export const endPushAt = (t: number): number =>
 
 export const endPushCss = (t: number): string => {
   const p = endPushAt(t);
-  return `translate(${(12 * p).toFixed(2)}px, ${(-15 * p).toFixed(2)}px) scale(${(1 + 0.018 * p).toFixed(4)})`;
+  // r36: the previous drift (12px / 1.8%) was ~0.5px per frame — under
+  // the perceptual threshold, which is why six independent reviews
+  // still read the tail as "effectively static". The closing move is
+  // now a real push: the frame travels ~2.3x further and grows 6.5%,
+  // clearly readable as a camera move at 0.25s sampling.
+  return `translate(${(28 * p).toFixed(2)}px, ${(-34 * p).toFixed(2)}px) scale(${(1 + 0.065 * p).toFixed(4)})`;
 };
 
 export const PvVideo: React.FC = () => {
