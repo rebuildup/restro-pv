@@ -607,6 +607,25 @@ const DrawnContours: React.FC<{
           opacity={op}
           transform={itemTransform ? itemTransform(i) : undefined}
         >
+          {/* r31: the analysis ink is 2-3px over the confirmed grid, so
+              it read as dirt on the drafting table rather than as the
+              analysis itself. A white underlay under each path gives the
+              ink its own ground without touching the confirmed
+              background (G1's "解析" has to be readable; G4 forbids
+              fading the grid instead). */}
+          {paths.map((cp, j) => (
+            <path
+              key={`h${j}`}
+              d={cp.d}
+              transform={cp.matrix}
+              fill="none"
+              stroke={COLOR.card}
+              strokeWidth={width + 3.2}
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              opacity={0.92}
+            />
+          ))}
           {paths.map((cp, j) => (
             <path
               key={j}
