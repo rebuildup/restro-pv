@@ -110,6 +110,8 @@ const INK: [number, number, number] = [0, 0, 0];
 // the subject — so the vertical reads as ONE continuous stroke crossing
 // over two quieter bars (SPEC §5 A2).
 const INK_OCCLUDER: [number, number, number] = [0.38, 0.38, 0.38];
+// (kept for reference: an occluder tone was trialled here and reverted in
+// r31 because it changed the picture's value across the A1->A2 cut)
 // Ghost contour tone: a LIGHT warm grey. The 元輪郭 is a "before"
 // whisper; it must never read as a peer of the ink or of the accent.
 // the 元輪郭 line-art: present enough to read as the original outline,
@@ -251,10 +253,15 @@ export function glyphData(): GlyphData {
     recolorShapes(layer.shapes as PropNode, rgb);
     return { ...s, layer };
   };
-  // the subject keeps the full ink; the strokes it crosses are quieter
-  const clean = picked.map((s) =>
-    cleanStroke(s, s.name === VERT_NAME ? INK : INK_OCCLUDER),
-  );
+  // r31: the hero keeps ONE ink across the A1->A2 cut. A1 draws the
+  // master layers in the AEP's black; when scene A2 tinted the crossed
+  // horizontals to a lighter grey the cut changed the picture's value
+  // (black -> grey) in front of the viewer, which is exactly the
+  // "unintended colour difference" G4 forbids and the opposite of the
+  // inherited projection P1 asks to be shown. The crossing is read by
+  // the accent rail on the vertical and by the 元輪郭 ghost, not by
+  // breaking the ink's value.
+  const clean = picked.map((s) => cleanStroke(s, INK));
   const cleanAll = pickedAll.map((s) => cleanStroke(s));
   const byName = new Map(clean.map((s) => [s.name, s]));
   const vert = byName.get(VERT_NAME);
