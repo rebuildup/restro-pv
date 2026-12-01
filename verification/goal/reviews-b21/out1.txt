@@ -1,0 +1,20 @@
+ ● Read ~\Desktop\restro-pv-23\verification\goal\sheets-r35\sheet02.png 1 line read              11s
+
+   [Image: Image file at path
+   C:\Users\rebui\Desktop\restro-pv-23\verification\goal\sheets-r35\sheet02.png [image/png]
+   2000x1500]
+
+ ● Read ~\Desktop\restro-pv-23\verification\goal\sheets-r35\sheet01.png 1 line read              12s
+
+   [Image: Image file at path
+   C:\Users\rebui\Desktop\restro-pv-23\verification\goal\sheets-r35\sheet01.png [image/png]
+   2000x1500]
+
+1. **0–1.75s:** The brand lockup and oversized Japanese glyph barely change across the sampled frames. It reads as a held poster, not an opening sequence: no visible entrance, anticipation, or settle to give the title momentum.
+
+2. **2.0–3.5s:** The giant black character fragments switch into a centered cross with a red vertical stroke, then hold almost unchanged. The transition feels abrupt, and the long hold makes the stroke-crossing idea read like a static diagram rather than an intentional build.
+
+3. **3.75–5.75s:** The analysis card and restored character arrive as a compact, flat UI-style schematic over the same dense grid. The small labels and fine print compete with the character, while the circular overlay obscures its strokes; the result feels more like an annotated mockup than clear proof of stroke restoration. The plugin’s actual operation is not visible in these frames.
+
+**Overall:** Strong graphic ingredients, but the first six seconds lean on static layouts and diagram overlays instead of purposeful motion or convincing product evidence.
+

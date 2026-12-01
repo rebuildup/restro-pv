@@ -1,0 +1,20 @@
+ ● Read ~\Desktop\restro-pv-23\verification\goal\sheets-r35\sheet05.png 1 line read              11s
+
+   [Image: Image file at path
+   C:\Users\rebui\Desktop\restro-pv-23\verification\goal\sheets-r35\sheet05.png [image/png]
+   2000x1500]
+
+ ● Read ~\Desktop\restro-pv-23\verification\goal\sheets-r35\sheet06.png 1 line read              12s
+
+   [Image: Image file at path
+   C:\Users\rebui\Desktop\restro-pv-23\verification\goal\sheets-r35\sheet06.png [image/png]
+   2000x1500]
+
+1. **12.0–12.5** — The product footage sits on a blurry “Decompose” splash while the timeline barely changes. It reads as dead setup time, not a deliberate demonstration.
+2. **12.75–14.75** — The character is covered in red selection handles while the layer stack dominates the screen. The stroke layers are visible, but the result is hard to read as restored brushwork; the UI obscures the proof.
+3. **15.0–15.25** — The software view cuts to the oversized character artwork before the stated 15.5s end of the screen segment. The switch feels abrupt, and no transition connects operation to result.
+4. **15.0–17.25** — The same character-and-red-stroke composition holds almost unchanged for over two seconds. There is no visible CTA; the long hold feels like a paused end card rather than a closing beat.
+5. **17.5–17.75** — The character suddenly breaks into gray, misaligned bars, then snaps down to a tiny glyph. The scale and contrast collapse without a readable transition.
+
+**Overall:** The product proof is buried in a cluttered capture, then gives way to a static, CTA-less hold and an abrupt, unfinished-looking breakdown.
+
