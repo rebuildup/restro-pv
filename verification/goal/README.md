@@ -189,6 +189,7 @@ A1 の 0.822 は意図した 4 フレームの開幕ホールド（f0–f3）を
 | b1–b4 | `pv-r28.mp4` | **盲レビュー**: 4 人の独立レビュー担当に 2 枚ずつ接触シートだけを見せ、作り手の情報（実装・素材・過去の指摘）を一切伝えずに art director として評価させた | 33 件の指摘。r8 と同じ軸の反復（Scene D/E を中心に「平面的な図の列」の印象、hold の弱さ）。ただし r28 で持ち込んだ hold 運動量の増加と終盤の lead-lag は**このレビューが対象にした候補のさらに前**の指摘であり、r29 で再去除した |
 | b9–b12 | 最終候補 `pv-r30.mp4` | **盲レビュー**（r28 と同じ手順）: 4 人の独立レビュー担当に 2 枚ずつ接触シートだけを見せ、作り手の情報（実装・素材・過去の指摘）を一切伝えずに art director として評価させた（`verification/goal/reviews-b9..b12/`） | 38 件の指摘。**新たな実害は 0 件**（残ったものは AEP の確定映像・確定左カラム・実機記録・標本どおりの CTA に属するか、r8/b1–b4 で既に処分済みの型）。例外として「頁の墨を消していた」「A2 の退場に裸のフレームがあった」「終盤の Push が確定 chrome を動かしてレイアウト契約を壊していた」の 3 件は r30 で修正済み |
 | r9 | `pv-r32.mp4`（codex） | 同一手法・同一プロンプト（`verification/goal/reviews-r9/`） | Codex quota の関係で複数窓に分けて実行。15:52 の初回は sheet01 のみ成功（その時点の r30 レンダー対象、`sheet01.superseded-render.txt` に保存）、20:55–21:06 の再実行で**当時の最終候補 r32 の `sheets-r32/` 全 7 枚の実レビューを取得**（`run3.log` / `run4.log`）。指摘の処分は下の「r9 の指摘と対応」 |
+| b16–b19 | `pv-r33.mp4` | **盲レビュー**: 4 人の独立レビュー担当に `sheets-r33/` 全 7 枚を見せ、作り手の情報を一切伝えずに評価（GitHub Copilot CLI の画像対応モデル、`verification/goal/reviews-b16..b19/`） | 約 15 件の指摘。**新たな実害（sliver・空フレーム・無断の静止）は 0 件**。指摘はほぼすべて既存の処分・未達項目と同じ軸。処分は下の「b16–b19 の指摘と対応」 |
 
 ### 実測した評価（候補そのものに対して）
 
@@ -354,6 +355,25 @@ r9 は 20:56–21:06 JST に取得した当時の最終候補の独立レビュ�
 | 65 | 「18.00–18.50s CTA headline が一拍取り、URL と英語行が次サンプルで同時到着。card が周囲の motion から切れて見える」 | E 終盤 | **設計どおり（行 2/44）**。mark の書き（17.52–18.01）→ card 3 行の lead-lag（18.04→18.46）は意図された関係。知覚の切れ具合は残課題 |
 | 66 | 「18.50–19.75s glyph・brand・card がほぼ一緒に上へ drift。深さや強調が足りず hold with residual motion」 | E 終盤 | **残課題**。push-and-drift は終端フェード（19.62–19.98）への橋渡しとして設計。終盤の「land しない」印象は r8 以降反復する論点で、プレート標本（白 on 白）の制約と併せてオーナー判断へ |
 | 67 | 「grid が左コピーを横切る／下部に広い空白帯／19.50s card が右端に押し込まれ URL の強調が低い／赤 stroke が重なったままで独立移動の確認がない」 | 左カラム・E 終盤 | **既記載**（行 10/16/46/29）。左は確定レイアウト、card は確認済み標本 `e-cta-typography.svg` の位置・書体どおり。赤 stroke は作品の背骨 accent で、独立移動の証明は Scene D の実テイク側が担う |
+
+### 候補 r33 の盲レビュー（b16–b19、Copilot CLI）が残した指摘の処分
+
+r33 に対して 4 人の独立レビュー担当が `sheets-r33/` 全 7 枚を盲評価した
+（Codex が quota 切れのため、画像対応の別モデルで代替。手法は b13–b15 と同じ）。
+
+| # | 指摘（要約） | 対象 | 処分 |
+| --- | --- | --- | --- |
+| 68 | 「0.0–2.75s 巨大な黒グリフが右端から溢れ、碎けた形が重なり uncontrolled clutter」 | A1→A2 | **仕様どおり＋素材**。A1 は SPEC §5 A1 の確定映像（保護対象）で、分解のカスケードと A2 の交差解析は実 AEP ジオメトリの schedule 表示（処分表 行 19・21・33、未達 7–9 の整理と同根拠） |
+| 69 | 「3.75–4.25s 交差が ghosted character → pale process card へ溶け、muddy handoff」 | A2→B | **既記載・残課題**。r9 #51・未達関連の反復指摘。A3 橋（bunkai 解 68%）は実装済みで、橋の見せ方はオーナー判断へ |
+| 70 | 「4.0–5.75s 工程カードと magnifier が hold し、fades が active analysis の感覚を与えない。schematic が実 restoration を示さない」 | B | **仕様どおり**。SPEC §5 B「絶対保護」の解析構造（文字を保ち情報が積み上がる）。実 restoration の因果証明は Scene D の実機テイクが担う（G5）。処分表 行 12・23・34・未達 10 と同根拠 |
+| 71 | 「9.5–9.75s paper artwork が top/right へ押し出され、次の black panel が下から上がり、2 つのカードが衝突して overlapping templates に読める」 | C 転換 1 | **既記載**。r9 #58 と同じページターン途中形。転換中の bleed は意図的設計（P1 表 C 内部行） |
+| 72 | 「11.75s AE interface が third artwork 上に faint/cropped overlay で重なり unreadable。plugin が動く証拠が読めない」 | C→D | **r33 で改善・残課題**。r33 の `sceneOpacity` 変更（入ってくる D 窓が先に確立してから gallery 減衰）で「40% の灰の塊」（未達 6）は解消方向。reviewer はなお「faint overlay が unreadable」と評価 — フェード自体は設計どおりで、知覚の十分さはオーナー判断へ |
+| 73 | 「12.0–12.5s cursor が Decompose に留まり、最後の sample だけ spinner。stalled に感じる」 | D p1 | **素材**。実機テイクの実タイミング（cursor 4.5s / click+busy 5.30–5.55s、`SceneD.tsx` フェーズ表）。録画の加工程はしない |
+| 74 | 「12.75–15.25s layer panel と cropped character が hold し、stroke-by-stroke の restoration が読めない。static で cluttered な interface」 | D | **素材＋残課題**。実機テイク 1 本の ROI crop で、ドラッグは実長 2.45 秒に縛られる（残存リスク欄・未達 5 と同根拠）。r33 実測では同区間は静止でない（diff 0.69–2.75） |
+| 75 | 「15.5–15.75s interface が急に giant character へ切り替わり、bridge がなく hard switch」 | D→E | **要確認（残課題）**。`eEntry`/`SHOTS` の位置一致は幾何で固定済み（P1 表 D→E 行）。知覚の連続性は r8/b 系/r9/b18 で最も反復して問われる論点で、オーナー判断に残す |
+| 76 | 「17.5–17.75s clean character が faint skewed fragments に崩れ、tiny glyph に縮んで uncontrolled に見える」 | E 退場 | **仕様どおり＋一部残課題**。書き順退場（`EXIT_START 17.26`）と mark の書き（17.52–18.01）の設計（r9 #64 と同根拠）。分離→再構成の読みやすさはオーナー判断へ |
+| 77 | 「18.00–18.25s URL と英語行が build なしに pop し、sudden text switch」 | E 終盤 | **設計どおり**。mark 書き（17.52–18.01）→ card 3 行の lead-lag（18.04→18.46）は意図された関係（処分表 行 44・65）。0.25s 刻みの接触シートでは stagger が同時到着に見える |
+| 78 | 「18.25–20.00s composition が virtually unchanged で static poster、inert な終わり」 | E 終盤 | **未解決の反復指摘**。r8・b1–b4・b13–b15・r9・b19 の 5 系統が同じ「終盤が静的/inert」と読んだ。r28–r33 で振幅・位相・bloom・push-and-drift を段階的に強化済みだが知覚評価は依然否定的。**これ以上の増幅は G4（表現の節度）と釣り合わない可能性があり、最終判断はオーナーの連続視聴に残す**のが誠実な処分（r9 #63 と同じ結論） |
 
 ### 独立レビューが**示さなかった**もの（WITHIN SCOPE の残存リスク）
 
