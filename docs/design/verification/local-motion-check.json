@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-11-30T02:50:46.706Z",
+  "checkedAt": "2026-12-01T02:52:03.270Z",
   "sourceModules": [
     "video/src/design/rig.ts",
     "video/src/design/choreography.ts",
@@ -190,39 +190,39 @@
         "compFrame": 45,
         "zoom": 1.24,
         "scx": 745,
-        "scy": 482,
+        "scy": 505,
         "opacity": 1,
         "unionScreenBBox": {
           "minX": 97.7,
           "maxX": 969.4,
-          "minY": -113.7,
-          "maxY": 805.8
+          "minY": -90.7,
+          "maxY": 828.8
         },
         "minStrokeScreenX": 97.7,
         "clusterScreenBBox": {
           "minX": 539.5,
           "maxX": 969.4,
-          "minY": 276.7,
-          "maxY": 805.8
+          "minY": 299.7,
+          "maxY": 828.8
         },
         "crossBoxes": {
           "STROKE_015_runs4": {
             "minX": 576.8,
             "maxX": 922.4,
-            "minY": 345.5,
-            "maxY": 435.1
+            "minY": 368.5,
+            "maxY": 458.1
           },
           "STROKE_016_runs4": {
             "minX": 704,
             "maxX": 785.8,
-            "minY": 276.7,
-            "maxY": 805.8
+            "minY": 299.7,
+            "maxY": 828.8
           },
           "STROKE_017_runs4": {
             "minX": 539.5,
             "maxX": 969.4,
-            "minY": 533.9,
-            "maxY": 614.1
+            "minY": 556.9,
+            "maxY": 637.1
           }
         }
       },
@@ -231,39 +231,39 @@
         "compFrame": 52,
         "zoom": 1.359,
         "scx": 745,
-        "scy": 489.7,
+        "scy": 512.7,
         "opacity": 1,
         "unionScreenBBox": {
           "minX": -46.5,
           "maxX": 1045.4,
-          "minY": -194,
-          "maxY": 906.9
+          "minY": -171,
+          "maxY": 929.9
         },
         "minStrokeScreenX": -46.5,
         "clusterScreenBBox": {
           "minX": 513.4,
           "maxX": 1045.4,
-          "minY": 320.2,
-          "maxY": 906.9
+          "minY": 343.2,
+          "maxY": 929.9
         },
         "crossBoxes": {
           "STROKE_015_runs4": {
             "minX": 513.4,
             "maxX": 901.5,
-            "minY": 320.2,
-            "maxY": 464.4
+            "minY": 343.2,
+            "maxY": 487.4
           },
           "STROKE_016_runs4": {
             "minX": 700,
             "maxX": 789.7,
-            "minY": 327,
-            "maxY": 906.9
+            "minY": 350,
+            "maxY": 929.9
           },
           "STROKE_017_runs4": {
             "minX": 574.2,
             "maxX": 1045.4,
-            "minY": 546.6,
-            "maxY": 634.6
+            "minY": 569.6,
+            "maxY": 657.6
           }
         }
       },
@@ -272,39 +272,39 @@
         "compFrame": 55,
         "zoom": 1.38,
         "scx": 745,
-        "scy": 495.9,
+        "scy": 518.9,
         "opacity": 1,
         "unionScreenBBox": {
           "minX": -70.4,
           "maxX": 1057.6,
-          "minY": -201.5,
-          "maxY": 927.1
+          "minY": -178.5,
+          "maxY": 950.1
         },
         "minStrokeScreenX": -70.4,
         "clusterScreenBBox": {
           "minX": 503.9,
           "maxX": 1057.6,
-          "minY": 321.3,
-          "maxY": 927.1
+          "minY": 344.3,
+          "maxY": 950.1
         },
         "crossBoxes": {
           "STROKE_015_runs4": {
             "minX": 503.9,
             "maxX": 898.6,
-            "minY": 321.3,
-            "maxY": 473.6
+            "minY": 344.3,
+            "maxY": 496.6
           },
           "STROKE_016_runs4": {
             "minX": 699.4,
             "maxX": 790.4,
-            "minY": 338.4,
-            "maxY": 927.1
+            "minY": 361.4,
+            "maxY": 950.1
           },
           "STROKE_017_runs4": {
             "minX": 579.2,
             "maxX": 1057.6,
-            "minY": 553.6,
-            "maxY": 642.9
+            "minY": 576.6,
+            "maxY": 665.9
           }
         }
       },
@@ -313,39 +313,39 @@
         "compFrame": 59,
         "zoom": 1.38,
         "scx": 745,
-        "scy": 500,
+        "scy": 523,
         "opacity": 1,
         "unionScreenBBox": {
           "minX": -30.8,
           "maxX": 1030.1,
-          "minY": -185.3,
-          "maxY": 900.2
+          "minY": -162.3,
+          "maxY": 923.2
         },
         "minStrokeScreenX": -30.8,
         "clusterScreenBBox": {
           "minX": 527,
           "maxX": 1030.1,
-          "minY": 311.4,
-          "maxY": 900.2
+          "minY": 334.4,
+          "maxY": 923.2
         },
         "crossBoxes": {
           "STROKE_015_runs4": {
             "minX": 527,
             "maxX": 918.3,
-            "minY": 335.2,
-            "maxY": 464.7
+            "minY": 358.2,
+            "maxY": 487.7
           },
           "STROKE_016_runs4": {
             "minX": 699.3,
             "maxX": 790.4,
-            "minY": 311.4,
-            "maxY": 900.2
+            "minY": 334.4,
+            "maxY": 923.2
           },
           "STROKE_017_runs4": {
             "minX": 551.6,
             "maxX": 1030.1,
-            "minY": 557.7,
-            "maxY": 647.1
+            "minY": 580.7,
+            "maxY": 670.1
           }
         }
       },
@@ -354,39 +354,39 @@
         "compFrame": 67,
         "zoom": 1.38,
         "scx": 745,
-        "scy": 500,
+        "scy": 523,
         "opacity": 1,
         "unionScreenBBox": {
           "minX": 9.2,
           "maxX": 1004.3,
-          "minY": -169.7,
-          "maxY": 871.1
+          "minY": -146.7,
+          "maxY": 894.1
         },
         "minStrokeScreenX": 9.2,
         "clusterScreenBBox": {
           "minX": 525.9,
           "maxX": 1004.3,
-          "minY": 282.3,
-          "maxY": 871.1
+          "minY": 305.3,
+          "maxY": 894.1
         },
         "crossBoxes": {
           "STROKE_015_runs4": {
             "minX": 549.3,
             "maxX": 936,
-            "minY": 344.6,
-            "maxY": 452.4
+            "minY": 367.6,
+            "maxY": 475.4
           },
           "STROKE_016_runs4": {
             "minX": 699.3,
             "maxX": 790.4,
-            "minY": 282.3,
-            "maxY": 871.1
+            "minY": 305.3,
+            "maxY": 894.1
           },
           "STROKE_017_runs4": {
             "minX": 525.9,
             "maxX": 1004.3,
-            "minY": 557.7,
-            "maxY": 647.1
+            "minY": 580.7,
+            "maxY": 670.1
           }
         }
       },
@@ -395,39 +395,39 @@
         "compFrame": 74,
         "zoom": 1.38,
         "scx": 745,
-        "scy": 500,
+        "scy": 523,
         "opacity": 1,
         "unionScreenBBox": {
           "minX": 23.1,
           "maxX": 1006.2,
-          "minY": -163.6,
-          "maxY": 873.3
+          "minY": -140.6,
+          "maxY": 896.3
         },
         "minStrokeScreenX": 23.1,
         "clusterScreenBBox": {
           "minX": 527.8,
           "maxX": 1006.2,
-          "minY": 284.5,
-          "maxY": 873.3
+          "minY": 307.5,
+          "maxY": 896.3
         },
         "crossBoxes": {
           "STROKE_015_runs4": {
             "minX": 547.6,
             "maxX": 934.7,
-            "minY": 343.8,
-            "maxY": 453.4
+            "minY": 366.8,
+            "maxY": 476.4
           },
           "STROKE_016_runs4": {
             "minX": 699.3,
             "maxX": 790.4,
-            "minY": 284.5,
-            "maxY": 873.3
+            "minY": 307.5,
+            "maxY": 896.3
           },
           "STROKE_017_runs4": {
             "minX": 527.8,
             "maxX": 1006.2,
-            "minY": 557.7,
-            "maxY": 647.1
+            "minY": 580.7,
+            "maxY": 670.1
           }
         }
       },
@@ -436,39 +436,39 @@
         "compFrame": 81,
         "zoom": 1.38,
         "scx": 745,
-        "scy": 500,
+        "scy": 523,
         "opacity": 1,
         "unionScreenBBox": {
           "minX": 24.6,
-          "maxX": 1029.3,
-          "minY": -163,
-          "maxY": 899.3
+          "maxX": 1035.6,
+          "minY": -140,
+          "maxY": 929.4
         },
         "minStrokeScreenX": 24.6,
         "clusterScreenBBox": {
-          "minX": 527.6,
-          "maxX": 1029.3,
-          "minY": 310.6,
-          "maxY": 899.3
+          "minX": 522.3,
+          "maxX": 1035.6,
+          "minY": 340.7,
+          "maxY": 929.4
         },
         "crossBoxes": {
           "STROKE_015_runs4": {
-            "minX": 527.6,
-            "maxX": 918.8,
-            "minY": 335.5,
-            "maxY": 464.4
+            "minX": 522.3,
+            "maxX": 914.4,
+            "minY": 356.2,
+            "maxY": 490.4
           },
           "STROKE_016_runs4": {
             "minX": 699.3,
             "maxX": 790.4,
-            "minY": 310.6,
-            "maxY": 899.3
+            "minY": 340.7,
+            "maxY": 929.4
           },
           "STROKE_017_runs4": {
-            "minX": 550.9,
-            "maxX": 1029.3,
-            "minY": 557.7,
-            "maxY": 647.1
+            "minX": 557.2,
+            "maxX": 1035.6,
+            "minY": 580.7,
+            "maxY": 670.1
           }
         }
       },
@@ -477,39 +477,39 @@
         "compFrame": 87,
         "zoom": 1.38,
         "scx": 745,
-        "scy": 500,
+        "scy": 523,
         "opacity": 1,
         "unionScreenBBox": {
           "minX": 24.6,
-          "maxX": 1029.3,
-          "minY": -163,
-          "maxY": 899.3
+          "maxX": 1043.5,
+          "minY": -140,
+          "maxY": 938.3
         },
         "minStrokeScreenX": 24.6,
         "clusterScreenBBox": {
-          "minX": 527.6,
-          "maxX": 1029.3,
-          "minY": 310.6,
-          "maxY": 899.3
+          "minX": 515.6,
+          "maxX": 1043.5,
+          "minY": 349.5,
+          "maxY": 938.3
         },
         "crossBoxes": {
           "STROKE_015_runs4": {
-            "minX": 527.6,
-            "maxX": 918.8,
-            "minY": 335.5,
-            "maxY": 464.4
+            "minX": 515.6,
+            "maxX": 908.8,
+            "minY": 353.4,
+            "maxY": 494.1
           },
           "STROKE_016_runs4": {
             "minX": 699.3,
             "maxX": 790.4,
-            "minY": 310.6,
-            "maxY": 899.3
+            "minY": 349.5,
+            "maxY": 938.3
           },
           "STROKE_017_runs4": {
-            "minX": 550.9,
-            "maxX": 1029.3,
-            "minY": 557.7,
-            "maxY": 647.1
+            "minX": 565,
+            "maxX": 1043.5,
+            "minY": 580.7,
+            "maxY": 670.1
           }
         }
       }
@@ -517,39 +517,39 @@
     "holdRel": 1.6,
     "unionAtHold": {
       "minX": 24.6,
-      "maxX": 1029.3,
-      "minY": -163,
-      "maxY": 899.3
+      "maxX": 1038.8,
+      "minY": -140,
+      "maxY": 933
     },
     "bleedHoldExpected": true,
     "crossBoxesAtHold": [
       {
-        "minX": 527.6,
-        "maxX": 918.8,
-        "minY": 335.5,
-        "maxY": 464.4
+        "minX": 519.6,
+        "maxX": 912.2,
+        "minY": 355.1,
+        "maxY": 491.8
       },
       {
         "minX": 699.3,
         "maxX": 790.4,
-        "minY": 310.6,
-        "maxY": 899.3
+        "minY": 344.2,
+        "maxY": 933
       },
       {
-        "minX": 550.9,
-        "maxX": 1029.3,
-        "minY": 557.7,
-        "maxY": 647.1
+        "minX": 560.3,
+        "maxX": 1038.8,
+        "minY": 580.7,
+        "maxY": 670.1
       }
     ],
     "crossingPointsScreen": [
       [
         745,
-        397.88
+        420.88
       ],
       [
         745,
-        602.12
+        625.12
       ]
     ],
     "crossingFullyVisible": true,
@@ -562,8 +562,8 @@
     "ghostZoneScreenBox": {
       "minX": 642.9,
       "maxX": 849.9,
-      "minY": 316.5,
-      "maxY": 689.1
+      "minY": 339.5,
+      "maxY": 712.1
     },
     "ghostConfinedToCrossing": true,
     "heroClipRightOfColumn": true,
