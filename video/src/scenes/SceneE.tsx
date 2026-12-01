@@ -72,10 +72,13 @@ const HERO_FROM = T0;
 // frame to itself when it arrives (the art review: "the outgoing artwork
 // still has more visual weight than the purchase message").
 const EXIT_START = 17.26;
-// The ink strokes leave over this window, in writing order.
-const EXIT_SPREAD = 0.22;
+// The ink strokes leave over this window, in writing order. r37: the
+// exit read as a "stumble" — the collapse was too fast to parse. The
+// spread and each stroke's life are longer so the parting reads as a
+// deliberate unravel, not a pop.
+const EXIT_SPREAD = 0.3;
 // Each stroke has its own lifetime, so they do not fade together.
-const EXIT_DUR = 0.2;
+const EXIT_DUR = 0.26;
 const ACCENT_EXIT_DUR = 0.2;
 
 // --- end card ---
@@ -109,7 +112,7 @@ const REPRISE_AT = 17.52;
 // r36: reviewers read the mark as "snaps down to a tiny glyph" — it is
 // the film's callback to the restored character, so it must be big
 // enough to recognise as 筆, not a speck above the plate.
-const REPRISE_SCALE = 0.5;
+const REPRISE_SCALE = 0.54;
 /** the mark's centre, on the stage column's axis, above the plate */
 const REPRISE_ORIGIN: [number, number] = [797, 250];
 /** the strokes are written in the character's own writing order, so the
@@ -300,7 +303,7 @@ const heroTransform = (t: number): string => {
   // time, not a freeze between two events. The push is anchored at the
   // stage centre (inner-div coords 300,540) so the character grows out
   // of the frame's middle instead of sliding.
-  const push = 1 + 0.055 * easeInOutCubic(clamp01(seg(t, 15.7, 17.3)));
+  const push = 1 + 0.11 * easeInOutCubic(clamp01(seg(t, 15.7, 17.3)));
   const k = p.scale * push;
   const ox = p.origin[0] - STAGE_MIN_X;
   const oy = p.origin[1] - rise;
