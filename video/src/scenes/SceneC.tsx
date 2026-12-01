@@ -693,10 +693,14 @@ const StageCell: React.FC<{
     const out = easeInOutCubic(seg(s2, 0.16 + k * 0.06, 0.42 + k * 0.06));
     return out;
   };
-  // the camera drifts around the suspended structure
+  // the camera drifts around the suspended structure — but settles as
+  // the readable hold begins, so the separated structure comes to rest
+  // before the page turns instead of drifting into it (r34: blind review
+  // read the never-stopping drift as the parts still travelling).
   const ph = t * 0.8;
-  const camRX = 1.6 * Math.sin(ph * 0.77);
-  const camRY = 2.2 * Math.sin(ph * 0.61 + 0.8);
+  const settle = 1 - easeInOutCubic(seg(s2, 0.5, 0.72));
+  const camRX = 1.6 * Math.sin(ph * 0.77) * settle;
+  const camRY = 2.2 * Math.sin(ph * 0.61 + 0.8) * settle;
 
   const assembly = () => (
     <div
