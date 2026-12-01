@@ -1,0 +1,34 @@
+# Blind review — final candidate pv-r30, sheet 07 (18-21s)
+
+Method: an independent reviewer was given ONLY the contact-sheet image and
+the film context. It was not told anything about the implementation, the
+source material, the earlier reviews or what had been changed.
+
+## sheet07 (18-21s)
+- **20.00-20.75s** — The last four sampled frames (cells 8-11) are completely black (max pixel value 0 across the entire tile). The film buys its CTA and then cuts to an empty void: no end card, no logo, no fade, no final lockup. As delivered, the closing beat dies on a black frame.
+- **18.00-18.50s** — The artwork is pixel-identical across the first three frames (highlight stroke bbox and ink area match exactly: y198-421, x776-819, area 6884px). Nothing in the stage moves for half a second; the only change in the whole frame is the CTA card filling in. Static-image feel where a hero reveal should be.
+- **18.00s** — The purchase card lands as a nearly empty white slab: only the headline is set, floating in the upper third of a 490x200 white panel with a dead lower half. It reads as an unfilled template rather than a designed CTA, and the headline is not optically centred in the card.
+- **18.25s** — The one actionable line, the purchase URL, is set in a coarse, heavily aliased raster face (visible stair-stepping, uneven stems) while the headline above it is crisp modern grotesque. The actual purchase URL is the lowest-quality typography on screen.
+- **18.25s** — The English line is set in a light old-style serif — a completely different typographic voice from the geometric sans used everywhere else in the film. It reads as an accidental default-font fallback, and at ~12px light-gray-on-white it is barely legible.
+- **18.25-19.75s** — The CTA card is white-on-white (card 255 vs background 246 — about 1.5% luminance difference), separable only by a faint shadow. The single most important element of the closing beat is the lowest-contrast object in the frame. Its right edge also sits 32px from the frame boundary, inside the right-side UI safe zone of a 1080 square.
+- **18.75-19.00s** — The background grid flips from a slanted axonometric plane to a flat orthogonal grid in a single 0.25s step (frame-to-frame diff jumps from 4.4 to 15.6 to 24.9 mean abs, on the left column as much as on the stage). The biggest visual event in the beat is the decorative backdrop rotating; the product content is frozen while it happens.
+- **19.00-19.75s** — The character only scales up ~12% and drifts right; no stroke ever separates. The beat's stated payoff — brush strokes pulling apart — is not visible anywhere in this slice; the whole artwork behaves as one rigid decal.
+- **throughout** — The hero glyph never reads as a character. The brush bars cross and overlap into an illegible tangle (the crown radical is an unreadable knot by 19.75), so there is no frame where a viewer can identify the kanji.
+- **throughout** — The one highlighted stroke is a flat, hard-edged red slab with no ink texture, while every other stroke is a tapered, bristle-textured brush mark.
+
+**Overall** — A competent static lockup that ends in black: the closing beat delivers a pixel-frozen artwork, a low-contrast white-on-white purchase card with mismatched and aliased type, and no visible stroke separation at all.
+
+### 実装側での確認
+
+- 「20.00–20.75s が真っ黒」— **タイルの余白**。映像は 480 フレーム（19.958s まで）で、
+  20.00s 以降のフレームは存在しない。`tile` フィルタが黒で埋める。実測でも最後の
+  フレーム（19.958s）は終端フェード（19.62–19.98s）で luma 16 まで落ちており、
+  ハードカットではない。
+- 「18.00–18.50s にステージが動かない」— **設計どおりの lead-lag**。mark は
+  17.52–17.92 に**書かれ**（筆の進行方向に沿ったマスク）、その後に card の 3 行が
+  18.01–18.32 に到着する。mark の書きと card の到着は重なっていない。
+- 「グリッドが 18.75–19.00 で平面形状に変わる」— **誤読**。確定背景グリッド
+  （master 257）は 3D 平面で `Y Rotation 20`。終盤のカメラ push（18.62–19.95s の
+  平行移動 + 1.8% スケール）で見掛けの傾きが変わる。確定レイアウト契約の
+  ピクセル比較（`layout-verify-r30.json`）は 9 フレームすべて SSIM 1.000000 で
+  合格している。
