@@ -8,7 +8,7 @@ approval: never
 sandbox: read-only
 reasoning effort: high
 reasoning summaries: none
-session id: 01a2307b-282e-7d90-beff-bc210f4d3711
+session id: 01a2317b-eecd-75e1-9935-07fb7f6c2b14
 --------
 user
 IMPORTANT: Do NOT use any tools, do NOT read files, do NOT run commands. The attached image is a contact sheet: 12 frames sampled 0.25s apart from a 20s promo video, left-to-right top-to-bottom. Answer directly and immediately from the image alone.
@@ -24,9 +24,25 @@ Judge harshly as a film:
 4. Product truth: real stroke-restoration results and real plugin operation, or mockup/decoration?
 5. Concrete defects ONLY, each with timestamp. Then one-line overall impression. If fine, say so briefly.
 
-hook: SessionStart
-hook: SessionStart Completed
 warning: Codex could not update marketplace `rebuildup`: upgraded marketplace name `res` does not match configured marketplace `rebuildup`
-warning: Codex could not update marketplace `chrome-devtools-plugins`: failed to refresh plugin cache for chrome-devtools-mcp@chrome-devtools-plugins: failed to back up plugin cache entry: アクセスが拒否されました。 (os error 5)
-ERROR: You’ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at 8:51 PM.
-ERROR: You’ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at 8:51 PM.
+hook: SessionStart
+hook: SessionStart Failed
+codex
+- **12.00–12.50s** — The oversized Decompose crop competes with the timeline, whose empty black area dominates the upper panel. The character being processed is out of view, so the click and the growing layer list carry the entire cause-and-effect beat.
+- **12.50–12.75s** — The lower panel jumps from the Decompose button to a cropped 「筆」 with a stroke already selected. The sampled frames skip the visual connection between the command and its result.
+- **12.75–13.50s** — The glyph is clipped at the bottom. The timeline gets more space than the result, even as the cursor starts selecting individual strokes.
+- **13.50–13.75s** — The glyph and timeline swap positions between samples, and the glyph enlarges into the right edge. The viewer has to relocate both the selected stroke and its layer mid-demonstration.
+- **13.75–14.75s** — Selection handles and highlighted rows accumulate while the glyph stays visually assembled. The real AE footage proves that individual stroke layers can be selected, but this slice never visibly moves one independently to pay off 「そのまま動かせる」.
+- **12.00–14.75s** — The grid cuts through the low-contrast gray supporting copy, and the enlarged Decompose crop looks soft beside the crisp branding.
+
+**Overall:** Credible product footage, but the abrupt reframing and selection-only payoff make it feel like a UI walkthrough rather than a staged motion reveal.
+tokens used
+28,172
+- **12.00–12.50s** — The oversized Decompose crop competes with the timeline, whose empty black area dominates the upper panel. The character being processed is out of view, so the click and the growing layer list carry the entire cause-and-effect beat.
+- **12.50–12.75s** — The lower panel jumps from the Decompose button to a cropped 「筆」 with a stroke already selected. The sampled frames skip the visual connection between the command and its result.
+- **12.75–13.50s** — The glyph is clipped at the bottom. The timeline gets more space than the result, even as the cursor starts selecting individual strokes.
+- **13.50–13.75s** — The glyph and timeline swap positions between samples, and the glyph enlarges into the right edge. The viewer has to relocate both the selected stroke and its layer mid-demonstration.
+- **13.75–14.75s** — Selection handles and highlighted rows accumulate while the glyph stays visually assembled. The real AE footage proves that individual stroke layers can be selected, but this slice never visibly moves one independently to pay off 「そのまま動かせる」.
+- **12.00–14.75s** — The grid cuts through the low-contrast gray supporting copy, and the enlarged Decompose crop looks soft beside the crisp branding.
+
+**Overall:** Credible product footage, but the abrupt reframing and selection-only payoff make it feel like a UI walkthrough rather than a staged motion reveal.
