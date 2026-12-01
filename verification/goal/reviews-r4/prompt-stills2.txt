@@ -1,0 +1,23 @@
+IMPORTANT: Do NOT use any tools, do NOT read files, do NOT run commands. Seven stills from a 20s promo video, rendered in order. Answer directly and immediately from the images alone.
+
+You are an expert motion-graphics art director reviewing the SECOND fix round on the "analysis" scene (~4.3-7.9s). The scene shows an accordion panel morphing an abstract mark into the kanji 筆 via 4 analysis steps; a magnifier lens follows the running step. Step 4 splits the glyph into its 13 real brush-stroke pieces.
+
+Attached images in order (frame = seconds):
+1. f103.png  4.29s — before the lens fades in (lens appears ~4.97s); do NOT penalize a missing lens here
+2. f127.png  5.29s — lens active, step 2
+3. f136.png  5.67s — lens active, step 2->3 transition
+4. f151.png  6.29s — lens active, step 3
+5. f160.png  6.67s — lens active, step 3->4 transition
+6. f175.png  7.29s — lens active, step 4 split in progress
+7. f190.png  7.92s — split settled
+
+Previous round verdicts: tab clipping FIXED (accepted), but lens failed "one clean reading" (black glyph linework competed with step ink), and split only read as 13 pieces at the end.
+
+This round applied: the glyph's own linework inside the loupe is dimmed to ~38% so the running step's ink dominates; the loupe now also magnifies the actual split pieces during step 4; split piece fills use a wider lightness range with dark edges; the lens disc moved ~23px right to clear the panel's left border.
+
+Judge harshly:
+1. Inside each lens disc (frames 2-6): does the running step's ink now read as THE subject? Any residual competing linework, rings, or clutter?
+2. At 7.29s and 7.92s: does the split read as ~13 distinct stroke pieces? Can you trace individual pieces?
+3. Does the lens disc now sit inside the panel without its rim crossing the left border? Does the dashed source ring still align with what the disc magnifies?
+4. Any NEW defects (misalignment between lens content and source, artifacts, broken glyph, illegible labels)?
+5. Verdict per image: ACCEPT or REJECT with the specific reason.

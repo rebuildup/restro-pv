@@ -1,0 +1,51 @@
+{
+  "threshold": 0.999,
+  "crop": "crop=455:1080:0:0",
+  "report": [
+    {
+      "frame": 0,
+      "ssim": 1,
+      "pass": true
+    },
+    {
+      "frame": 12,
+      "ssim": 1,
+      "pass": true
+    },
+    {
+      "frame": 60,
+      "ssim": 1,
+      "pass": true
+    },
+    {
+      "frame": 108,
+      "ssim": 1,
+      "pass": true
+    },
+    {
+      "frame": 156,
+      "ssim": 1,
+      "pass": true
+    },
+    {
+      "frame": 228,
+      "ssim": 1,
+      "pass": true
+    },
+    {
+      "frame": 324,
+      "ssim": 1,
+      "pass": true
+    },
+    {
+      "frame": 420,
+      "ssim": 1,
+      "pass": true
+    },
+    {
+      "frame": 468,
+      "ssim": 0.29501,
+      "pass": false
+    }
+  ]
+}

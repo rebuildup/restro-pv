@@ -1,0 +1,11 @@
+{
+  "id": "wu-d-r32",
+  "wu": "WU-D",
+  "subject": "scene D two-window ops layout: W_main interim ae-decompose-auto.mp4, W_inset placeholder pending real ae-decompose-ui.mp4 recording",
+  "frames": [
+    { "file": "verification/cur16/f300.png", "frame": 300, "note": "D early: windows entering" },
+    { "file": "verification/cur16/f320.png", "frame": 320, "note": "D mid" },
+    { "file": "verification/cur16/f355.png", "frame": 355, "note": "D late" },
+    { "file": "verification/cur16/f368.png", "frame": 368, "note": "D last frame before E" }
+  ]
+}

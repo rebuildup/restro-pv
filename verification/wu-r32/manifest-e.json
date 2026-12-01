@@ -1,0 +1,11 @@
+{
+  "id": "wu-e-r32",
+  "wu": "WU-E",
+  "subject": "scene E rework: framed hero return (no scatter bleed), vermilion accent, breath motion, CTA purchase path",
+  "frames": [
+    { "file": "verification/cur16/f380.png", "frame": 380, "note": "E hero entering" },
+    { "file": "verification/cur16/f400.png", "frame": 400, "note": "E hero held" },
+    { "file": "verification/cur16/f430.png", "frame": 430, "note": "E card fading in" },
+    { "file": "verification/cur16/f470.png", "frame": 470, "note": "E end card" }
+  ]
+}

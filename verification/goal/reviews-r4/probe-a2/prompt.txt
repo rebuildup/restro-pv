@@ -1,0 +1,9 @@
+IMPORTANT: Do NOT use any tools, do NOT read files, do NOT run commands. The attached images are cropped enlargements (2x) of the LEFT-CENTER stage region of 4 consecutive frames (0.25s apart) from a 20s promo video for "Restro", an After Effects plugin that decomposes Japanese characters into brush strokes. The frames are at t=2.0s, 2.25s, 2.5s, 2.75s. Left-to-right order: f009, f010, f011, f012.
+
+A previous reviewer reported "a small detached rectangle near the stage's left edge" around t=2.25s that reads as a stray fragment.
+
+Identify precisely:
+1. In which frame(s) is there a detached rectangular or fragment-like element near the left edge? Describe its shape, color, size, and position.
+2. Is it part of a larger stroke that is entering the frame, or genuinely isolated?
+3. What does it most likely correspond to in the scene (a stroke of the character, a UI element, an artifact)?
+Answer concisely, frame by frame.

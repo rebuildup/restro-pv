@@ -1,0 +1,588 @@
+{
+  "checkedAt": "2026-12-01T10:07:48.483Z",
+  "sourceModules": [
+    "video/src/design/rig.ts",
+    "video/src/design/choreography.ts",
+    "video/src/scenes/glyph.tsx (compStrokes — production geometry path)",
+    "video/src/scenes/SceneA2.tsx (consumes the same createA2Choreo)"
+  ],
+  "rigApertureSweep": [
+    {
+      "openProgress": 0,
+      "logoTopBottom": [
+        435,
+        695
+      ],
+      "headingTopBottom": [
+        746,
+        812
+      ],
+      "gapBetweenLogoAndHeading": 51,
+      "matteVisibleHeight": 27,
+      "noOverlapValid": true
+    },
+    {
+      "openProgress": 0.25,
+      "logoTopBottom": [
+        396.25,
+        656.25
+      ],
+      "headingTopBottom": [
+        784.75,
+        850.75
+      ],
+      "gapBetweenLogoAndHeading": 128.5,
+      "matteVisibleHeight": 104.5,
+      "noOverlapValid": true
+    },
+    {
+      "openProgress": 0.5,
+      "logoTopBottom": [
+        357.5,
+        617.5
+      ],
+      "headingTopBottom": [
+        823.5,
+        889.5
+      ],
+      "gapBetweenLogoAndHeading": 206,
+      "matteVisibleHeight": 182,
+      "noOverlapValid": true
+    },
+    {
+      "openProgress": 0.75,
+      "logoTopBottom": [
+        318.75,
+        578.75
+      ],
+      "headingTopBottom": [
+        862.25,
+        928.25
+      ],
+      "gapBetweenLogoAndHeading": 283.5,
+      "matteVisibleHeight": 259.5,
+      "noOverlapValid": true
+    },
+    {
+      "openProgress": 1,
+      "logoTopBottom": [
+        280,
+        540
+      ],
+      "headingTopBottom": [
+        901,
+        967
+      ],
+      "gapBetweenLogoAndHeading": 361,
+      "matteVisibleHeight": 337,
+      "noOverlapValid": true
+    }
+  ],
+  "allRigStatesValid": true,
+  "gridPropagationProof": {
+    "baselineCol0to4Width": 416.33,
+    "perturbedGutter16Col0to4Width": 414,
+    "perturbedLeftChromeValid": true,
+    "marginXPerturbationPx": 16,
+    "logoSlotDx": 16,
+    "matteSlotDx": 16,
+    "childWorldRectsTrackGrid": true,
+    "baselineSceneBWidth": 502,
+    "perturbedSceneBWidth": 500,
+    "gridDeltaB": 2,
+    "colDeltaB": 2,
+    "widthPropagated": true
+  },
+  "sceneBAccordionSweep": [
+    {
+      "activeStep": 0,
+      "tab0Y": 191.5,
+      "activeSlotY": 191.5,
+      "activeSlotHeight": 660.7,
+      "lensDisplayDiameter": 420,
+      "lensSourceDiameter": 140,
+      "lensMagnificationRatio": 3,
+      "valid": true
+    },
+    {
+      "activeStep": 0.5,
+      "tab0Y": 191.5,
+      "activeSlotY": 210.8,
+      "activeSlotHeight": 660.7,
+      "lensDisplayDiameter": 420,
+      "lensSourceDiameter": 140,
+      "lensMagnificationRatio": 3,
+      "valid": true
+    },
+    {
+      "activeStep": 1,
+      "tab0Y": 191.5,
+      "activeSlotY": 230.2,
+      "activeSlotHeight": 660.7,
+      "lensDisplayDiameter": 420,
+      "lensSourceDiameter": 140,
+      "lensMagnificationRatio": 3,
+      "valid": true
+    },
+    {
+      "activeStep": 2,
+      "tab0Y": 191.5,
+      "activeSlotY": 268.8,
+      "activeSlotHeight": 660.7,
+      "lensDisplayDiameter": 420,
+      "lensSourceDiameter": 140,
+      "lensMagnificationRatio": 3,
+      "valid": true
+    },
+    {
+      "activeStep": 2.5,
+      "tab0Y": 191.5,
+      "activeSlotY": 288.2,
+      "activeSlotHeight": 660.7,
+      "lensDisplayDiameter": 420,
+      "lensSourceDiameter": 140,
+      "lensMagnificationRatio": 3,
+      "valid": true
+    },
+    {
+      "activeStep": 3,
+      "tab0Y": 191.5,
+      "activeSlotY": 307.5,
+      "activeSlotHeight": 660.7,
+      "lensDisplayDiameter": 420,
+      "lensSourceDiameter": 140,
+      "lensMagnificationRatio": 3,
+      "valid": true
+    }
+  ],
+  "allSceneBStatesValid": true,
+  "sceneCShowreelRig": {
+    "viewportWidth": 600,
+    "viewportHeight": 960,
+    "cellScale": 1,
+    "viewportClearsSafety": true,
+    "valid": true
+  },
+  "sceneA2ProductionCheck": {
+    "note": "Verified through the identical path production renders: compStrokes rest geometry + createA2Choreo jolt&settle field/stroke transforms + comp->screen similarity. r16: the field is framed ON the crossing cluster (the scene's subject) — the cluster stays fully inside the frame at every sampled instant, the character keeps running off the stage's left edge, and the hero is clipped at the stage edge so the confirmed left column is untouched. Simultaneous attack + long settle tail + bleed giant-hold (original AEP grammar), crossing trio keeps residual separation through the proof beat.",
+    "strokeCount": 16,
+    "peelOrder": [
+      "STROKE_016_runs4",
+      "STROKE_015_runs4",
+      "STROKE_017_runs4",
+      "STROKE_006_runs6",
+      "STROKE_001_runs5",
+      "STROKE_000_runs4",
+      "STROKE_007_runs4",
+      "STROKE_004_runs4",
+      "STROKE_003_runs4",
+      "STROKE_005_runs4",
+      "STROKE_002_runs6",
+      "Ae_Restro merged shape 2",
+      "STROKE_014_runs4",
+      "STROKE_011_runs4",
+      "STROKE_010_runs4",
+      "Ae_Restro merged shape 3"
+    ],
+    "relSweep": [
+      {
+        "rel": 0,
+        "compFrame": 45,
+        "zoom": 1,
+        "scx": 1194,
+        "scy": 653,
+        "opacity": 1,
+        "unionScreenBBox": {
+          "minX": 671.3,
+          "maxX": 1361,
+          "minY": 176.9,
+          "maxY": 903.1
+        },
+        "minStrokeScreenX": 671.3,
+        "clusterScreenBBox": {
+          "minX": 1014.3,
+          "maxX": 1361,
+          "minY": 471.8,
+          "maxY": 898.4
+        },
+        "crossBoxes": {
+          "STROKE_015_runs4": {
+            "minX": 1070,
+            "maxX": 1347.1,
+            "minY": 547.4,
+            "maxY": 610.6
+          },
+          "STROKE_016_runs4": {
+            "minX": 1160.9,
+            "maxX": 1226.9,
+            "minY": 471.8,
+            "maxY": 898.4
+          },
+          "STROKE_017_runs4": {
+            "minX": 1014.3,
+            "maxX": 1361,
+            "minY": 694.8,
+            "maxY": 759.6
+          }
+        }
+      },
+      {
+        "rel": 0.3,
+        "compFrame": 52,
+        "zoom": 1.324,
+        "scx": 811.5,
+        "scy": 534.6,
+        "opacity": 1,
+        "unionScreenBBox": {
+          "minX": 34.2,
+          "maxX": 1091.7,
+          "minY": -130.9,
+          "maxY": 927.1
+        },
+        "minStrokeScreenX": 34.2,
+        "clusterScreenBBox": {
+          "minX": 597.1,
+          "maxX": 1091.7,
+          "minY": 362.3,
+          "maxY": 927.1
+        },
+        "crossBoxes": {
+          "STROKE_015_runs4": {
+            "minX": 597.1,
+            "maxX": 971.9,
+            "minY": 373.5,
+            "maxY": 506.7
+          },
+          "STROKE_016_runs4": {
+            "minX": 767.7,
+            "maxX": 855,
+            "minY": 362.3,
+            "maxY": 927.1
+          },
+          "STROKE_017_runs4": {
+            "minX": 632.7,
+            "maxX": 1091.7,
+            "minY": 590,
+            "maxY": 675.7
+          }
+        }
+      },
+      {
+        "rel": 0.42,
+        "compFrame": 55,
+        "zoom": 1.38,
+        "scx": 745.5,
+        "scy": 519.1,
+        "opacity": 1,
+        "unionScreenBBox": {
+          "minX": -69.1,
+          "maxX": 1038.8,
+          "minY": -176,
+          "maxY": 928.5
+        },
+        "minStrokeScreenX": -69.1,
+        "clusterScreenBBox": {
+          "minX": 521.5,
+          "maxX": 1038.8,
+          "minY": 339.9,
+          "maxY": 928.5
+        },
+        "crossBoxes": {
+          "STROKE_015_runs4": {
+            "minX": 521.5,
+            "maxX": 912.1,
+            "minY": 350.8,
+            "maxY": 490.3
+          },
+          "STROKE_016_runs4": {
+            "minX": 699.9,
+            "maxX": 790.9,
+            "minY": 339.9,
+            "maxY": 928.5
+          },
+          "STROKE_017_runs4": {
+            "minX": 560.6,
+            "maxX": 1038.8,
+            "minY": 576.8,
+            "maxY": 666.1
+          }
+        }
+      },
+      {
+        "rel": 0.6,
+        "compFrame": 59,
+        "zoom": 1.38,
+        "scx": 745,
+        "scy": 523,
+        "opacity": 1,
+        "unionScreenBBox": {
+          "minX": -31,
+          "maxX": 1010.9,
+          "minY": -158.4,
+          "maxY": 901.5
+        },
+        "minStrokeScreenX": -31,
+        "clusterScreenBBox": {
+          "minX": 532.4,
+          "maxX": 1010.9,
+          "minY": 312.7,
+          "maxY": 901.5
+        },
+        "crossBoxes": {
+          "STROKE_015_runs4": {
+            "minX": 543.6,
+            "maxX": 931.6,
+            "minY": 364.5,
+            "maxY": 481.3
+          },
+          "STROKE_016_runs4": {
+            "minX": 699.3,
+            "maxX": 790.4,
+            "minY": 312.7,
+            "maxY": 901.5
+          },
+          "STROKE_017_runs4": {
+            "minX": 532.4,
+            "maxX": 1010.9,
+            "minY": 580.7,
+            "maxY": 670.1
+          }
+        }
+      },
+      {
+        "rel": 0.9,
+        "compFrame": 67,
+        "zoom": 1.38,
+        "scx": 745,
+        "scy": 523,
+        "opacity": 1,
+        "unionScreenBBox": {
+          "minX": 8.4,
+          "maxX": 985.1,
+          "minY": -141.3,
+          "maxY": 872.5
+        },
+        "minStrokeScreenX": 8.4,
+        "clusterScreenBBox": {
+          "minX": 506.6,
+          "maxX": 985.1,
+          "minY": 283.7,
+          "maxY": 872.5
+        },
+        "crossBoxes": {
+          "STROKE_015_runs4": {
+            "minX": 565.6,
+            "maxX": 949.7,
+            "minY": 373.8,
+            "maxY": 469.1
+          },
+          "STROKE_016_runs4": {
+            "minX": 699.3,
+            "maxX": 790.4,
+            "minY": 283.7,
+            "maxY": 872.5
+          },
+          "STROKE_017_runs4": {
+            "minX": 506.6,
+            "maxX": 985.1,
+            "minY": 580.7,
+            "maxY": 670.1
+          }
+        }
+      },
+      {
+        "rel": 1.2,
+        "compFrame": 74,
+        "zoom": 1.38,
+        "scx": 745,
+        "scy": 523,
+        "opacity": 1,
+        "unionScreenBBox": {
+          "minX": 22.2,
+          "maxX": 987,
+          "minY": -134.7,
+          "maxY": 874.7
+        },
+        "minStrokeScreenX": 22.2,
+        "clusterScreenBBox": {
+          "minX": 508.6,
+          "maxX": 987,
+          "minY": 285.9,
+          "maxY": 874.7
+        },
+        "crossBoxes": {
+          "STROKE_015_runs4": {
+            "minX": 563.9,
+            "maxX": 948.4,
+            "minY": 373.1,
+            "maxY": 470
+          },
+          "STROKE_016_runs4": {
+            "minX": 699.3,
+            "maxX": 790.4,
+            "minY": 285.9,
+            "maxY": 874.7
+          },
+          "STROKE_017_runs4": {
+            "minX": 508.6,
+            "maxX": 987,
+            "minY": 580.7,
+            "maxY": 670.1
+          }
+        }
+      },
+      {
+        "rel": 1.5,
+        "compFrame": 81,
+        "zoom": 1.38,
+        "scx": 745,
+        "scy": 523,
+        "opacity": 1,
+        "unionScreenBBox": {
+          "minX": 23.7,
+          "maxX": 1016.4,
+          "minY": -134,
+          "maxY": 907.8
+        },
+        "minStrokeScreenX": 23.7,
+        "clusterScreenBBox": {
+          "minX": 538,
+          "maxX": 1016.4,
+          "minY": 319,
+          "maxY": 907.8
+        },
+        "crossBoxes": {
+          "STROKE_015_runs4": {
+            "minX": 539,
+            "maxX": 927.7,
+            "minY": 362.5,
+            "maxY": 484
+          },
+          "STROKE_016_runs4": {
+            "minX": 699.3,
+            "maxX": 790.4,
+            "minY": 319,
+            "maxY": 907.8
+          },
+          "STROKE_017_runs4": {
+            "minX": 538,
+            "maxX": 1016.4,
+            "minY": 580.7,
+            "maxY": 670.1
+          }
+        }
+      },
+      {
+        "rel": 1.75,
+        "compFrame": 87,
+        "zoom": 1.38,
+        "scx": 745,
+        "scy": 523,
+        "opacity": 1,
+        "unionScreenBBox": {
+          "minX": 23.7,
+          "maxX": 1024.3,
+          "minY": -134,
+          "maxY": 916.6
+        },
+        "minStrokeScreenX": 23.7,
+        "clusterScreenBBox": {
+          "minX": 532.5,
+          "maxX": 1024.3,
+          "minY": 327.8,
+          "maxY": 916.6
+        },
+        "crossBoxes": {
+          "STROKE_015_runs4": {
+            "minX": 532.5,
+            "maxX": 922,
+            "minY": 359.7,
+            "maxY": 487.6
+          },
+          "STROKE_016_runs4": {
+            "minX": 699.3,
+            "maxX": 790.4,
+            "minY": 327.8,
+            "maxY": 916.6
+          },
+          "STROKE_017_runs4": {
+            "minX": 545.8,
+            "maxX": 1024.3,
+            "minY": 580.7,
+            "maxY": 670.1
+          }
+        }
+      }
+    ],
+    "holdRel": 1.6,
+    "unionAtHold": {
+      "minX": 23.7,
+      "maxX": 1019.5,
+      "minY": -134,
+      "maxY": 911.3
+    },
+    "bleedHoldExpected": true,
+    "crossBoxesAtHold": [
+      {
+        "minX": 536.4,
+        "maxX": 925.4,
+        "minY": 361.4,
+        "maxY": 485.4
+      },
+      {
+        "minX": 699.3,
+        "maxX": 790.4,
+        "minY": 322.5,
+        "maxY": 911.3
+      },
+      {
+        "minX": 541.1,
+        "maxX": 1019.5,
+        "minY": 580.7,
+        "maxY": 670.1
+      }
+    ],
+    "crossingPointsScreen": [
+      [
+        745,
+        420.88
+      ],
+      [
+        745,
+        625.12
+      ]
+    ],
+    "crossingFullyVisible": true,
+    "crossingClusterInsideFrame": true,
+    "concealedBand": {
+      "y0": 547.4100341796875,
+      "y1": 759.570007324219
+    },
+    "hiddenBandCoversCrossings": true,
+    "ghostZoneScreenBox": {
+      "minX": 642.9,
+      "maxX": 849.9,
+      "minY": 339.5,
+      "maxY": 712.1
+    },
+    "ghostConfinedToCrossing": true,
+    "heroClipRightOfColumn": true,
+    "characterBleedsPastStageEdge": true,
+    "visibleInkStartsAtStageEdge": true,
+    "checks": {
+      "crossingFullyVisible": true,
+      "crossingClusterInsideFrame": true,
+      "bleedHoldExpected": true,
+      "a1Inheritance": true,
+      "leftColumnClear": true,
+      "hiddenBandCoversCrossings": true,
+      "ghostConfinedToCrossing": true,
+      "joltAttackSimultaneous": true,
+      "nonCrossSettled": true,
+      "crossResidHeld": true,
+      "bleedHoldStable": true,
+      "fadeComplete": true
+    },
+    "allChecksPass": true
+  }
+}

@@ -1,0 +1,8 @@
+1. **0.0–2.75s:** Oversized black glyphs repeatedly run off the right edge while fragmented forms overlap. The cropping obscures what’s being shown; it reads as uncontrolled clutter, not a deliberate reveal with a clear settle.
+
+2. **3.75–4.25s:** The black-and-red cross dissolves into a ghosted character and then a pale process card. The layers collide without a clear visual handoff, making the transition muddy.
+
+3. **4.0–5.75s:** The process card and magnifier mostly hold as the step labels and character change opacity. The repeated fades provide little sense of active analysis, and the schematic doesn’t demonstrate a real restoration result or plugin operation.
+
+**Overall:** Strong graphic ingredients, but in these first six seconds the oversized type is hard to read and the process feels more like fading diagrams than purposeful motion.
+

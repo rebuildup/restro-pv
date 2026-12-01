@@ -1,0 +1,24 @@
+ ● skill(product-promo-video)                                                                    25s
+
+ ● skill(promotional-video)                                                                      13s
+
+ ● Read ~\Desktop\restro-pv-23\verification\goal\sheets-r34\sheet06.png 1 line read              21s
+
+   [Image: Image file at path
+   C:\Users\rebui\Desktop\restro-pv-23\verification\goal\sheets-r34\sheet06.png [image/png]
+   2000x1500]
+
+ ● Read ~\Desktop\restro-pv-23\verification\goal\sheets-r34\sheet05.png 1 line read              22s
+
+   [Image: Image file at path
+   C:\Users\rebui\Desktop\restro-pv-23\verification\goal\sheets-r34\sheet05.png [image/png]
+   2000x1500]
+
+1. **12.00–12.75s:** The Decompose control is a soft, undersized icon inside a large blank dark panel. The cursor clicks, but the next sampled frames offer little visible response. The product demo opens on dead screen space instead of a clear action-and-result beat.
+
+2. **12.75–15.25s:** The demo stays in nearly the same split layout: a dense, tiny layer list above a partly cropped character. Row highlights and red points change, but the operation is too small to read as cause and effect; the real UI becomes wallpaper rather than convincing proof.
+
+3. **17.00–17.75s:** The completed character breaks into tilted, translucent-looking bars and rapidly shrinks to a tiny mark. That reverses the sense of a resolved artwork and reads as collapse, not a purposeful handoff into the CTA.
+
+**Overall:** Strong brand consistency, but the product-demo section is visually inert and the artwork exit weakens the payoff.
+

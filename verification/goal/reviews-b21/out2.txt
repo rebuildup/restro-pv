@@ -1,0 +1,26 @@
+ ● skill(promotional-video)                                                                       5s
+
+ ● skill(product-promo-video)
+
+ ● Read ~\Desktop\restro-pv-23\verification\goal\sheets-r35\sheet03.png 1 line read               6s
+
+   [Image: Image file at path
+   C:\Users\rebui\Desktop\restro-pv-23\verification\goal\sheets-r35\sheet03.png [image/png]
+   2000x1500]
+
+ ● Read ~\Desktop\restro-pv-23\verification\goal\sheets-r35\sheet04.png 1 line read               7s
+
+   [Image: Image file at path
+   C:\Users\rebui\Desktop\restro-pv-23\verification\goal\sheets-r35\sheet04.png [image/png]
+   2000x1500]
+
+1. **6.0–6.75s:** The magnifier and blue analysis marks sit directly over the already crowded character outlines. They obscure the very stroke relationships they’re meant to explain, so the “analysis” reads as annotation clutter rather than clear product proof.
+
+2. **8.0–9.5s:** The first gallery image—the tilted paper with 「筆」—barely changes across roughly 1.5 seconds. It holds as a static mockup instead of showing the promised independent stroke animation; the gallery loses momentum immediately.
+
+3. **9.5–10.0s:** The paper artwork is cut off at the top as the dark artwork tile enters from the right. The overlap gives the handoff a cramped, accidental feel; neither piece gets a clean exit or a deliberate reveal.
+
+4. **11.75s:** The plugin interface first appears faintly over the artwork, with the controls and timeline too small and washed out to read. The transition introduces the product-operation proof in a state that doesn’t yet prove anything.
+
+Overall: Strong graphic identity, but the reviewed stretch repeatedly trades legibility and motion for layered layouts and static artwork.
+

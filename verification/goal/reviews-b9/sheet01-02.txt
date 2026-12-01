@@ -1,0 +1,33 @@
+# Blind review — final candidate pv-r30, sheets 01-02 (0-3s, 3-6s)
+
+Method: an independent reviewer was given ONLY the two contact-sheet images
+and the film context. It was not told anything about the implementation,
+the source material, the earlier reviews or what had been changed.
+
+## sheet01 (0-3s)
+- **0.00** — The hero kanji is cropped by the right frame edge; its right-hand strokes run off-screen, so the title reads as an unreadable black mass rather than a character. The single most important image in the film is partially lost.
+- **0.25-0.75** — Four frames of the same black glyph with only a few degrees of rotational drift. This is accidental drift, not authored motion: the "title" beat holds static for a full second and never reveals the stroke decomposition it is selling.
+- **1.00-1.25** — Cells 4 and 5 are effectively duplicates of 0.75. Six consecutive frames (0.00-1.25) with no meaningful state change; the opening has no anticipation, lead-lag, or settle.
+- **1.50** — The black glyph collapses into a pale ghost while a hard-edged dark square with lighter squares inside appears in the middle of the stage. That square reads as a matte leak / placeholder tile, not a brush stroke.
+- **1.75** — Ghost glyph plus overlapping black blobs on top of the same square: the composition is illegible mush with no readable subject, exactly where the film is supposed to explain stroke crossing.
+- **2.00** — Hard cut. The entire hero kanji vanishes with no morph, wipe, or shared element, and the stage now holds two flat grey rectangles crossing a black bar. The subject of the film is replaced by an unlabeled "+" diagram.
+- **2.25** — The grey bar tilts, but nothing is extracted, numbered, called out, or connected to the product name. Two flat rectangles on a grid is a mockup diagram, not a demonstration.
+- **2.50-2.75** — Same abstract cross at a slightly different angle. The bottom ~45% of the right stage is empty white grid across all four frames of row 3 — a huge dead zone.
+- **throughout 0-3s** — The left column never changes a pixel, while the right stage sits on a perspective grid with zero depth: one flat layer, no foreground/midground/background separation, and no scale contrast between the type and the diagram.
+
+**Overall** — A clipped, drifting black blob opens the film, breaks into a ghosted glitch at 1.5s, and hard-cuts to unlabeled grey rectangles, so the first three seconds communicate nothing about brush-stroke decomposition.
+
+## sheet02 (3-6s)
+- **3.00-3.50** — The crossing analysis is a red translucent band laid over a black vertical bar with two flat grey bars behind it. It reads as a colored rectangle over a rectangle; there is no indication of which strokes are crossing.
+- **3.75** — The character ghost appears behind the bar, so the analysis and the subject overlap for one frame without either being legible.
+- **4.00** — The "4-step process" panel appears with all four rows (01-04) already stacked and legible at once, with 01 merely dimmed rather than absent.
+- **4.25** — The character resolves from pale pink to solid salmon. Color, not motion, is doing all the work of the transition.
+- **4.50** — The small grey paragraph under the kicker in the left column is clipped by the grid lines and is too low-contrast to read at 1080, while the panel above it is crisp.
+- **4.75** — A thin red horizontal rule cuts across the middle of the salmon character with no label or arrowhead attached, reading as a stray hairline.
+- **5.00** — The magnifier circle over the character contains several unrelated thin diagonal lines slashing across the whole circle.
+- **5.25** — The magnifier now contains a small green triangle outline floating in the middle of the circle.
+- **5.25-5.75** — The step label advances from "01 outline analysed" to "02 contour lines extending", but the artwork on stage does not correspondingly change: the character only becomes marginally more saturated.
+- **4.25-5.75** — The subject's accent color flips twice in 1.5 seconds: salmon character in a red frame, then olive-green character in a green frame, with the red highlight band still present at 3.75s.
+- **throughout 3-6s** — Everything is one flat layer: a bordered panel, a flat glyph, and a flat circle overlay, all on the same plane with no depth or scale change.
+
+**Overall** — The crossing analysis and the four-step panel are flat, hard-cut diagrams whose only real change is color and label swaps, so the plugin's actual stroke-restoration behavior is asserted in text rather than demonstrated on screen.

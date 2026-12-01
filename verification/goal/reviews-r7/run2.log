@@ -1,0 +1,29 @@
+=== sheet01 10:50:31 ===
+- **0.00–2.75s:** This slice gives no visible link between the animated shapes and an actual Restro output. The plugin operation is scheduled for a later section, outside the supplied frames.
+
+**Overall:** The branding holds steady, but the right stage spends nearly three seconds changing shapes without making stroke restoration clear.
+=== sheet02 10:51:24 ===
+- **4.25–5.75s** — The diagram shows outline analysis and edge extension. This slice leaves the recovered stroke shapes and the plugin operation unverified.
+
+**Overall:** The green extensions give the eye something specific to follow, but the handoff into the process feels like stacked graphics changing state rather than one continuous demonstration.
+=== sheet03 10:52:20 ===
+- **8.00–8.75 s** — The heavy background grid competes with the small copy on the left, and the paper’s faint stroke numbers are hard to read. The black shapes assemble clearly enough to show a build, but this slice gives no visual evidence that they’re the actual shapes Restro generated.
+
+**Overall:** The sequence reads as a process diagram followed by a gallery card. The cut at 8 seconds loses the visual connection between the strokes Restro restores and the strokes the artwork animates.
+=== sheet04 10:52:54 ===
+- **11.75s** — The After Effects timeline, fading 「無」, and incoming workflow copy overlap at low contrast. The timeline is recognizable, but the operation is unreadable in this sample.
+
+Overall, the gallery feels like a sequence of designed stills, with too little readable stroke motion to make the product claim land.
+=== sheet05 10:54:18 ===
+- **12.00–14.75 s** — The grid competes with the small gray explanatory line in the left column. The brand lockup stays crisp while the enlarged software capture looks soft.
+
+**Overall:** Credible plugin footage, but the sampled sequence reads like a stack of screen crops, and its strongest claim goes undemonstrated.
+=== sheet06 10:55:15 ===
+- **17.25–17.75 — The exit loses the focal point.** The red stroke disappears between samples, several black strokes fade while drifting, and by 17.75 only a small cluster remains in the upper right. The stage is mostly empty before the next focal point appears.
+
+**Overall:** The AE footage establishes credibility, but the artwork return squanders it with a weak handoff, a timid stroke gesture, and an exit that drains the frame.
+=== sheet07 10:59:23 ===
+- **20.00–20.75** — The remaining cells are black. The last visible sample at 19.75 is still on the hold, so the sheet cannot distinguish an in-video cut to black from padding at the 20-second endpoint.
+
+**Overall:** A legible purchase card with a brief stroke reveal, but the closing hold feels more like a poster drifting in place than a resolved motion sequence.
+ALL DONE 11:01:16

@@ -1,0 +1,7 @@
+IMPORTANT: Do NOT use any tools, do NOT read files, do NOT run commands. The attached images are cropped enlargements (2x) of the LEFT-CENTER stage region of 3 consecutive frames (0.25s apart) from a 20s promo video for "Restro", an After Effects plugin that decomposes Japanese characters into brush strokes. Frames are at t=2.0s, 2.25s, 2.5s. Left-to-right order: f48, f54, f60.
+
+A reviewer reported "a small detached black sliver/rectangle near the stage's left edge" around t=2.25s.
+
+1. Is there still a detached, isolated black fragment near the left edge in any frame? Describe precisely which frame, shape, size.
+2. If present, does it look connected to a larger stroke entering frame, or genuinely stray?
+Answer concisely.

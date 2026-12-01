@@ -1,0 +1,34 @@
+# Blind review — sheets 03-04 (6-9s, 9-12s) of pv-r28
+
+Method: an independent reviewer was given ONLY the two contact-sheet images
+and the film context. It was not told anything about the implementation,
+the source material, the earlier reviews or what had been changed.
+
+## sheet03 (6-9s)
+- **6.00s** — The analysis act is completely still. The character's form is identical in all three samples; only a round gizmo (three blue handles on a dashed ring) rotates ~20 degrees. For 1.75 seconds of "outline analysis" the analysis target never changes.
+- **6.00s** — A grey analysis circle is drawn over the left half of the character, hiding the very strokes it is supposed to analyse. The crescent in the middle reads as a shape rather than as a glyph.
+- **6.00s** — The process list in the top right (drop shadow + thin rounded UI frame) is burned in as a final image, so the whole "analysis" act looks like a settings-dialog screenshot pasted into the film.
+- **6.75s** — The step header crosses the glyph and covers part of a lower stroke. The layout collides with itself.
+- **7.00s** — Between 6.75 and 7.00 the stage flips from pale blue to ochre with no transition cue; the hairline frame outside the stage follows blue to olive, so the change reads as a meaningless colour event.
+- **7.25s** — The reality of "separating into strokes" is a radial pie cut. The left half of the character is flattened into a hard radial wedge, so it reads as cutting a pie chart rather than separating brush strokes.
+- **7.50-7.75s** — The separated parts overlap into an unreadable mass (the bamboo crown sits on top of the body). There is no shadow, no scale difference and no plane difference — they float on a flat ochre plane.
+- **8.00s** — Hard cut from the ochre diagram to a cream sheet, with no shared element and no morph: the thought breaks at the act boundary.
+- **8.00-8.75s** — Copy duplication: two lines of small grey copy sit in the left column and the same two lines appear again on the stage side at the same size and the same grey. The fixed copy also stays through the gallery act, contradicting the message.
+- **8.00s** — The sheet's right side runs off the 1080 frame. The work itself is presented cropped.
+- **8.00-8.75s** — The left half of the card is empty cream with only 4px micro-text: it reads as unfinished whitespace rather than intentional negative space.
+- **8.00s** — The "work 01" caption is pushed to the bottom edge and is cut off, unreadable.
+
+**Overall** — The analysis act is a display of a still diagram and a UI mock-up; it never reaches the point of evidence for "splitting into strokes".
+
+## sheet04 (9-12s)
+- **9.00s** — The character on the paper jumps from a bamboo-pole shape at 8.75 to a complete character at 9.00 with no in-between: an unmotivated substitution.
+- **9.00-9.25s** — A small red square sits alone on the empty part of the paper. With no label and no movement context, and no other red in the act, it reads as a stray artifact.
+- **9.50s** — The transition frame is messy: the cream card is still cropped at the top while the navy panel with the next character has already appeared on the right, with no bridge between the two works and the right stage left open.
+- **9.75s** — The navy panel is clipped at the right edge of the 1080 frame, and the character itself is cut in half. It reads as a mistake rather than an intentional bleed.
+- **10.25-10.75s** — Work 01 (cream paper, paper grain, ink) and work 02 (flat navy panel, flat pale-grey strokes) share no material language at all. Two consecutive gallery works read like two different films.
+- **10.25s** — A ghost of the character under the navy panel is nearly unreadable console bleed; only the three parts read, so the information hierarchy does not hold.
+- **11.00-11.50s** — A heavily blurred grey duplicate sits under the character; the blur is so strong it reads as dirt from a doubled layer rather than as depth of field.
+- **11.50s** — A thin black vertical bar appears at the bottom right of the frame, connected to nothing. A stray sliver.
+- **11.75s** — The raw After Effects UI is still stretched across the top right corner, cropped at every edge and translucent, with the background grid showing through. It collides with the new left-column copy.
+
+**Overall** — The gallery's three points change material language every time (paper, navy, paper), and clipping, blur and stray layers make the process's breakage more visible than the works.

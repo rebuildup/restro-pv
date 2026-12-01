@@ -1,0 +1,29 @@
+=== sheet01 05:48:17 ===
+- **2.00–2.75s** — The detached curve hangs against the top edge while the upper bar tilts and the lower crossing stays fixed. The intersecting strokes share one black fill, so the viewer gets no clear visual evidence of how Restro resolves the crossing into separate shapes.
+
+**Overall** — The opening has scale and graphic punch, but the motion and layering obscure the stroke restoration the film needs to sell.
+=== sheet02 05:49:16 ===
+- **5.25–5.75s** — The green extensions show the proposed operation, but the inset covers much of 「筆」 and makes the local change harder to connect to the whole glyph. This slice ends before any separated stroke or observable After Effects operation can verify the result.
+
+**Overall:** The line extension is the clearest motion in the slice. The crowded handoffs make the sequence feel like a series of diagrams taking turns on screen.
+=== sheet03 05:50:55 ===
+- **7.75–8.00s** — The completed gold glyph jumps to a smaller, tilted, partially assembled black glyph on paper. The gallery shows the strokes building up, but the change in scale, angle, and position makes it hard to track a restored stroke from the diagram into the artwork. The sampled images leave the artwork’s connection to actual Restro output unverified.
+
+**Overall:** The stroke-by-stroke build is readable, but the two handoffs make this feel like successive explainer layouts instead of one continuous demonstration.
+=== sheet04 05:51:33 ===
+- **9.00–11.75s** — The grid stays visually strong behind the small left-column copy, reducing legibility while the viewer is also tracking the moving right stage.
+
+**Overall** — A polished gallery layout with abrupt handoffs and too little readable stroke-level action to sell the plugin.
+=== sheet05 05:52:01 ===
+- **12.00–14.75s:** The perspective grid runs behind the small gray caption and competes with the fine lines of the AE interface. The background has more visual energy than the operation it frames.
+
+**Overall:** Credible After Effects footage shows real layer creation, but the holds, abrupt panel swap, and group-only move make the sequence feel like a screen recording in a fixed layout.
+=== sheet06 05:52:27 ===
+- **17.25–17.75 s** — The exit has a visible stagger, but the upper strokes ghost out while the lower bars linger. By 17.75 s the right stage is empty, with no visible cue leading into the purchase CTA.
+
+**Overall:** The AE layers give the demo credibility, but the artwork return feels like a layout swap, a near-hold, and a fade to empty space.
+=== sheet07 05:52:53 ===
+- **18.00–19.75s** — The closing image has no visible callback to a restored glyph or an actual plugin action. The product claim lands as text alone.
+
+**Overall:** The ending reads like a sales slide held on screen.
+ALL DONE 05:53:22

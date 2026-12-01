@@ -1,0 +1,11 @@
+ ● Read ~\Desktop\restro-pv-23\verification\goal\sheets-r34\sheet07.png 1 line read              32s
+
+   [Image: Image file at path
+   C:\Users\rebui\Desktop\restro-pv-23\verification\goal\sheets-r34\sheet07.png [image/png]
+   2000x1500]
+
+1. **18.25–20.00:** CTAはほぼ同じ画面のまま約1.75秒停止。購入カードもロゴも背景グリッドも動かず、入場後の展開や締めの動きがない。終幕が静止画に見える。
+2. **20.00–21.00:** 画面が全面黒。CTAから黒へ唐突に切れ、1秒間そのまま続く。余韻ではなく、映像の欠落に見える。
+
+全体印象：CTAは平板な静止画で終わり、その直後に黒が1秒残る。
+

@@ -1,0 +1,14 @@
+ ● skill(product-promo-video)
+
+ ● skill(promotional-video)
+
+ ● Read ~\Desktop\restro-pv-23\verification\goal\sheets-r35\sheet07.png 1 line read               6s
+
+   [Image: Image file at path
+   C:\Users\rebui\Desktop\restro-pv-23\verification\goal\sheets-r35\sheet07.png [image/png]
+   2000x1500]
+
+1. **20.00–21.00:** The final four sampled cells are completely black. If they’re part of the export, the CTA cuts to dead black with no intentional sign-off; if the video ends at 20 seconds, these are beyond runtime and not a defect.
+
+**Overall:** The CTA is clean and readable, but the sampled ending offers no visible motion beyond the card’s brief text reveal.
+

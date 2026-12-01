@@ -1,0 +1,30 @@
+# Blind review — r29, sheets 01-02 (0-3s, 3-6s)
+
+Method: an independent reviewer was given ONLY the two contact-sheet images
+and the film context. It was not told anything about the implementation,
+the source material, the earlier reviews or what had been changed.
+
+## sheet01 (0-3s)
+- **0.00s** — The hero character is scaled so large that roughly the right third of the glyph is sliced off by the frame edge; the single most important image in the title act never resolves into a readable character, and its top stroke touches the frame top with zero margin.
+- **0.00s** — The graph-paper background is a sheared lattice (grid lines run ~3-4 degrees off-axis) while the Ae badge, "AFTER EFFECTS PLUGIN" and the Restro wordmark are dead square to frame; the mismatch reads as an accidental transform on the background layer, not as a designed perspective.
+- **0.50s** — The "decomposed strokes" and the underlying outline are both pure black, separated only by opacity; where horizontals cross verticals you get ambiguous double-edges and a muddy doubled silhouette, so the viewer cannot tell whether they are seeing a technical decomposition or a print misregistration.
+- **1.00s** — The stroke language is inconsistent: some elements are tapered brush wedges, most are machine-straight rectangles with square ends.
+- **1.25s** — The whole glyph translates and separates with nothing anchoring it in place; frame to frame the stage jumps rather than travels. There is no lead-lag, anticipation or settle.
+- **2.00s** — The subject has degraded into an abstract "+" (one black vertical, two grey rectangles) and a stray grey bar is cropped off the very top of the frame with no visible owner.
+- **2.50s** — Both grey bars are the same flat mid-grey, one tilted ~4 degrees and one level, so they do not read as two strokes of one glyph; there is no red, no label, no marker on the actual crossing point.
+- **0.00-2.75s** — The left column is completely static for the whole title act, and the stage carries zero annotation layer, so there is no hierarchy between brand, subject and explanation.
+
+**Overall** — Bold crop-heavy title on good paper texture, but the hero kanji is unreadable and the "analysis" act collapses into anonymous grey bars with a stray element off the top edge.
+
+## sheet02 (3-6s)
+- **3.25s** — The red highlight is a rectangle wider than the black stroke it is marking, spilling onto the grey bar and the background at the crossing, and no marker sits on the crossing point itself.
+- **3.50s** — The red band is three or four stacked flat rectangles with hard visible seams and different opacities, so a "scan" travelling down one stroke reads as layered cards laid on top of each other.
+- **3.75s** — The entire right stage is empty; the frame is bare graph paper for a quarter second between the analysis act and the 4-step act. That is a hole in the film, not a transition.
+- **4.00s** — The "plugin" is a hand-drawn mock panel (thin coloured rectangles and a numbered list) rather than the real AE interface.
+- **4.50s** — A red scan line crosses the pink character and continues out past the panel's left border into the whitespace, breaking the panel's containment.
+- **4.75s** — The character's vertical stroke punches through the bottom red border of its own frame, and the frame has no fill, so the skewed background grid runs behind and around the artwork.
+- **4.50-4.75s** — The left column now carries four competing text blocks; the paragraph is roughly 7px tall, illegible at 1080, and restates the caption sitting 40px below it.
+- **5.00s** — The artwork changes hue from salmon to olive-khaki for no stated reason; by 5.25s it is sage green and the panel border flips from red to green. Three hues in 1.5 seconds.
+- **5.25-5.75s** — The magnifier is an opaque flat white disc pasted over the artwork, hiding the very strokes it claims to be inspecting, and the green vector lines inside it are not registered with the glyph underneath.
+
+**Overall** — Clean grid and confident typography, but a dead frame at 3.75s, a drawn mock instead of the real plugin, and a palette that shifts red to pink to olive to green with the artwork repeatedly escaping its own frame.

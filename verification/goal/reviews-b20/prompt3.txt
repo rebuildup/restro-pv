@@ -1,0 +1,20 @@
+You are an expert motion-graphics art director doing a BLIND review. You have NOT been told how the video was made — judge only what you see.
+
+Read these contact-sheet images with your Read tool (each is a grid of 12 frames sampled 0.25s apart, left-to-right top-to-bottom):
+- C:/Users/rebui/Desktop/restro-pv-23/verification/goal/sheets-r34/sheet05.png
+- C:/Users/rebui/Desktop/restro-pv-23/verification/goal/sheets-r34/sheet06.png
+
+Time mapping:
+- sheet05: covers seconds 12 to 15; cell k (row-major 0..11) is at t = 12 + k*0.25s
+- sheet06: covers seconds 15 to 18; cell k (row-major 0..11) is at t = 15 + k*0.25s
+
+Video context: 1080x1080 promo for "Restro", an After Effects plugin that decomposes Japanese characters into individual brush strokes. Fixed left column (brand/description); right stage carries content. Acts: title 0-1.9s, stroke-crossing analysis 1.9-3.9s, 4-step process 3.9-8s, gallery of 3 artworks 8-11.7s, real plugin screen recording 11.7-15.5s, artwork return + purchase CTA 15.5-20s.
+
+Judge harshly as a film:
+1. Does motion read as continuous and intentional (lead-lag, anticipation, settle, overlap)? Or simultaneous fades / static images / empty frames?
+2. Spatial quality: depth, layering, scale contrast, purposeful negative space, clear hierarchy — or flat centered cards?
+3. Color/type/line consistency; fades used as a crutch?
+4. Product truth: real stroke-restoration results and real plugin operation, or mockup/decoration?
+5. Concrete defects ONLY, each with timestamp. Then one-line overall impression. If fine, say so briefly.
+
+Report findings as a numbered list: timestamp range, what you see, why it reads as a defect. Be specific and harsh — do not soften. Output the review text only, no preamble.
