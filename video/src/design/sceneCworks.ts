@@ -1,5 +1,11 @@
 // Staging for Scene C's three gallery works (video/src/scenes/SceneC.tsx).
 //
+// The works' own palettes are local exceptions (tokens.ts: "Scene C's works
+// are free"), but the vermilion SEAL is not: it is the film's one red
+// thread — scene A2's continuity rail and scene E's spine are the same
+// value (docs/design/10-time-and-space-score.md §2), so the seal reads it
+// from the shared token instead of keeping a third literal.
+//
 // The three works must not read as three versions of the same specimen —
 // one character, centred, on a flat ground, captioned underneath. Each work
 // therefore gets its OWN kind of space, its OWN composition and its OWN
@@ -99,6 +105,8 @@ export const FIELD_WORK: SceneCWork = {
   ink: [0.07, 0.075, 0.085],
 };
 
+import { COLOR } from "./tokens.ts";
+
 // ---------------------------------------------------------------------------
 // SHEET — the copybook page.
 // ---------------------------------------------------------------------------
@@ -152,7 +160,7 @@ export const SHEET_GROUND: SheetGround = {
   rule: "#d8cfb4",
   marginRule: "#b5432f",
   score: "#a79d88",
-  seal: [0.78, 0.16, 0.12],
+  seal: COLOR.brandRGB,
   rulePitch: 66,
   ruleTop: 40,
   marginX: 34,

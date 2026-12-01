@@ -25,6 +25,16 @@ export const COLOR = {
   gridLine: "#c2c2c2",
   /** ink.primary — the mass of the brush strokes and the display type. */
   ink: "#0a0a0a",
+  /**
+   * ink.primary and brand.accent as 0..1 rgb triples, for the vector
+   * painters. The film's ONE red is the thread that runs through every
+   * scene — scene A2's continuity rail, scene C's seal, scene E's spine
+   * (docs/design/10-time-and-space-score.md §2: 「朱のアクセントは常に
+   * その一本の画であり」). They were three separate literals and two
+   * different values; now they are one.
+   */
+  inkRGB: [10 / 255, 10 / 255, 10 / 255] as [number, number, number],
+  brandRGB: [229 / 255, 21 / 255, 21 / 255] as [number, number, number],
   /** ink.secondary — the confirmed secondary copy tone. */
   inkSoft: "#666670",
   /** brand.accent — the brand red of the logo, measured from the thumbnail. */
@@ -132,4 +142,6 @@ export const CTA = {
   /** the actionable line (the URL): the confirmed secondary tone measures
    *  2.25:1 on white, so it is darkened to stay readable */
   actionable: "#2f2f36",
+  /** the plate's hairline keyline (the confirmed specimen) */
+  border: "#d4d4d8",
 } as const;

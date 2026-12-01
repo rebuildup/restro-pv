@@ -1160,10 +1160,27 @@ export const SceneC: React.FC<{ t: number }> = ({ t }) => {
   // the outgoing work's strokes fade while the page is still on screen,
   // so the window never shows two cropped glyphs at the same strength
   // (r6 review, ~9.5s). The ink leaves with the page; the ground stays.
+  //
+  // Only the SHEET needs it. The sheet's ink is dark on a pale page and
+  // the incoming work's room is dark, so the two compete; the enclosed
+  // stage's structure is LIGHT on a dark room and never competes with
+  // the outgoing page, and fading it out only emptied the room
+  // (r26: an empty black panel sliding up).
   const inkOp = (w: number): number => {
+    const work = works[w].src.staging;
+    if (work.ground !== "sheet") return 1;
     const d = sy - CELL_TOPS[w];
     return d >= 0 ? clamp01(1 - d / 320) : 1;
   };
+  // The dark room does not end on a hard edge: as the page turns out,
+  // its floor dissolves into the grid instead of leaving a panel line
+  // behind (r6 review: the outgoing black card leaves a blank strip
+  // above 「無」 that reads as a leftover panel edge). While the cell is
+  // settled the mask is off, so the room is a complete world.
+  const roomOut = (w: number): number =>
+    works[w].src.staging.ground === "stage"
+      ? clamp01((sy - CELL_TOPS[w]) / 260)
+      : 0;
   // Anticipation before a page turn: the outgoing cell lifts a few pixels
   // in the last beat of its slot, so the scroll reads as a page being
   // taken rather than a cut (r3 review, ~9.0-9.25s). The third work has
@@ -1236,6 +1253,19 @@ export const SceneC: React.FC<{ t: number }> = ({ t }) => {
                   // Only the enclosed stage work keeps a world of its own.
                   background: work.ground === "stage" ? work.base : "transparent",
                   overflow: "hidden",
+                  // the room's floor dissolves as the page turns out
+                  maskImage:
+                    roomOut(w) > 0.01
+                      ? `linear-gradient(to bottom, #000 0%, #000 ${(
+                          100 - roomOut(w) * 32
+                        ).toFixed(1)}%, rgba(0,0,0,0) 100%)`
+                      : undefined,
+                  WebkitMaskImage:
+                    roomOut(w) > 0.01
+                      ? `linear-gradient(to bottom, #000 0%, #000 ${(
+                          100 - roomOut(w) * 32
+                        ).toFixed(1)}%, rgba(0,0,0,0) 100%)`
+                      : undefined,
                 }}
               >
                 {work.ground === "sheet" && (

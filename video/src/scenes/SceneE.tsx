@@ -90,7 +90,7 @@ const CARD_W = 502;
 const CARD_H = 200;
 // The confirmed specimen's panel: white paper with a 1px #d4d4d8 keyline
 // (docs/design/assets/individual/scene-c-d-e/e-cta-typography.svg).
-const CARD_BORDER = "#d4d4d8";
+const CARD_BORDER = CTA.border;
 // The specimen sets the URL at 20px/600 — heavier than the caption under
 // it, because the URL is the actionable line. The art review found the
 // opposite ("the white card pulls attention toward the sales headline and
@@ -114,9 +114,9 @@ const REPRISE_DUR = 0.45;
 /** how long the whole mark takes to be written by the brush */
 const REPRISE_BRUSH_SPAN = 0.62;
 
-const INK: [number, number, number] = [0.07, 0.07, 0.08];
+const INK: [number, number, number] = COLOR.inkRGB;
 // vermilion — the same accent as the seal of scene C's work 01
-const ACCENT: [number, number, number] = [0.78, 0.16, 0.12];
+const ACCENT: [number, number, number] = COLOR.brandRGB;
 
 /**
  * anticipation → action → settle.

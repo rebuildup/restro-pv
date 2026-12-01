@@ -365,6 +365,51 @@ export function applyMasterPatches(): void {
     }
   }
 
+  // r27: the film OPENS on an intact character.
+  //
+  // The dumped AEP's hero excursion triple is [0: mid-excursion,
+  // 0.29167: peak, 1.79167: rest]: the FIRST key is already 12-28px off
+  // the rest pose, so frame 0 shows the 解 already pulled apart and the
+  // whole 1.9s opening reads as a wobble with no intact silhouette to
+  // establish what is being taken apart (r6 independent review,
+  // 0.00-1.25s).
+  //
+  // Only the FIRST key changes: its value becomes the rest pose (the
+  // value the AEP itself uses at 1.79167 — no geometry is invented) and
+  // its time moves to 0.16, so the character holds assembled for four
+  // frames and then takes the AEP's own fast attack apart. The peak and
+  // the long ease-out settle tail are untouched, so the ズレ・復帰
+  // choreography SPEC §5 A1 inherits is unchanged, and A2's registration
+  // (poseT 1.46, well inside the unchanged span) is unaffected.
+  //
+  // This is a documented deviation from SPEC §5 A1's "the first four
+  // beats match the existing PNGs" principle — the same class and order
+  // of deviation as the +130px column-clearance shift above (130px of
+  // translation against 12-28px of stroke offset), made for the same
+  // reason: the opening has to read.
+  {
+    const A1_REST_HOLD = 0.16;
+    const A1_REST_T = 1.79166666666667;
+    for (const l of m.layers) {
+      if (l.index < 239 || l.index > 254) continue;
+      for (const mn of [
+        "ADBE Position",
+        "ADBE Position_0",
+        "ADBE Position_1",
+        "ADBE Rotate Z",
+      ]) {
+        const p = child(l.transform, mn);
+        const keys = p?.keys;
+        if (!Array.isArray(keys) || keys.length !== 3) continue;
+        const [k0, , k2] = keys as { t: number; v: unknown }[];
+        if (Math.abs(k0.t) > 1e-6) continue;
+        if (Math.abs(k2.t - A1_REST_T) > 1e-6) continue;
+        k0.v = k2.v;
+        k0.t = A1_REST_HOLD;
+      }
+    }
+  }
+
   // Scene-A PV A2 ghost (master layer 11, window [1.5,3.79)): the dumped
   // "outline ghost state" that carries the A1 tail into the A2 cut. Its
   // reconstruction glyph reaches x≈431 — inside the left copy column

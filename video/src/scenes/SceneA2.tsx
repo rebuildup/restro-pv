@@ -11,6 +11,7 @@ import {
   seg,
 } from "./glyph.tsx";
 import type { ContourPath, StrokeItem } from "./glyph.tsx";
+import { COLOR } from "../design/tokens.ts";
 import type { CompSpec, PropNode } from "../../../pv/model/types.ts";
 import type { LayerSpec } from "../ae/project.ts";
 import { compByName } from "../ae/project.ts";
@@ -95,7 +96,7 @@ const { t0: T0, t1: T1, poseT: POSE_T } = SCENE_A2;
 // The film's red is one value: the logo's measured brand red, and the
 // accent that marks the restored stroke in scene A2, the seal in scene C
 // and the spine in scene E are the same red (docs/design/01-theme-tokens.md).
-const ACCENT: [number, number, number] = [0.898, 0.082, 0.082]; // #E51515
+const ACCENT: [number, number, number] = COLOR.brandRGB;
 const ACCENT_CSS = `rgb(${ACCENT.map((v) => Math.round(v * 255)).join(",")})`;
 const INK: [number, number, number] = [0, 0, 0];
 // The crossing's three strokes are not peers. The VERTICAL is the
