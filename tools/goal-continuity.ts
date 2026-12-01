@@ -62,7 +62,7 @@ const BOUNDARIES: { id: string; from: number; to: number; note: string }[] = [
  * is below the ink and above the paper/grid, so what is measured is the
  * drawn material and not the backdrop.
  */
-function inkBoxes(from: number, count: number): { frame: number; t: number; minX: number; minY: number; maxX: number; maxY: number }[] {
+function inkBoxes(from: number, count: number): { frame: number; t: number; minX: number; minY: number; maxX: number; maxY: number; cx: number; cy: number }[] {
   const r = spawnSync(
     "ffmpeg",
     [
