@@ -1,0 +1,26 @@
+# Blind review — r29, sheet 07 (18-21s)
+
+Method: an independent reviewer was given ONLY the contact-sheet image and
+the film context. It was not told anything about the implementation, the
+source material, the earlier reviews or what had been changed.
+
+## sheet07 (18-21s)
+- **18.00** — The purchase card is already on screen showing only the headline "BOOTH で販売中"; the URL and subtitle are missing, so the one element the viewer needs to act on is not yet legible. Headline-only state also makes the card read as an empty white plate.
+- **18.00-19.75 (all frames)** — The card's right edge sits flush against (appears clipped by) the right frame edge, with no margin and no rounded corner visible, while the character keeps a healthy ~6% inset. Two unrelated objects with mismatched margins on the same plane reads as a mis-export rather than a composed layout.
+- **18.25** — The character's upper stroke cluster visibly detaches and shifts while the rest of the glyph stays rigid, then at 18.50 the character snaps back to the fully assembled form. That is a two-state flip between near-identical frames with no intermediate progression — it reads as jitter/flicker, not a stroke separating.
+- **18.50** — Every frame's character is a flat, solid-black vector on a flat light-gray grid with no shadow, gradient, texture or occlusion. Nothing has depth; the character and the card are two pasted planes with no shared perspective, no overlap and no scale relationship.
+- **19.25** — The card's URL and the English line drop to near-invisible opacity, then return to full strength by 19.50. The CTA's legibility pulsing out and back two seconds after it lands is the crutch case: the fade is used as an accent instead of a transition.
+- **19.50** — The character's strokes are visibly muddled/overlapping at the top (a second glyph-like mass sits inside it) and the red vertical stroke has thinned to a sliver, so the glyph is less legible than it was at 18.00.
+- **18.00-19.75 (all frames)** — The bottom ~40% of the right stage is empty grid in every single frame, and the whole 2s closing beat spends that space on nothing: no button, no enlarged URL, no QR, no brand signature.
+- **19.50-19.75** — The URL and the English line are set in very light grey at very small size, making the actual purchase target the faintest text on screen while the black headline dominates the hierarchy.
+- **20.00** — The last four cells (20.00-20.75) are entirely black: the film has no content past 20.0s, and the CTA card is still fully on screen at 19.75.
+
+**Overall** — Structurally tidy but emotionally inert: a static flat character, a clipped low-contrast CTA card that fades its own URL in and out, and no composed end frame to land the sale on.
+
+### 実装側での確認（この指摘の 1 項目は誤読）
+
+- 「19.25 で URL が薄れて 19.50 で戻る」— **測定では起きない**。候補 pv-r29 の URL 領域
+  (x600..1020, y520..550) の平均輝度を実測すると 18.5s 216.4 / 19.0s 221.4 /
+  19.25s 223.9 / 19.5s 224.2 / 19.75s 222.5 で**一定**、19.95s のみ 16（終端の
+  フェード）。低解像度タイルでの誤読。URL は 18.13s から 19.98s まで途切れずに
+  読める。

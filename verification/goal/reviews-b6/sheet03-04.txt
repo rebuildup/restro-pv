@@ -1,0 +1,39 @@
+# Blind review — r29, sheets 03-04 (6-9s, 9-12s)
+
+Method: an independent reviewer was given ONLY the two contact-sheet images
+and the film context. It was not told anything about the implementation,
+the source material, the earlier reviews or what had been changed.
+
+## sheet03 (6-9s)
+- **6.00s** — The step-3 beat is frozen: the blue character, the white circle/3-node graph, and the 01-03 bars are identical at 6.00/6.25/6.50. Half a second of zero movement on a 4-step explainer reads as a stalled render, not a hold.
+- **6.00s** — The four step rows are separate rounded bars of ragged, unequal widths that do not share a left edge or baseline with the stage box below them; the list looks like stacked UI debris rather than one numbered sequence.
+- **6.00s** — Rows 03 and 04 read "hidden-vertex estimation in progress" and "splitting into strokes in progress" — a dangling middle dot on the end of the sentence, a text-concatenation artifact visible on screen.
+- **6.00s** — The four-line grey disclaimer under the description is ~5px tall in the left column; unreadable noise that adds nothing but dirt to an already dense column.
+- **6.25s** — The "04" row is stranded alone at the very bottom of the right stage, ~280px below row 03 with nothing between, so the 4-step list visually breaks into 3 + 1 and the last step reads as an orphan caption.
+- **6.75s** — Hard pop: the glyph flips from blue to khaki in one frame and jumps upward into the list panel, with the 04 row now sitting on top of the character's top strokes. Two simultaneous collisions (colour + type over art) with no in-between frame.
+- **6.75s** — The thin white circle and its node graph are drawn straight over the glyph, its lines crossing the brush strokes and its white disc washing out the character's interior. It reads as a diagram pasted on top of the artwork, not as analysis of it.
+- **7.25s** — "Splitting into strokes" is illustrated by a solid tan pie/fan wedge sitting on the character — the visual language is a pie chart, not brush strokes.
+- **7.75s** — The strokes never actually come apart here; the glyph stays a fused kanji with a wedge on top, so at the moment of the cut to the gallery the promised decomposition has still not been demonstrated.
+- **8.00s** — Hard cut to the cream paper sheet with zero bridging motion, while the left column copy changes to the gallery line but the old footer from the process act is still sitting at bottom-left — stale copy under new copy.
+- **8.00s** — The sheet's left margin carries a vertical column of micro-type (stroke 1 / stroke 2 ...) at ~4px; completely illegible, reads as a printing error.
+- **8.25s** — The character on the sheet is one solid fused black kanji at every frame in this beat (8.00-8.75) — it only scales up in place. "Decomposed into individual strokes" is never shown on the artwork.
+- **8.50s** — A heavily defocused grey kanji blob swells in from the bottom of the frame and slides under the sheet's lower edge; it is unreadable as a character and reads as an unmotivated blur artifact, not as depth.
+- **8.75s** — The scaled character now crowds the top of the sheet with the blur overlapping its base, so the frame has no clean focal point.
+
+**Overall** — A stalled, diagram-driven explainer that pops and cuts where it should animate, and never once shows the actual stroke separation the product promises.
+
+## sheet04 (9-12s)
+- **9.00s** — The only motion in the gallery beat is a uniform scale-up of one fused black glyph; the lone red square below it is an unexplained floating marker in an otherwise empty cream field.
+- **9.50s** — The sheet has slid up and out of frame, leaving roughly 90% of the right stage as bare grid with only a corner of cream paper and the red square clinging to the top-right corner. This is an empty frame with nothing to look at.
+- **9.75s** — Hard cut to a near-black card entering already cropped against the top-right frame corner, inverting the palette from cream to black in a single frame with no transitional move.
+- **9.75s** — On that dark card the strokes are grey on near-black; the decomposition — the whole proof of the product — is the lowest-contrast element in the film.
+- **10.00s** — More than half of the dark card is an empty near-black rectangle carrying only a barely visible ghost shape. The card is a black hole where the composition should be.
+- **10.25s** — The three parts slide up-left and down-right as flat, linear translations with no rotation, lead-lag or settle — they read as stickers on separate layers, not brush strokes being pulled apart.
+- **10.75s** — The separated strokes now touch or cross the card's left, top and right edges; one is jammed into the top-left corner and another into the bottom-right, overflowing the container and losing the "one kanji" read entirely.
+- **11.00s** — Another hard cut, with a large unreadable defocused grey smear entering at bottom-left. Nothing in the frame explains it, so it reads as a render error.
+- **11.25s** — The defocused blob grows and drifts up-right while the crisp character holds; two unrelated soft shapes at different focus levels with no subject relationship.
+- **11.50s** — The smear now overlaps the lower strokes and competes with them for attention — the frame's subject becomes genuinely ambiguous.
+- **11.75s** — The promised real plugin evidence is a ~60x90px cropped sliver of an AE layer panel ("Layer 5 / SOURCE / BG") pinned in the card's top-right corner, type ~4px and cut off by the frame edge — illegible, and it sits on top of the glyph it is supposed to explain.
+- **11.75s** — The lower-left text stack now carries a new line with a ghosted second line of type overlapping it and the old footer, three captions colliding in one 200px column.
+
+**Overall** — Two of the three beats are empty frames and defocus smears, the one real decomposition is a flat sticker-slide on a dead black card, and the plugin proof arrives as an illegible cropped sliver.

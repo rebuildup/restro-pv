@@ -1,0 +1,35 @@
+# Blind review — r29, sheets 05-06 (12-15s, 15-18s)
+
+Method: an independent reviewer was given ONLY the two contact-sheet images
+and the film context. It was not told anything about the implementation,
+the source material, the earlier reviews or what had been changed.
+
+## sheet05 (12-15s)
+- **12.00s** — The right stage shows a mockup "Decompose" control: a dark grey rounded rectangle with a white blob icon and the word "Decompose" set in a generic sans face. Nothing about it reads as a real plugin panel widget, so the plugin UI here is decoration, not evidence.
+- **12.00s** — A large white clipart arrow cursor is pasted over the button, at a scale no real AE cursor would have; it reads as a sticker, and it collides with the icon it is supposedly clicking.
+- **12.50s** — A flat blue ring (loading donut) pops in over the blob for a single sampled frame. Blue appears nowhere else in the film, so it is an off-palette accent with no ownership.
+- **12.75s** — Hard cut: the button card is replaced by a floating AE layer panel plus a small, cropped character. The panel is sliced by the top frame edge and the glyph's top stroke is cut by the panel — no overlap design, just two rectangles fighting.
+- **13.00s** — The character jumps from small/partially rendered to large and full-height in one frame. Pure scale cut with no in-between, no lead-in, no settle.
+- **13.25s** — The layer panel slides down and right and is clipped by the right frame edge — the panel's right-hand columns are cut off mid-control. A UI crop that is visibly cropped destroys the screen-recording illusion.
+- **13.50s** — Red square handles and small red ticks appear scattered across the glyph with no anticipation; they pop in scattered rather than sweeping along a stroke path.
+- **13.75s** — The layer panel has drifted to the bottom-right and now sits on top of the glyph's strokes while the glyph's top is cut by the frame edge. Two moving objects with no leader, no hierarchy, no depth order beyond accidental overlap.
+- **14.00s** — Red X marks sit on the upper-left strokes. Red is simultaneously the brand accent and AE's UI handle/delete colour, so the highlight language is unreadable — X reads as "deleted", not "identified".
+- **14.00s** — The demonstrated character is a heavy geometric gothic form with flat black fills. The product premise is brush-stroke decomposition; a gothic sans glyph with zero brush texture is the weakest possible proof subject.
+- **14.25s** — A second large clipart arrow cursor sits over the artwork at a different scale and angle than the 12.00s cursor. The "operator" is inconsistent, so the interaction is not a continuous take.
+- **14.25s-14.75s** — The last three sampled frames differ only by a few more red handles appearing. No resolution, no reconstruction, no payoff frame.
+
+**Overall** — Real AE panels are on screen, but they float as clipped, drifting UI crops over the film grid with a clipart cursor and a fake "Decompose" button, so the plugin operation reads as collage rather than a continuous, purposeful take.
+
+## sheet06 (15-18s)
+- **15.00s** — Red X marks remain burned into the character's strokes and the AE layer panel now overlaps the fixed left column's body text, so annotation clutter and UI both invade the brand column that was supposed to be reserved.
+- **15.25s** — The layer panel floats in the lower stage, cropped by the frame's bottom edge and holding onto nothing.
+- **15.50s** — The panel disappears and the character scales up in the same frame. This is the segment's biggest story beat (screen recording -> artwork) and it is a single-frame hard cut with no wipe, match, or motion bridge.
+- **15.75s** — The character is scaled so large that its top is cropped off the frame, and the single red stroke bar is a perfectly uniform rectangle with no taper, no ink texture, no bristle.
+- **16.00s-16.75s** — Four consecutive sampled frames are essentially identical. The only change is the red bar leaning a few degrees.
+- **16.50s** — The red bar's motion reads as a rigid pivot of a flat object about its base, not as a stroke being written or a brush being drawn.
+- **16.00s** — The character on stage is the same heavy gothic form as in the plugin segment. Across the whole 12-18s window no brush-like, hand-written character ever appears.
+- **15.50s-17.25s** — No purchase CTA, price, button, URL, or any call to action appears anywhere in this window, although this is the artwork-return + purchase act.
+- **17.50s** — The character breaks apart into separated black bars, and among them are visible grey translucent rectangles that read as matte/ghosting artifacts rather than brush segments.
+- **17.75s** — The entire composition collapses into a tiny cluster of strokes at the top-right corner; roughly four-fifths of the frame is empty white grid.
+
+**Overall impression:** The AE footage gives the product credibility, but the jump into the artwork, the long wobble, and the fragmented exit make this feel like three separate beats.

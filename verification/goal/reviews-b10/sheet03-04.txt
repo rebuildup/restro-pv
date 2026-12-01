@@ -1,0 +1,27 @@
+# Blind review — final candidate pv-r30, sheets 03-04 (6-9s, 9-12s)
+
+Method: an independent reviewer was given ONLY the two contact-sheet images
+and the film context. It was not told anything about the implementation,
+the source material, the earlier reviews or what had been changed.
+
+## sheet03 (6-9s)
+- **6.00-6.75** — The right stage is a static white checklist card while the only motion is a thin wireframe circle with bezier nodes slowly rotating over a solid blue character. The animation never performs the three steps the list names.
+- **6.75** — The character flips from brand blue to flat olive/tan between two frames with no blend or wipe. It is a hard state swap, and the new olive is off-palette against the blue character and the red logo mark.
+- **7.00-7.75** — As the strokes separate, the pieces expand outward until the upper-right stroke breaks past the card's right edge and the top stroke past its top. The decomposition scatters off its own container.
+- **8.00** — Hard cut with zero overlap: the 4-step card and its checklist disappear instantly, and in the same frame the left-column body copy swaps from one sentence to another.
+- **6.00-8.75** — The disclaimer under the kicker is set at ~6px grey on grey and is completely illegible at 1080x1080.
+- **8.00-8.75** — The new scene is a flat tilted paper rectangle with a 1px drop shadow on a flat grid; that slight rotation is the only depth cue in the whole frame. The character on it is a heavy black geometric sans glyph - rendered as font, not as the brush strokes the plugin outputs.
+- **8.25-8.75** — New strokes appear on the paper at full opacity with no overlap, no lead-lag and no settle; each stroke pops in whole.
+
+**Overall** — A readable but inert process section: blue static card, an off-palette tan flip, strokes that scatter off-frame, then a hard cut to a flat paper prop whose character looks like a font rather than brushwork.
+
+## sheet04 (9-12s)
+- **9.00-9.25** — A small solid red square sits alone on the cream paper below the character, unmotivated and unmoving. It is the only saturated accent in the frame and reads as a stray layer/anchor.
+- **9.50** — The paper card slides up but is still half-visible and hard-clipped by the frame's top edge, while the red square detaches and travels separately from the paper. At the same moment the incoming dark card occupies only the bottom-right quadrant, leaving most of the frame as empty grid.
+- **9.75-10.75** — The dark card is a near-black slide whose lower half is filled with a low-contrast blur; one part is clipped by the card's top edge and another sits offset to the lower right.
+- **9.00-11.75** — The three artworks use two different label systems and three different placements, with 8px type; the gallery reads as three unrelated assets instead of a series.
+- **11.00** — Full-bleed hard cut from the near-black card to a warm cream gradient with a giant character: a severe luminance and scale jump with no transition, and the character is cropped by the top of the frame.
+- **11.25-11.50** — A stray black stroke fragment hangs disconnected at the lower right, outside any composition, reading as a rendering error.
+- **11.75** — The move into the "real plugin" act is an unresolved cross-dissolve: the After Effects panel sits at roughly half opacity over the previous artwork and the left column shows two competing headlines ghosting over each other.
+
+**Overall** — A slideshow of mismatched cards with a detached red square, cropped glyphs, inconsistent labeling, and an act change that dissolves into mush instead of showing the plugin doing anything.

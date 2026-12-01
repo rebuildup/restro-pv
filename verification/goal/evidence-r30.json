@@ -1,7 +1,7 @@
 {
   "candidate": "verification\\pv-r30.mp4",
   "tag": "r30",
-  "sha256": "69b1047e0a2029a29c6b9fb3d7c8687253f9185c7af51780656895532daf8597",
+  "sha256": "de90e7d5ea66e9e86c909fb3626ff8f260745d3ddfe8341db35bd5aede0e206c",
   "series": [
     "verification/goal/series-r30/f001.png",
     "verification/goal/series-r30/f002.png",

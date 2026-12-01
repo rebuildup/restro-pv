@@ -1,0 +1,30 @@
+# Blind review — final candidate pv-r30, sheets 05-06 (12-15s, 15-18s)
+
+Method: an independent reviewer was given ONLY the two contact-sheet images
+and the film context. It was not told anything about the implementation,
+the source material, the earlier reviews or what had been changed.
+
+## sheet05 (12-15s)
+- **12.00** — The right stage is a flat black rectangle (an AE viewer showing nothing) filling the upper-right quadrant while the left column is bare grid; the act opens on a dead, contentless frame with no brand, no character, no focal point.
+- **12.25** — Hard cut from the AE panel to a small grey "Decompose" screenshot card, with the brand lockup and the tagline appearing at full opacity in the same instant; nothing leads, nothing overlaps, it is a three-element simultaneous pop.
+- **12.50** — A large blurry blue ball sits on top of the plugin's white logo mark inside the screenshot card; it reads as an unresolved render artifact / bad icon rather than a cursor or a designed element.
+- **12.75** — The small body line under the tagline is set in pale grey at roughly 10px and is completely illegible in the 1080 frame; by 13.00 it has vanished while the two lines above it stay put.
+- **13.00** — The artwork disappears completely: the right stage holds only the top edge of the AE layer list, whose upper rows are clipped by the frame, and the rest of the stage is empty grid.
+- **13.25** — The AE layer list (bottom-right) and the character (top-left) are pushed to opposite diagonals with a large dead gap between them; they never share a grouping, baseline, or shadow.
+- **13.75 -> 14.00** — The layer list relocates from bottom-centre to the right edge between two sampled frames and is clipped by the frame border; the layout jitters between positions instead of animating.
+- **14.00-14.75** — Four sampled frames of the same character at the same size with the same red square markers, only the marker count increasing; the glyph itself never transforms, never scales, never settles.
+
+**Overall** — The product claim is honestly grounded in a real AE panel and a real Decompose UI, but the staging is a slideshow of floating screenshots on an empty grid: no overlap, no lead-lag, and one fully black frame.
+
+## sheet06 (15-18s)
+- **15.00** — The AE layer-list panel from the previous act is still parked low-left, its left edge crossing the column divider into the brand column.
+- **15.25** — The character is scaled up until its top strokes are cropped by the top edge of the frame, an arbitrary cut with no compositional reason, while the tagline simultaneously jumps up to sit directly under the logo.
+- **15.50** — The brand lockup slides out of its left column and lands inside the stage, immediately left of the hero character, so the wordmark now competes with the artwork it should support.
+- **15.50-17.00** — The "restored" stroke is a plain solid red rectangle with flat cut ends and no brush taper or texture, mismatched with the black glyph it overlays; it reads as a debug marker rather than a restored brush stroke.
+- **16.50-17.00** — The red bar's width and angle change subtly from frame to frame while nothing else in the frame moves.
+- **16.75** — The character is shoved hard against the right frame border and clipped, leaving no margin and no negative space on the stage.
+- **17.25** — The character's strokes dissolve to grey while black remnants of the original remain, so the glyph is caught mid-transition.
+- **17.50** — The character fully explodes into disconnected dark bars arranged in a loose arc with no anchor points and no recognisable reading.
+- **17.75** — The stage collapses to a tiny character in the top-right corner with roughly 80% of the frame empty grid, and there is no price, no button, no URL and no returned artwork.
+
+**Overall** — The left column reflows itself and the right stage ends in an empty corner with no CTA, so the final act reads as an unfinished transition rather than a closing message.
