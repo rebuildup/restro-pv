@@ -1402,6 +1402,47 @@ export const SceneB: React.FC<{ t: number }> = ({ t }) => {
           grid visible everywhere except inside the local white mattes
           (the tab label strips). The expanded card is an OUTLINE, so the
           grid reads through it exactly as in the original. */}
+      {/* the expanded card: OUTLINE only — the perspective grid reads
+          through it (measured: gray 95..225 inside the card region).
+          The ACTIVE card's outline carries the running step's ink, which
+          is how the step stays instantly readable now that the body is
+          quiet. It is drawn BEHIND the glyph: the character keeps the
+          AEP's bleed past the card edge, and a hairline rule painted over
+          that ink read as the frame cutting the strokes (r35 blind
+          review). The frame still reads wherever it is not covered. */}
+      <svg
+        width={1080}
+        height={1080}
+        style={{ position: "absolute", left: 0, top: 0, pointerEvents: "none" }}
+      >
+        <g fill={cardInkFor(cur)} opacity={viewOp}>
+          <rect
+            x={stepCards[cur].x}
+            y={activeTop}
+            width={stepCards[cur].w}
+            height={2.5}
+          />
+          <rect
+            x={stepCards[cur].x}
+            y={activeBottom - 1}
+            width={stepCards[cur].w}
+            height={2.5}
+          />
+          <rect
+            x={stepCards[cur].x}
+            y={activeTop}
+            width={2.5}
+            height={activeBottom - activeTop}
+          />
+          <rect
+            x={stepCards[cur].x + stepCards[cur].w - 2.5}
+            y={activeTop}
+            width={2.5}
+            height={activeBottom - activeTop}
+          />
+        </g>
+      </svg>
+
       {/* ---- the glyph, the analysis and the lens share ONE master->screen
           transform, so the analysis envelope lands inside the card of
           every step and the lens magnifies exactly the region its dashed
@@ -1446,44 +1487,6 @@ export const SceneB: React.FC<{ t: number }> = ({ t }) => {
         {charLayers(cur, 1, "scene-b-ink-inset-cur")}
         {analysisLayers("cur")}
       </div>
-
-      {/* the expanded card: OUTLINE only — the perspective grid reads
-          through it (measured: gray 95..225 inside the card region).
-          The ACTIVE card's outline carries the running step's ink, which
-          is how the step stays instantly readable now that the body is
-          quiet. */}
-      <svg
-        width={1080}
-        height={1080}
-        style={{ position: "absolute", left: 0, top: 0, pointerEvents: "none" }}
-      >
-        <g fill={cardInkFor(cur)} opacity={viewOp}>
-          <rect
-            x={stepCards[cur].x}
-            y={activeTop}
-            width={stepCards[cur].w}
-            height={2.5}
-          />
-          <rect
-            x={stepCards[cur].x}
-            y={activeBottom - 1}
-            width={stepCards[cur].w}
-            height={2.5}
-          />
-          <rect
-            x={stepCards[cur].x}
-            y={activeTop}
-            width={2.5}
-            height={activeBottom - activeTop}
-          />
-          <rect
-            x={stepCards[cur].x + stepCards[cur].w - 2.5}
-            y={activeTop}
-            width={2.5}
-            height={activeBottom - activeTop}
-          />
-        </g>
-      </svg>
 
       {/* accordion tabs: the recovered AEP structure — 4 cards whose
           positions come from buildSceneBAccordionRig (top stack for done
