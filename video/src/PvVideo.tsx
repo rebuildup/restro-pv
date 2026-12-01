@@ -16,23 +16,40 @@ import { useCurrentFrame, useVideoConfig } from "remotion";
 // bleed outside the stage area is preserved — protection is compositing
 // order plus a left-column clip, not a stage clip.
 
+/**
+ * The closing camera move, shared by the production composition and by
+ * the chrome-only reference.
+ *
+ * The closing beat never freezes: once the end card has settled, the
+ * whole frame makes one slow push-and-drift — a camera move, not a
+ * content change, so every layer (brand, grid, card, reprise) travels
+ * together and no layout relationship is disturbed. Without it the last
+ * ~1.9s are pixel-identical (freezedetect flagged it; the r5 review read
+ * the tail as "effectively static"). The drift starts AFTER the card's
+ * own settle has finished (it runs to ~18.6s), so it reads as the
+ * follow-through of the reveal instead of a second, unrelated move
+ * superimposed on it (r6 review). Its amplitude is large enough to read
+ * as a camera move at 0.25s sampling (r8 review: "the glyph and grid
+ * drift slightly, but the sampled poses show no clear settle").
+ *
+ * The chrome-only reference composition has to carry the SAME move: the
+ * layout contract is "the stage must not alter the confirmed left
+ * column", and a camera move of the whole picture alters it in both
+ * compositions equally, so the diff still proves what it is meant to
+ * prove (without this, the contract failed at f468 with SSIM 0.295).
+ */
+export const endPushAt = (t: number): number =>
+  easeInOutCubic(clamp01(seg(t, 18.62, 19.95)));
+
+export const endPushCss = (t: number): string => {
+  const p = endPushAt(t);
+  return `translate(${(12 * p).toFixed(2)}px, ${(-15 * p).toFixed(2)}px) scale(${(1 + 0.018 * p).toFixed(4)})`;
+};
+
 export const PvVideo: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const t = frame / fps;
-  // The closing beat never freezes: once the end card has settled, the
-  // whole frame makes one slow push-and-drift — a camera move, not a
-  // content change, so every layer (brand, grid, card, reprise) travels
-  // together and no layout relationship is disturbed. Without it the
-  // last ~1.9s are pixel-identical (freezedetect flagged it; the r5
-  // review read the tail as "effectively static"). The drift starts
-  // AFTER the card's own settle has finished (it runs to ~18.6s), so it
-  // reads as the follow-through of the reveal instead of a second,
-  // unrelated move superimposed on it (r6 review). Its amplitude is
-  // large enough to read as a camera move at 0.25s sampling (r8 review:
-  // "the glyph and grid drift slightly, but the sampled poses show no
-  // clear settle").
-  const endPush = easeInOutCubic(clamp01(seg(t, 18.62, 19.95)));
   // The film ends on a fade, not on a cut to nothing: the purchase card
   // was still fully lit in the last frame (blind review of r28, 20.00s:
   // "the film hard-cuts to black while the CTA card is still fully
@@ -45,7 +62,7 @@ export const PvVideo: React.FC = () => {
         width: 1080,
         height: 1080,
         opacity: endFade.toFixed(4),
-        transform: `translate(${(12 * endPush).toFixed(2)}px, ${(-15 * endPush).toFixed(2)}px) scale(${(1 + 0.018 * endPush).toFixed(4)})`,
+        transform: endPushCss(t),
         transformOrigin: "50% 50%",
       }}
     >
@@ -81,7 +98,15 @@ export const ChromeOnly: React.FC = () => {
   const { fps } = useVideoConfig();
   const t = frame / fps;
   return (
-    <div style={{ position: "relative", width: 1080, height: 1080 }}>
+    <div
+      style={{
+        position: "relative",
+        width: 1080,
+        height: 1080,
+        transform: endPushCss(t),
+        transformOrigin: "50% 50%",
+      }}
+    >
       <PvChrome t={t} />
     </div>
   );

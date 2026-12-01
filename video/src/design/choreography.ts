@@ -203,15 +203,18 @@ export const SCENE_A2 = {
    * carries the departure; its last fraction travels under the fade's
    * tail, which is what a hand-off looks like.
    *
-   * r29: the fade runs 1.75-1.98 (abs 3.625-3.855) and the A3 bridge
-   * rises with it (3.78-3.98). The old window left the stage at ~30%
-   * for a beat while nothing else was there — a washed-out, near-empty
+   * r29: the fade now runs 1.92-2.05 (abs 3.795-3.925) — it CLOSES the
+   * departure instead of carrying it. The drift-up (1.78-2.12) carries
+   * the crossing out of frame; the fade only takes away what is left.
+   * The old window carried the fade, which left the stage at ~30% for
+   * a beat while nothing else was there — a washed-out, near-empty
    * frame that the blind review of r28 read as "the fade is doing the
-   * transition instead of the animation, and it produces a dead frame".
-   * The crossing now leaves under the bridge's arrival, and the bridge
-   * is gone before the 筆 arrives at 4.02.
+   * transition instead of the animation, and it produces a dead frame",
+   * and the blind review of r29 saw "the entire right stage is empty"
+   * at 3.75s. The A3 bridge now rises through the same window
+   * (3.80-4.00) and is gone before the 筆 arrives at 4.02.
    */
-  SCENE_FADE: [1.75, 1.98] as [number, number],
+  SCENE_FADE: [1.92, 2.05] as [number, number],
 } as const;
 
 export interface A2StrokeGeom {

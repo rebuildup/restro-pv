@@ -1156,22 +1156,15 @@ export const SceneC: React.FC<{ t: number }> = ({ t }) => {
     // (r6 review, ~9.5s).
     return clamp01(1 - (d - 130) / 180);
   };
-  // A page that is leaving gives its ink up before the page itself goes:
-  // the outgoing work's strokes fade while the page is still on screen,
-  // so the window never shows two cropped glyphs at the same strength
-  // (r6 review, ~9.5s). The ink leaves with the page; the ground stays.
-  //
-  // Only the SHEET needs it. The sheet's ink is dark on a pale page and
-  // the incoming work's room is dark, so the two compete; the enclosed
-  // stage's structure is LIGHT on a dark room and never competes with
-  // the outgoing page, and fading it out only emptied the room
-  // (r26: an empty black panel sliding up).
-  const inkOp = (w: number): number => {
-    const work = works[w].src.staging;
-    if (work.ground !== "sheet") return 1;
-    const d = sy - CELL_TOPS[w];
-    return d >= 0 ? clamp01(1 - d / 320) : 1;
-  };
+  // The ink travels WITH its page. An earlier version faded the sheet's
+  // ink out as the page left, to keep two cropped glyphs from competing
+  // (r6 review, ~9.5s). But the page was still on screen while its
+  // writing faded, so the gallery showed a BLANK cream page with a
+  // lone red seal on it — read as an unexplained floating marker on an
+  // empty field (blind review of r29, 9.5s). The outgoing glyph is dark
+  // on a pale page and the incoming one is light on a dark room, so they
+  // never compete; the page is simply taken.
+  const inkOp = (_w: number): number => 1;
   // The dark room does not end on a hard edge: as the page turns out,
   // its floor dissolves into the grid instead of leaving a panel line
   // behind (r6 review: the outgoing black card leaves a blank strip

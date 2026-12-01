@@ -85,7 +85,7 @@ export function applyMasterPatches(): void {
       // own outline and the two silhouettes merged (r6 review, 4.00s);
       // at 68% the bridge reads as a receding wash and the 筆's
       // outline stays the dominant contour.
-      // r29: the bridge now rises AS the crossing leaves (3.78-3.98)
+      // r29: the bridge now rises AS the crossing leaves (3.84-4.00)
       // instead of after it. The crossing's own fade left the stage at
       // ~30% for a beat — a washed-out, near-empty frame that the blind
       // review read as "the fade is doing the transition instead of the
@@ -93,11 +93,11 @@ export function applyMasterPatches(): void {
       // 3.98, before the 筆 arrives at 4.02, so the two never share the
       // frame either.
       bop.keys = [
-        k(3.55, 0), k(3.78, 0), k(3.9, 68), k(3.94, 68), k(3.98, 0),
+        k(3.62, 0), k(3.74, 0), k(3.84, 68), k(3.92, 68), k(4.0, 0),
       ];
       bop.numKeys = 5;
       bop.value = 0;
-      bridge.outPoint = 3.98;
+      bridge.outPoint = 4.0;
     }
     // A3 bridge framing: the dumped bunkai zoom places the giant 解 with
     // its left tail crossing x<480 into the left copy column (r1 review:
@@ -580,7 +580,7 @@ export const A2_WINDOW: [number, number] = [1.875, 3.92];
 // the authored A2 stroke cluster exits (~f94), giving a sequential
 // handoff instead of the f87-94 double-hero the M3 critique flagged.
 export const A2B_HIDDEN = new Set([232]); // bunkai
-export const A2B_WINDOW: [number, number] = [1.875, 3.9];
+export const A2B_WINDOW: [number, number] = [1.875, 3.8];
 
 // A2 tail: once the authored comparison hold ends (~f85), the giant-解
 // ghost would double-image the incoming bunkai A3 bridge. Hide PV A2 for
