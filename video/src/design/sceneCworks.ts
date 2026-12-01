@@ -60,8 +60,10 @@ export const SHEET_WORK: SceneCWork = {
   motion: "write",
   // the sheet sits high and left of centre, its lower edge running
   // toward the stage's bottom edge: the page occupies the height it is
-  // given instead of leaving a band of slack underneath
-  anchor: [334, 375],
+  // given instead of leaving a band of slack underneath. It is held a
+  // little further from the copy column so the confirmed grid beside the
+  // copy does not read against the page (r6 review).
+  anchor: [366, 375],
   fitW: 320,
   base: "#241f1a",
   titleInk: "#ece7db",
@@ -141,9 +143,12 @@ export interface SheetGround {
 }
 
 export const SHEET_GROUND: SheetGround = {
-  paperHi: "#fdfbf3",
-  paper: "#f6f1e4",
-  paperLo: "#e3dbc4",
+  // The paper's peak tone is held below the canvas white: a blown-out
+  // page beside the confirmed grid was the brightest thing in the frame
+  // and pulled the eye off the stage (r6 review).
+  paperHi: "#f6efdf",
+  paper: "#eee8d8",
+  paperLo: "#ddd4bd",
   rule: "#d8cfb4",
   marginRule: "#b5432f",
   score: "#a79d88",

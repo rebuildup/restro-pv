@@ -96,7 +96,11 @@ export const SCENE_A2 = {
   ZC: [1064, 653] as [number, number],
   // SC0 is the pre-drift origin; during the hold scx = SC0+DRIFT_IN[0],
   // scy = SC0+DRIFT_IN[1] (driftUp only engages after the scene fade).
-  SC0: [745, 482] as [number, number],
+  // r26: the frame is 23px lower, so the cluster — which is the only
+  // thing on the stage once the stray curve is gone — sits centred in
+  // the stage instead of leaving a dead band at the bottom (r6 review:
+  // the bottom of the stage sits empty).
+  SC0: [745, 505] as [number, number],
   Z0: 1.24,
   Z1: 1.38,
   /** Exit settle zoom (bunkai scale 128->100 reference, softened). */
@@ -113,8 +117,18 @@ export const SCENE_A2 = {
   JOLT_TAIL_END: 1.45,
   /** Crossing trio residual separation held through the proof beat. */
   CROSS_RESID: 0.55,
+  /**
+   * The separation keeps GROWING through the proof beat instead of
+   * being held flat. It used to be a constant for 0.55s, which froze the
+   * whole frame for that span: the 3.25s and 3.50s samples were the
+   * same picture (SSIM 0.99985) and the panel read as a dead beat
+   * (r6 review). The trio now keeps resolving slowly while it is held.
+   */
+  CROSS_RESID_MAX: 0.85,
   CROSS_RESID_HOLD: [1.3, 1.85] as [number, number],
-  CROSS_RESID_OUT: [1.85, 2.1] as [number, number],
+  /** the release runs past the scene fade, so the strokes do not snap
+   *  back together while they are fading out */
+  CROSS_RESID_OUT: [1.9, 2.15] as [number, number],
   /** Per-stroke peak excursion, comp-space px (dumped keys, measured). */
   JOLT_D: {
     STROKE_016_runs4: [0.0, 51.4],
@@ -275,7 +289,12 @@ export function createA2Choreo(strokes: A2StrokeGeom[]): A2Choreo {
     if (crossSet.has(name)) {
       const residIn = seg(rel, S.CROSS_RESID_HOLD[0] - 0.15, S.CROSS_RESID_HOLD[0]);
       const residOut = 1 - easeInOutCubic(seg(rel, S.CROSS_RESID_OUT[0], S.CROSS_RESID_OUT[1]));
-      env = Math.max(env, S.CROSS_RESID * residIn * residOut);
+      // the separation keeps growing through the hold: the proof beat is
+      // a live "resolving" frame, not a frozen one
+      const creep = seg(rel, S.CROSS_RESID_HOLD[0], S.CROSS_RESID_OUT[0]);
+      const resid =
+        S.CROSS_RESID + (S.CROSS_RESID_MAX - S.CROSS_RESID) * creep;
+      env = Math.max(env, resid * residIn * residOut);
     }
     return env;
   };

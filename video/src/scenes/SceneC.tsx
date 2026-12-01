@@ -456,9 +456,10 @@ function buildWriteSchedule(
 // 墨帖 — SHEET. The copybook sheet, lying askew on a desk.
 // ---------------------------------------------------------------------------
 
-const SheetCell: React.FC<{ pack: WorkPack; rel: number }> = ({
+const SheetCell: React.FC<{ pack: WorkPack; rel: number; ink?: number }> = ({
   pack,
   rel,
+  ink = 1,
 }) => {
   const G = SHEET_GROUND;
   // The writing order is derived from the real stroke geometry, never
@@ -589,6 +590,7 @@ const SheetCell: React.FC<{ pack: WorkPack; rel: number }> = ({
             height: pack.comp.height,
             transform: `translate(${(-sx).toFixed(2)}px,${(-sy).toFixed(2)}px) ${pack.fit.css}`,
             transformOrigin: "0 0",
+            opacity: ink,
           }}
         >
           <StrokeField
@@ -600,7 +602,18 @@ const SheetCell: React.FC<{ pack: WorkPack; rel: number }> = ({
             }
             strokeTransform={(s, i) => {
               const p = progress(i);
-              if (p >= 0.999) return "";
+              if (p >= 0.999) {
+                // The strokes do not travel with the page as one plane: as
+                // the page is taken, each stroke lifts off it a little, in
+                // the character's OWN writing order, so the order is
+                // legible in the movement (r6 review: the card drifts with
+                // no visible stroke animation).
+                const lead = (roles.roles[i].order - 1) * 0.016;
+                const l = easeOutCubic(seg(rel, W1_END - 0.18 + lead, W1_END + 0.24 + lead));
+                if (l <= 0.002) return "";
+                const k = pack.fit.k;
+                return transformAbout(s.center, 0, (-11 / k) * l, 0.9 * l, 1);
+              }
               const inv = 1 - p;
               return transformAbout(s.center, 0, -10 * inv, 0, 1 + 0.05 * inv);
             }}
@@ -665,11 +678,12 @@ const SheetCell: React.FC<{ pack: WorkPack; rel: number }> = ({
 // 深解 — STAGE. The dark room and the separated structure.
 // ---------------------------------------------------------------------------
 
-const StageCell: React.FC<{ pack: WorkPack; rel: number; t: number }> = ({
-  pack,
-  rel,
-  t,
-}) => {
+const StageCell: React.FC<{
+  pack: WorkPack;
+  rel: number;
+  t: number;
+  ink?: number;
+}> = ({ pack, rel, t, ink = 1 }) => {
   const G = STAGE_GROUND;
   const s2 = rel - W2_START;
   // The parts come apart in the order the character is written: 角 (written
@@ -691,6 +705,7 @@ const StageCell: React.FC<{ pack: WorkPack; rel: number; t: number }> = ({
         inset: 0,
         perspective: "1500px",
         perspectiveOrigin: "45% 26%",
+        opacity: ink,
       }}
     >
       <div
@@ -739,6 +754,32 @@ const StageCell: React.FC<{ pack: WorkPack; rel: number; t: number }> = ({
                   comp={pack.comp}
                   strokes={members}
                   poseT={pack.poseT}
+                  strokeTransform={(s, i) => {
+                    // The part is one plate, but the strokes inside it are
+                    // not one body: each member answers the plate's
+                    // separation with its own delay, so a group reads as
+                    // pieces that come apart rather than as one slice
+                    // that slides (r6 review: the strokes within each
+                    // group stay locked together, which is weak evidence
+                    // for individual stroke control). The 角/刀/牛
+                    // grouping itself is the real Restro output and is
+                    // untouched — only the movement inside it changes.
+                    const m = members.length;
+                    const lead = (i / Math.max(1, m - 1)) * 0.09;
+                    const sepI = easeInOutCubic(
+                      seg(s2, 0.16 + pi * 0.06 + lead, 0.42 + pi * 0.06 + lead),
+                    );
+                    const lag = sep - sepI;
+                    if (lag <= 0.002) return "";
+                    const k = pack.fit.k;
+                    return transformAbout(
+                      s.center,
+                      (spec.dx * 0.24 * lag) / k,
+                      (spec.dy * 0.24 * lag) / k,
+                      spec.rot * 0.24 * lag,
+                      1,
+                    );
+                  }}
                 />
               </div>
             </div>
@@ -791,15 +832,18 @@ const StageCell: React.FC<{ pack: WorkPack; rel: number; t: number }> = ({
           background: "rgba(180,198,232,0.16)",
         }}
       />
-      {/* the structure's reflection in the polished floor */}
+      {/* the structure's reflection in the polished floor. The ghost is a
+          narrow band just under the horizon: a reflection that filled the
+          lower half of the card read as an empty black plate rather than
+          as a room (r6 review). */}
       <div
         style={{
           position: "absolute",
           inset: 0,
           WebkitMaskImage:
-            "linear-gradient(to bottom, rgba(0,0,0,0) 46%, rgba(0,0,0,0.8) 55%, rgba(0,0,0,0) 92%)",
+            "linear-gradient(to bottom, rgba(0,0,0,0) 54%, rgba(0,0,0,0.7) 62%, rgba(0,0,0,0) 84%)",
           maskImage:
-            "linear-gradient(to bottom, rgba(0,0,0,0) 46%, rgba(0,0,0,0.8) 55%, rgba(0,0,0,0) 92%)",
+            "linear-gradient(to bottom, rgba(0,0,0,0) 54%, rgba(0,0,0,0.7) 62%, rgba(0,0,0,0) 84%)",
         }}
       >
         <div
@@ -808,8 +852,8 @@ const StageCell: React.FC<{ pack: WorkPack; rel: number; t: number }> = ({
             inset: 0,
             transformOrigin: `50% ${G.horizon}px`,
             transform: "scaleY(-1)",
-            opacity: 0.08,
-            filter: "blur(5px)",
+            opacity: 0.055,
+            filter: "blur(3px)",
           }}
         >
           {assembly()}
@@ -825,9 +869,10 @@ const StageCell: React.FC<{ pack: WorkPack; rel: number; t: number }> = ({
 // 飛白 — FIELD. The open dusk field and the strokes in flight.
 // ---------------------------------------------------------------------------
 
-const FieldCell: React.FC<{ pack: WorkPack; rel: number }> = ({
+const FieldCell: React.FC<{ pack: WorkPack; rel: number; ink?: number }> = ({
   pack,
   rel,
+  ink = 1,
 }) => {
   const G = FIELD_GROUND;
   const F = FIELD_FLIGHT;
@@ -894,6 +939,19 @@ const FieldCell: React.FC<{ pack: WorkPack; rel: number }> = ({
       dy += tv.dy * inv;
       rot += (i % 2 === 0 ? 1 : -1) * 9 * inv;
     }
+    // The character is complete but not frozen: once every stroke has
+    // landed, each keeps its own slow drift, so the held work is a
+    // character made of independent pieces rather than a still frame
+    // (r6 review: only one stroke of 「無」 visibly travels, and the
+    // beat ends before the motion develops or settles).
+    const life = 3.4 * easeInOutCubic(seg(at, F.arrival + 0.16, F.arrival + 0.38));
+    if (life > 0.001) {
+      const ph = at * 1.45 + i * 0.83;
+      const k = pack.fit.k;
+      dx += ((life / k) * Math.sin(ph));
+      dy += ((life * 0.78 / k) * Math.cos(ph * 0.77));
+      rot += 0.55 * life * Math.sin(ph * 0.6);
+    }
     if (dx === 0 && dy === 0 && rot === 0) return "";
     return transformAbout(s.center, dx, dy, rot, 1 - 0.03 * inv);
   };
@@ -908,7 +966,7 @@ const FieldCell: React.FC<{ pack: WorkPack; rel: number }> = ({
         height: pack.comp.height,
         transform: pack.fit.css,
         transformOrigin: "0 0",
-        opacity,
+        opacity: opacity * ink,
         filter: blur > 0 ? `blur(${blur}px)` : undefined,
       }}
     >
@@ -932,6 +990,33 @@ const FieldCell: React.FC<{ pack: WorkPack; rel: number }> = ({
 
   return (
     <>
+      {/* The dusk. The far distance above the horizon is haze and the
+          ground below it keeps a wash of the film's own drafting grid, so
+          the third work stands in a PLACE and not on a hole in the frame.
+          The sky fades in over the top of the cell, so the gallery's
+          outgoing room dissolves into the next place instead of leaving a
+          panel edge behind (r6 review: a blank strip above 「無」 read as
+          a leftover panel edge). */}
+      <div
+        style={{
+          position: "absolute",
+          left: 0,
+          top: 0,
+          width: WIN_W,
+          height: G.horizon,
+          background: `linear-gradient(to bottom, rgba(182,177,166,0) 0%, rgba(182,177,166,0.6) 9%, rgba(242,229,205,0.92) 86%, rgba(242,229,205,0.95) 100%)`,
+        }}
+      />
+      <div
+        style={{
+          position: "absolute",
+          left: 0,
+          top: G.horizon,
+          width: WIN_W,
+          height: ART_H - G.horizon,
+          background: `linear-gradient(to bottom, rgba(222,209,184,0.88) 0%, rgba(179,164,139,0.46) 44%, rgba(179,164,139,0) 100%)`,
+        }}
+      />
       {/* the low sun at the left of the horizon: the light direction */}
       <div
         style={{
@@ -1048,7 +1133,14 @@ const Footer: React.FC<{
 };
 
 export const SceneC: React.FC<{ t: number }> = ({ t }) => {
-  if (t < T0 || t >= T1) return null;
+  // The gallery holds THROUGH its own boundary and fades out over the
+  // fifth of a second in which scene D's windows arrive (SPEC §16.2 ②).
+  // The internal guard used to cut the scene exactly at its boundary, so
+  // the designed cross-dissolve never happened: the stage went back to
+  // the bare grid for a beat and the AE footage came up translucent over
+  // it (r6 review, ~11.75s). The mount window in layout/Stage.tsx
+  // already reaches this far.
+  if (t < T0 || t >= T1 + 0.24) return null;
   const works = buildData();
   const rel = t - T0;
   const sy = scrollY(rel, scrollWaypoints(works.length));
@@ -1058,7 +1150,19 @@ export const SceneC: React.FC<{ t: number }> = ({ t }) => {
   // incoming artwork claiming it (r3 review, ~11.0s).
   const captionOp = (w: number): number => {
     const d = Math.abs(sy - CELL_TOPS[w]);
-    return clamp01(1 - (d - 200) / 320);
+    // The caption belongs to the SETTLED page and is gone long before the
+    // page itself has left the window, so a half-turned page never leaves
+    // a label hanging in the gap between two half-cropped glyphs
+    // (r6 review, ~9.5s).
+    return clamp01(1 - (d - 130) / 180);
+  };
+  // A page that is leaving gives its ink up before the page itself goes:
+  // the outgoing work's strokes fade while the page is still on screen,
+  // so the window never shows two cropped glyphs at the same strength
+  // (r6 review, ~9.5s). The ink leaves with the page; the ground stays.
+  const inkOp = (w: number): number => {
+    const d = sy - CELL_TOPS[w];
+    return d >= 0 ? clamp01(1 - d / 320) : 1;
   };
   // Anticipation before a page turn: the outgoing cell lifts a few pixels
   // in the last beat of its slot, so the scroll reads as a page being
@@ -1124,7 +1228,7 @@ export const SceneC: React.FC<{ t: number }> = ({ t }) => {
                   height: CELL_H,
                   transform:
                     lift > 0.001
-                      ? `translateY(${(-12 * lift).toFixed(2)}px) scale(${(1 + 0.02 * lift).toFixed(4)})`
+                      ? `translateY(${(-7 * lift).toFixed(2)}px) scale(${(1 + 0.012 * lift).toFixed(4)})`
                       : undefined,
                   transformOrigin: "50% 62%",
                   // The gallery stands in the film's space: the sheet
@@ -1135,13 +1239,13 @@ export const SceneC: React.FC<{ t: number }> = ({ t }) => {
                 }}
               >
                 {work.ground === "sheet" && (
-                  <SheetCell pack={pack} rel={rel} />
+                  <SheetCell pack={pack} rel={rel} ink={inkOp(w)} />
                 )}
                 {work.ground === "stage" && (
-                  <StageCell pack={pack} rel={rel} t={t} />
+                  <StageCell pack={pack} rel={rel} t={t} ink={inkOp(w)} />
                 )}
                 {work.ground === "field" && (
-                  <FieldCell pack={pack} rel={rel} />
+                  <FieldCell pack={pack} rel={rel} ink={inkOp(w)} />
                 )}
                 <Footer
                   work={work}

@@ -75,11 +75,17 @@ const sceneWindowFilter =
   (hide: [Set<number>, [number, number]][]) =>
   (comp: { name: string }, layer: { index: number }, t: number): boolean => {
     if (comp.name !== "master") return true;
-    const reveal = STEP_REVEAL[layer.index];
-    if (reveal !== undefined) return t >= reveal;
+    // The hide windows are checked FIRST. The reveal table used to
+    // short-circuit them, so master layers 301-304 — the AEP's own tab
+    // backgrounds, which masterPatch.ts explicitly hides during scene B
+    // because scene B re-draws them — leaked in as blank white strips
+    // that travelled up the panel on the AEP's timing (r6 review: a blank
+    // white strip under step 01).
     for (const [set, [a, b]] of hide) {
       if (set.has(layer.index) && t >= a && t < b) return false;
     }
+    const reveal = STEP_REVEAL[layer.index];
+    if (reveal !== undefined) return t >= reveal;
     return true;
   };
 

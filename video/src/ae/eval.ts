@@ -155,13 +155,32 @@ function spatialLerp(
       t * t * t * (b[i] as number)
     );
   };
-  // solve x(t)=u on first dimension, then evaluate all dims at that t.
+  // solve x(t)=u on the dimension that actually moves, then evaluate all
+  // dims at that t. Dimension 0 used to be solved unconditionally, which
+  // froze every key pair that keeps X constant and animates Y: the
+  // bisection converged on t=0 and the value stayed at the first key for
+  // the whole span — the AEP's scanline sweep (so scene B's panel said
+  // 「輪郭を解析中」 over an unchanged contour), the P 19..22 accordion
+  // nulls, and the caption rise in masterPatch.
+  let dim = 0;
+  if (Math.abs((b[0] as number) - (a[0] as number)) < 1e-9) {
+    let best = 0;
+    for (let i = 1; i < dims; i++) {
+      const d = Math.abs((b[i] as number) - (a[i] as number));
+      if (d > best) {
+        best = d;
+        dim = i;
+      }
+    }
+    if (best < 1e-9) return lerpValue(a, b, u);
+  }
+  const target =
+    (a[dim] as number) + ((b[dim] as number) - (a[dim] as number)) * u;
   let lo = 0;
   let hi = 1;
   for (let i = 0; i < 24; i++) {
     const mid = (lo + hi) / 2;
-    if (bx(mid, 0) < (a[0] as number) + ((b[0] as number) - (a[0] as number)) * u)
-      lo = mid;
+    if (bx(mid, dim) < target) lo = mid;
     else hi = mid;
   }
   const tt = (lo + hi) / 2;

@@ -25,8 +25,11 @@ export const PvVideo: React.FC = () => {
   // content change, so every layer (brand, grid, card, reprise) travels
   // together and no layout relationship is disturbed. Without it the
   // last ~1.9s are pixel-identical (freezedetect flagged it; the r5
-  // review read the tail as "effectively static").
-  const endPush = easeInOutCubic(clamp01(seg(t, 18.1, 19.95)));
+  // review read the tail as "effectively static"). The drift starts
+  // AFTER the card's own settle has finished (it runs to 18.33s), so it
+  // reads as the follow-through of the reveal instead of a second,
+  // unrelated move superimposed on it (r6 review).
+  const endPush = easeInOutCubic(clamp01(seg(t, 18.42, 19.95)));
   return (
     <div
       style={{

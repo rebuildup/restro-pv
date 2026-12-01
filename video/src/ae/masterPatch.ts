@@ -80,8 +80,13 @@ export function applyMasterPatches(): void {
       // and exits by ~f94, so the bridge fade is delayed to arrive AS
       // the cluster leaves: invisible until 3.9 (A2B_WINDOW), fading
       // 3.92-4.1, gone by outPoint 4.2 on the first B frames.
+      // r26: the bridge peaks at 68% instead of 100%. At full strength
+      // the giant 解's black strokes sat on top of the incoming 「筆」's
+      // own outline and the two silhouettes merged (r6 review, 4.00s);
+      // at 68% the bridge reads as a receding wash and the 筆's
+      // outline stays the dominant contour.
       bop.keys = [
-        k(3.55, 0), k(3.9, 0), k(4.1, 100), k(4.16, 100), k(4.2, 0),
+        k(3.55, 0), k(3.9, 0), k(4.1, 68), k(4.16, 68), k(4.2, 0),
       ];
       bop.numKeys = 5;
       bop.value = 0;
@@ -374,6 +379,20 @@ export function applyMasterPatches(): void {
     const pos = l ? child(l.transform, "ADBE Position") : undefined;
     if (pos && Array.isArray(pos.value)) {
       pos.value = pos.value.map((v, i) => (i === 0 ? (v as number) + 80 : v));
+    }
+    // r26: in its only visible window (1.5-1.875) this ghost renders as a
+    // SOLID near-black 筆 silhouette (both FUDE outline layers carry the
+    // #1a1a1f fill) at full opacity, and the kai-zoom's black stroke
+    // pieces (master 236) land on its left flank in the same window — the
+    // two merged into one unreadable dark block (r6 review, 1.5-1.75s:
+    // 「筆」 and the outgoing black shapes merge into a dark block,
+    // obscuring the hand-off). The ghost is dropped to a ghost value so
+    // the two black elements separate in value.
+    const op11 = l ? child(l.transform, "ADBE Opacity") : undefined;
+    if (op11) {
+      op11.value = 38;
+      op11.keys = undefined;
+      op11.numKeys = 0;
     }
   }
 

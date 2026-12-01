@@ -98,6 +98,17 @@ const { t0: T0, t1: T1, poseT: POSE_T } = SCENE_A2;
 const ACCENT: [number, number, number] = [0.898, 0.082, 0.082]; // #E51515
 const ACCENT_CSS = `rgb(${ACCENT.map((v) => Math.round(v * 255)).join(",")})`;
 const INK: [number, number, number] = [0, 0, 0];
+// The crossing's three strokes are not peers. The VERTICAL is the
+// subject — it is the stroke Restro restored ACROSS the crossing — and
+// the two HORIZONTALS are what it crosses. Painted in one black they
+// merged into a single mass and the crossing was unreadable as a
+// crossing (r6 review, 2.0-2.75s: "the intersecting strokes share one
+// black fill, so the viewer gets no clear visual evidence of how Restro
+// resolves the crossing into separate shapes"). The horizontals drop to
+// a secondary ink — clearly darker than the ghost, clearly lighter than
+// the subject — so the vertical reads as ONE continuous stroke crossing
+// over two quieter bars (SPEC §5 A2).
+const INK_OCCLUDER: [number, number, number] = [0.38, 0.38, 0.38];
 // Ghost contour tone: a LIGHT warm grey. The 元輪郭 is a "before"
 // whisper; it must never read as a peer of the ink or of the accent.
 // the 元輪郭 line-art: present enough to read as the original outline,
@@ -163,7 +174,14 @@ const GHOST_MASK =
 // This is a CAMERA crop, not a content change: the surviving strokes keep
 // their comp coordinates and their dumped AEP motion, so the A1 -> A2
 // inheritance (same 解, same projection, same motion) still holds.
-const HERO_CROP_X = 862;
+//
+// r26: the crop was never implemented — the constant was declared and
+// never used, and the scene's clip has always been the stage's left edge.
+// The stroke that actually broke through the frame is STROKE_011_runs4,
+// which at the hold still lands on screen at x 482-711 / y -91-270: a
+// detached curve hanging against the top edge (r6 review, 2.0-2.75s). It
+// is now excluded from the painted set below, which is what the crop was
+// meant to achieve.
 
 interface GlyphData {
   comp: CompSpec; // master
@@ -204,19 +222,32 @@ export function glyphData(): GlyphData {
   // entirely left of the stage clip (max screen x ~340), so its only
   // on-stage contribution is clipped fragments of its curved outline —
   // the same failure class as STROKE_014_runs4. It stays in the ghost set.
+  // r26: STROKE_011_runs4 is the last stroke that breaks the frame: at
+  // the hold it lands at screen x 482-711 / y -91-270, a detached curve
+  // hanging against the TOP edge (r6 review, 2.0-2.75s). It is excluded
+  // from the painted set too.
   const picked = pickedAll.filter(
-    (s) => s.name !== "STROKE_014_runs4" && s.name !== "STROKE_004_runs4",
+    (s) =>
+      s.name !== "STROKE_014_runs4" &&
+      s.name !== "STROKE_004_runs4" &&
+      s.name !== "STROKE_011_runs4",
   );
-  const cleanStroke = (s: (typeof all)[number]) => {
+  const cleanStroke = (
+    s: (typeof all)[number],
+    rgb: [number, number, number] = INK,
+  ) => {
     const layer: LayerSpec = {
       ...s.layer,
       shapes: cleanShapes(s.layer.shapes),
     };
-    recolorShapes(layer.shapes as PropNode, INK);
+    recolorShapes(layer.shapes as PropNode, rgb);
     return { ...s, layer };
   };
-  const clean = picked.map(cleanStroke);
-  const cleanAll = pickedAll.map(cleanStroke);
+  // the subject keeps the full ink; the strokes it crosses are quieter
+  const clean = picked.map((s) =>
+    cleanStroke(s, s.name === VERT_NAME ? INK : INK_OCCLUDER),
+  );
+  const cleanAll = pickedAll.map((s) => cleanStroke(s));
   const byName = new Map(clean.map((s) => [s.name, s]));
   const vert = byName.get(VERT_NAME);
   if (!vert) throw new Error("STROKE_016_runs4 missing from master hero");

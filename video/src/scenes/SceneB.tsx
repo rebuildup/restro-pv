@@ -222,7 +222,7 @@ const LENS_OUT = 7.917;
 // under the dashed source ring (which the T transform puts at screen
 // (727.2, 377.7) with r 57.4) and clear of both the analysed stem (screen
 // x 841..903) and the bottom tab stack (master y 855.5 and down).
-const LENS_SCREEN_CENTER: [number, number] = [692, 607.3];
+const LENS_SCREEN_CENTER: [number, number] = [690, 588];
 
 function lensStepIndex(t: number): number {
   // The lens shows the running step's analysis, so it follows the stage.
@@ -654,11 +654,15 @@ const SplitFields: React.FC<{
       const p = clamp01(itemProgress(i));
       const op = itemOpacity ? itemOpacity(i) : 1;
       if (p <= 0 || op <= 0) return null;
-      // the fill leads the outline by a beat: the piece is there, then
-      // its edge finishes drawing around it
-      const fillOp = clamp01(p * 1.6);
-      const edgeOp = clamp01(p * 1.2);
-      if (fillOp <= 0 && edgeOp <= 0) return null;
+      // The OUTLINE runs ahead of the fill. The fill used to saturate at
+      // 62% of the piece's progress while the outline's dash was still
+      // only at the piece's own progress, so up to 37% of a piece's
+      // boundary was missing while its fill was already opaque — the
+      // long bottom stroke's edge visibly dropped out (r6 review, 7.5s).
+      // A piece now floods in behind an edge that is already drawn.
+      const edgeP = clamp01(p * 1.25);
+      const fillP = clamp01((p - 0.4) * 2.2);
+      if (fillP <= 0 && edgeP <= 0) return null;
       return (
         <g
           key={i}
@@ -671,7 +675,7 @@ const SplitFields: React.FC<{
               d={cp.d}
               transform={cp.matrix}
               fill={fillOf ? fillOf(i) : fill}
-              fillOpacity={fillOp}
+              fillOpacity={fillP}
               stroke="none"
             />
           ))}
@@ -686,8 +690,8 @@ const SplitFields: React.FC<{
               strokeLinecap="round"
               strokeLinejoin="round"
               pathLength={1}
-              strokeDasharray={p >= 1 ? undefined : `${p} 1.4`}
-              opacity={edgeOp}
+              strokeDasharray={edgeP >= 1 ? undefined : `${edgeP} 1.4`}
+              opacity={1}
             />
           ))}
         </g>
@@ -795,8 +799,12 @@ export const SceneB: React.FC<{ t: number }> = ({ t }) => {
   if (!d.strokes.length) return null;
 
   // The entrance is under way before the nominal boundary so the stage
-  // is never empty between A2's fade tail and the glyph's arrival.
-  const appear = ramp(t, 3.82, 4.3);
+  // is never empty between A2's fade tail and the glyph's arrival. It
+  // used to start at 3.82, so the 「筆」 was already 75% present while
+  // the A3 bridge's giant 解 was still fading up underneath it and the
+  // two silhouettes merged (r6 review, 4.00s). The 筆 now arrives with
+  // the bridge, not under it.
+  const appear = ramp(t, 4.02, 4.42);
   const cur = stepIndex(t);
   // Accordion rig: fractional activeStep drives tab stacking AND the slot
   // position continuously (0.22s transitions), matching AEP P19..22.
@@ -811,6 +819,13 @@ export const SceneB: React.FC<{ t: number }> = ({ t }) => {
   const rig = buildSceneBAccordionRig(SCENE_B_GRID, {
     activeStep,
     lensDisplayCenter: LENS_DISPLAY_CENTER,
+    // The loupe used to be a 292px screen disc sitting over the LEFT
+    // 59% of the character for the whole of scene B, hiding exactly the
+    // seams the full-character view has to show (r6 review: the
+    // magnifier covers the left side of 「筆」 throughout). It is now a
+    // 214px disc, tangent to its source ring, and its face is not
+    // opaque — the character reads through it.
+    lensZoom: 2.2,
   });
   const rect = (id: string) => rig.nodes.get(id)!.worldRect!;
 
@@ -975,6 +990,25 @@ export const SceneB: React.FC<{ t: number }> = ({ t }) => {
   // shapes on the same path, so the inset is reproduced with a 4px erosion
   // of the real contour path. The inset fill is the AEP's own near-white
   // (#F7F7F7) with a 10% step tint.
+  // The character's body colour used to flip in a SINGLE FRAME at each
+  // step boundary: the contour geometry is step-independent, so the
+  // colour was the only thing that changed, and the whole 筆 went from
+  // blue to gold between two samples — the change pulled the eye off the
+  // first stroke separation (r6 review, 6.5-7.0s). The tint now
+  // cross-fades across the boundary instead.
+  const mixHex = (a: string, b: string, k: number): string => {
+    const hx = (c: string) => parseInt(c.slice(1), 16);
+    const m = (x: number, y: number) => Math.round(x + (y - x) * k);
+    return `rgb(${m((hx(a) >> 16) & 255, (hx(b) >> 16) & 255)},${m((hx(a) >> 8) & 255, (hx(b) >> 8) & 255)},${m(hx(a) & 255, hx(b) & 255)})`;
+  };
+  const bodyFillFor = (k: number): string => {
+    if (k <= 0) return STEP_FILL[0];
+    const prev = STEP_FILL[k - 1];
+    const now = STEP_FILL[k];
+    const u = easeInOutCubic(seg(t, STEP_T[k] - 0.18, STEP_T[k] + 0.18));
+    return u <= 0 ? prev : mixHex(prev, now, u);
+  };
+
   const charPaths = (
     k: number,
     boost = 1,
@@ -997,7 +1031,7 @@ export const SceneB: React.FC<{ t: number }> = ({ t }) => {
       {!line && (
         <CharPaths
           contours={d.outlineBaseContours}
-          fill={STEP_FILL[k]}
+          fill={bodyFillFor(k)}
           inset
           filterId={filterId}
           opacity={Math.min(1, appear * boost * bodyBoost)}
@@ -1267,12 +1301,23 @@ export const SceneB: React.FC<{ t: number }> = ({ t }) => {
   const lensDisp = rect("lensDisplay");
   const LENS_CX = lensDisp.x + lensDisp.w / 2;
   const LENS_CY = lensDisp.y + lensDisp.h / 2;
-  const LENS_R = lensDisp.w / 2; // 210 master px (420px display diameter)
-  const LENS_ZOOM = 3.0; // display/source = 3 (the AEP's own magnification)
+  const LENS_R = lensDisp.w / 2; // 154 master px (308px display diameter)
+  const LENS_ZOOM = 2.2; // display/source (the rig's lensZoom must match)
 
   const lensAlpha =
     ramp(t, LENS_FADE_IN[0], LENS_FADE_IN[1]) *
     (1 - ramp(t, LENS_OUT - 0.06, LENS_OUT));
+  // The travelling step header crosses the magnifier's band. Its label
+  // used to ride on top of the magnified picture with no card under it,
+  // so the text was stranded over the image (r6 review: the step 02
+  // header bisects the magnifier; the step 04 header crosses it too).
+  // The header now goes BEHIND the loupe, exactly as its card does.
+  const lensScreenR = LENS_R * placement(t).scale;
+  const labelOccluded = (y: number): number => {
+    if (lensAlpha <= 0.02) return 1;
+    const d = Math.abs(y + 12 - LENS_SCREEN_CENTER[1]) - lensScreenR;
+    return clamp01(d / 26);
+  };
   const lensStep = lensStepIndex(t);
   // arrival scale for the loupe (see the wrapper in the JSX below)
   const lensPop =
@@ -1492,7 +1537,11 @@ export const SceneB: React.FC<{ t: number }> = ({ t }) => {
               height: lensDisp.h,
               borderRadius: "50%",
               overflow: "hidden",
-              background: COLOR.card,
+              // The face is not opaque: the character's own body reads
+              // through the loupe, so the local change stays connected to
+              // the whole glyph (r6 review: the inset covers much of
+              // 「筆」 and makes the local change hard to connect to it).
+              background: "rgba(255,255,255,0.88)",
               opacity: lensAlpha,
             }}
           >
@@ -1591,7 +1640,7 @@ export const SceneB: React.FC<{ t: number }> = ({ t }) => {
               wordSpacing: "4.5px",
               color,
               whiteSpace: "nowrap",
-              opacity: appear * bandOut,
+              opacity: appear * bandOut * labelOccluded(c.y + 4),
             }}
           >
             <span style={{ color: active ? STEP_INK[i] : color }}>

@@ -11,7 +11,7 @@ import {
   tintedStrokes,
   type StrokeItem,
 } from "./glyph.tsx";
-import { deriveFudeRoles } from "../design/strokeSemantics.ts";
+import { deriveFudeRoles, brushRevealMask } from "../design/strokeSemantics.ts";
 import { eEntry } from "../design/world.ts";
 import { STAGE_MIN_X } from "../layout/zones.ts";
 
@@ -99,14 +99,20 @@ const URL_WEIGHT = 600;
 
 // The closing frame's last look: the character returns above the
 // purchase plate as a small mark — the same strokes, in the same
-// arrangement, eased a little apart from the core. It is deliberately
-// quiet (about 190px, ink at 0.85) so it reads as a signature beside the
-// plate, not as a second subject competing with the brand lockup.
-const REPRISE_AT = 17.9;
-const REPRISE_SCALE = 0.32;
-const REPRISE_ORIGIN: [number, number] = [838, 196];
-const REPRISE_STAGGER = 0.06;
+// arrangement, eased a little apart from the core. It is the film's
+// callback to what the product edits, so it has to be ON SCREEN and big
+// enough to read (r6 review: the closing image had no visible callback
+// to a restored glyph). It arrives while the last strokes are still
+// leaving, so the exit bridges into the plate instead of leaving the
+// stage empty for a beat.
+const REPRISE_AT = 17.52;
+const REPRISE_SCALE = 0.42;
+/** the mark's centre, on the stage column's axis, above the plate */
+const REPRISE_ORIGIN: [number, number] = [797, 250];
+const REPRISE_STAGGER = 0.035;
 const REPRISE_DUR = 0.45;
+/** how long the whole mark takes to be written by the brush */
+const REPRISE_BRUSH_SPAN = 0.62;
 
 const INK: [number, number, number] = [0.07, 0.07, 0.08];
 // vermilion — the same accent as the seal of scene C's work 01
@@ -157,6 +163,8 @@ let cached: {
   inkStrokes: StrokeItem[];
   accentIndex: number;
   rank: number[];
+  /** the derived true writing order and the brush's travel per stroke */
+  roles: ReturnType<typeof deriveFudeRoles>["roles"];
   /** the character's core (comp space) — the point the strokes leave from */
   core: [number, number];
   motion: StrokeMotion[];
@@ -258,6 +266,7 @@ function buildData() {
     ),
     accentIndex,
     rank,
+    roles,
     core,
     motion,
   };
@@ -278,7 +287,7 @@ const heroTransform = (t: number): string => {
 };
 
 export const SceneE: React.FC<{ t: number }> = ({ t }) => {
-  const { comp, inkStrokes, accentIndex, core, motion } = buildData();
+  const { comp, inkStrokes, accentIndex, core, motion, roles } = buildData();
 
   // --- hero ---
   const heroLive = t >= HERO_FROM;
@@ -286,6 +295,9 @@ export const SceneE: React.FC<{ t: number }> = ({ t }) => {
   // starts well before the exit, so the separation is the film's last
   // idea rather than a cut to the card.
   const bloom = easeInOutCubic(clamp01(seg(t, 16.15, 17.28)));
+  // The arrival gather: the strokes come out of the viewer slightly
+  // apart and close into the character.
+  const gather = 1 - easeOutCubic(clamp01(seg(t, HERO_FROM, HERO_FROM + 0.62)));
   // The spine's own action: it crouches (the anticipation), lifts free of
   // the character, and settles back (the follow-through) before the exit.
   const accentLift = (tt: number) => {
@@ -308,10 +320,18 @@ export const SceneE: React.FC<{ t: number }> = ({ t }) => {
     // the bloom: the strokes ease out of the core
     const bx = m.dir[0] * bloom * m.bloom;
     const by = m.dir[1] * bloom * m.bloom;
+    // The arrival: the character comes out of the application's viewer
+    // still slightly apart, and the strokes GATHER into the character
+    // (SPEC §5 E: 「筆画が分離・再集合」). The cut out of the real take
+    // therefore lands on strokes that are already moving, not on a
+    // different picture (r6 review: the hand-off read as a cut between
+    // layouts).
+    const gx = -m.dir[0] * (14 + (m.rank % 3) * 6) * gather;
+    const gy = -m.dir[1] * (14 + (m.rank % 3) * 6) * gather;
     // the spine lifts and its neighbours answer it
     const isAccent = i === accentIndex;
     const own = isAccent ? lift : -0.22 * lift * m.near;
-    const tiltA = isAccent ? (lift / 46) * 4.6 : 0;
+    const tiltA = isAccent ? (lift / 46) * 9 : 0;
     // the exit: each stroke leaves in its own direction and time — far
     // enough that the departure reads as the strokes parting, not as a
     // dissolve (r4 review: "fade at different rates with little
@@ -322,7 +342,7 @@ export const SceneE: React.FC<{ t: number }> = ({ t }) => {
     const erot = (3.4 + m.rank * 0.7) * p;
     const [cx, cy] = s.center;
     return (
-      `translate(${(dx + bx + ex).toFixed(2)}px,${(dy + by + ey - own).toFixed(2)}px)` +
+      `translate(${(dx + bx + ex + gx).toFixed(2)}px,${(dy + by + ey - own + gy).toFixed(2)}px)` +
       ` translate(${cx}px,${cy}px) rotate(${(rot + tiltA + erot).toFixed(3)}deg)` +
       ` translate(${-cx}px,${-cy}px)`
     );
@@ -332,9 +352,11 @@ export const SceneE: React.FC<{ t: number }> = ({ t }) => {
   // ink holds full strength while it is still mostly on screen and only
   // collapses over the last third — a late, steep fade instead of a long
   // gray ghost (r5 review: "opacity does most of the work", "17.50 the
-  // remaining strokes read as gray ghosts")
+  // remaining strokes read as gray ghosts"). r6 review: the collapse
+  // started too early and the upper strokes read as ghosts, so it now
+  // begins only in the last third of each stroke's life.
   const strokeOpacity = (_s: StrokeItem, i: number) =>
-    1 - clamp01((exitProg(i) - 0.5) / 0.35);
+    1 - clamp01((exitProg(i) - 0.68) / 0.28);
 
   // --- end card ---
   // The plate is laid down from below with an anticipation and settles
@@ -353,8 +375,22 @@ export const SceneE: React.FC<{ t: number }> = ({ t }) => {
     return { u, s: settle(u), o: clamp01(u / 0.3) };
   };
   const cta = line(0.04, 0.42);
-  const url = line(0.16, 0.4);
+  const url = line(0.12, 0.3);
   const en = line(0.36, 0.38);
+
+  /**
+   * A soft-edged reveal for a display line: the line is laid down from
+   * the top, but the edge of the reveal is a gradient rather than a hard
+   * cut. A hard `inset()` clip sliced the glyphs themselves and the
+   * purchase address was briefly unreadable — a hard horizontal cut
+   * through the middle of a line of text (r6 review, 18.00s).
+   */
+  const softReveal = (u: number): string => {
+    const p = easeOutCubic(clamp01(u));
+    const edge = (p * 100).toFixed(2);
+    const feather = Math.min(100, p * 100 + 9).toFixed(2);
+    return `linear-gradient(to bottom, #000 0%, #000 ${edge}%, rgba(0,0,0,0) ${feather}%, rgba(0,0,0,0) 100%)`;
+  };
 
   // The composed end card must not die: after the plate, its lines and
   // the reprise have all settled, the whole closing group keeps a slow
@@ -363,7 +399,7 @@ export const SceneE: React.FC<{ t: number }> = ({ t }) => {
   // last ~2s of the film is a pixel-frozen frame (freezedetect counted it;
   // the r5 review read it as "effectively static"). The drift is gated in
   // after the entrance settles so it never fights the settle motion.
-  const endAlive = clamp01(seg(t, 18.1, 18.55));
+  const endAlive = clamp01(seg(t, 18.42, 18.85));
 
   // The closing reprise arrives with the plate and is still by the time
   // the caption lands, so the film ends on one composed frame.
@@ -372,6 +408,17 @@ export const SceneE: React.FC<{ t: number }> = ({ t }) => {
       (t - (REPRISE_AT + (motion[i].rank % 6) * REPRISE_STAGGER)) /
         REPRISE_DUR,
     );
+  // The mark is WRITTEN, not switched on: the strokes are laid down by
+  // the brush, in the character's own writing order, along the direction
+  // the brush actually travelled (the same semantic machinery scene C
+  // uses). The closing frame is therefore a picture of the thing the
+  // plugin does.
+  const repriseBrush = (i: number): number => {
+    const n = Math.max(1, motion.length - 1);
+    const step = 1 / (n + 1);
+    const u = clamp01((t - REPRISE_AT) / REPRISE_BRUSH_SPAN);
+    return clamp01((u - motion[i].rank * step) / step);
+  };
   const repriseTransform = (s: StrokeItem, i: number) => {
     const m = motion[i];
     const [cx, cy] = s.center;
@@ -398,8 +445,13 @@ export const SceneE: React.FC<{ t: number }> = ({ t }) => {
     // so the last look keeps breathing instead of freezing
     const ax = Math.sin(t * 1.3 + m.phase) * 3.0 * endAlive;
     const ay = Math.cos(t * 1.1 + m.phase * 1.31) * 2.2 * endAlive;
+    // The transform places the stroke's OWN centre at (tx,ty) and scales
+    // and turns it about that centre. It must not subtract the centre a
+    // second time: doing so put every stroke hundreds of pixels above the
+    // frame, so the mark never rendered at all (r6 review: the closing
+    // image has no visible callback to a restored glyph).
     return (
-      `translate(${(tx + ax - cx).toFixed(2)}px, ${(ty + ay - cy).toFixed(2)}px)` +
+      `translate(${(tx + ax).toFixed(2)}px, ${(ty + ay).toFixed(2)}px)` +
       ` rotate(${rot.toFixed(2)}deg)` +
       ` scale(${sc.toFixed(4)})` +
       ` translate(${(-cx).toFixed(2)}px, ${(-cy).toFixed(2)}px)`
@@ -446,6 +498,12 @@ export const SceneE: React.FC<{ t: number }> = ({ t }) => {
               comp={comp}
               strokes={inkStrokes}
               poseT={2}
+              // The vermilion spine is the LAST stroke of the writing
+              // order and the first element of the array, so without this
+              // the twelve black strokes paint over it and the accent
+              // reads as a dashed red stripe rather than as one stroke
+              // (r6 review: the black bars cover most of it).
+              zIndex={(_s, i) => (i === accentIndex ? 1 : 0)}
               strokeOpacity={strokeOpacity}
               strokeTransform={strokeTransform}
             />
@@ -474,8 +532,14 @@ export const SceneE: React.FC<{ t: number }> = ({ t }) => {
             comp={comp}
             strokes={inkStrokes}
             poseT={2}
+            zIndex={(_s, i) => (i === accentIndex ? 1 : 0)}
             strokeOpacity={repriseOpacity}
             strokeTransform={repriseTransform}
+            // The mark is WRITTEN: each stroke is laid down by the brush
+            // along the direction the brush travelled, in the character's
+            // own writing order. The closing frame is a picture of what
+            // the plugin does, not a picture of the character.
+            strokeMask={(s, i) => brushRevealMask(s, roles[i].axis, repriseBrush(i))}
           />
         </div>
       )}
@@ -527,7 +591,8 @@ export const SceneE: React.FC<{ t: number }> = ({ t }) => {
               marginBottom: 12,
               opacity: cta.o,
               transform: `translateY(${((1 - cta.s) * 16).toFixed(2)}px) scale(${(1.03 - 0.03 * cta.s).toFixed(4)})`,
-              clipPath: `inset(0 0 ${((1 - easeOutCubic(cta.u)) * 100).toFixed(2)}% 0)`,
+              maskImage: softReveal(cta.u),
+              WebkitMaskImage: softReveal(cta.u),
             }}
           >
             BOOTH で販売中
@@ -542,7 +607,10 @@ export const SceneE: React.FC<{ t: number }> = ({ t }) => {
               marginBottom: 20,
               opacity: url.o,
               transform: `translateY(${((1 - url.s) * 16).toFixed(2)}px) scale(${(1.03 - 0.03 * url.s).toFixed(4)})`,
-              clipPath: `inset(0 0 ${((1 - easeOutCubic(url.u)) * 100).toFixed(2)}% 0)`,
+              // The purchase address is NEVER cut by a hard edge: it is
+              // the actionable line, and a hard `inset()` clip sliced the
+              // glyphs themselves so the address was briefly unreadable
+              // (r6 review, 18.00s). It arrives whole, on its settle.
             }}
           >
             361do.booth.pm/items/9029239
