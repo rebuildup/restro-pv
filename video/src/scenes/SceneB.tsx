@@ -1027,6 +1027,17 @@ export const SceneB: React.FC<{ t: number }> = ({ t }) => {
     const u = easeInOutCubic(seg(t, STEP_T[k] - 0.3, STEP_T[k] + 0.3));
     return u <= 0 ? prev : mixHex(prev, now, u);
   };
+  // The active card's outline ink used to snap in a single frame at each
+  // step boundary (blue -> olive at 6.8s read as a hard flip while the
+  // accordion row moved at the same beat — r32 blind review, unmet 2).
+  // It now cross-fades across the same ±0.3s window as the body tint.
+  const cardInkFor = (k: number): string => {
+    if (k <= 0) return STEP_INK[0];
+    const prev = STEP_INK[k - 1];
+    const now = STEP_INK[k];
+    const u = easeInOutCubic(seg(t, STEP_T[k] - 0.3, STEP_T[k] + 0.3));
+    return u <= 0 ? prev : mixHex(prev, now, u);
+  };
 
   const charPaths = (
     k: number,
@@ -1446,7 +1457,7 @@ export const SceneB: React.FC<{ t: number }> = ({ t }) => {
         height={1080}
         style={{ position: "absolute", left: 0, top: 0, pointerEvents: "none" }}
       >
-        <g fill={STEP_INK[cur]} opacity={viewOp}>
+        <g fill={cardInkFor(cur)} opacity={viewOp}>
           <rect
             x={stepCards[cur].x}
             y={activeTop}

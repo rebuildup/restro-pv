@@ -1193,7 +1193,14 @@ export const SceneC: React.FC<{ t: number }> = ({ t }) => {
   // The gallery dissolves into scene D's opening: it holds through the
   // boundary and fades over the fifth of a second in which D's windows
   // arrive, so the stage is never empty at the cut.
-  const sceneOpacity = 1 - seg(rel, 3.583, 3.97);
+  // r32 blind review, unmet 6: the old ramp (rel 3.583-3.97) started
+  // fading BEFORE scene D even mounted (D's T0 is rel ~3.75), so for
+  // ~0.4s both layers were half-transparent and the AE panel read as a
+  // 40%-opacity gray mass over the artwork. The fade now waits until D's
+  // windows are already rising and collapses quickly behind them — the
+  // incoming footage establishes first and the outgoing gallery recedes
+  // underneath it, which is what a hand-off should look like.
+  const sceneOpacity = 1 - seg(rel, 3.8, 3.96);
 
   return (
     <div
