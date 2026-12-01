@@ -344,6 +344,33 @@ export function applyMasterPatches(): void {
     const HERO_SHIFT = 130;
     for (const l of m.layers) {
       if (l.index < 239 || l.index > 254) continue;
+      // r31: the hero runs to the A1->A2 cut, so the SAME character is on
+      // screen for the whole of A1 and scene A2's camera pushes into it
+      // instead of cutting to a different picture (G1: "A1->A2 では同じ
+      // 解の投影・位置・運動を継承し交差へ接近する"). The hero's own keys
+      // end at the AEP's rest pose (1.79167), so the extra frames are
+      // the settle, not new material.
+      l.outPoint = 45 / 24;
+      // r31: the take-apart is a CASCADE, not a simultaneous twitch. The
+      // AEP's keys attack every stroke at once (0.29167), which on a
+      // character this large reads as a wobble rather than a stroke
+      // separation (r6/r9 blind reviews). The peak is staggered in the
+      // hero's own layer order, so the character comes apart with
+      // lead-lag and the later strokes settle later too (G2).
+      const rank = l.index - 239;
+      for (const mn of ["ADBE Position", "ADBE Position_0", "ADBE Position_1", "ADBE Rotate Z"]) {
+        const pr = child(l.transform, mn);
+        const keys = pr?.keys;
+        if (!Array.isArray(keys) || keys.length !== 3) continue;
+        const kk = keys as { t: number; v: unknown }[];
+        if (Math.abs(kk[0].t) > 1e-6) continue;
+        if (Math.abs(kk[2].t - 1.79166666666667) > 1e-6) continue;
+        // open on the rest pose, hold it long enough to read the whole
+        // character, then take it apart in the stroke order
+        kk[0].v = kk[2].v;
+        kk[0].t = 0.3;
+        kk[1].t = 0.34 + rank * 0.028;
+      }
       // Some stroke layers use a single ADBE Position vector, others use
       // separated dimensions (ADBE Position_0/_1/_2 scalars with keys).
       for (const mn of ["ADBE Position", "ADBE Position_0"]) {
@@ -446,6 +473,18 @@ export function applyMasterPatches(): void {
       op11.keys = undefined;
       op11.numKeys = 0;
     }
+  }
+
+  // r31: the A1 tail is the SAME character as A1's body. The kai-zoom
+  // rig (235/236) is a second instance of the 解 at a different
+  // projection, and the PV A2 ghost (11) is a third; between them the
+  // A1 tail was three overlapping copies of one character (read as "a
+  // pale glyph behind enlarged black fragments") and the cut to scene A2
+  // was a cut to a different picture. Both are held back through A1 so
+  // that ONE 解 is on screen and scene A2 continues it.
+  {
+    const l = m.layers.find((x) => x.index === 11);
+    if (l) l.outPoint = Math.min(l.outPoint ?? 45 / 24, 45 / 24);
   }
 
   // Scene-A kai-zoom rig (master layers 233-236, window [1.5,3.92)): the
@@ -567,7 +606,14 @@ export const C_WINDOW: [number, number] = [7.96, 11.71];
 // collide with the A-scene headline 「こんな文字分解」 and the giant
 // Heading at the top of the frame (f57-89). Hide them with the rest of
 // the replaced A2 material; their window [2.38,3.71] sits inside A2.
-export const A2_HIDDEN = new Set([11, 192, 193, 235, 236, 242]); // PV A2 ghost + kai-zoom x2 + orphaned callouts + STROKE_014_runs4
+export const A2_HIDDEN = new Set([11, 192, 193, 235, 236, 242]);
+/**
+ * r31: through A1, the kai-zoom rig and the PV A2 ghost — the two
+ * other instances of the 解 — are held back, so the hero is the only
+ * copy of the character on screen until scene A2 takes over.
+ */
+export const A1_TAIL_HIDDEN = new Set([11, 235, 236]);
+export const A1_TAIL_WINDOW: [number, number] = [0, 45 / 24]; // PV A2 ghost + kai-zoom x2 + orphaned callouts + STROKE_014_runs4
 // 242 = STROKE_014_runs4: initially suspected as the r4/r5 2.25s sliver
 // source, but r23 frame-bisection proved the dumped master layers render
 // clean at that timestamp (PV-Chrome f54 has no sliver) — the real source

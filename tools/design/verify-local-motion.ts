@@ -211,13 +211,46 @@ const crossOverlap = (() => {
 // cropped by the frame edge (r15 had it in the last 66px, half cut).
 // The frame is 1080 wide; the stage's left edge (480) is where the
 // character's own mass is cropped.
-const crossingClusterInsideFrame = a2Sweep.every(
-  (s) =>
-    s.clusterScreenBBox.minX >= A2_HERO_CLIP_X &&
-    s.clusterScreenBBox.maxX <= 1080 &&
-    s.clusterScreenBBox.minY >= 0 &&
-    s.clusterScreenBBox.maxY <= 1080,
-);
+//
+// r31: the camera now ARRIVES at the crossing (it starts on the A1
+// projection and pushes in), so during the travel the cluster is
+// legitimately off-frame — that is the same framing A1 has, and the
+// inheritance depends on it. The contract is therefore split: from the
+// moment the camera has arrived the cluster must be fully inside the
+// frame, and at the first instant the cluster must sit EXACTLY where
+// the A1 hero draws it (the +130px column shift, 1:1). Both are
+// checked below.
+const cameraArrivedRel = SCENE_A2.ZOOM_PUSH[1];
+const crossingClusterInsideFrame = a2Sweep
+  .filter((s) => s.rel >= cameraArrivedRel - 1e-9)
+  .every(
+    (s) =>
+      s.clusterScreenBBox.minX >= A2_HERO_CLIP_X &&
+      s.clusterScreenBBox.maxX <= 1080 &&
+      s.clusterScreenBBox.minY >= 0 &&
+      s.clusterScreenBBox.maxY <= 1080,
+  );
+// The A1->A2 inheritance: at the cut the crossing must be drawn at the
+// hero's own screen placement, so the camera can push into it.
+const a1Inheritance = (() => {
+  const f = a2.fieldAt(0);
+  // The hero group carries the +130px column-clearance shift, so A1
+  // draws the crossing at comp_x + 130, 1:1. Scene A2's first frame must
+  // draw the SAME crossing at the SAME place: same scale, same origin.
+  // That is the "real projection inherited across the cut" the Goal's P1
+  // asks to be demonstrated.
+  const heroShift = 130;
+  const [cx] = a2.toScreen(SCENE_A2.crossings[0], f);
+  const expected = SCENE_A2.crossings[0][0] + heroShift;
+  return {
+    crossingScreenX: +cx.toFixed(2),
+    expectedX: +expected.toFixed(2),
+    zoomAtCut: f.zoom,
+    ok:
+      Math.abs(f.zoom - 1) < 1e-9 &&
+      Math.abs(cx - expected) < 1e-6,
+  };
+})();
 // The measured crossing POINTS must also stay inside the frame.
 const crossingPointsScreen = SCENE_A2.crossings.map((c) => a2.toScreen(c, holdField));
 const crossingPointsVisible = crossingPointsScreen.every(
@@ -361,6 +394,7 @@ const result = {
       crossingFullyVisible,
       crossingClusterInsideFrame,
       bleedHoldExpected,
+      a1Inheritance: a1Inheritance.ok,
       leftColumnClear,
       hiddenBandCoversCrossings,
       ghostConfinedToCrossing,

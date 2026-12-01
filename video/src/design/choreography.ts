@@ -60,8 +60,17 @@ export const SCENE_A2 = {
   /** Comp-local seconds: Scene A2 owns [45/24, 101/24). */
   t0: 45 / 24,
   t1: 101 / 24,
-  /** Master stroke layers' rest pose at A1's last frame. */
-  poseT: 1.46,
+  /**
+   * Master stroke layers' rest pose at A1's last frame.
+   *
+   * r31: this is now the AEP's own REST key time (1.79167), not 1.46.
+   * A1's last frame draws the hero at the rest pose and scene A2 must
+   * draw the SAME outline at the cut, or the crossing pops 15px when
+   * the two scenes meet (P1: "A1->A2 は実投影を含む輪郭・変換・運動の
+   * 連続性"). The crossing points and the ghost zone are unchanged by
+   * this (measured: 1063.9/579 and 1063.9/727.2).
+   */
+  poseT: 1.79166666666667,
   /** Dumped settle-peak pose (comp time of the influence-0.01% key). */
   joltPoseT: 0.375,
   compName: "master",
@@ -100,8 +109,18 @@ export const SCENE_A2 = {
   // thing on the stage once the stray curve is gone — sits centred in
   // the stage instead of leaving a dead band at the bottom (r6 review:
   // the bottom of the stage sits empty).
-  SC0: [745, 505] as [number, number],
-  Z0: 1.24,
+  SC0: [1194, 653] as [number, number],
+  /**
+   * r31: the field starts at A1's projection and travels into the
+   * crossing. SC0/Z0 reproduce the hero's own screen placement at the
+   * cut (comp + the +130px column-clearance shift, at 1:1), and SC1/Z1
+   * are the analysis framing the scene has always held. The camera
+   * therefore pushes IN on the same character instead of cutting to a
+   * different picture (G1: "A1->A2 では同じ解の投影・位置・運動を
+   * 継承し交差へ接近する").
+   */
+  SC1: [745, 505] as [number, number],
+  Z0: 1.0,
   Z1: 1.38,
   /** Exit settle zoom (bunkai scale 128->100 reference, softened). */
   ZS: 1.32,
@@ -277,11 +296,13 @@ export function createA2Choreo(strokes: A2StrokeGeom[]): A2Choreo {
     ...others,
   ];
   const order = orderItems.map((s) => s.name);
-  // Near-simultaneous attack with a barely-there rank offset (+-0.015s)
-  // so the hit reads as one event, not a mechanical cascade.
+  // The take-apart is one event, but not one instant: the rank offset is
+  // wide enough to read as a lead-lag across the character (G2) instead of
+  // a simultaneous twitch. r31 widened it from +-0.015s to +-0.08s; the whole
+  // attack still lands inside JOLT_ATTACK's window.
   const selOfMap = new Map<string, number>();
   orderItems.forEach((item, k) => {
-    selOfMap.set(item.name, S.JOLT_ATTACK[0] + (k / Math.max(order.length - 1, 1) - 0.5) * 0.03);
+    selOfMap.set(item.name, S.JOLT_ATTACK[0] + (k / Math.max(order.length - 1, 1) - 0.5) * 0.16);
   });
 
   const geomOf = (name: string): A2StrokeGeom => {
@@ -316,8 +337,11 @@ export function createA2Choreo(strokes: A2StrokeGeom[]): A2Choreo {
     const settleK = easeInOutCubic(seg(rel, S.SETTLE_IN[0], S.SETTLE_IN[1]));
     const push = easeInOutCubic(seg(rel, S.ZOOM_PUSH[0], S.ZOOM_PUSH[1]));
     const zoom = (S.Z0 + (S.Z1 - S.Z0) * push) * (1 - settleK) + S.ZS * settleK;
-    const scx = S.SC0[0] + S.DRIFT_IN[0] * driftIn;
-    const scy = S.SC0[1] + S.DRIFT_IN[1] * driftIn - S.DRIFT_UP * driftUp;
+    const scx =
+      S.SC0[0] + (S.SC1[0] - S.SC0[0]) * push + S.DRIFT_IN[0] * driftIn;
+    const scy =
+      S.SC0[1] + (S.SC1[1] - S.SC0[1]) * push + S.DRIFT_IN[1] * driftIn -
+      S.DRIFT_UP * driftUp;
     const opacity = 1 - easeInOutCubic(seg(rel, S.SCENE_FADE[0], S.SCENE_FADE[1]));
     return { zoom, scx, scy, opacity };
   };

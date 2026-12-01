@@ -19,6 +19,8 @@ import {
   D_WINDOW,
   A2_HIDDEN,
   A2_WINDOW,
+  A1_TAIL_HIDDEN,
+  A1_TAIL_WINDOW,
   A2B_HIDDEN,
   A2B_WINDOW,
   A2T_HIDDEN,
@@ -90,6 +92,7 @@ const sceneWindowFilter =
   };
 
 const HIDE_WINDOWS: [Set<number>, [number, number]][] = [
+  [A1_TAIL_HIDDEN, A1_TAIL_WINDOW],
   [B_HIDDEN, B_WINDOW],
   [E_HIDDEN, E_WINDOW],
   [C_HIDDEN, C_WINDOW],
