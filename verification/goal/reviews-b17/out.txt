@@ -1,1 +1,6 @@
-Failed to authenticate: OAuth session expired and could not be refreshed
+1. **9.5–9.75s:** The paper artwork is pushed off the top/right while the next black panel rises underneath it. The two cards collide and crop against the frame edges, so the handoff reads as overlapping templates rather than a composed transition.
+
+2. **11.75s:** The After Effects interface appears as a faint, cropped overlay on the third artwork; the artwork still dominates and the UI is unreadable. At the point the product demo begins, there’s no legible proof of the plugin operating.
+
+Overall: Strong graphic identity, but the gallery-to-demo handoff loses clarity exactly where the product should become tangible.
+
