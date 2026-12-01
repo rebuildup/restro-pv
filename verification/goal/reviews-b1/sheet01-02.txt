@@ -1,0 +1,33 @@
+# Blind review — sheets 01-02 (0-3s, 3-6s) of pv-r28
+
+Method: an independent reviewer was given ONLY the two contact-sheet images
+and the film context. It was not told anything about the implementation,
+the source material, the earlier reviews or what had been changed. It was
+asked to judge the frames as a motion-graphics art director.
+
+## sheet01 (0-3s)
+- **0.00s** — The title frame is a muddy double-image: a calligraphic, tapered ノ at the left is overlaid by a *flat, hard-edged geometric* copy in a different (lighter) gray, offset down-right and running off the right frame edge. Nothing separates or labels the two layers, so the hero glyph reads as a misregistered double-print rather than "glyph -> restored stroke".
+- **0.00s (present in every frame of both sheets)** — The fixed left column's logotype carries a stray thin-outline shape (an unfilled hook glyph) sitting on the lower-right corner of the brand mark at roughly x 405-455, y 655-700. It is not part of the character; it is a leftover artifact on the hero lockup.
+- **0.00s** — The graph-paper grid is composited *over* the artwork and type: pale gray rules visibly cut through the solid black strokes of the logotype and across the artwork's outlines, so the logotype never sits on a clean field.
+- **0.75-1.25s** — The double-layer returns and gets worse: flat uniform-width slabs in a different gray physically interpenetrate the black brush strokes while the right half of the character is cropped by the frame edge. The eye cannot parse which layer is the subject.
+- **1.50-1.75s** — The stage breaks into three unrelated elements at three different scales: a huge pale-grey ghost cropped top and right, one genuinely handsome black tapered brush stroke, and a dark 2x2-pane block cropped by the right and bottom edges. Two of three elements are cut by the frame; there is no focal hierarchy.
+- **2.00-2.75s** — The "stroke analysis" is three flat, hard-edged rectangles (one black vertical, two mid-grey) forming a generic cross. These are supposed to be restored brush strokes, and they carry zero taper, ink, texture or angle — placeholder boxes, not strokes.
+- **2.00-2.75s** — A stray mid-grey bar is cropped by the top edge of the frame in all four of these samples (x ~500-880, y = 0-8): leftover geometry bleeding off the top of the composition.
+- **0.00-2.75s** — Composition is uniformly top-heavy: the left lockup occupies only the top half of the column, the bottom ~30% of every frame is empty graph paper, and the stage art is jammed against the top and right edges and cropped on two sides.
+
+**Overall** — One beautiful tapered stroke in the whole sheet; everything around it is placeholder rectangles, cropped leftovers and doubled characters that never resolve.
+
+## sheet02 (3-6s)
+- **3.00-3.50s** — The outgoing glyph is still on screen as a pale ghost while the new diagram is already fully present (a straight cross-dissolve, no overlap or lead-lag), and a stray dark bar from the previous shot is cropped by the top edge of the frame.
+- **3.00-3.50s** — The analysis diagram is a black rectangle plus two flat mid-grey rectangles with an unexplained translucent red band laid over the middle. No brush quality, no depth, no caption, and the red is never explained — it reads as a plus sign.
+- **3.75s** — The entire stage drops to ~15% opacity in one beat (black -> grey, red -> pale pink), leaving a washed-out, near-empty frame. The fade is doing the transition instead of the animation, and it produces a dead frame.
+- **4.00s** — Two characters at once: a solid dusty-pink glyph inside the red box and a much larger semi-transparent grey glyph offset up-right, cropped by the top and right frame edges. It reads as a printing error, not a transition.
+- **4.00s** — The step caption is set in near-invisible grey on the grid, a perspective grid rule runs straight through the glyphs, and the red bounding box's top rule sits on the text baseline clipping the bottoms of the caption.
+- **4.00-4.75s** — The "analysing" beat shows a completely static character: no contour trace, no marching ants, no scan across 0.75s of samples. The plugin's core claim is asserted, not demonstrated.
+- **4.25s** — The supposedly fixed left column re-flows between 4.00 and 4.25: the lockup jumps up ~60px while the bottom line drops ~60px, opening a ~250px empty gap between them. Nothing motivates the move.
+- **4.50s** — A stray solid red rule floats free: it starts outside the bounding box on the left and stops in mid-air over the character.
+- **5.00s** — The character hard-cuts from dusty pink to sage green with no morph and no rule, the red accent disappears from the stage entirely, and the character is redrawn with a heavy black cartoon outline.
+- **5.00-5.75s** — The "magnifier" is a flat semi-transparent grey disc with a hairline rim sitting over the lower-left of the character: it washes the strokes to pale grey where it overlaps, magnifies nothing (identical scale inside and out).
+- **5.25-5.75s** — The hidden-vertex / contour-extension indicators are 1-2px green hairlines inside a dashed circle on the bamboo radical — illegible at 1080 and worse on mobile.
+
+**Overall** — The 4-step explainer is a slideshow of static diagrams with a faded dead frame and floating red debris; nothing in it shows the plugin actually analysing anything.

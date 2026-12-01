@@ -1,0 +1,37 @@
+# Blind review — sheets 05-06 (12-15s, 15-18s) of pv-r28
+
+Method: an independent reviewer was given ONLY the two contact-sheet images
+and the film context. It was not told anything about the implementation,
+the source material, the earlier reviews or what had been changed.
+
+## sheet05 (12-15s)
+- **12.00** — The stage's top-right panel is a real AE timeline crop whose body is a flat, empty dark-grey rectangle covering roughly x 485-1080, y 160-600 (~20% of the frame); the "real plugin recording" beat opens on a dead hole with nothing in it.
+- **12.00** — The plugin's only on-screen control is a heavily blurred mock card: an unrecognizable white blob icon, a cursor and the word "Decompose" on a flat grey rectangle. It is a mockup, and the blur makes it unreadable.
+- **12.00-12.25** — The two frames are essentially identical (only one layer row and the cursor change); a full quarter second passes with no click, no progress, no anticipation.
+- **12.50** — A saturated cyan-blue spinner ring lands on the Decompose icon. That blue is the only colour in a black/red/white/graph-paper film and reads as a stock overlay.
+- **12.25-12.50** — All nine STROKE layers appear in the timeline in a single pop; the composition does not change at all, so the "decomposition" is delivered as a list of names, never as visible strokes moving.
+- **12.75** — Hard swap: the Decompose card vanishes and a zoomed character with red control points takes its place within one 0.25s step. Nothing overlaps or carries over; the two images have no visual bridge.
+- **13.00** — 12.75 and 13.00 are the same picture. The plugin's single proof beat stalls on a frozen screenshot.
+- **13.50** — The artwork is a stack of hard-edged, textureless black bars, and one horizontal stroke floats detached to the right of the glyph. For a brush-stroke product the output looks like rectangles.
+- **13.75** — The stage re-cuts to an entirely different layout in 0.25s: the character punches up to the top-right, is clipped by the right frame edge, and the AE timeline crop relocates to the bottom and covers the character's lower strokes. UI chrome sits on top of the hero art.
+- **13.75** — A detached red AE selection-bracket handle floats in empty white space above the character, connected to nothing — a visible graphic bug.
+- **13.75-14.75** — Dozens of 6-8px red control-point squares are scattered across the artwork like dirt and mean nothing to a viewer.
+- **14.00-14.75** — The timeline screenshot is a raw crop bleeding off the right and bottom frame edges, floating over the graph paper with no plate or shadow; hierarchy is ambiguous (UI above artwork).
+- **12.00-15.00** — The left column is frozen for three seconds; all life is in the right stage, and even there the artwork itself never moves.
+- **12.00-15.00** — A grid line runs straight through the small grey caption with no knockout, and the small white outline hook after the brand mark is invisible on white, reading as a stray artifact.
+
+**Overall** — Structurally honest AE capture, but the act is a static screenshot, the plugin itself is a blurred mock, and the artwork is a stack of black rectangles that never visibly decomposes.
+
+## sheet06 (15-18s)
+- **15.50** — Hard cut: the entire stage (timeline crop plus character with control points) is replaced by the flat artwork at once, while the left column simultaneously loses its copy — two unrelated things swapping together, no overlap.
+- **15.50** — The "restored stroke" is a flat saturated red rectangle with hard parallel edges and no taper, laid on top of the black glyph and hanging below its baseline: a red sticker, not ink.
+- **15.50** — Composition is top-heavy and unresolved: the artwork is jammed into the top-right corner and the entire lower ~40% of the frame is empty graph paper, with no CTA, no scale contrast, no focal point.
+- **15.50-16.25** — The brand lockup slides ~150px down away from the pinned label, opening a ~160px empty band in the upper-left, while the bottom caption simultaneously rises; the supposedly fixed left column reflows mid-shot.
+- **16.00-16.75** — Three large consecutive re-frames of the same artwork read as three cuts rather than one continuous move — no lead-in, no follow-through.
+- **16.25** — The character is built from four or five stacked flat bars of unequal length with a detached stroke floating at the right; at this scale the "restored brush character" is not legible as brushwork.
+- **17.25** — The red bar still crosses the black strokes at a slight tilt and dangles below the glyph into white space, and it is the only saturated colour in the frame.
+- **17.50** — The character explodes into axis-aligned grey and black slabs with no contour, no taper, no ink: the "decomposed brush strokes" are literally rotated rectangles, the exact opposite of the product claim.
+- **17.75** — The artwork shrinks to roughly a quarter size and is parked in the top-right corner; about 70% of the frame is empty graph paper — a near-empty frame at the moment the purchase prompt should be arriving.
+- **15.00-17.75** — The caption and the small white hook after the brand mark never change, even though the stage switches from AE capture to artwork to explosion.
+
+**Overall impression:** The AE footage gives the product credibility, but the jump into the artwork, the long wobble, and the fragmented exit make this feel like three separate beats.

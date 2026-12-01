@@ -1,0 +1,20 @@
+# Blind review — sheet 07 (18-21s) of pv-r28
+
+Method: an independent reviewer was given ONLY the contact-sheet image and
+the film context. It was not told anything about the implementation, the
+source material, the earlier reviews or what had been changed.
+
+## sheet07 (18-21s)
+- **18.00** — The card's headline is broken, not designed: "BOOTH で販売中" appears only as a band of bottom-half glyph fragments sliced straight through the middle of the letters, while the rest of the headline area is blank white. A hard matte edge through the type reads as a render error.
+- **18.00** — The purchase card is already at full size and full opacity at the first frame of the slice, so the "card lands" beat is never seen; only its text resolves afterwards. The card is a flat white rectangle with no shadow, border or corner radius on a grey field — 3% luminance separation. It only reads because the grid lines stop at its edge; it punches a hole in the grid rather than sitting in front of it.
+- **18.00** — Depth order is inconsistent: the card blocks the grid completely, while the strokes are translucent and the grid runs straight through the ink.
+- **18.00** — The CTA is jammed into the corner: the card's right edge is 13px from the frame border while the bottom 425px of the frame is empty grid. The closing frame is ~40% dead space with no bottom anchor, no logo lockup and no button.
+- **18.25** — The third line exists only as a thin horizontal sliver of glyph tops cut through the letters. Two of the four frames in this half-second are sliced type; the reveal sweeps a matte through the letters instead of fading or wiping cleanly.
+- **18.25** — The card mixes three unrelated typefaces: a heavy geometric gothic headline, a chunky mono URL with visible pixel-blob edges, and a light humanist grey English subtitle. None relate to the film's heavy wordmark or the gothic lockup in the left column.
+- **18.75-19.00** — The background grid re-projects between these two frames while the character shifts only a few px and the card does not move at all.
+- **19.00-19.75** — Everything except the card keeps breathing while the card is pixel-stable from 18.25 to the end — a frozen decal pasted onto a moving frame. The beat also delivers no new information for a full 1.5s.
+- **19.75** — The decomposed strokes show compositing artifacts: a background grid line visibly bleeds through the ink, and where two strokes overlap the value doubles, producing the visibly darker black wedge.
+- **19.75** — Product truth is weak in the closing frame: the hero character is a heavy gothic sans exploded into flat, uniform-width bars with no brush taper, pressure variation or ink texture.
+- **20.00** — The film hard-cuts to black while the CTA card is still fully lit, so the purchase URL gets no fade-out or hold and the last image the viewer sees is a cut to nothing.
+
+**Overall:** A competent grid-and-type frame that never becomes a closing beat: the CTA card is a flat, static, hard-edged decal with sliced-text reveals, the artwork underneath shows alpha-stacking artifacts, and the film dies on a hard cut to black with 1.5s of nothing new in between.
