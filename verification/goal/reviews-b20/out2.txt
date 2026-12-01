@@ -1,0 +1,21 @@
+ ● skill(product-promo-video)                                                                    25s
+
+ ● Read ~\Desktop\restro-pv-23\verification\goal\sheets-r34\sheet03.png 1 line read              18s
+
+   [Image: Image file at path
+   C:\Users\rebui\Desktop\restro-pv-23\verification\goal\sheets-r34\sheet03.png [image/png]
+   2000x1500]
+
+ ● Read ~\Desktop\restro-pv-23\verification\goal\sheets-r34\sheet04.png 1 line read              23s
+
+   [Image: Image file at path
+   C:\Users\rebui\Desktop\restro-pv-23\verification\goal\sheets-r34\sheet04.png [image/png]
+   2000x1500]
+
+1. **6.0–7.75s:** The process graphic barely changes across successive frames; it then jumps from blue to ochre, and the separated shapes mostly hold. The sequence reads as staged diagram states, not strokes being restored with visible lead-lag or settle.
+2. **8.0–9.25s:** The “筆” artwork sits almost unchanged on the notebook. A tiny red square appears beneath it, but no stroke movement is legible; this plays as a static card, not proof of independently animated strokes.
+3. **9.5–10.0s:** The notebook is abruptly covered by a hard-edged black artwork panel. The overlap feels like two cards colliding, with no clear spatial handoff or intentional transition.
+4. **11.75–12.0s:** The interface appears as a washed-out overlay on the “無” artwork. Neither layer reads cleanly, and no usable input-to-result operation is visible.
+
+**Overall:** Strong graphic consistency, but this passage leans on frozen layouts and abrupt card swaps instead of demonstrating the product through continuous motion.
+

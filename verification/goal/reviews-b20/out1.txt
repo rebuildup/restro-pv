@@ -1,0 +1,24 @@
+ ● skill(product-promo-video)                                                                    25s
+
+ ● skill(promotional-video)                                                                      13s
+
+ ● Read ~\Desktop\restro-pv-23\verification\goal\sheets-r34\sheet01.png 1 line read              20s
+
+   [Image: Image file at path
+   C:\Users\rebui\Desktop\restro-pv-23\verification\goal\sheets-r34\sheet01.png [image/png]
+   2000x1500]
+
+ ● Read ~\Desktop\restro-pv-23\verification\goal\sheets-r34\sheet02.png 1 line read              22s
+
+   [Image: Image file at path
+   C:\Users\rebui\Desktop\restro-pv-23\verification\goal\sheets-r34\sheet02.png [image/png]
+   2000x1500]
+
+1. **0:00–1:75** — The oversized Japanese forms change in chunky jumps, not legible stroke-by-stroke motion; their cropping at the right edge makes the opening feel like a sequence of poster layouts rather than a deliberate character build.
+
+2. **3:00–4:00** — The cross holds almost unchanged, then ghosted glyphs pile in at about **3:75**. That overlap reads as a muddled transition, not a clear handoff into the analysis sequence.
+
+3. **4:00–5:75** — The process panel settles into near-static pink and green character diagrams; the tiny copy is hard to read, and the magnifier obscures the form it’s meant to clarify. These frames label a workflow but don’t convincingly show the plugin restoring strokes or producing a result.
+
+**Overall:** Strong graphic identity, but the first six seconds lean on static layouts and illustrative diagrams where the film needs clearer, more purposeful motion and product proof.
+
