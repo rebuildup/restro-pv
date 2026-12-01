@@ -47,6 +47,11 @@ const ACTS: { id: string; from: number; to: number }[] = [
 // is well under 0.2 luma levels on the 0..255 scale; a frozen frame is
 // exactly 0. Anything under 0.12 is "the picture did not change".
 const DEAD = 0.12;
+// A frame pair that is pixel-identical (or within a rounding step of it)
+// is a FREEZE, which is a different thing from a thin line drawing
+// itself: a 3px stroke growing by 8% a frame moves so few pixels that
+// its whole-frame difference stays in the thousandths.
+const FROZEN = 0.005;
 // A scene change moves the whole frame: the difference is many levels.
 const CUT = 1.5;
 
@@ -84,23 +89,35 @@ const pairs = samples.map((s, i) => ({
 
 const cuts = pairs.filter((p) => p.diff >= CUT);
 const dead = pairs.filter((p) => p.diff < DEAD);
+const frozen = pairs.filter((p) => p.diff < FROZEN);
 
 // Dead intervals: consecutive pairs below the threshold, reported as
 // frame ranges so they can be looked up in the candidate directly.
-const deadRuns: { from: number; to: number; fromT: number; toT: number; frames: number }[] = [];
-for (const p of dead) {
-  const last = deadRuns[deadRuns.length - 1];
-  if (last && p.frame === last.to + 1) last.to = p.frame;
-  else
-    deadRuns.push({
-      from: p.frame,
-      to: p.frame,
-      fromT: Number((p.frame / fps).toFixed(3)),
-      toT: Number(((p.frame + 1) / fps).toFixed(3)),
-      frames: 1,
-    });
-}
-for (const r of deadRuns) r.frames = r.to - r.from + 1;
+const runs = (sel: typeof pairs) => {
+  const out: {
+    from: number;
+    to: number;
+    fromT: number;
+    toT: number;
+    frames: number;
+  }[] = [];
+  for (const p of sel) {
+    const last = out[out.length - 1];
+    if (last && p.frame === last.to + 1) last.to = p.frame;
+    else
+      out.push({
+        from: p.frame,
+        to: p.frame,
+        fromT: Number((p.frame / fps).toFixed(3)),
+        toT: Number(((p.frame + 1) / fps).toFixed(3)),
+        frames: 1,
+      });
+  }
+  for (const r of out) r.frames = r.to - r.from + 1;
+  return out;
+};
+const deadRuns = runs(dead);
+const frozenRuns = runs(frozen);
 
 const acts = ACTS.map((a) => {
   const inAct = pairs.filter(
@@ -121,6 +138,7 @@ const acts = ACTS.map((a) => {
       : 0,
     maxDiff: inAct.length ? Math.max(...inAct.map((p) => p.diff)) : 0,
     deadFrames: inAct.filter((p) => p.diff < DEAD).length,
+    frozenFrames: inAct.filter((p) => p.diff < FROZEN).length,
   };
 });
 
@@ -128,10 +146,11 @@ const out = {
   candidate: mp4.slice(ROOT.length + 1).split(/[\\/]/).join("/"),
   tag,
   fps,
-  thresholds: { dead: DEAD, cut: CUT },
+  thresholds: { dead: DEAD, frozen: FROZEN, cut: CUT },
   pairs,
   cutPoints: cuts.map((p) => ({ frame: p.frame, t: p.t, diff: p.diff })),
   deadIntervals: deadRuns,
+  frozenIntervals: frozenRuns,
   acts,
 };
 
@@ -143,10 +162,19 @@ writeFileSync(
 );
 
 console.log(
-  `pairs ${pairs.length}, cuts ${cuts.length}, dead pairs ${dead.length} ` +
-    `in ${deadRuns.length} run(s), motion ratio ` +
+  `pairs ${pairs.length}, cuts ${cuts.length}, quiet pairs ${dead.length} ` +
+    `in ${deadRuns.length} run(s), frozen pairs ${frozen.length} in ` +
+    `${frozenRuns.length} run(s), motion ratio ` +
     acts.map((a) => `${a.id}=${a.motionRatio}`).join(" "),
 );
+for (const r of frozenRuns) {
+  console.log(
+    `  frozen f${r.from}..f${r.to} (${r.fromT}s..${r.toT}s) ${r.frames}f`,
+  );
+}
 for (const r of deadRuns) {
-  console.log(`  dead f${r.from}..f${r.to} (${r.fromT}s..${r.toT}s) ${r.frames}f`);
+  if (r.frames < 4) continue;
+  console.log(
+    `  quiet  f${r.from}..f${r.to} (${r.fromT}s..${r.toT}s) ${r.frames}f`,
+  );
 }

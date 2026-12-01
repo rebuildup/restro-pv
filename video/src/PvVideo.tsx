@@ -26,17 +26,20 @@ export const PvVideo: React.FC = () => {
   // together and no layout relationship is disturbed. Without it the
   // last ~1.9s are pixel-identical (freezedetect flagged it; the r5
   // review read the tail as "effectively static"). The drift starts
-  // AFTER the card's own settle has finished (it runs to 18.33s), so it
+  // AFTER the card's own settle has finished (it runs to ~18.6s), so it
   // reads as the follow-through of the reveal instead of a second,
-  // unrelated move superimposed on it (r6 review).
-  const endPush = easeInOutCubic(clamp01(seg(t, 18.42, 19.95)));
+  // unrelated move superimposed on it (r6 review). Its amplitude is
+  // large enough to read as a camera move at 0.25s sampling (r8 review:
+  // "the glyph and grid drift slightly, but the sampled poses show no
+  // clear settle").
+  const endPush = easeInOutCubic(clamp01(seg(t, 18.62, 19.95)));
   return (
     <div
       style={{
         position: "relative",
         width: 1080,
         height: 1080,
-        transform: `translate(${(7 * endPush).toFixed(2)}px, ${(-9 * endPush).toFixed(2)}px) scale(${(1 + 0.012 * endPush).toFixed(4)})`,
+        transform: `translate(${(12 * endPush).toFixed(2)}px, ${(-15 * endPush).toFixed(2)}px) scale(${(1 + 0.018 * endPush).toFixed(4)})`,
         transformOrigin: "50% 50%",
       }}
     >

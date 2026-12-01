@@ -109,10 +109,11 @@ const REPRISE_AT = 17.52;
 const REPRISE_SCALE = 0.42;
 /** the mark's centre, on the stage column's axis, above the plate */
 const REPRISE_ORIGIN: [number, number] = [797, 250];
-const REPRISE_STAGGER = 0.035;
-const REPRISE_DUR = 0.45;
-/** how long the whole mark takes to be written by the brush */
-const REPRISE_BRUSH_SPAN = 0.62;
+/** the strokes are written in the character's own writing order, so the
+ *  mark is WRITTEN rather than switched on, and each stroke arrives a
+ *  little after the one before it */
+const REPRISE_ORDER_STEP = 0.014;
+const REPRISE_DUR = 0.32;
 
 const INK: [number, number, number] = COLOR.inkRGB;
 // vermilion — the same accent as the seal of scene C's work 01
@@ -221,11 +222,17 @@ function buildData() {
     );
     return {
       rank: r,
-      amp: 9 + (r % 5) * 4.2,
-      freq: 0.52 + (r % 4) * 0.15,
+      // r28: the hold's own motion was too small to read — the review
+      // saw "a full second of near-static composition" and "the motion
+      // feels like a wobble" (16.25-17.25s). The strokes now travel
+      // further and on their own, faster frequencies, and the bloom
+      // opens them further, so the character is visibly alive in the
+      // hold rather than merely non-frozen.
+      amp: 15 + (r % 5) * 6.5,
+      freq: 0.62 + (r % 4) * 0.2,
       phase: r * 1.93 + (s.center[1] - core[1]) * 0.002,
-      tilt: 0.4 + (r % 3) * 0.36,
-      bloom: 10 + (r % 4) * 5,
+      tilt: 0.7 + (r % 3) * 0.5,
+      bloom: 16 + (r % 4) * 7,
       dir,
       near: Math.exp(-dist / 240),
       exitStart: 0,
@@ -374,9 +381,15 @@ export const SceneE: React.FC<{ t: number }> = ({ t }) => {
     const u = clamp01((t - (CARD_IN + delay)) / dur);
     return { u, s: settle(u), o: clamp01(u / 0.3) };
   };
-  const cta = line(0.04, 0.42);
-  const url = line(0.12, 0.3);
-  const en = line(0.36, 0.38);
+  // The purchase message FOLLOWS the character: the mark is written by
+  // the brush in the character's own writing order (finishing at ~18.0)
+  // and the card's three lines arrive after it, so the two are a
+  // lead-lag and not two simultaneous graphics (r8 review, 18.00-18.25s:
+  // "there's no visible lead-lag between the stroke reveal and the card
+  // finishing, so the purchase message reads as a separate graphic").
+  const cta = line(0.2, 0.38);
+  const url = line(0.32, 0.26);
+  const en = line(0.48, 0.3);
 
   /**
    * A soft-edged reveal for a display line: the line is laid down from
@@ -399,26 +412,20 @@ export const SceneE: React.FC<{ t: number }> = ({ t }) => {
   // last ~2s of the film is a pixel-frozen frame (freezedetect counted it;
   // the r5 review read it as "effectively static"). The drift is gated in
   // after the entrance settles so it never fights the settle motion.
-  const endAlive = clamp01(seg(t, 18.42, 18.85));
+  const endAlive = clamp01(seg(t, 18.62, 19.0));
 
   // The closing reprise arrives with the plate and is still by the time
   // the caption lands, so the film ends on one composed frame.
   const repriseU = (i: number) =>
     clamp01(
-      (t - (REPRISE_AT + (motion[i].rank % 6) * REPRISE_STAGGER)) /
-        REPRISE_DUR,
+      (t - (REPRISE_AT + motion[i].rank * REPRISE_ORDER_STEP)) / REPRISE_DUR,
     );
-  // The mark is WRITTEN, not switched on: the strokes are laid down by
-  // the brush, in the character's own writing order, along the direction
-  // the brush actually travelled (the same semantic machinery scene C
-  // uses). The closing frame is therefore a picture of the thing the
+  // The mark is WRITTEN, not switched on: each stroke is laid down by
+  // the brush along the direction the brush actually travelled (the same
+  // semantic machinery scene C uses), in the character's own writing
+  // order. The closing frame is therefore a picture of the thing the
   // plugin does.
-  const repriseBrush = (i: number): number => {
-    const n = Math.max(1, motion.length - 1);
-    const step = 1 / (n + 1);
-    const u = clamp01((t - REPRISE_AT) / REPRISE_BRUSH_SPAN);
-    return clamp01((u - motion[i].rank * step) / step);
-  };
+  const repriseBrush = (i: number): number => repriseU(i);
   const repriseTransform = (s: StrokeItem, i: number) => {
     const m = motion[i];
     const [cx, cy] = s.center;

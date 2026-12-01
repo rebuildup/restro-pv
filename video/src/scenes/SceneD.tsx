@@ -86,7 +86,12 @@ const ROI_VIEWER: Roi = { x: 795, y: 195, w: 770, h: 690 };
 // harder to read than it should be). The same crop is used in the inset
 // during the selection and in the main window during the drag, so the
 // picture that moves between the windows is the same one.
-const ROI_CROWN: Roi = { x: 845, y: 195, w: 512, h: 260 };
+//
+// Its aspect (500/450 = 1.111) matches the main window's inner box
+// (596/536 = 1.112), so the crown fills the window instead of being
+// letterboxed into a third of it (r8 review: "dead space inside the UI
+// crops gets more room than the character itself").
+const ROI_CROWN: Roi = { x: 855, y: 185, w: 500, h: 450 };
 
 // Three phases cut from the same take (screen frames are contiguous from
 // F_IN; src seconds are the event windows MEASURED ON THE DELIVERED FILE
@@ -146,7 +151,6 @@ const PHASES: {
     rate: 1.72,
     main: ROI_CROWN,
     inset: ROI_TIMELINE,
-    mainFit: "contain",
   },
 ] as const;
 
