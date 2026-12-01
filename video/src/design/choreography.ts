@@ -202,8 +202,16 @@ export const SCENE_A2 = {
    * beat (stage luma spike measured on pv-r17). The drift-up still
    * carries the departure; its last fraction travels under the fade's
    * tail, which is what a hand-off looks like.
+   *
+   * r29: the fade runs 1.75-1.98 (abs 3.625-3.855) and the A3 bridge
+   * rises with it (3.78-3.98). The old window left the stage at ~30%
+   * for a beat while nothing else was there — a washed-out, near-empty
+   * frame that the blind review of r28 read as "the fade is doing the
+   * transition instead of the animation, and it produces a dead frame".
+   * The crossing now leaves under the bridge's arrival, and the bridge
+   * is gone before the 筆 arrives at 4.02.
    */
-  SCENE_FADE: [1.8, 2.05] as [number, number],
+  SCENE_FADE: [1.75, 1.98] as [number, number],
 } as const;
 
 export interface A2StrokeGeom {

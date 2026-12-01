@@ -379,7 +379,9 @@ export const SceneE: React.FC<{ t: number }> = ({ t }) => {
   // tail of the film is a conclusion rather than a timeout.
   const line = (delay: number, dur: number) => {
     const u = clamp01((t - (CARD_IN + delay)) / dur);
-    return { u, s: settle(u), o: clamp01(u / 0.3) };
+    // the line arrives on its settle, with a short opacity ramp — the
+    // arrival is a motion, not a dissolve
+    return { u, s: settle(u), o: clamp01(u / 0.18) };
   };
   // The purchase message FOLLOWS the character: the mark is written by
   // the brush in the character's own writing order (finishing at ~18.0)
@@ -392,18 +394,18 @@ export const SceneE: React.FC<{ t: number }> = ({ t }) => {
   const en = line(0.48, 0.3);
 
   /**
-   * A soft-edged reveal for a display line: the line is laid down from
-   * the top, but the edge of the reveal is a gradient rather than a hard
-   * cut. A hard `inset()` clip sliced the glyphs themselves and the
-   * purchase address was briefly unreadable — a hard horizontal cut
-   * through the middle of a line of text (r6 review, 18.00s).
+   * The purchase lines arrive WHOLE.
+   *
+   * They used to be revealed by a mask that cut the type itself: a hard
+   * `inset()` clip sliced the glyphs of the purchase address (r6 review,
+   * 18.00s), and even a softened gradient still left the headline and the
+   * English caption as bands of sliced glyphs (blind review of r28,
+   * 18.00s and 18.25s: "a hard matte edge through the type reads as a
+   * render error"). A matte edge across a letter is always a defect, so
+   * there is no matte: the line comes in on its settle — anticipation,
+   * travel, overshoot — with a short opacity ramp, and nothing is ever
+   * cut.
    */
-  const softReveal = (u: number): string => {
-    const p = easeOutCubic(clamp01(u));
-    const edge = (p * 100).toFixed(2);
-    const feather = Math.min(100, p * 100 + 9).toFixed(2);
-    return `linear-gradient(to bottom, #000 0%, #000 ${edge}%, rgba(0,0,0,0) ${feather}%, rgba(0,0,0,0) 100%)`;
-  };
 
   // The composed end card must not die: after the plate, its lines and
   // the reprise have all settled, the whole closing group keeps a slow
@@ -575,6 +577,11 @@ export const SceneE: React.FC<{ t: number }> = ({ t }) => {
             boxSizing: "border-box",
             background: COLOR.card,
             border: `1px solid ${CARD_BORDER}`,
+            // the plate lies ON the drafting table: without a shadow it
+            // punched a hole in the grid instead of sitting on it
+            // (blind review of r28: "it punches a hole in the grid
+            // rather than sitting in front of it")
+            boxShadow: "0 10px 26px rgba(24,24,28,0.13), 0 1px 3px rgba(24,24,28,0.10)",
             fontFamily: TYPE.uiFont,
             // the sheet is laid down on the table rather than dissolved
             // in, and it settles with a hair of overshoot
@@ -598,8 +605,6 @@ export const SceneE: React.FC<{ t: number }> = ({ t }) => {
               marginBottom: 12,
               opacity: cta.o,
               transform: `translateY(${((1 - cta.s) * 16).toFixed(2)}px) scale(${(1.03 - 0.03 * cta.s).toFixed(4)})`,
-              maskImage: softReveal(cta.u),
-              WebkitMaskImage: softReveal(cta.u),
             }}
           >
             BOOTH で販売中
@@ -640,7 +645,6 @@ export const SceneE: React.FC<{ t: number }> = ({ t }) => {
               lineHeight: 1.3,
               opacity: en.o,
               transform: `translateY(${((1 - en.s) * 16).toFixed(2)}px) scale(${(1.03 - 0.03 * en.s).toFixed(4)})`,
-              clipPath: `inset(0 0 ${((1 - easeOutCubic(en.u)) * 100).toFixed(2)}% 0)`,
             }}
           >
             Stroke Reconstruction for After Effects

@@ -1005,7 +1005,7 @@ export const SceneB: React.FC<{ t: number }> = ({ t }) => {
     if (k <= 0) return STEP_FILL[0];
     const prev = STEP_FILL[k - 1];
     const now = STEP_FILL[k];
-    const u = easeInOutCubic(seg(t, STEP_T[k] - 0.18, STEP_T[k] + 0.18));
+    const u = easeInOutCubic(seg(t, STEP_T[k] - 0.3, STEP_T[k] + 0.3));
     return u <= 0 ? prev : mixHex(prev, now, u);
   };
 

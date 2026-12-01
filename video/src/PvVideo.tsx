@@ -33,12 +33,18 @@ export const PvVideo: React.FC = () => {
   // "the glyph and grid drift slightly, but the sampled poses show no
   // clear settle").
   const endPush = easeInOutCubic(clamp01(seg(t, 18.62, 19.95)));
+  // The film ends on a fade, not on a cut to nothing: the purchase card
+  // was still fully lit in the last frame (blind review of r28, 20.00s:
+  // "the film hard-cuts to black while the CTA card is still fully
+  // lit, so the purchase URL gets no fade-out or hold").
+  const endFade = 1 - easeInOutCubic(clamp01(seg(t, 19.62, 19.98)));
   return (
     <div
       style={{
         position: "relative",
         width: 1080,
         height: 1080,
+        opacity: endFade.toFixed(4),
         transform: `translate(${(12 * endPush).toFixed(2)}px, ${(-15 * endPush).toFixed(2)}px) scale(${(1 + 0.018 * endPush).toFixed(4)})`,
         transformOrigin: "50% 50%",
       }}
