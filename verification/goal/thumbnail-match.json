@@ -1,0 +1,74 @@
+{
+  "schema": "restro-pv.thumbnail-match.v1",
+  "thumbnail": "assets/images/samune-v1-master.png",
+  "thumbnailInkBox": {
+    "minX": 460,
+    "minY": 195,
+    "maxX": 1079,
+    "maxY": 667
+  },
+  "frames": [
+    {
+      "frame": 0,
+      "inkBox": {
+        "minX": 460,
+        "minY": 195,
+        "maxX": 1079,
+        "maxY": 667
+      },
+      "thumbInkBox": {
+        "minX": 460,
+        "minY": 195,
+        "maxX": 1079,
+        "maxY": 667
+      },
+      "placementMatches": true,
+      "difference": {
+        "maxDifference": 247,
+        "maxDifferenceAt": {
+          "x": 186,
+          "y": 199
+        },
+        "differingPixels": 453383,
+        "differingRatio": 0.3887028463648834,
+        "strongDifferenceBox": {
+          "minX": 0,
+          "minY": 0,
+          "maxX": 1079,
+          "maxY": 1079
+        }
+      }
+    },
+    {
+      "frame": 470,
+      "inkBox": {
+        "minX": 460,
+        "minY": 195,
+        "maxX": 1079,
+        "maxY": 667
+      },
+      "thumbInkBox": {
+        "minX": 460,
+        "minY": 195,
+        "maxX": 1079,
+        "maxY": 667
+      },
+      "placementMatches": true,
+      "difference": {
+        "maxDifference": 247,
+        "maxDifferenceAt": {
+          "x": 186,
+          "y": 199
+        },
+        "differingPixels": 462486,
+        "differingRatio": 0.39650720164609055,
+        "strongDifferenceBox": {
+          "minX": 0,
+          "minY": 0,
+          "maxX": 1079,
+          "maxY": 1079
+        }
+      }
+    }
+  ]
+}
