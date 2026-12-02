@@ -8,7 +8,7 @@ approval: never
 sandbox: read-only
 reasoning effort: high
 reasoning summaries: none
-session id: 01a232ac-c374-7d03-a660-0e324a303848
+session id: 01a2341a-0d64-78d2-9ddd-97f4f6fc89ff
 --------
 user
 IMPORTANT: Do NOT use any tools, do NOT read files, do NOT run commands. The attached image is a contact sheet: 12 frames sampled 0.25s apart from a 20s promo video, left-to-right top-to-bottom. Answer directly and immediately from the image alone.
