@@ -99,24 +99,49 @@ def main():
         os.remove(out)
 
     if args.tr:
-        tr = args.tr
+        # A raw action: the task runs it directly, so no console window
+        # appears on the recorded desktop. A console window sits on top of
+        # After Effects and swallows the synthetic clicks.
+        when0 = (datetime.datetime.now() + datetime.timedelta(minutes=10)).strftime("%H:%M")
+        r0 = run(["schtasks", "/create", "/tn", name, "/tr", args.tr,
+                  "/sc", "once", "/st", when0,
+                  "/ru", os.environ.get("USERNAME", "basic"), "/it", "/f"])
+        if r0.returncode != 0:
+            print("CREATE FAILED:", decode(r0.stdout), decode(r0.stderr))
+            return 2
+        r0 = run(["schtasks", "/run", "/tn", name])
+        if r0.returncode != 0:
+            print("RUN FAILED:", decode(r0.stdout), decode(r0.stderr))
+            return 3
+        print("task %s started" % name)
+        t0 = time.time()
+        while time.time() - t0 < args.timeout:
+            if args.wait_file and os.path.exists(args.wait_file):
+                print("wait-file appeared: %s" % args.wait_file)
+                break
+            time.sleep(1.0)
+        else:
+            print("TIMEOUT after %.0fs" % args.timeout)
+        run(["schtasks", "/delete", "/tn", name, "/f"])
+        return 0
     else:
-        bat = os.path.join(WORK, args.name + ".bat")
-        end = out + ".end"
-        if os.path.exists(end):
-            os.remove(end)
-        with open(bat, "w", encoding="ascii", errors="replace") as fh:
-            fh.write("@echo off\r\n")
-            fh.write("set PYTHONIOENCODING=utf-8\r\n")
-            fh.write('cd /d "%s"\r\n' % ROOT)
-            fh.write('%s > "%s" 2>&1\r\n' % (args.command, out))
-            # A sentinel written after the command returns: the redirect file
-            # exists from the first millisecond, so its stability cannot be
-            # used to detect completion.
-            fh.write('echo done > "%s"\r\n' % end)
-            fh.write("exit /b %ERRORLEVEL%\r\n")
-        tr = bat
-        args.end_marker = end
+        command = args.command
+    bat = os.path.join(WORK, args.name + ".bat")
+    end = out + ".end"
+    if os.path.exists(end):
+        os.remove(end)
+    with open(bat, "w", encoding="ascii", errors="replace") as fh:
+        fh.write("@echo off\r\n")
+        fh.write("set PYTHONIOENCODING=utf-8\r\n")
+        fh.write('cd /d "%s"\r\n' % ROOT)
+        fh.write('%s > "%s" 2>&1\r\n' % (command, out))
+        # A sentinel written after the command returns: the redirect file
+        # exists from the first millisecond, so its stability cannot be
+        # used to detect completion.
+        fh.write('echo done > "%s"\r\n' % end)
+        fh.write("exit /b %ERRORLEVEL%\r\n")
+    tr = bat
+    args.end_marker = end
 
     when = (datetime.datetime.now() + datetime.timedelta(minutes=10)).strftime("%H:%M")
     r = run(["schtasks", "/create", "/tn", name, "/tr", tr,
@@ -148,6 +173,12 @@ def main():
         if os.path.exists(out):
             st = os.stat(out)
             sig = (st.st_size, st.st_mtime)
+        if end_marker:
+            # A cmd-wrapped run signals its end with a sentinel file; the
+            # output file pauses for minutes while After Effects loads, so
+            # the output's stability must not be read as completion.
+            time.sleep(1.0)
+            continue
         if sig is not None and sig[0] > 0 and sig == last_sig:
             if stable_since is None:
                 stable_since = time.time()

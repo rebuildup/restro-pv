@@ -21,7 +21,13 @@
 //     AEP drives with an `easeOut(time, 7.142, 7.611, 0, 1)` expression.
 //
 // Output schema: restro-pv.ae-reference.v1
-(() => {
+//
+// ES3 ONLY. After Effects' ExtendScript engine is ES3: arrow functions and
+// `$.global` are not available there. The first run of this script failed
+// with "does not have a value" at the IIFE line because of exactly that,
+// so the body is a plain function expression and the application object is
+// reached through `app`.
+(function () {
   var AEP_PATH = "__AEP_PATH__";
   var OUT_PATH = "__OUT_PATH__";
   var FPS = 24;
@@ -93,7 +99,7 @@
   try {
     var appRef = null;
     try {
-      appRef = $.global;
+      appRef = app;
     } catch (e) {}
     if (appRef) {
       appRef.open(new File(AEP_PATH));
@@ -181,7 +187,7 @@
         w(',"scale":' + vec(evalVecAt(tg, "ADBE Scale", t)));
         w(',"rotZ":' + num(evalNumAt(tg, "ADBE Rotate Z", t)));
         w(',"op":' + num(evalNumAt(tg, "ADBE Opacity", t)));
-        w(",\"in\":' + num(ly.inPoint) + ",\"out\":" + num(ly.outPoint));
+        w(',"in":' + num(ly.inPoint) + ',"out":' + num(ly.outPoint));
         w("}");
       }
       w("}}");

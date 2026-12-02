@@ -169,7 +169,7 @@
       log("STROKES n=" + strokes.length);
 
       if (mode === "merge" || mode === "refine") {
-        for (var k = 0; k < comp.numLayers; k++) comp.layer(k).selected = false;
+        for (var k = 1; k <= comp.numLayers; k++) comp.layer(k).selected = false;
         for (var k2 = 0; k2 < strokes.length; k2++) strokes[k2].selected = true;
         try { app.updateUI(); } catch (e) {}
       }
@@ -187,18 +187,17 @@
           info.animatedBase = [v[0], v[1]];
           info.animatedLayerIndex = pick.index;
         }
-        for (var k3 = 0; k3 < comp.numLayers; k3++) comp.layer(k3).selected = false;
+        for (var k3 = 1; k3 <= comp.numLayers; k3++) comp.layer(k3).selected = false;
         if (pick) pick.selected = true;
         try { app.updateUI(); } catch (e) {}
       }
     }
 
-    // The Restro panel has to be on screen for the take.
-    if (panelId) {
-      try { app.executeCommand(panelId); } catch (e) { log("PANEL fail " + serr(e)); }
-      $.sleep(600);
-      log("PANEL opened");
-    }
+    // The Restro panel has to be on screen for the take, but the plugin's
+    // "Restro" command TOGGLES it, so calling it here could hide a panel
+    // that is already open. The driver measures a still and toggles the
+    // panel only when the buttons are missing.
+    log("PANEL left as it is (the driver toggles it only if it is hidden)");
 
     try { comp.openInViewer(); } catch (e) {}
     try { app.project.activeItem = comp; } catch (e) {}

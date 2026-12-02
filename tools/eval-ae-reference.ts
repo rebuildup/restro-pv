@@ -21,6 +21,8 @@ import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
+import { parse } from "acorn";
+
 import { aeIsRunning, resolveAe, WINDOWS_SCRIPT_FLAG } from "./lib/host.ts";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
@@ -57,6 +59,18 @@ async function main(): Promise<void> {
   rmSync(out, { force: true });
 
   const template = readFileSync(TEMPLATE, "utf8");
+  // After Effects' ExtendScript engine is ES3/ES5, NOT ES6: an arrow
+  // function or a modern literal is a SYNTAX ERROR there, and it surfaces
+  // as a modal dialog in After Effects minutes later — long after this
+  // tool said "running the reference evaluation". Parse the template here
+  // so such a failure is a one-line error instead of a lost AE session.
+  try {
+    parse(template, { ecmaVersion: 5 });
+  } catch (e) {
+    throw new Error(
+      "the AE script is not ES5-parseable, so After Effects cannot run it: " + (e as Error).message,
+    );
+  }
   writeFileSync(
     scriptPath,
     template
