@@ -1,0 +1,136 @@
+{
+  "comp": "NEWMAT 東 gothic",
+  "compSize": [
+    1280,
+    720
+  ],
+  "poseT": 0.5,
+  "charBBox": [
+    426.559997558594,
+    171.759979248047,
+    855.280029296875,
+    598.640014648438
+  ],
+  "charCenter": [
+    640.9200134277345,
+    385.1999969482425
+  ],
+  "strokes": [
+    {
+      "index": 1,
+      "name": "STROKE_006_runs4",
+      "bbox": [
+        639.1,
+        436.3,
+        855.3,
+        593.1
+      ],
+      "center": [
+        747.2,
+        514.7
+      ],
+      "points": 5,
+      "fullyHiddenUnder": []
+    },
+    {
+      "index": 2,
+      "name": "STROKE_005_runs4",
+      "bbox": [
+        426.6,
+        434.9,
+        640.9,
+        592.2
+      ],
+      "center": [
+        533.7,
+        513.5
+      ],
+      "points": 7,
+      "fullyHiddenUnder": []
+    },
+    {
+      "index": 3,
+      "name": "STROKE_004_runs4",
+      "bbox": [
+        616.1,
+        171.8,
+        661.6,
+        598.6
+      ],
+      "center": [
+        638.9,
+        385.2
+      ],
+      "points": 4,
+      "fullyHiddenUnder": []
+    },
+    {
+      "index": 4,
+      "name": "STROKE_003_runs2",
+      "bbox": [
+        480.5,
+        357.1,
+        804.1,
+        388.9
+      ],
+      "center": [
+        642.3,
+        373
+      ],
+      "points": 4,
+      "fullyHiddenUnder": [
+        "STROKE_001_runs4"
+      ]
+    },
+    {
+      "index": 5,
+      "name": "STROKE_002_runs6",
+      "bbox": [
+        520.9,
+        320.3,
+        762.4,
+        426.1
+      ],
+      "center": [
+        641.6,
+        373.2
+      ],
+      "points": 12,
+      "fullyHiddenUnder": [
+        "STROKE_001_runs4"
+      ]
+    },
+    {
+      "index": 6,
+      "name": "STROKE_001_runs4",
+      "bbox": [
+        478.1,
+        287.2,
+        806.5,
+        459.7
+      ],
+      "center": [
+        642.3,
+        373.5
+      ],
+      "points": 24,
+      "fullyHiddenUnder": []
+    },
+    {
+      "index": 7,
+      "name": "STROKE_000_runs4",
+      "bbox": [
+        438.5,
+        213.2,
+        843.8,
+        253.6
+      ],
+      "center": [
+        641.2,
+        233.4
+      ],
+      "points": 4,
+      "fullyHiddenUnder": []
+    }
+  ]
+}

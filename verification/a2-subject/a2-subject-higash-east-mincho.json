@@ -1,0 +1,137 @@
+{
+  "comp": "NEWMAT 東 mincho",
+  "compSize": [
+    1280,
+    720
+  ],
+  "poseT": 0.5,
+  "charBBox": [
+    427.140502929688,
+    169.474487304688,
+    857.506103515625,
+    599.376831054688
+  ],
+  "charCenter": [
+    642.3233032226565,
+    384.42565917968795
+  ],
+  "strokes": [
+    {
+      "index": 1,
+      "name": "STROKE_006_runs3",
+      "bbox": [
+        643,
+        433.2,
+        857.5,
+        592.4
+      ],
+      "center": [
+        750.3,
+        512.8
+      ],
+      "points": 6,
+      "fullyHiddenUnder": []
+    },
+    {
+      "index": 2,
+      "name": "STROKE_005_runs3",
+      "bbox": [
+        427.1,
+        433.2,
+        639,
+        591.5
+      ],
+      "center": [
+        533.1,
+        512.3
+      ],
+      "points": 6,
+      "fullyHiddenUnder": []
+    },
+    {
+      "index": 3,
+      "name": "STROKE_004_runs13",
+      "bbox": [
+        624.5,
+        169.5,
+        665.7,
+        599.4
+      ],
+      "center": [
+        645.1,
+        384.4
+      ],
+      "points": 5,
+      "fullyHiddenUnder": []
+    },
+    {
+      "index": 4,
+      "name": "STROKE_003_runs4",
+      "bbox": [
+        480.9,
+        359.4,
+        807.9,
+        383.5
+      ],
+      "center": [
+        644.4,
+        371.5
+      ],
+      "points": 4,
+      "fullyHiddenUnder": [
+        "STROKE_001_runs6"
+      ]
+    },
+    {
+      "index": 5,
+      "name": "STROKE_002_runs8",
+      "bbox": [
+        510.1,
+        359.4,
+        777.8,
+        383.5
+      ],
+      "center": [
+        643.9,
+        371.5
+      ],
+      "points": 4,
+      "fullyHiddenUnder": [
+        "STROKE_003_runs4",
+        "STROKE_001_runs6"
+      ]
+    },
+    {
+      "index": 6,
+      "name": "STROKE_001_runs6",
+      "bbox": [
+        479.5,
+        286.2,
+        809.3,
+        457.2
+      ],
+      "center": [
+        644.4,
+        371.7
+      ],
+      "points": 26,
+      "fullyHiddenUnder": []
+    },
+    {
+      "index": 7,
+      "name": "STROKE_000_runs6",
+      "bbox": [
+        438.3,
+        214.4,
+        847.8,
+        244.1
+      ],
+      "center": [
+        643,
+        229.2
+      ],
+      "points": 4,
+      "fullyHiddenUnder": []
+    }
+  ]
+}
