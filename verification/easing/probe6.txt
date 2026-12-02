@@ -1,0 +1,13 @@
+start
+opened items=144
+master=ok baseline=ok
+master.saveFrameToPng(0.5) => called
+master png exists=false size=-1
+baseline.saveFrameToPng(7.4) => called
+baseline png exists=false size=-1
+layer=STROKE_016_runs4
+pos.numKeys => 3
+pos.keyTime(1) => 0
+pos.isTimeVarying => true
+pos.canVaryOverTime => true
+pos.expressionEnabled => false

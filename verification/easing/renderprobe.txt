@@ -1,0 +1,4 @@
+start
+comp+null ok
+saveFrameToPng => called
+png exists=false size=-1

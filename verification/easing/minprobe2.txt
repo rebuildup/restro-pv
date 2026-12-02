@@ -1,0 +1,6 @@
+items=0
+comp=MINPROBE2
+null=Null 1
+keys set
+expr set
+pos.numKeys => 2

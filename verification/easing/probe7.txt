@@ -1,0 +1,13 @@
+items=144
+master=master
+layer=STROKE_016_runs6
+tg=Transform numProps=12
+pos=Position matchName=ADBE Position
+pos.isTimeVarying=true numKeys=3
+.value ok len=3
+valueAtTime(0.5) ERR Error: After Effects error: Unable to call “valueAtTime” because the call requires 2 parameters.
+valueAtTime(0.5,true) ERR Error: invalid numeric result (divide by zero?)
+valueAtTime(0.5,false) ERR Error: invalid numeric result (divide by zero?)
+pos0 ERR Error: After Effects error: Unable to call “valueAtTime” because the call requires 2 parameters.
+nullLayer=Null 5 A
+nullRot ERR Error: After Effects error: Unable to call “valueAtTime” because the call requires 2 parameters.
