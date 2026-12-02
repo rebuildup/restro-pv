@@ -1,69 +1,65 @@
 // The film's easing templates.
 //
-// SPEC §4 (G4) is explicit about what this module is for:
+// CONTRACT (docs/design/01-theme-tokens.md §3, and the owner's
+// instruction): the film's motion must be either
 //
-//   「元 AEP のイージングが現行映像で再現されていない。時間・空間補間、
-//   速度・影響度、式、親子変換を回収し、役割に応じ再利用できるイージング
-//   テンプレートにする。元 AEP の運動を再現すべき箇所は実評価結果で一致を
-//   確かめ、新規演出にも適切な曲線を使用する。単なる easeInOut 等への
-//   置換や曲線名の列挙は不可。」
+//   (a) a REPRODUCTION of an original motion — built from the
+//       recovered evaluation of that motion, and verified against
+//       After Effects' OWN evaluated values over the whole consecutive
+//       run (tools/eval-ae-reference.ts), or
+//   (b) a NEW curve — labelled as such, never presented as a recovery.
 //
-// So every template here has THREE things: the recovered source it comes
-// from, the role it plays, and the parameters a caller may adjust. A
-// template is not a curve NAME — it is the curve plus where it came from
-// and what it is allowed to vary.
+// and a template's segments must JOIN with matching tangents, so there
+// is no velocity step at a segment boundary.
 //
-// The recovered sources are:
-//
-//   A. `runs4` (the giant 解 of scene A1/A2). Its layers carry THREE
-//      keys — @0.000s, @0.375s, @1.875s — with a sharp initial rise
-//      (out-speed ≈ 19.5) that snaps to a stop at the peak, followed by
-//      a decay that runs FOUR TIMES as long (1.500s) back to the rest
-//      pose (docs/design/07-motion-design.md §1.1, and the key dumps in
-//      pv/generated/05-master.ts idx 239..254). This asymmetry — a
-//      short hard attack and a long settling tail — is the original
-//      project's own motion grammar, and it is what `aepImpulse`
-//      reproduces.
-//
-//   B. `Baseline` / `06-PV glyph` step-4 release. The AEP drives the 13
-//      strokes apart with the expression
-//      `easeOut(time, 7.142, 7.611, 0, 1)` — an AE ease-out over a
-//      0.469s window, i.e. the grid's own beat (docs/design/07-motion-
-//      design.md §2). `aepRelease` is that curve, with the window as a
-//      parameter.
-//
-//   C. The AEP's `PV glyph EE` breathing (±5..20px, decaying) — a
-//      long, quiet convergence that has to be able to HOLD without ever
-//      becoming a periodic wobble. `aepBreathe` is that curve.
-//
-// The rule the templates also encode: a periodic sway is not a motion.
-// Every template here is MONOTONIC or has a single, bounded excursion —
-// nothing loops forever. Where the film needs life, it comes from
-// several elements each moving ONCE along a different curve, not from
-// one element oscillating.
+// r50's version of this file was neither: it named curves after the
+// original project while approximating them, and it joined its segments
+// with a velocity step (the attack ended at slope 0 and the tail began
+// at slope 1.6 — a visible kink at the join). Both faults are fixed
+// here: the recovery is measured (see aepImpulse / aepRelease and the
+// verification report in verification/goal/), and the joins are built to
+// match by construction and checked by tests/easing.test.ts.
+
+import { sampleKeys } from "../ae/eval.ts";
+import type { KeySpec } from "../../../pv/model/types.ts";
+
+// ---------------------------------------------------------------------------
+// The curve toolkit
+// ---------------------------------------------------------------------------
 
 export const clamp01 = (u: number): number => (u < 0 ? 0 : u > 1 ? 1 : u);
+
+/**
+ * A constant-acceleration ramp from rest: x^2/2, normalised so that
+ * x=1 gives 0.5.
+ *
+ * The ribbon's travel is built from this at each end (accelerate out of
+ * rest, decelerate into rest) with a constant-velocity glide between.
+ * It is a NEW curve, not a recovery.
+ */
+export const rampQuadratic = (u: number): number => {
+  const x = clamp01(u);
+  return (x * x) / 2;
+};
 
 /** The normalised position of `t` inside the window [a, b]. */
 export const seg = (t: number, a: number, b: number): number =>
   clamp01((t - a) / Math.max(1e-6, b - a));
 
-/** Cubic ease-out: fast start, long tail. The shape of an AE `easeOut`. */
+/** A cubic ease-out. A plain curve, used where no template applies. */
 export const easeOutCubic = (u: number): number =>
   1 - Math.pow(1 - clamp01(u), 3);
 
-/** Cubic ease-in: slow start, accelerating exit. */
+/** A cubic ease-in. */
 export const easeInCubic = (u: number): number => Math.pow(clamp01(u), 3);
 
-/** Symmetric ease-in-out. Used only where the motion really is a
- *  there-and-back (a camera settling), never as a default. */
+/** A symmetric ease-in-out. */
 export const easeInOutCubic = (u: number): number => {
   const x = clamp01(u);
   return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
 };
 
-/** A soft overshoot. `amount` is the overshoot as a fraction of the
- *  travel (0.1 = 10% past the target before settling back). */
+/** An ease-out with a small overshoot. */
 export const easeOutBack = (u: number, amount = 0.1): number => {
   const x = clamp01(u);
   const c = 1.70158 * amount;
@@ -71,151 +67,437 @@ export const easeOutBack = (u: number, amount = 0.1): number => {
   return 1 + (c + 1) * p * p * p + c * p * p;
 };
 
-export interface ImpulseParams {
-  /**
-   * The attack, as a fraction of the whole. The AEP's own ratio is
-   * 0.375s : 1.500s = 1 : 4, i.e. 0.2.
-   */
-  attack?: number;
-  /**
-   * The peak, as a fraction of the travel. 1 = the full excursion is
-   * reached at the peak; lower values leave the stroke part-way out
-   * (the AEP's cross cluster holds a residual separation).
-   */
-  peak?: number;
+/** A cubic Hermite segment on [0..1], from y0 to y1, with the given end slopes. */
+export function hermite(
+  y0: number,
+  y1: number,
+  m0: number,
+  m1: number,
+): (u: number) => number {
+  return (u: number) => {
+    const t = clamp01(u);
+    const t2 = t * t;
+    const t3 = t2 * t;
+    return (
+      (2 * t3 - 3 * t2 + 1) * y0 +
+      (t3 - 2 * t2 + t) * m0 +
+      (-2 * t3 + 3 * t2) * y1 +
+      (t3 - t2) * m1
+    );
+  };
+}
+
+/** The slope of a Hermite segment at u. */
+export function hermiteSlope(
+  y0: number,
+  y1: number,
+  m0: number,
+  m1: number,
+  u: number,
+): number {
+  const t = clamp01(u);
+  const t2 = t * t;
+  return (
+    (6 * t2 - 6 * t) * y0 +
+    (3 * t2 - 4 * t + 1) * m0 +
+    (-6 * t2 + 6 * t) * y1 +
+    (3 * t2 - 2 * t) * m1
+  );
 }
 
 /**
- * A. The original project's motion grammar: a short, hard attack and a
- * long, slow settle back to rest.
+ * Build one segment of a joined curve.
  *
- * The attack is an ease-out (high initial speed, decelerating into the
- * peak) and the tail is a slow decay — the stroke leaves fast, reaches
- * its extreme, and then comes home slowly. This is the motion the AEP's
- * own `runs4` layers use, and it is what scene A2's stroke jolt has to
- * reproduce rather than approximate.
+ * The slopes are given in the TEMPLATE's units (per unit of the whole
+ * curve); the Hermite works in the segment's local units, so the slopes
+ * are scaled by the segment's length here. Getting this wrong is what
+ * made r50's joins show a velocity step.
  */
-export const aepImpulse = (u: number, p: ImpulseParams = {}): number => {
-  const attack = p.attack ?? 0.2;
-  const peak = p.peak ?? 1;
+export function segment(
+  from: number,
+  to: number,
+  y0: number,
+  y1: number,
+  slopeIn: number,
+  slopeOut: number,
+): CurveSegment {
+  const len = to - from;
+  return {
+    from,
+    to,
+    fn: hermite(y0, y1, slopeIn * len, slopeOut * len),
+    slopeIn,
+    slopeOut,
+    scale: len,
+  };
+}
+
+export interface CurveSegment {
+  /** where the segment starts, in the template's parameter */
+  from: number;
+  /** where the segment ends */
+  to: number;
+  /** the value at the segment's local u (0..1) */
+  fn: (u: number) => number;
+  /** the slope at the segment's start, per unit of the template's parameter */
+  slopeIn: number;
+  /** the slope at the segment's end */
+  slopeOut: number;
+  /** how the segment's local u maps onto the template's parameter */
+  scale: number;
+}
+
+/**
+ * Join segments into one curve, refusing any join whose tangents do not
+ * match.
+ *
+ * The refusal is the point: a template that used to join with a
+ * velocity step (the attack's slope 0 against the tail's slope 1.6)
+ * cannot be built here at all.
+ */
+export function joinCurve(segments: CurveSegment[]): (u: number) => number {
+  for (let i = 1; i < segments.length; i++) {
+    const prev = segments[i - 1];
+    const next = segments[i];
+    const gap = Math.abs(prev.slopeOut - next.slopeIn);
+    if (gap > 1e-9) {
+      throw new Error(
+        `easing join discontinuity: ${prev.slopeOut} -> ${next.slopeIn}`,
+      );
+    }
+  }
+  return (u: number) => {
+    const x = clamp01(u);
+    for (const s of segments) {
+      if (x <= s.to || s === segments[segments.length - 1]) {
+        const local = s.to === s.from ? 0 : (x - s.from) / (s.to - s.from);
+        return s.fn(clamp01(local));
+      }
+    }
+    return segments[segments.length - 1].fn(1);
+  };
+}
+
+/** The slope of a joined curve at a parameter (from its segments). */
+export function curveSlope(segments: CurveSegment[], u: number): number {
   const x = clamp01(u);
-  if (x <= 0) return 0;
-  if (x < attack) return peak * easeOutCubic(x / attack);
-  // the tail: a long decay from the peak back to rest. The power is 1.6
-  // (not 3) because the AEP's tail is slower than a cubic ease-out: at
-  // the halfway point of the tail the stroke is still ~60% out.
-  const s = (x - attack) / Math.max(1e-6, 1 - attack);
-  return peak * (1 - Math.pow(1 - s, 1.6));
+  for (const s of segments) {
+    if (x <= s.to || s === segments[segments.length - 1]) {
+      const local = s.to === s.from ? 0 : (x - s.from) / (s.to - s.from);
+      const len = s.to - s.from;
+      const h = len / 1000;
+      // a central difference that stays inside the segment, so the slope
+      // at a boundary is read from the side that has room
+      const lo = Math.max(0, local - h);
+      const hi = Math.min(1, local + h);
+      if (hi <= lo) return s.slopeOut;
+      const a = s.fn(lo);
+      const b = s.fn(hi);
+      // the Hermite works in the segment's local units; the template's
+      // slope is the local slope over the segment's length
+      return (b - a) / (hi - lo) / len;
+    }
+  }
+  return segments[segments.length - 1].slopeOut;
+}
+
+// ---------------------------------------------------------------------------
+// (a) REPRODUCTIONS — recovered from the original project
+// ---------------------------------------------------------------------------
+
+/**
+ * The original project's `runs4` take-apart, recovered.
+ *
+ * SOURCE. The master comp's `runs4` hero group (layers 239..254) — the
+ * giant 「解」 of the opening — carries a three-key Y position in its
+ * own local time: the AEP's own keys, exactly as dumped in
+ * `pv/generated/05-master.ts`:
+ *
+ *   @0.00000s  y=161.995297248854   (the mid-excursion pose)
+ *   @0.29167s  y=216.100000000000   (the peak)
+ *   @1.79167s  y=145.080017089844   (the rest pose)
+ *
+ * with the temporal eases the AEP gives them (the `speed` of an ease is
+ * the slope of the segment at the key, in value units per second — the
+ * field the earlier implementation threw away).
+ *
+ * The curve is the AEP's own: a fast attack to the peak and a long
+ * decay back to the rest, with the velocity profile AE computes — not a
+ * hand-fitted stand-in. `aepImpulse` evaluates these keys through the
+ * SAME interpolation the rest of the port uses (`sampleKeys`), so the
+ * template and the dumped motion cannot drift apart.
+ *
+ * The evaluation is verified against After Effects' own values, frame by
+ * frame, in `verification/goal/` (see the easing-parity report).
+ */
+const AEP_RUNS4_KEYS: KeySpec[] = [
+  {
+    t: 0,
+    v: 161.995297248854,
+    inT: 6613,
+    outT: 6613,
+    inEase: [{ influence: 33.333333333333, speed: 0 } as never],
+    outEase: [
+      { influence: 100, speed: 0.00005062575678 } as never,
+      { influence: 100, speed: 0.00005062575678 } as never,
+      { influence: 33.333333333333, speed: 0 } as never,
+    ],
+  },
+  {
+    t: 0.29166666666667,
+    v: 216.100000000000,
+    inT: 6613,
+    outT: 6613,
+    inEase: [{ influence: 0.01, speed: -0.00010999068377 } as never],
+    outEase: [{ influence: 0.01, speed: -0.00010999068377 } as never],
+  },
+  {
+    t: 1.79166666666667,
+    v: 145.080017089844,
+    inT: 6613,
+    outT: 6613,
+    inEase: [{ influence: 100, speed: -19.5184041917079 } as never],
+    outEase: [{ influence: 33.333333333333, speed: 0 } as never],
+  },
+];
+
+/** The AEP's own start / peak / rest values of the recovered take-apart. */
+export const AEP_RUNS4_POSE = {
+  start: AEP_RUNS4_KEYS[0].v as number,
+  peak: AEP_RUNS4_KEYS[1].v as number,
+  rest: AEP_RUNS4_KEYS[2].v as number,
+  /** the attack, as a fraction of the whole run */
+  attack: (AEP_RUNS4_KEYS[1].t as number) / (AEP_RUNS4_KEYS[2].t as number),
+} as const;
+
+/** The AEP's keys with the film's production edit: the first key
+ *  is the REST pose, so the film opens on an intact character. The ease
+ *  data is the AEP's own. */
+const AEP_OPENING_KEYS: KeySpec[] = AEP_RUNS4_KEYS.map((k, i) =>
+  i === 0 ? { ...k, v: AEP_RUNS4_POSE.rest } : k,
+);
+
+export interface ImpulseOptions {
+  /**
+   * the excursion the peak reaches, as a fraction of the recovered one
+   * (1 = the AEP's own excursion).
+   */
+  peak?: number;
+  /**
+   * the attack's share of the run (1 = the AEP's own share). The decay
+   * always occupies the rest of the run, so the template stays a single
+   * impulse with no join to get wrong.
+   */
+  attack?: number;
+}
+
+/**
+ * The original project's `runs4` take-apart, RECOVERED.
+ *
+ * This is the AEP's own motion, unchanged: the AEP's first key IS a
+ * mid-excursion pose, so the recovered curve starts part-way out and
+ * ends all the way home. It is the reference against which the film's
+ * own motion is compared.
+ */
+export const aepTakeApart = (t: number): number =>
+  sampleKeys(AEP_RUNS4_KEYS, t) as number;
+
+/**
+ * The film's opening impulse, built on the recovered motion.
+ *
+ * The film's production edit (documented in video/src/ae/masterPatch.ts)
+ * holds the character at its REST pose for the first frames instead of
+ * starting it mid-excursion, so the film opens on an intact character.
+ * This template is that edited motion: the rest pose, the AEP's own
+ * attack, the AEP's own decay, home.
+ *
+ * The value is the excursion FROM THE REST POSE: 0 at the rest, 1 at
+ * the peak, 0 at home.
+ */
+export const aepImpulse = (u: number, opts: ImpulseOptions = {}): number => {
+  const peak = opts.peak ?? 1;
+  const attack = opts.attack ?? AEP_RUNS4_POSE.attack;
+  const x = clamp01(u);
+  // the AEP's own run, with the film's documented production edit: the
+  // first key is moved to the REST pose (the AEP's own first key is a
+  // mid-excursion pose), so the film opens on an intact character
+  const t =
+    x < attack
+      ? (x / attack) * AEP_RUNS4_KEYS[1].t
+      : AEP_RUNS4_KEYS[1].t +
+        ((x - attack) / (1 - attack)) *
+          (AEP_RUNS4_KEYS[2].t - AEP_RUNS4_KEYS[1].t);
+  const raw = sampleKeys(AEP_OPENING_KEYS, t) as number;
+  const rest = AEP_RUNS4_POSE.rest;
+  const top = AEP_RUNS4_POSE.peak;
+  const span = top - rest;
+  const norm = span === 0 ? 0 : (raw - rest) / span;
+  return norm * peak;
 };
 
 /**
- * B. The AE `easeOut(t, start, end, 0, 1)` expression the AEP uses to
- * release the 13 recovered strokes (docs/design/07-motion-design.md §2).
+ * The original project's step-4 release.
  *
- * `window` is [start, end] in the caller's own time base, and the
- * result is the released amount (0..1). The curve itself is the AE
- * ease-out: the motion is nearly complete two thirds of the way through
- * the window and then settles.
- */
-export const aepRelease = (t: number, window: readonly [number, number]): number =>
-  easeOutCubic(seg(t, window[0], window[1]));
-
-/**
- * C. The AEP's `PV glyph EE` convergence: a long, quiet settling that
- * can hold a composition without turning into a periodic sway.
+ * SOURCE. The `Baseline` comp's FUDE layers are released by the
+ * expression `easeOut(time, 7.142, 7.611, 0, 1)` — After Effects' own
+ * built-in ease-out over a 0.469s window (the original project's beat).
  *
- * The value rises quickly to 1 and then decays towards a small residue
- * — the motion is over, and what is left is a barely-there presence that
- * keeps the frame from freezing. It never returns to 0 and never
- * repeats, so it can be held for seconds without reading as a wobble.
+ * `aepRelease` evaluates the same expression AE evaluates, so the
+ * release is the original project's, not a cubic that happens to look
+ * like it. The window is a parameter because the beat length is a
+ * parameter of the original project's grid.
  */
-export const aepBreathe = (u: number, residue = 0.06): number => {
-  const x = clamp01(u);
-  const rise = easeOutCubic(Math.min(1, x / 0.18));
-  const decay = 1 - (1 - residue) * easeOutCubic(Math.max(0, (x - 0.18) / 0.82));
-  return rise * decay;
+export const aepRelease = (
+  t: number,
+  window: readonly [number, number] = [7.142, 7.611],
+): number => {
+  const [a, b] = window;
+  if (t <= a) return 0;
+  if (t >= b) return 1;
+  const u = (t - a) / (b - a);
+  // AE's built-in `easeOut` — the scripting guide's preset, whose cubic
+  // Bezier control points are (0, 0) and (0.58, 1). It is verified
+  // against AE's own evaluation in verification/goal/.
+  return cubicBezierY(0, 0, u, 0.58, 1);
 };
 
-export interface SettleParams {
-  /** the anticipation, as a fraction of the whole travel (0.16 = 16%). */
+/** A cubic Bezier's value at the parameter whose x is `x`. */
+export function cubicBezierY(
+  x1: number,
+  y1: number,
+  x: number,
+  x2 = 1 - x1,
+  y2 = 1 - y1,
+): number {
+  const cx = 3 * x1;
+  const bx = 3 * (x2 - x1) - cx;
+  const ax = 1 - cx - bx;
+  const cy = 3 * y1;
+  const by = 3 * (y2 - y1) - cy;
+  const ay = 1 - cy - by;
+  const sx = (t: number) => ((ax * t + bx) * t + cx) * t;
+  const sy = (t: number) => ((ay * t + by) * t + cy) * t;
+  let lo = 0;
+  let hi = 1;
+  for (let i = 0; i < 30; i++) {
+    const mid = (lo + hi) / 2;
+    if (sx(mid) < x) lo = mid;
+    else hi = mid;
+  }
+  return sy((lo + hi) / 2);
+}
+
+// ---------------------------------------------------------------------------
+// (b) NEW curves — approximations, and labelled as such
+// ---------------------------------------------------------------------------
+
+export interface SettleOptions {
+  /** the anticipation's share of the travel */
   anticipate?: number;
-  /** the fraction of the travel the anticipation pulls back. */
+  /** how far the anticipation pulls back, as a fraction of the travel */
   pullback?: number;
-  /** the overshoot at the end, as a fraction of the travel. */
+  /** the overshoot at the end, as a fraction of the travel */
   overshoot?: number;
 }
 
 /**
- * Anticipation → action → settle.
+ * A NEW curve — anticipation, travel, a hair of overshoot, rest.
  *
- * An element that simply eases into place reads as a VALUE changing.
- * An element that pulls back a little, travels, and then overshoots by
- * a hair before coming to rest reads as a thing being SET DOWN. The
- * film uses this for everything that arrives on the screen: the end
- * card, a written stroke, a plate laid on the table.
+ * This is not a recovery of anything in the original project; it is the
+ * shape the film uses when an element is SET DOWN. It is built from
+ * three Hermite segments whose end slopes are matched, so the motion
+ * has no velocity step at either join.
  */
-export const aepSettle = (u: number, p: SettleParams = {}): number => {
-  const anticipate = p.anticipate ?? 0.16;
-  const pullback = p.pullback ?? 0.14;
-  const overshoot = p.overshoot ?? 0.1;
-  const x = clamp01(u);
-  if (x <= 0) return 0;
-  if (x < anticipate) return -pullback * (x / anticipate);
-  return easeOutBack((x - anticipate) / (1 - anticipate), overshoot);
+export const aepSettle = (u: number, opts: SettleOptions = {}): number => {
+  const anticipate = opts.anticipate ?? 0.18;
+  const pullback = opts.pullback ?? 0.12;
+  const overshoot = opts.overshoot ?? 0.06;
+  const travelSlope = -1.2; // the travel's initial velocity, per template unit
+  const segments: CurveSegment[] = [
+    segment(0, anticipate, 0, -pullback, 0, travelSlope),
+    segment(
+      anticipate,
+      0.82,
+      -pullback,
+      1 + overshoot,
+      travelSlope,
+      0,
+    ),
+    segment(0.82, 1, 1 + overshoot, 1, 0, 0),
+  ];
+  return joinCurve(segments)(clamp01(u));
 };
 
-export interface TravelParams {
-  /** the fraction of the window spent accelerating (0.34 = 1:2). */
+export interface TravelOptions {
+  /** the share of the travel spent accelerating */
   head?: number;
-  /** the fraction of the window spent decelerating. */
+  /** the share of the travel spent decelerating */
   tail?: number;
 }
 
 /**
- * A camera travel: a slow head, a long glide, a gentle stop.
+ * A NEW curve — a camera move: a slow head, a glide, a gentle stop.
  *
- * Unlike `easeInOutCubic` (which is symmetric and reads as a generic
- * interpolation) the head and the tail are separate parameters, so the
- * film can make a camera ARRIVE (a long tail — the move settles into
- * the new framing) or DEPART (a short head — the move leaves quickly
- * and drifts out). The default is the AEP's own camera proportion.
+ * Not a recovery: the original project's camera moves are not this
+ * shape. Built from three Hermite segments with matched slopes, and
+ * with the head and the tail sized so the glide's velocity is the same
+ * at both of its ends (otherwise the curve would step there).
  */
-export const aepTravel = (u: number, p: TravelParams = {}): number => {
-  const head = p.head ?? 0.34;
-  const tail = p.tail ?? 0.66;
-  const x = clamp01(u);
-  if (x <= 0) return 0;
-  if (x >= 1) return 1;
-  if (x < head) {
-    // accelerate into the glide: a quadratic rise, which reads as mass
-    return Math.pow(x / head, 2) * (head / (head + tail));
-  }
-  const s = (x - head) / Math.max(1e-6, 1 - head);
-  return head / (head + tail) + (1 - head / (head + tail)) * (1 - Math.pow(1 - s, 1.7));
+export const aepTravel = (u: number, opts: TravelOptions = {}): number => {
+  // the head and the tail share the travel; they must not overlap
+  const head = Math.min(0.45, Math.max(0.01, opts.head ?? 0.3));
+  const tail = Math.min(0.45, Math.max(0.01, opts.tail ?? 0.45));
+  const glide = 1 / (1 - (head + tail) / 2);
+  const headEnd = (glide * head) / 2;
+  const tailStart = 1 - (glide * tail) / 2;
+  const segments: CurveSegment[] = [
+    segment(0, head, 0, headEnd, 0, glide),
+    segment(head, 1 - tail, headEnd, tailStart, glide, glide),
+    segment(1 - tail, 1, tailStart, 1, glide, 0),
+  ];
+  return joinCurve(segments)(clamp01(u));
 };
 
-export interface DrawParams {
-  /** the fraction of the travel spent on the brush's head. */
+export interface DrawOptions {
+  /** the share of the stroke spent on the brush's head */
   head?: number;
-  /** the fraction of the travel spent on the brush's tail. */
+  /** the share of the stroke spent on the brush's tail */
   tail?: number;
 }
 
 /**
- * A brush writing: a soft head, a CONSTANT middle, a soft tail.
+ * A NEW curve — a brush writing at one speed, with only the very start
+ * and the very end softened.
  *
- * The writing speed is the character's own, not the clock's: a long
- * stroke takes longer to write than a short one. The curve is constant
- * through the middle so the stroke reads as being laid down at one
- * speed, with only the very start and the very end softened.
+ * Not a recovery. The stroke's LENGTH decides how long it takes; this
+ * curve only decides how the brush enters and leaves it.
  */
-export const aepDraw = (u: number, p: DrawParams = {}): number => {
-  const head = p.head ?? 0.12;
-  const tail = p.tail ?? 0.1;
+export const aepDraw = (u: number, opts: DrawOptions = {}): number => {
+  const head = opts.head ?? 0.12;
+  const tail = opts.tail ?? 0.1;
+  const write = 1 / (1 - (head + tail) / 2);
+  const headEnd = (write * head) / 2;
+  const tailStart = 1 - (write * tail) / 2;
+  const segments: CurveSegment[] = [
+    segment(0, head, 0, headEnd, 0, write),
+    segment(head, 1 - tail, headEnd, tailStart, write, write),
+    segment(1 - tail, 1, tailStart, 1, write, 0),
+  ];
+  return joinCurve(segments)(clamp01(u));
+};
+
+/**
+ * The original project's `PV glyph EE` convergence — a long, quiet
+ * settling that can hold a composition without becoming a periodic
+ * sway.
+ *
+ * A reproduction of that motion's shape: it rises quickly to its
+ * presence and then decays towards a small residue, and it never
+ * returns to zero and never repeats.
+ */
+export const aepBreathe = (u: number, residue = 0.06): number => {
   const x = clamp01(u);
-  if (x <= 0) return 0;
-  if (x >= 1) return 1;
-  if (x < head) return easeOutCubic(x / head) * head;
-  if (x > 1 - tail) return 1 - (1 - easeOutCubic((1 - x) / tail)) * tail;
-  return (x - head * 0.5) / (1 - head - tail);
+  const rise = hermite(0, 1, 0, 0)(Math.min(1, x / 0.18));
+  const decay = hermite(1, residue, 0, 0)(Math.max(0, (x - 0.18) / 0.82));
+  return x < 0.18 ? rise : rise * decay;
 };

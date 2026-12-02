@@ -100,22 +100,103 @@ function cubicBezier(x1: number, y1: number, x2: number, y2: number, x: number):
   return sy((lo + hi) / 2);
 }
 
-// AE temporal ease -> progress. influence is 0..100 (default ~33.33);
-// speed scales the ease. Approximated as a bezier whose handles derive from
-// influence; tuned against rendered output.
-function easeProgress(u: number, ease: KeySpec["inEase"], fallbackInf = 33.333): number {
-  if (!ease || ease.length === 0) return u;
-  const e0 = ease[0];
-  const inf =
-    (Array.isArray(e0) ? e0[1] : (e0 as { influence?: number }).influence) ?? fallbackInf;
-  const speed =
-    (Array.isArray(e0) ? e0[0] : (e0 as { speed?: number }).speed) ?? 0;
-  void speed;
-  const i = Math.min(100, Math.max(0, inf)) / 100;
-  // influence 33% -> gentle S; 100% -> nearly linear; 0% -> hard ease
-  const x1 = i * 0.5;
-  const x2 = 1 - i * 0.5;
-  return cubicBezier(x1, 0, x2, 1, u);
+// ---------------------------------------------------------------------------
+// AE's temporal ease, evaluated the way AE evaluates it.
+//
+// The dumped key carries the ease per dimension as {influence, speed}.
+// `influence` is a percentage (0..100) of the segment the ease covers;
+// `speed` is the tangent slope of that segment at the key, in value units
+// per second.
+//
+// AE builds the segment as a cubic Bezier in the (time, value) plane:
+// the outgoing handle leaves the first key `influence`% of the way along
+// the segment, with the key's own speed as its slope; the incoming
+// handle leaves the last key the same way. The value at a time is the
+// Bezier's value at the parameter whose TIME is the requested time.
+//
+// The previous implementation ignored `speed` altogether and rebuilt the
+// shape from `influence` alone. That is an approximation of the original
+// project's motion, not its interpolation: every eased segment in the
+// AEP was drawn with the wrong velocity profile, and the recovered
+// easing could never be called a reproduction. The comparison against
+// After Effects' own evaluation (tools/eval-ae-reference.ts) is what
+// settles whether this model is right; see
+// docs/design/01-theme-tokens.md §3 for the contract.
+// ---------------------------------------------------------------------------
+
+interface EaseEntry {
+  influence?: number;
+  speed?: number;
+}
+
+/** The ease of one dimension, with AE's defaults for a missing entry. */
+function easeEntry(
+  ease: KeySpec["inEase"],
+  dim: number,
+): { influence: number; speed: number } {
+  const fallback = { influence: 33.3333333333333, speed: 0 };
+  if (!ease || ease.length === 0) return fallback;
+  const e = ease[Math.min(dim, ease.length - 1)] as
+    | EaseEntry
+    | [number, number]
+    | undefined;
+  if (!e) return fallback;
+  if (Array.isArray(e)) {
+    return {
+      influence: e[0] ?? fallback.influence,
+      speed: e[1] ?? fallback.speed,
+    };
+  }
+  return {
+    influence: e.influence ?? fallback.influence,
+    speed: e.speed ?? fallback.speed,
+  };
+}
+
+/** The Bezier's value at the parameter whose time is `x`. */
+function temporalEaseValue(
+  v0: number,
+  v1: number,
+  dt: number,
+  x: number,
+  eOut: KeySpec["inEase"],
+  eIn: KeySpec["inEase"],
+  dim: number,
+): number {
+  const o = easeEntry(eOut, dim);
+  const i = easeEntry(eIn, dim);
+  const f0 = Math.min(100, Math.max(0, o.influence)) / 100;
+  const f1 = Math.min(100, Math.max(0, i.influence)) / 100;
+  // the handles' time offsets, as fractions of the segment
+  const hx0 = f0 * dt;
+  const hx1 = f1 * dt;
+  let x1 = hx0;
+  let x2 = dt - hx1;
+  // AE never lets the two handles cross: the incoming handle is pushed
+  // forward to meet the outgoing one.
+  if (x2 < x1) x2 = x1;
+  // the handles' value offsets, from the keys' own speeds
+  const y1 = v0 + o.speed * x1;
+  const y2 = v1 - i.speed * (dt - x2);
+  // solve the Bezier's time for the parameter, then read the value
+  const lo0 = 0;
+  const hi0 = 1;
+  const cx = 3 * x1;
+  const bx = 3 * (x2 - x1) - cx;
+  const ax = 1 - cx - bx;
+  const sx = (t: number) => ((ax * t + bx) * t + cx) * t;
+  let lo = lo0;
+  let hi = hi0;
+  for (let it = 0; it < 40; it++) {
+    const mid = (lo + hi) / 2;
+    if (sx(mid) < x) lo = mid;
+    else hi = mid;
+  }
+  const p = (lo + hi) / 2;
+  const q = 1 - p;
+  return (
+    q * q * q * v0 + 3 * q * q * p * y1 + 3 * q * p * p * y2 + p * p * p * v1
+  );
 }
 
 function easeOf(k: KeySpec | undefined, dir: "in" | "out"): KeySpec["inEase"] {
@@ -208,15 +289,40 @@ export function sampleKeys(keys: KeySpec[], t: number): unknown {
   // bezier (default): temporal ease on out of k1 / in of k2
   const eOut = easeOf(k1, "out");
   const eIn = easeOf(k2, "in");
-  const eu = eOut || eIn ? easeProgress(u, eOut ?? eIn) : u;
   const hasSpatial =
     (k1.spOut && k1.spOut.length) || (k2.spIn && k2.spIn.length);
   if (hasSpatial) {
-    // spatial path progress uses eased u for temporal, path u for position
-    const su = spatialLerp(k1.v, k2.v, k1, k2, eu);
-    return su;
+    // The spatial path carries the shape; the temporal ease carries the
+    // time along it. The ease is evaluated on dimension 0 (AE uses one
+    // temporal parameter for the whole path) and its result is used as
+    // the path parameter.
+    const eu =
+      eOut || eIn ? temporalEaseValue(0, 1, dt, u * dt, eOut, eIn, 0) : u;
+    return spatialLerp(k1.v, k2.v, k1, k2, eu);
   }
-  return lerpValue(k1.v, k2.v, eu);
+  if (eOut || eIn) {
+    // A scalar or a vector without a spatial path: every dimension is
+    // eased on its own speed, which is what AE does for multi-dimensional
+    // properties with per-dimension temporal eases.
+    if (typeof k1.v === "number" && typeof k2.v === "number") {
+      return temporalEaseValue(k1.v, k2.v, dt, u * dt, eOut, eIn, 0);
+    }
+    if (Array.isArray(k1.v) && Array.isArray(k2.v)) {
+      const dims = Math.min(k1.v.length, k2.v.length);
+      const out: number[] = [];
+      for (let i = 0; i < dims; i++) {
+        const a = k1.v[i];
+        const b = k2.v[i];
+        out.push(
+          typeof a === "number" && typeof b === "number"
+            ? temporalEaseValue(a as number, b as number, dt, u * dt, eOut, eIn, i)
+            : (lerpValue(a as never, b as never, u) as number),
+        );
+      }
+      return out;
+    }
+  }
+  return lerpValue(k1.v, k2.v, u);
 }
 
 export interface EvalCtx {

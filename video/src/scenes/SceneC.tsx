@@ -1,7 +1,7 @@
 import React from "react";
 import { TYPE } from "../design/tokens.ts";
 import {
-  aepTravel,
+  rampQuadratic,
   clamp01,
   easeInOutCubic,
   easeOutBack,
@@ -138,8 +138,8 @@ const RAMP_TAIL = 0.12;
  * exactly the two short eases a continuous travel may have. Between them
  * the ribbon runs at a constant speed.
  *
- * aepTravel's head is a position curve of x² (a constant acceleration
- * from rest), so it is used directly: `aepTravel(x, {head:1, tail:1})`
+ * the ramp is a position curve of x² (a constant acceleration from
+ * rest), so `rampQuadratic` is used directly
  * is x²/2, and its tail is the same shape mirrored.
  */
 function ribbonRamp(u: number): number {
@@ -148,8 +148,8 @@ function ribbonRamp(u: number): number {
   const t = RAMP_TAIL;
   // the glide's speed, as a fraction of the whole travel
   const v = 1 / (1 - (h + t) / 2);
-  if (x < h) return (v * aepTravel(x, { head: 1, tail: 1 })) / h;
-  if (x > 1 - t) return 1 - (v * aepTravel(1 - x, { head: 1, tail: 1 })) / t;
+  if (x < h) return (v * rampQuadratic(x)) / h;
+  if (x > 1 - t) return 1 - (v * rampQuadratic(1 - x)) / t;
   return v * (h / 2 + (x - h));
 }
 
