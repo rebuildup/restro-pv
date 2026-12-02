@@ -31,6 +31,7 @@ test("smoke.jsx builds a project in the fake AE host", { timeout: 300_000 }, () 
     ],
     { cwd: ROOT, stdio: "pipe" },
   );
+  mkdirSync(resolve(ROOT, ".tmp"), { recursive: true });
   rmSync(REPORT, { force: true });
   rmSync(REPORT + ".done", { force: true });
   mkdirSync(resolve(ROOT, ".tmp"), { recursive: true });
