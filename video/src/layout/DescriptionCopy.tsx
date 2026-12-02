@@ -40,8 +40,14 @@ const grid = new GridRef(MASTER_GRID);
 
 /** The acts that carry an explanation, in seconds. */
 const B_START = 101 / 24; // 4.208 — the reveal
-/** the B act's copy arrives with the B act's own entrance (Scene B) */
-const B_ARRIVE = 3.9;
+/**
+ * The B act's copy arrives when the left column has finished opening
+ * (the chrome's own open curve ends at 4.5s). Before that the
+ * confirmed tagline is still travelling down to its open position, and
+ * a copy that arrived earlier sat ON it (the independent review of r49:
+ * 「the tagline visibly overlaps the Japanese body copy」).
+ */
+const B_ARRIVE = 4.5;
 const B_END = 191 / 24; // 7.958
 const C_START = 191 / 24; // 7.958 — the works
 const C_END = 281 / 24; // 11.708
@@ -65,26 +71,30 @@ const C_COPY = {
   body: "分解した筆画は、それぞれ自由に動かせる",
   variants: [
     {
-      from: 8.0,
-      to: 8.958,
+      // rel seconds inside the gallery. The lines are timed to the WORKS
+      // — each one names what is happening on the stage, so the copy
+      // never runs ahead of the demonstration (the independent review of
+      // r49: 「the copy gets ahead of the demonstration」).
+      from: 0.05,
+      to: 1.0, // 墨帖 is being written
       jp: "書き順に合わせて、一画ずつ文字を描く",
       en: "Animate strokes in writing order",
     },
     {
-      from: 8.958,
-      to: 9.875,
+      from: 1.0,
+      to: 2.5, // 深解 comes apart in the writing order
       jp: "筆画ごとに異なる動きを付ける",
       en: "Give each stroke its own motion",
     },
     {
-      from: 9.875,
-      to: 10.83,
+      from: 2.5,
+      to: 3.05, // 飛白 is assembling
       jp: "一画の形を変えて、文字そのものを変形",
       en: "Reshape individual strokes",
     },
     {
-      from: 10.83,
-      to: 11.75,
+      from: 3.05,
+      to: 3.79, // 飛白 is complete, and one stroke leaves the character
       jp: "動きの違う作品が、同じ筆画データから生まれる",
       en: "Different works, from the same stroke data",
     },
@@ -148,7 +158,9 @@ export const DescriptionCopy: React.FC<{ t: number }> = ({ t }) => {
   const matte = nodes.get("descMatteSlot")!.worldRect!;
 
   const variant = inC
-    ? C_COPY.variants.find((v) => t >= v.from && t < v.to)
+    ? C_COPY.variants.find(
+        (v) => t - C_START >= v.from && t - C_START < v.to,
+      )
     : undefined;
 
   return (

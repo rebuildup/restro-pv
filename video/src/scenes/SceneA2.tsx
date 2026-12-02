@@ -552,6 +552,23 @@ export const SceneA2: React.FC<{ t: number }> = ({ t }) => {
             transformOrigin: "0 0",
           }}
         >
+        {/* The inference travels WITH the stroke it describes: it carries
+            the vertical's own jolt, in the same space the jolt happens
+            in. Without it the mark sat on the stroke's REST pose while
+            the stroke had already moved, and the two review passes read
+            it as a red box floating beside the crossing (「the red box
+            is offset left of the black vertical stroke」). */}
+        <div
+          style={{
+            position: "absolute",
+            left: 0,
+            top: 0,
+            width: comp.width,
+            height: comp.height,
+            transform: vertTransform,
+            transformOrigin: "0 0",
+          }}
+        >
           <svg
             width={comp.width}
             height={comp.height}
@@ -596,6 +613,7 @@ export const SceneA2: React.FC<{ t: number }> = ({ t }) => {
               ))}
             </g>
           </svg>
+        </div>
         </div>
         {/* THE ACCENT: one marking, on one stroke — the restored
             vertical's own contour, drawn ON TOP of the horizontals so it
