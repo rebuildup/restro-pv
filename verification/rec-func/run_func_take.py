@@ -270,7 +270,7 @@ def main():
     t0 = time.time()
     print("running the build script...")
     sys.stdout.flush()
-    if not run_jsx(PREP_JSX, timeout=300,
+    if not run_jsx(PREP_JSX, timeout=480,
                    marker=os.path.join(FUNC_DIR, "prep.json.done")):
         print("ABORT: the build script did not finish")
         return 3
@@ -374,7 +374,7 @@ def main():
 
     # wait for the operation to finish
     t_op = time.time()
-    while not os.path.exists(DONE_FILE) and time.time() - t_op < 60:
+    while not os.path.exists(DONE_FILE) and time.time() - t_op < 90:
         time.sleep(0.2)
     print("operation done at t=%.2f" % (time.time() - t0))
     if os.path.exists(DONE_FILE):

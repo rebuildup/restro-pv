@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-02T02:50:27.003Z",
+  "syncedAt": "2026-12-02T13:55:21.241Z",
   "source": "assets/",
   "renderTarget": "public/assets/",
   "files": [
@@ -39,9 +39,29 @@
       "sha256_16": "8927b5b11dd61a1a"
     },
     {
+      "path": "rec/ae-decompose-take2.mp4",
+      "bytes": 458072,
+      "sha256_16": "fbf9e00ad711d585"
+    },
+    {
       "path": "rec/ae-decompose-ui.mp4",
       "bytes": 699822,
       "sha256_16": "0e4107b472920691"
+    },
+    {
+      "path": "rec/ae-merge-ui.mp4",
+      "bytes": 512866,
+      "sha256_16": "a7546274d76d026d"
+    },
+    {
+      "path": "rec/ae-panel-ui.mp4",
+      "bytes": 293309,
+      "sha256_16": "ac411341c9eab125"
+    },
+    {
+      "path": "rec/ae-refine-ui.mp4",
+      "bytes": 751613,
+      "sha256_16": "5cf995cd9ee7fb46"
     },
     {
       "path": "rec/ae-reprocess.mp4",
@@ -52,6 +72,11 @@
       "path": "rec/ae-stroke-animate.mp4",
       "bytes": 2119771,
       "sha256_16": "266859f2c6598b43"
+    },
+    {
+      "path": "rec/ae-stroke-edit-ui.mp4",
+      "bytes": 437951,
+      "sha256_16": "ec18f2840ecf9434"
     },
     {
       "path": "rec/e-band-b.png",

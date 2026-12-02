@@ -90,18 +90,26 @@
       app.executeCommand(decomposeId);
       reply = String(env.getenv("RESTRO_REPLY") || "");
       log("OP decompose " + reply);
-    } else if (mode === "merge") {
+    } else if (mode === "merge" || mode === "refine") {
+      // The build script's selection does NOT survive the save + reopen
+      // the driver performs between prep and op, so the strokes have to
+      // be re-selected here or the command runs on nothing.
+      var strokes = [];
+      for (var s = 1; s <= comp.numLayers; s++) {
+        var SL = comp.layer(s);
+        try {
+          if (SL instanceof ShapeLayer && /^STROKE_/.test(SL.name)) strokes.push(SL);
+        } catch (e) {}
+      }
+      for (var d2 = 1; d2 <= comp.numLayers; d2++) comp.layer(d2).selected = false;
+      for (var s2 = 0; s2 < strokes.length; s2++) strokes[s2].selected = true;
+      try { app.updateUI(); } catch (e) {}
+      log("OP " + mode + " selected=" + strokes.length);
       env.setenv("RESTRO_REPLY", "");
       env.setenv("RESTRO_CALL", "");
-      app.executeCommand(mergeId);
+      app.executeCommand(mode === "merge" ? mergeId : refineId);
       reply = String(env.getenv("RESTRO_REPLY") || "");
-      log("OP merge " + reply);
-    } else if (mode === "refine") {
-      env.setenv("RESTRO_REPLY", "");
-      env.setenv("RESTRO_CALL", "");
-      app.executeCommand(refineId);
-      reply = String(env.getenv("RESTRO_REPLY") || "");
-      log("OP refine " + reply);
+      log("OP " + mode + " " + reply);
     } else if (mode === "animate") {
       // The build step put a Position keyframe on one stroke; moving it
       // separates the glyph on camera.
