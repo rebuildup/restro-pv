@@ -109,7 +109,21 @@ export const SCENE_A2 = {
   // thing on the stage once the stray curve is gone — sits centred in
   // the stage instead of leaving a dead band at the bottom (r6 review:
   // the bottom of the stage sits empty).
-  SC0: [1194, 653] as [number, number],
+  /**
+   * r44: SC0 is the IDENTITY field (SC0 = ZC).
+   *
+   * The hero strokes are 3D children of the master's rotated null and
+   * are now drawn THROUGH the master's camera, exactly as A1 draws them.
+   * So at the cut the scene's field must add nothing at all: the hero is
+   * then at the master's own projection, and the A1 -> A2 cut carries the
+   * shape, the position, the transform and the speed over unchanged
+   * (SPEC §5 A1).
+   *
+   * The previous SC0 (= ZC + 130) was calibrated for the FLAT drawing,
+   * where the masterPatch's own +130px column clearance had to be added
+   * by hand; the projected drawing already carries it.
+   */
+  SC0: [1064, 653] as [number, number],
   /**
    * r38 (the current SPEC's A2 clause): the subject must not be the
    * crossing strokes ALONE.
@@ -134,7 +148,15 @@ export const SCENE_A2 = {
    * character's y projection is inherited across the cut (G1: 「A1 と A2
    * に同じ対象を出す場合、実投影を含む形状・位置・変換・速度を継承する」).
    */
-  SC1: [930, 653] as [number, number],
+  /**
+   * The pan's target, solved through the camera: the crossing lands on
+   * screen x=725, so the WHOLE cluster (the vertical and the two
+   * horizontals it crosses, ~490px on the output) sits inside the
+   * stage instead of running off the frame's right edge (the projection
+   * maps comp x to screen x at 1.407x at the character's depth —
+   * tools/probe/probe-a2-camera.ts).
+   */
+  SC1: [800, 653] as [number, number],
   Z0: 1.0,
   Z1: 1.0,
   /**
@@ -150,7 +172,7 @@ export const SCENE_A2 = {
    *  a horizontal drift would walk the cluster into the frame edge. */
   DRIFT_IN: [0, 18] as [number, number],
   /** How far the group travels as it leaves, so the departure is seen. */
-  DRIFT_UP: 300,
+  DRIFT_UP: 260,
   // ---- jolt & settle (replaces peel cascade) ----
   /** Simultaneous attack window (rel s) — the original's instant hit. */
   JOLT_ATTACK: [0.2, 0.42] as [number, number],
@@ -165,8 +187,8 @@ export const SCENE_A2 = {
    * same picture (SSIM 0.99985) and the panel read as a dead beat
    * (r6 review). The trio now keeps resolving slowly while it is held.
    */
-  CROSS_RESID_MAX: 1.1,
-  CROSS_RESID_HOLD: [1.1, 2.0] as [number, number],
+  CROSS_RESID_MAX: 1.45,
+  CROSS_RESID_HOLD: [1.05, 2.05] as [number, number],
   /** the release runs past the scene fade, so the strokes do not snap
    *  back together while they are fading out */
   CROSS_RESID_OUT: [1.9, 2.15] as [number, number],
@@ -223,9 +245,9 @@ export const SCENE_A2 = {
   },
   // ---- envelopes (rel seconds) ----
   SETTLE_IN: [1.8, 2.1] as [number, number],
-  ZOOM_PUSH: [0.0, 0.45] as [number, number],
+  ZOOM_PUSH: [0.0, 0.78] as [number, number],
   DRIFT_IN_T: [0.15, 0.5] as [number, number],
-  DRIFT_UP_T: [1.72, 2.2] as [number, number],
+  DRIFT_UP_T: [1.68, 2.26] as [number, number],
   /**
    * r38: the INFERENCE beat — the beat the scene actually exists for.
    *

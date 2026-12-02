@@ -7,6 +7,7 @@ import { worldMatrix } from "../ae/transform.ts";
 import { VectorShapes, shapeToD } from "../ae/shapes.tsx";
 import { child, children, evalNum, evalProp, evalVec } from "../ae/eval.ts";
 import {
+  cssMatrix3d,
   mIdentity,
   mMultiply,
   mRotateZ,
@@ -175,6 +176,32 @@ export interface StrokeFieldProps {
   // per-stroke CSS mask, applied in comp space on the stroke's outer box.
   // Used to reveal a stroke along the direction the brush travelled.
   strokeMask?: (item: StrokeItem, i: number) => CSSProperties | undefined;
+  /**
+   * The camera the strokes are seen THROUGH.
+   *
+   * Without it the stroke is drawn with the 2D part of its world matrix:
+   * the parent's 3D rotation survives, but the DEPTH does not — and the
+   * depth is what the camera's perspective turns into the skew the
+   * original project draws. A 3D layer (one under a rotated 3D null)
+   * must therefore be projected, not flattened.
+   *
+   * The matrix is the FULL camera chain (screen x proj x view x the
+   * scene's own field transform), so a caller can fold its field move
+   * into the same projection and keep the whole frame in one space.
+   */
+  camera?: Mat4 | undefined;
+  /**
+   * A per-stroke motion as a MATRIX, composed inside the camera chain
+   * (camera x motion x world).
+   *
+   * `strokeTransform` is a CSS string applied OUTSIDE the world matrix,
+   * i.e. in screen space; a matrix motion is applied in the stroke's own
+   * space, which is what a stroke's motion in the original project is.
+   * With a camera in play the difference is not academic: the projection
+   * is about 1.4x at the character's depth, so a screen-space motion
+   * would be 30% short.
+   */
+  strokeMatrix?: (item: StrokeItem, i: number) => Mat4 | undefined;
   // uniform opacity multiplier for the whole field
   opacity?: number;
   // render only a subset (e.g. focus stroke on top)
@@ -193,6 +220,8 @@ export const StrokeField: React.FC<StrokeFieldProps> = ({
   opacity = 1,
   zIndex,
   strokeMask,
+  camera,
+  strokeMatrix,
 }) => {
   const cache = new Map<number, ReturnType<typeof worldMatrix>>();
   const ordered = strokes
@@ -213,7 +242,15 @@ export const StrokeField: React.FC<StrokeFieldProps> = ({
       {ordered.map(({ s: item, i }) => {
         const w = worldMatrix(item.layer, comp.layers, poseT, cache);
         const m = w.matrix;
-        const css = `matrix(${m[0].toFixed(6)},${m[1].toFixed(6)},${m[4].toFixed(6)},${m[5].toFixed(6)},${m[12].toFixed(6)},${m[13].toFixed(6)})`;
+        // With a camera, the stroke is PROJECTED: the full 4x4 world
+        // matrix (including its depth) goes through the camera chain, so
+        // a 3D stroke keeps the perspective the original project drew.
+        const motion = strokeMatrix?.(item, i);
+        const css = camera
+          ? cssMatrix3d(
+              motion ? mMultiply(camera, mMultiply(motion, m)) : mMultiply(camera, m),
+            )
+          : `matrix(${m[0].toFixed(6)},${m[1].toFixed(6)},${m[4].toFixed(6)},${m[5].toFixed(6)},${m[12].toFixed(6)},${m[13].toFixed(6)})`;
         const extra = strokeTransform?.(item, i);
         const mask = strokeMask?.(item, i);
         return (

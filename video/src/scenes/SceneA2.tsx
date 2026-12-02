@@ -16,6 +16,17 @@ import type { CompSpec, PropNode } from "../../../pv/model/types.ts";
 import type { LayerSpec } from "../ae/project.ts";
 import { compByName } from "../ae/project.ts";
 import { worldMatrix } from "../ae/transform.ts";
+import { cameraMatrices } from "../ae/layer.tsx";
+import { masterComp } from "../ae/project.ts";
+import {
+  cssMatrix3d,
+  mMultiply,
+  mRotateZ,
+  mScale,
+  mTranslation,
+  type Mat4,
+} from "../ae/mat4.ts";
+import { AE_RENDER_CAMERA } from "../design/rig.ts";
 import { SCENE_A2, createA2Choreo } from "../design/choreography.ts";
 import { STAGE_MIN_X } from "../layout/zones.ts";
 
@@ -91,7 +102,19 @@ import { STAGE_MIN_X } from "../layout/zones.ts";
 //   f89-100 the group drifts up + fades — the separated strokes ARE
 //           the A3 bridge and the scene's final question frame
 //
-const { t0: T0, t1: T1, poseT: POSE_T } = SCENE_A2;
+const { t0: T0, t1: T1 } = SCENE_A2;
+/**
+ * The pose the scene draws the hero at.
+ *
+ * The hero layers are keyed in their own local time (the master comp
+ * time minus the layer's start time). The A1 act's LAST frame (f44, comp
+ * 1.8333) is where the character still is — the original project's
+ * take-apart has almost, but not quite, settled. The scene therefore
+ * draws the hero at THAT pose, so the cut carries the picture over
+ * unchanged instead of snapping a half-settled character into a
+ * registered one.
+ */
+const POSE_T = 44 / 24;
 
 // The film's red is one value: the logo's measured brand red, and the
 // accent that marks the restored stroke in scene A2, the seal in scene C
@@ -225,12 +248,10 @@ export function glyphData(): GlyphData {
   // (004, 010, 011, 014) are therefore painted again — they are the
   // character's body, and without them the crossing floats.
   //
-  // Only STROKE_006_runs6 stays out: at the new framing its on-stage
-  // contribution is a 41px-wide vertical bar clipped at the stage edge
-  // (master x 544..655 -> screen 410..521), and a fragment that reads
-  // as a broken piece rather than as a stroke continuing past the
-  // frame. It stays in the ghost set like the other strokes.
-  const picked = pickedAll.filter((s) => s.name !== "STROKE_006_runs6");
+  // Every stroke is painted: the scene draws the character through the
+  // master's camera (below), so the character is the SAME picture A1
+  // drew, and a stroke left out would be a hole in it at the cut.
+  const picked = pickedAll;
   const cleanStroke = (
     s: (typeof all)[number],
     rgb: [number, number, number] = INK,
@@ -318,10 +339,45 @@ export const SceneA2: React.FC<{ t: number }> = ({ t }) => {
   }px) scale(${zoom})`;
   const sceneOpacity = field.opacity;
 
+  // ---- the camera (r44) ---------------------------------------------------
+  //
+  // The hero strokes are 3D children of the master's "Null 3 (runs4)"
+  // (a 20-degree Y rotation at z=-96), and the original project DRAWS
+  // them through the comp's camera. Drawing them flat keeps the rotation
+  // but throws the depth away — and the depth is what the camera's
+  // perspective turns into the skew the confirmed thumbnail has. So the
+  // A1 frame and the A2 frame were two different drawings of the same
+  // character, and the cut between them moved (SPEC §5 A1: 「A1 と A2 に
+  // 同じ対象を出す場合、実投影を含む形状・位置・変換・速度を継承する」).
+  //
+  // The camera chain is folded together with the scene's own field move
+  // into ONE matrix, and every element of the scene — the ink, the
+  // inference, the accent, the ghost — is drawn through it. The scene is
+  // therefore one continuous space, and at the cut the hero is exactly
+  // where A1 left it.
+  const fieldMat = mMultiply(
+    mTranslation(scx - SCENE_A2.ZC[0] * zoom, scy - SCENE_A2.ZC[1] * zoom),
+    mScale(zoom, zoom, 1),
+  );
+  const camBase = (() => {
+    const { view, proj, screen } = cameraMatrices(masterComp(), AE_RENDER_CAMERA);
+    return mMultiply(screen, mMultiply(proj, view));
+  })();
+  const cameraMat: Mat4 = mMultiply(camBase, fieldMat);
+  const cameraCss = cssMatrix3d(cameraMat);
+
   // ---- accent ramp (SPEC §5 A2 f67〜78: 復元された縦画をアクセント色で
   //      強調). The marking arrives with the settled separation and stays
   //      through the comparison hold and the exit. ----
   const accentIn = easeInOutCubic(seg(rel, 1.0, 1.375));
+  // The RAIL — the vertical's own outline drawn on top of the
+  // horizontals — is what makes the overlap readable: three solid black
+  // strokes crossing read as one mass (the independent review of r45:
+  // 「the overlapping strokes are all solid black; their depth/order is
+  // hard to read」). The rail arrives with the pan, so the crossing is
+  // legible from the moment the camera settles on it; the BAND (the
+  // accent on the concealed stretch) still waits for the separation.
+  const railIn = easeInOutCubic(seg(rel, 0.34, 0.7));
 
   // ---- the INFERENCE beat (r38) -------------------------------------------
   // SPEC §5 A2 asks the scene to show 「接続・重なり・隠れた筆画形状の推定
@@ -353,7 +409,7 @@ export const SceneA2: React.FC<{ t: number }> = ({ t }) => {
   // character is painted in exactly the ink A1 left it in, so the cut
   // inherits the projection instead of changing the picture's value.
   const focusIn = easeInOutCubic(seg(rel, 0.45, 0.95));
-  const contextInk = 1 - 0.6 * focusIn;
+  const contextInk = 1 - 0.45 * focusIn;
   const CROSS_SET = new Set<string>(SCENE_A2.crossNames);
   const strokeOpacity = (item: StrokeItem): number =>
     CROSS_SET.has(item.name) ? 1 : contextInk;
@@ -381,6 +437,23 @@ export const SceneA2: React.FC<{ t: number }> = ({ t }) => {
       ` translate(${cx.toFixed(2)}px,${cy.toFixed(2)}px)` +
       ` rotate(${rot.toFixed(2)}deg)` +
       ` translate(${-cx.toFixed(2)}px,${-cy.toFixed(2)}px)`
+    );
+  };
+  // The same jolt as a MATRIX, so it can be composed INSIDE the camera
+  // chain and therefore happen in the stroke's own space — the space the
+  // original project's motion happens in, and the space the projection
+  // scales (about 1.4x at the character's depth).
+  const strokeMatrix = (item: StrokeItem): Mat4 | undefined => {
+    const [sx, sy] = choreo.strokeDelta(item.name, rel);
+    const rot = choreo.strokeRot(item.name, rel);
+    if (sx === 0 && sy === 0 && rot === 0) return undefined;
+    const [cx, cy] = item.center;
+    return mMultiply(
+      mTranslation(sx, sy),
+      mMultiply(
+        mTranslation(cx, cy),
+        mMultiply(mRotateZ(rot), mTranslation(-cx, -cy)),
+      ),
     );
   };
   const vertTransform = vertItem ? strokeTransform(vertItem) : undefined;
@@ -417,8 +490,9 @@ export const SceneA2: React.FC<{ t: number }> = ({ t }) => {
           top: 0,
           width: comp.width,
           height: comp.height,
-          transform: fieldTransform,
-          transformOrigin: "0 0",
+          // The field move now lives INSIDE the camera matrix (below), so
+          // the whole frame stays one space; this container only holds
+          // the comp-sized canvas.
         }}
       >
         {/* ghost first (under everything): the 元輪郭 line-art of the
@@ -435,6 +509,8 @@ export const SceneA2: React.FC<{ t: number }> = ({ t }) => {
             height: comp.height,
             WebkitMaskImage: GHOST_MASK,
             maskImage: GHOST_MASK,
+            transform: cameraCss,
+            transformOrigin: "0 0",
           }}
         >
           <ContourField
@@ -449,8 +525,9 @@ export const SceneA2: React.FC<{ t: number }> = ({ t }) => {
           comp={comp}
           strokes={strokes}
           poseT={POSE_T}
-          strokeTransform={strokeTransform}
+          strokeMatrix={strokeMatrix}
           strokeOpacity={strokeOpacity}
+          camera={cameraMat}
         />
         {/* THE INFERENCE (r38). The vertical's concealed continuation,
             proposed BEFORE the strokes separate: the stroke's own
@@ -471,6 +548,8 @@ export const SceneA2: React.FC<{ t: number }> = ({ t }) => {
             width: comp.width,
             height: comp.height,
             opacity: inferIn * inferOut,
+            transform: cameraCss,
+            transformOrigin: "0 0",
           }}
         >
           <svg
@@ -484,17 +563,14 @@ export const SceneA2: React.FC<{ t: number }> = ({ t }) => {
               overflow: "visible",
             }}
           >
-            <defs>
-              <clipPath id="a2-infer-band">
-                <rect
-                  x={hiddenBand.x0}
-                  y={hiddenBand.y0}
-                  width={hiddenBand.x1 - hiddenBand.x0}
-                  height={hiddenBand.y1 - hiddenBand.y0}
-                />
-              </clipPath>
-            </defs>
-            <g clipPath="url(#a2-infer-band)">
+            {/* NOT clipped to the hidden band: clipping cut the dashes
+                into a rectangle and the mark read as a highlight box
+                rather than as a stroke (the independent review of r45:
+                「the mark reads as a highlight box, not as the inferred
+                hidden stroke」). The whole silhouette is drawn, so what
+                the viewer sees is a STROKE that continues under the
+                horizontals — which is the claim. */}
+            <g>
               {vertContours.map((p, i) => (
                 <path
                   key={`infer-fill-${i}`}
@@ -530,6 +606,29 @@ export const SceneA2: React.FC<{ t: number }> = ({ t }) => {
             with the stroke) the same contour is brighter and heavier —
             so "where the hidden part was" is legible at a glance
             without painting a slab of colour over the ink. */}
+        {/* The accent is authored in comp space (the vertical's own
+            contours), so it is projected through the SAME camera the ink
+            is: the marking and the stroke it marks stay registered. Its
+            own jolt sits INSIDE the camera, in the stroke's space, so it
+            travels with the stroke exactly.
+
+            The RAIL (the vertical's outline crossing the horizontals)
+            is gated on its own, earlier ramp: it is what makes the
+            overlap legible while the strokes are still black. The BAND
+            (the accent on the concealed stretch) waits for the
+            separation, because it is the answer, not the question. */}
+        <div
+          style={{
+            position: "absolute",
+            left: 0,
+            top: 0,
+            width: comp.width,
+            height: comp.height,
+            transform: cameraCss,
+            transformOrigin: "0 0",
+            opacity: railIn,
+          }}
+        >
         <div
           style={{
             position: "absolute",
@@ -539,7 +638,6 @@ export const SceneA2: React.FC<{ t: number }> = ({ t }) => {
             height: comp.height,
             transform: vertTransform,
             transformOrigin: "0 0",
-            opacity: accentIn,
           }}
         >
         <svg
@@ -605,7 +703,7 @@ export const SceneA2: React.FC<{ t: number }> = ({ t }) => {
               部分まで連続した一本の縦画として成立している」).
               The fill is the vertical's real geometry, so it reads as the
               same brush stroke, not as a slab laid on top. */}
-          <g clipPath="url(#a2-hidden-band)">
+          <g clipPath="url(#a2-hidden-band)" opacity={accentIn}>
             {vertContours.map((p, i) => (
               <path
                 key={`band-fill-${i}`}
@@ -630,6 +728,7 @@ export const SceneA2: React.FC<{ t: number }> = ({ t }) => {
             ))}
           </g>
         </svg>
+        </div>
         </div>
       </div>
       </div>

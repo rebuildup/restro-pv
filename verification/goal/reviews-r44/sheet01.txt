@@ -1,6 +1,0 @@
-- **0.0–0.5s:** The title holds almost unchanged, then the oversized character shifts abruptly by 0.5s; the contact sheet shows no clear lead-in or settle to make that change feel intentional.
-- **1.9–2.25s:** The expected pan toward the crossing point reads as a sudden switch to different, fragmented character forms—not a continuous camera move. The overlap is hard to parse.
-- **2.5–2.75s:** The translucent overlays and red dashed mark appear, but the dashed stroke is not clearly distinguished from the solid strokes, and no separation/restoration is shown yet. Product proof remains ambiguous in this slice.
-
-Overall: Strong, consistent graphic identity, but the act transition and stroke-restoration idea aren’t yet legible as a continuous piece.
-
