@@ -25,8 +25,11 @@ import {
   A2B_WINDOW,
   A2T_HIDDEN,
   A2T_WINDOW,
+  HERO_GROUP,
 } from "../ae/masterPatch.ts";
 import { LeftCopy } from "./LeftCopy.tsx";
+import { EndCopy } from "./EndCopy.tsx";
+import { DescriptionCopy } from "./DescriptionCopy.tsx";
 import { LEFT_COLUMN_MAX_X } from "./zones.ts";
 import { AE_RENDER_CAMERA } from "../design/rig.ts";
 
@@ -64,6 +67,23 @@ export const PROTECTED_MASTER_LAYERS: ReadonlySet<number> = new Set([
   8, 10, 15, 16, 17, 18,
 ]);
 
+// The layers the chrome RE-TYPES instead of drawing: the AEP's own
+// description comp (10) and its matte source (8).
+//
+// The dumped description is set at the AEP's 13/15 point sizes, which on
+// the 1080x1080 output land at ~11-13 effective pixels — unreadable.
+// SPEC §4 (G4) requires the explanation to be re-set in the shared type
+// scale rather than nudged, and SPEC §2 puts the left description's
+// typography inside this revision's scope. The chrome therefore SETS the
+// per-act copy itself (layout/DescriptionCopy.tsx) and these two layers
+// are not drawn: the confirmed copy, the film's setting.
+//
+// The layer set is unchanged (the structure is still protected and
+// still excluded from the base plane); only the OVERLAY stops drawing
+// them, because the chrome now draws the same information at a size
+// that can be read.
+export const RETYPESET_MASTER_LAYERS: ReadonlySet<number> = new Set([8, 10]);
+
 // Confirmed background layers (bottom of the master stack): the grid
 // solid, the white solid, and the linked-quad perspective planes.
 // Disabled siblings (bunkai 255, base folder 256, Linked Quad 7 259,
@@ -100,6 +120,13 @@ const HIDE_WINDOWS: [Set<number>, [number, number]][] = [
   [A2_HIDDEN, A2_WINDOW],
   [A2B_HIDDEN, A2B_WINDOW],
   [A2T_HIDDEN, A2T_WINDOW],
+  // The A1 hero group is the confirmed thumbnail's character. It lives
+  // on the stage only during the opening; from the A1->A2 cut to the
+  // end of the film the base plane must not draw it, because scene E
+  // draws it ALONE (at its AEP rest pose) as the closing return — the
+  // same layers, the same camera, the same perspective, so the ending
+  // is the opening frame coming back rather than a look-alike.
+  [HERO_GROUP, [45 / 24, 20]],
 ];
 
 const windowFilter = sceneWindowFilter(HIDE_WINDOWS);
@@ -123,6 +150,7 @@ export const chromeOverlayCtx: RenderCtx = {
   matteMap: mattePairs(),
   layerFilter: (comp, layer) => {
     if (comp.name !== "master") return true;
+    if (RETYPESET_MASTER_LAYERS.has(layer.index)) return false;
     return PROTECTED_MASTER_LAYERS.has(layer.index);
   },
 };
@@ -164,7 +192,17 @@ export const PvChromeOverlay: React.FC<{ t: number }> = ({ t }) => {
           protected layers — an opaque comp background would cover the
           stage below it */}
       <CompView comp={comp} ctx={chromeOverlayCtx} t={t} />
+      {/* The per-act explanation, set in the shared type scale
+          (SPEC §4 G4). The AEP's own description comp is not drawn: it
+          is set at 13/15pt, which is ~11px on the 1080 output. */}
+      <DescriptionCopy t={t} />
       <LeftCopy t={t} />
+      {/* The closing purchase information (SPEC §5 E). It is chrome's
+          because the left information column is chrome's: the returning
+          character is stage content, but the purchase path is product
+          information, and it has to be set in the confirmed composition's
+          own empty band so the closing frame is the confirmed frame. */}
+      <EndCopy t={t} />
     </div>
   );
 };

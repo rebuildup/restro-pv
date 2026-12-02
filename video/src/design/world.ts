@@ -41,11 +41,32 @@ export const SUBJECT_BOX = {
   aeViewer: { x0: 568, y0: 78, x1: 977, y1: 490 },
 } as const;
 
+/**
+ * The confirmed title framing.
+ *
+ * The giant 解 of the opening is the film's opening IMAGE, and the
+ * closing frame returns to it (SPEC §5 E: 「最終的には
+ * assets/images/samune-v1-master.png の配置・構図に戻る。…共通要素の
+ * 状態が元の構造へ回帰すること」). The placement is a 1:1 mapping of the
+ * master's own hero strokes with the recovered column clearance applied
+ * in x — the same projection scene A2 inherits at its cut — so the
+ * closing frame is the opening frame, not a new picture of it.
+ *
+ * The character runs off the frame's right edge, exactly as the
+ * confirmed thumbnail does: the closing frame is the thumbnail's
+ * ARRANGEMENT, cropped by the frame and not fitted inside it.
+ */
+export const TITLE_PLACEMENT = {
+  scale: 1,
+  origin: [130, 0] as [number, number],
+  /** master px -> screen px */
+  map: (p: [number, number]): [number, number] => [p[0] + 130, p[1]],
+} as const;
+
 /** The film's shots, in order. A shot is a subject's box on the screen. */
 export const SHOTS = {
   /** the title: the 解 fills the stage and is cropped by it */
-  title: { at: 0, screen: { x0: 543, y0: 150, x1: 1079, y1: 915 } },
-  /** scene A2's proof: the crossing, close, centred on the stage */
+  title: { at: 0, screen: { x0: 543, y0: 150, x1: 1079, y1: 915 } },  /** scene A2's proof: the crossing, close, centred on the stage */
   crossing: { at: 1.875, screen: { x0: 528, y0: 276, x1: 1029, y1: 860 } },
   /**
    * scene B: the whole character, framed INSIDE the accordion panel.

@@ -62,30 +62,63 @@ export const TYPE = {
   uiBold: 700,
   uiRegular: 400,
   /**
-   * The confirmed type scale, in the film's pixels. The AEP's own sizes
-   * are in points at the AEP's scale; these are the effective screen
-   * sizes that the re-implementation must match.
+   * The film's type scale, in the film's pixels (1080x1080 output).
+   *
+   * This scale was REDESIGNED for the current SPEC (G4: 「説明コンポの文字は
+   * 現状小さすぎる…該当するタイポグラフィトークンそのものを再設計する」).
+   * The previous values (display 52 / heading 32 / step 25 / body 20 /
+   * meta 13 / number 22) came from the AEP's own point sizes at the AEP's
+   * scale; measured on the rendered 1080x1080 output they produced an
+   * explanation column whose label sat at ~11px and whose body sat at
+   * ~20px in a low-contrast grey — too small to read at 1080 and
+   * unreadable over the drafting grid.
+   *
+   * The rule the new scale encodes: a line of copy that has to be READ is
+   * never smaller than 24px on the 1080x1080 output, and a micro label is
+   * never smaller than 16px with enough tracking to keep its shape. The
+   * scale is shared, so a value cannot be corrected in one scene and
+   * forgotten in the next.
    */
   scale: {
     /** display: the brand lockup and the CTA headline. */
-    display: 52,
+    display: 54,
     /** heading: scene headings and the step headings. */
-    heading: 32,
+    heading: 34,
     /** step: Scene B's step labels. */
-    step: 25,
+    step: 27,
     /** body: the confirmed body copy. */
-    body: 20,
+    body: 24,
     /** meta: the micro labels and the work numbers. */
-    meta: 13,
+    meta: 16,
     /** number: the work index. */
-    number: 22,
+    number: 24,
   },
   /** Tracking, in the AEP's own units where the design doc gives them. */
   tracking: {
     heading: 0.04,
-    step: 0.04,
+    step: 0.05,
     body: 0.02,
-    meta: 0.2,
+    meta: 0.22,
+  },
+  /**
+   * Leading (line height as a multiple of the font size), per role.
+   * Japanese copy needs more leading than Latin copy at the same size:
+   * without it the lines touch and the block reads as a solid bar.
+   */
+  leading: {
+    heading: 1.34,
+    body: 1.55,
+    meta: 1.5,
+  },
+  /**
+   * The measure of a copy block: the maximum line length in the film's
+   * pixels. The left column is 416px wide (grid columns 0..4); a 34px
+   * heading fits ~11 Japanese characters on that measure, so a heading
+   * longer than that is broken by the author, not by the renderer.
+   */
+  measure: {
+    heading: 392,
+    body: 400,
   },
 } as const;
 

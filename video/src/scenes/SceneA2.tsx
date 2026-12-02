@@ -211,37 +211,26 @@ export function glyphData(): GlyphData {
     poseT: POSE_T,
   });
   const pickedAll = all.filter((s) => /^STROKE_\d+_runs[456]$/.test(s.name));
-  // r21: STROKE_014_runs4 never reads as a stroke in this scene — the
-  // cluster-framed field parks it almost entirely off the stage's left
-  // edge, so the only thing it ever paints is clipped fragments at x=480
-  // (originally suspected as the r4 2.25s sliver; r23 bisection showed the
-  // real source was STROKE_004_runs4 — see below). It stays in the ghost
-  // set (its 元輪郭 contributes where the crossing-zone mask keeps it)
-  // but is not painted as ink.
-  // r23: STROKE_004_runs4 is the REAL source of the 2.25s sliver — bisected
-  // by per-stroke opacity probes (tools/design/probe-a2-sliver*): with only
-  // this stroke visible the solid ~25x73px black rectangle at screen
-  // x[480,505] y[292,365] is fully present. Its measured anchor bbox sits
-  // entirely left of the stage clip (max screen x ~340), so its only
-  // on-stage contribution is clipped fragments of its curved outline —
-  // the same failure class as STROKE_014_runs4. It stays in the ghost set.
-  // r26: STROKE_011_runs4 is the last stroke that breaks the frame: at
-  // the hold it lands at screen x 482-711 / y -91-270, a detached curve
-  // hanging against the TOP edge (r6 review, 2.0-2.75s). It is excluded
-  // from the painted set too.
-  // r30: STROKE_010_runs4 is the same failure class at the top edge —
-  // probe-a2-s010 shows its only on-screen anchor is a single point
-  // grazing y≈3-40 near x≈742-791, so its painted contribution is a
-  // ~380px dark sliver clipped by the frame's top edge at 2.0-3.5s
-  // (b1 blind review + r29 top-edge probe). Excluded from ink; it stays
-  // in the ghost set like the other parked strokes.
-  const picked = pickedAll.filter(
-    (s) =>
-      s.name !== "STROKE_014_runs4" &&
-      s.name !== "STROKE_004_runs4" &&
-      s.name !== "STROKE_011_runs4" &&
-      s.name !== "STROKE_010_runs4",
-  );
+  // r38: the previous revision painted only the crossing cluster and
+  // parked every other stroke of the 解 off the stage, because the
+  // field was pushed in to zoom 1.38 on the crossing. The frame was
+  // therefore a lone 十 on an empty canvas — precisely the reading the
+  // current SPEC rejects (SPEC §5 A2: 「単純な十字の分解は…不合格」,
+  // 「旧「解」の交差縦画・横画だけを題材として固定しない」).
+  //
+  // The field is a pan now (SC1 x 930 at 1:1), so the WHOLE character is
+  // on stage and bleeds off both the stage edge and the frame edge: a
+  // character larger than the frame, which is the confirmed thumbnail's
+  // own read. The strokes that were excluded for the old framing
+  // (004, 010, 011, 014) are therefore painted again — they are the
+  // character's body, and without them the crossing floats.
+  //
+  // Only STROKE_006_runs6 stays out: at the new framing its on-stage
+  // contribution is a 41px-wide vertical bar clipped at the stage edge
+  // (master x 544..655 -> screen 410..521), and a fragment that reads
+  // as a broken piece rather than as a stroke continuing past the
+  // frame. It stays in the ghost set like the other strokes.
+  const picked = pickedAll.filter((s) => s.name !== "STROKE_006_runs6");
   const cleanStroke = (
     s: (typeof all)[number],
     rgb: [number, number, number] = INK,
@@ -334,7 +323,40 @@ export const SceneA2: React.FC<{ t: number }> = ({ t }) => {
   //      through the comparison hold and the exit. ----
   const accentIn = easeInOutCubic(seg(rel, 1.0, 1.375));
 
+  // ---- the INFERENCE beat (r38) -------------------------------------------
+  // SPEC §5 A2 asks the scene to show 「接続・重なり・隠れた筆画形状の推定
+  // 再構成がなぜ有用なのか」. The inference therefore has to come BEFORE
+  // the answer: the vertical's concealed continuation — the stretch that
+  // lies under the two horizontals, and that no viewer can see — is
+  // proposed as a dashed outline first, and only when the strokes
+  // separate does that proposal become solid ink.
+  //
+  // Without this beat the scene showed a separation and then pointed at
+  // it: an explanation after the fact. With it, the frame reads as an
+  // argument — something is proposed, then it is found to be true.
+  const inferIn = easeInOutCubic(
+    seg(rel, SCENE_A2.INFER_BEAT[0], SCENE_A2.INFER_BEAT[1]),
+  );
+  // The inference fades back once the solid accent band takes over, so
+  // the two never compete for the same reading.
+  const inferOut = 1 - easeInOutCubic(seg(rel, 1.16, 1.42));
+
   const vertItem = byName.get(VERT_NAME);
+  // ---- the focus (r38) ----------------------------------------------------
+  // The whole character is on the stage now, so the frame has to say
+  // WHICH part of it the scene is about. The strokes that are not part of
+  // the crossing cluster recede to a quiet wash while the cluster stays
+  // in full ink — the character's body is still there (the frame is not a
+  // plus sign on an empty canvas) but the eye is on the overlap.
+  //
+  // The recession happens AFTER the A1->A2 cut, never at it: at rel 0 the
+  // character is painted in exactly the ink A1 left it in, so the cut
+  // inherits the projection instead of changing the picture's value.
+  const focusIn = easeInOutCubic(seg(rel, 0.45, 0.95));
+  const contextInk = 1 - 0.6 * focusIn;
+  const CROSS_SET = new Set<string>(SCENE_A2.crossNames);
+  const strokeOpacity = (item: StrokeItem): number =>
+    CROSS_SET.has(item.name) ? 1 : contextInk;
   // Ghost (元輪郭) fades in as the "before" reference of the comparison
   // hold (f79〜89), never before.
   //
@@ -420,7 +442,7 @@ export const SceneA2: React.FC<{ t: number }> = ({ t }) => {
             contours={ghostContours}
             color={GHOST_CSS}
             width={3}
-            opacity={0.62 * ghostIn}
+            opacity={0.32 * ghostIn}
           />
         </div>
         <StrokeField
@@ -428,7 +450,77 @@ export const SceneA2: React.FC<{ t: number }> = ({ t }) => {
           strokes={strokes}
           poseT={POSE_T}
           strokeTransform={strokeTransform}
+          strokeOpacity={strokeOpacity}
         />
+        {/* THE INFERENCE (r38). The vertical's concealed continuation,
+            proposed BEFORE the strokes separate: the stroke's own
+            geometry, filled faintly and outlined with a dash, laid over
+            the horizontals that hide it. It lives in its OWN layer —
+            inside the accent group it could never arrive before the
+            separation, because that group is gated by the accent's own
+            ramp, and an inference that arrives after the answer is a
+            caption, not an inference.
+
+            It is drawn in the vertical's own space, so it travels with
+            the stroke when the jolt moves it. */}
+        <div
+          style={{
+            position: "absolute",
+            left: 0,
+            top: 0,
+            width: comp.width,
+            height: comp.height,
+            opacity: inferIn * inferOut,
+          }}
+        >
+          <svg
+            width={comp.width}
+            height={comp.height}
+            viewBox={`0 0 ${comp.width} ${comp.height}`}
+            style={{
+              position: "absolute",
+              left: 0,
+              top: 0,
+              overflow: "visible",
+            }}
+          >
+            <defs>
+              <clipPath id="a2-infer-band">
+                <rect
+                  x={hiddenBand.x0}
+                  y={hiddenBand.y0}
+                  width={hiddenBand.x1 - hiddenBand.x0}
+                  height={hiddenBand.y1 - hiddenBand.y0}
+                />
+              </clipPath>
+            </defs>
+            <g clipPath="url(#a2-infer-band)">
+              {vertContours.map((p, i) => (
+                <path
+                  key={`infer-fill-${i}`}
+                  d={p.d}
+                  transform={p.matrix}
+                  fill={ACCENT_CSS}
+                  fillOpacity={0.3}
+                  stroke="none"
+                />
+              ))}
+              {vertContours.map((p, i) => (
+                <path
+                  key={`infer-${i}`}
+                  d={p.d}
+                  transform={p.matrix}
+                  fill="none"
+                  stroke={ACCENT_CSS}
+                  strokeWidth={5}
+                  strokeDasharray="17 12"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              ))}
+            </g>
+          </svg>
+        </div>
         {/* THE ACCENT: one marking, on one stroke — the restored
             vertical's own contour, drawn ON TOP of the horizontals so it
             crosses them UNBROKEN. That unbroken crossing IS the proof
@@ -520,7 +612,7 @@ export const SceneA2: React.FC<{ t: number }> = ({ t }) => {
                 d={p.d}
                 transform={p.matrix}
                 fill={ACCENT_CSS}
-                fillOpacity={0.78}
+                fillOpacity={0.55}
                 stroke="none"
               />
             ))}

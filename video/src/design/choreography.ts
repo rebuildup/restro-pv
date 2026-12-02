@@ -111,19 +111,41 @@ export const SCENE_A2 = {
   // the bottom of the stage sits empty).
   SC0: [1194, 653] as [number, number],
   /**
-   * r31: the field starts at A1's projection and travels into the
-   * crossing. SC0/Z0 reproduce the hero's own screen placement at the
-   * cut (comp + the +130px column-clearance shift, at 1:1), and SC1/Z1
-   * are the analysis framing the scene has always held. The camera
-   * therefore pushes IN on the same character instead of cutting to a
-   * different picture (G1: "A1->A2 では同じ解の投影・位置・運動を
-   * 継承し交差へ接近する").
+   * r38 (the current SPEC's A2 clause): the subject must not be the
+   * crossing strokes ALONE.
+   *
+   * The previous framing pushed in to zoom 1.38 on the crossing cluster,
+   * which parked every other stroke of the 解 off the stage and left a
+   * lone 十 on an empty canvas. That is exactly the reading SPEC §5 A2
+   * rejects — 「単純な十字の分解は既存ツールでも可能であり…不合格」 and
+   * 「旧「解」の交差縦画・横画だけを題材として固定しない」: a plus sign
+   * being pulled apart is what any contour tool does.
+   *
+   * The framing is now a PAN, not a push. The camera travels right by
+   * 264px (SC0 x 1194 -> SC1 x 930) at 1:1, so the 解 is still 690 master
+   * px wide and still bleeds off BOTH the stage edge (x 480) and the
+   * frame edge (x 1080). A character cut at both edges reads as a
+   * character larger than the frame — which is the confirmed thumbnail's
+   * own read — instead of as an object cut to a panel's boundary. The
+   * vertical stays at 66px wide, the concealed band at 186x213, and the
+   * crossing's accent marks stay legible.
+   *
+   * The vertical placement is unchanged from A1 (scy 653 -> 653), so the
+   * character's y projection is inherited across the cut (G1: 「A1 と A2
+   * に同じ対象を出す場合、実投影を含む形状・位置・変換・速度を継承する」).
    */
-  SC1: [745, 505] as [number, number],
+  SC1: [930, 653] as [number, number],
   Z0: 1.0,
-  Z1: 1.38,
-  /** Exit settle zoom (bunkai scale 128->100 reference, softened). */
-  ZS: 1.32,
+  Z1: 1.0,
+  /**
+   * The settle zoom is gone. It used to tighten the frame onto the
+   * crossing for the comparison hold — which is what produced the
+   * isolated plus sign — and it also contradicted the hold's own rule
+   * that the field must be still while the comparison is read. The hold
+   * is now carried by the strokes separating (the residual separation
+   * keeps creeping), not by the camera.
+   */
+  ZS: 1.0,
   /** The cluster is the subject, so the settle drift is vertical only:
    *  a horizontal drift would walk the cluster into the frame edge. */
   DRIFT_IN: [0, 18] as [number, number],
@@ -143,8 +165,8 @@ export const SCENE_A2 = {
    * same picture (SSIM 0.99985) and the panel read as a dead beat
    * (r6 review). The trio now keeps resolving slowly while it is held.
    */
-  CROSS_RESID_MAX: 0.85,
-  CROSS_RESID_HOLD: [1.3, 1.85] as [number, number],
+  CROSS_RESID_MAX: 1.1,
+  CROSS_RESID_HOLD: [1.1, 2.0] as [number, number],
   /** the release runs past the scene fade, so the strokes do not snap
    *  back together while they are fading out */
   CROSS_RESID_OUT: [1.9, 2.15] as [number, number],
@@ -203,7 +225,20 @@ export const SCENE_A2 = {
   SETTLE_IN: [1.8, 2.1] as [number, number],
   ZOOM_PUSH: [0.0, 0.45] as [number, number],
   DRIFT_IN_T: [0.15, 0.5] as [number, number],
-  DRIFT_UP_T: [1.78, 2.12] as [number, number],
+  DRIFT_UP_T: [1.72, 2.2] as [number, number],
+  /**
+   * r38: the INFERENCE beat — the beat the scene actually exists for.
+   *
+   * SPEC §5 A2: the scene has to show why recovering the HIDDEN shape
+   * of a stroke matters, not that a plus sign can be pulled apart. The
+   * inference therefore arrives BEFORE the separation: the vertical's
+   * concealed continuation — the stretch that lies under the two
+   * horizontals and that nobody can see — is drawn as a dashed line
+   * first, and only afterwards do the strokes separate and the
+   * inference becomes solid ink. An inference that appears after the
+   * answer is a caption, not an inference.
+   */
+  INFER_BEAT: [0.35, 0.85] as [number, number],
   /**
    * The exit fade, at the END of the departure.
    *
@@ -233,7 +268,7 @@ export const SCENE_A2 = {
    * at 3.75s. The A3 bridge now rises through the same window
    * (3.80-4.00) and is gone before the 筆 arrives at 4.02.
    */
-  SCENE_FADE: [1.92, 2.05] as [number, number],
+  SCENE_FADE: [1.98, 2.18] as [number, number],
 } as const;
 
 export interface A2StrokeGeom {

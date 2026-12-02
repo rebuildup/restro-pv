@@ -1,231 +1,244 @@
 import React from "react";
-import { AE_UI, COLOR } from "../design/tokens.ts";
 import { Sequence, Video, staticFile } from "remotion";
+import { AE_UI, COLOR, LINE } from "../design/tokens.ts";
 import { STAGE_MIN_X } from "../layout/zones.ts";
+import { aepSettle, aepTravel, seg } from "../design/easing.ts";
 
-// Scene D [281,371) per SPEC §5 D + docs/design/05-cards-and-sheets.md §3:
-// TWO-WINDOW model — the old async 4-window mosaic (W1..W4) is retired.
-// One continuous real-AE-operation take is shown as two windows whose
-// crops follow the causal chain inside the same take:
+// Scene D — SPEC §5 D「機能」 (docs/SPEC.md @ 71214f3, docs/GOAL.md G2/P1).
 //
-//   W_main  (top,    ~600x540): the proof window. It holds the timeline
-//            layer list while Decompose is pressed and the thirteen
-//            STROKE_* rows cascade in, then cuts to the comp viewer for
-//            the payoff: one stroke dragged clear of the character while
-//            the rest stay put.
-//   W_inset (bottom, ~600x396): the context rail. It opens on the Restro
-//            panel for the actual button press, cuts to the comp viewer
-//            (the character the layers compose — it does not change),
-//            and returns to the timeline for the drag, where the moved
-//            stroke's own layer row stays selected.
+// The section asks for SEVERAL of Restro's real capabilities shown IN
+// PARALLEL — not one operation blown up, not the features one after
+// another. So the stage is a workspace of THREE windows cut from ONE
+// take, at three different scales, sharing one camera move:
 //
-// Recording spec (authoritative): docs/design/09-scene-d-recording-handoff.md
-// §3 — scratch comp REC-D 1280x720@24 on #f7f7f7, single 15-20s take,
-// deliverable assets/rec/ae-decompose-ui.mp4. Footage audit that rejected
-// every existing clip: docs/design/06-recordings-audit.md.
+//   W_view   large  460x432 — the comp viewer. The payoff: the 筆 has
+//            been decomposed into independent strokes, four of them are
+//            selected (red AE control handles) and dragged clear of the
+//            character.
+//   W_layers medium 312x475 — the After Effects timeline's layer list.
+//            The proof of decomposition: "SOURCE 筆" is replaced by
+//            thirteen "STROKE_*_runs4" rows, four of them highlighted as
+//            the selected ones.
+//   W_panel  small  112x640 — the Restro plugin panel: the whole
+//            function set (Decompose / Merge / Refine) with the cursor
+//            arriving at Decompose.
 //
-// Real take wired: assets/rec/ae-decompose-ui.mp4 is the 16.8s real-AE
-// recording (2560x1440@24, verification/rec-d/take2 frames, audited in
-// verification/rec-d/decompose-log.txt). Event times measured on the
-// shipped file: cursor reaches Decompose ~4.5s, click ~5.9s (busy
-// spinner), all thirteen STROKE_* rows appear at once ~8.67s, four
-// strokes are shift-selected ~8.75-12.1s, the selection drags ~12.2-
-// 13.0s, and the separated result holds to the end.
+// The three windows are ONE playhead: every window shows the same
+// source frame of the same take at the same moment, so the causality is
+// readable — the button is pressed while the layer list generates while
+// the character stands in the viewer. A window never shows a different
+// take, and a different function is never shown as if it were the same
+// operation.
+//
+// Recording (authoritative): assets/rec/ae-decompose-ui.mp4 — 2560x1440,
+// 24fps, 403 frames / 16.79s. Event times MEASURED on the delivered
+// file (the capture timeline and the delivered file disagree, so every
+// number below was read off the shipped mp4):
+//
+//   t=3.80        the cursor arrives at the Restro panel's Decompose button
+//   t=4.58        the click — AE's blue busy spinner replaces the cursor
+//   t=4.96..5.83  the thirteen STROKE_*_runs4 rows land in the layer list
+//   t=5.83..9.58  NOTHING happens in AE (the take's idle gap)
+//   t=9.58..10.50 four shift-clicks; the red control handles build
+//   t=11.88       four layers selected
+//   t=12.17..13.04 the group drag — the strokes leave the character
+//   t=13.04..     the separated result holds
+//
+// The idle gap is CUT OUT (see SEGMENTS). The previous plan sat on it,
+// so the payoff was a single-frame flash and the rest of the scene was
+// a freeze; nothing is lost by cutting it, because nothing changes in
+// AE during it. The cuts themselves land on the beats: the first cut
+// is the click, the second is the moment the handles are complete.
 
 const T0 = 281 / 24;
-const T1 = 371 / 24;
+const T1 = 371 / 24 + 0.42;
 const FPS = 24;
-// Clips start on the first frame the scene paints (the four-frame
-// cross-dissolve begins at f277), so the windows never open on empty
-// chrome.
-// The windows are first frame of scene D's own window.
+/** The scene's own first frame (f281). */
 const F_IN = 281;
-
-type Roi = { x: number; y: number; w: number; h: number };
-type Clip = {
-  srcStart: number; // seconds into the source at clip start
-  dur: number; // window frames this clip occupies
-  // per-phase focus override; falls back to the window's roi
-  roi?: Roi;
-  // per-clip fit: the panel column is tall and narrow, so it is fitted
-  // (letterboxed) rather than cropped
-  fit?: "cover" | "contain";
-  playbackRate?: number; // source seconds per screen second (default 1)
-};
-
 const SRC_W = 2560;
 const SRC_H = 1440;
 
-// Measured on the real take (assets/rec/ae-decompose-ui.mp4, 2560x1440,
-// 24fps, 16.8s — verification/rec-d/take2 frames, native capture res).
-//
-//   ROI_TIMELINE — the timeline's layer list: "SOURCE 筆" + "[BG]" become
-//             thirteen "STROKE_*_runs4" rows. Cover-fit shows source
-//             x ~= 129..441 of the ROI, keeping the "Layer Name" header
-//             (~x136) and every STROKE_* name (~x155..310) inside frame.
-//   ROI_VIEWER — the comp viewer cropped to the character plus the drag
-//             corridor (ink x961..1439/y299..784, dragged stroke sweeps
-//             x872..1357/y220..452). In W_main the cover window shows
-//             source x ~797..1563 / y 195..885; in W_inset x 795..1565 /
-//             y 287..793 — the whole glyph stays inside both.
-//   ROI_PANEL — the right-hand panel column: comp right edge, the effect
-//             panels and the Restro button stack (Decompose ~y525,
-//             Merge ~y710, Refine ~y896), cover-fit so all three buttons
-//             sit inside the crop and the cursor lands on Decompose.
-// The Restro panel's Decompose button, cropped to the window's own
-// aspect (1.51) so the button, the cursor and the busy state fill the
-// inset instead of a tall column being letterboxed into a wide window.
-const ROI_BUTTON: Roi = { x: 2395, y: 495, w: 120, h: 80 };
-const ROI_TIMELINE: Roi = { x: 129, y: 984, w: 312, h: 266 };
-const ROI_VIEWER: Roi = { x: 795, y: 195, w: 770, h: 690 };
-// The dragged crown: the four bamboo strokes the take selects and pulls
-// away, and the corridor they travel through (source x 872..1357 /
-// y 220..452). Cropped tight, the four sets of red AE control points read
-// as four INDEPENDENT strokes — the proof that the output is per-stroke
-// editable (r6 review: the group move leaves individual stroke control
-// harder to read than it should be). The same crop is used in the inset
-// during the selection and in the main window during the drag, so the
-// picture that moves between the windows is the same one.
-//
-// Its aspect (500/450 = 1.111) matches the main window's inner box
-// (596/536 = 1.112), so the crown fills the window instead of being
-// letterboxed into a third of it (r8 review: "dead space inside the UI
-// crops gets more room than the character itself").
-const ROI_CROWN: Roi = { x: 855, y: 185, w: 500, h: 450 };
+type Roi = { x: number; y: number; w: number; h: number };
 
-// Three phases cut from the same take (screen frames are contiguous from
-// F_IN; src seconds are the event windows MEASURED ON THE DELIVERED FILE
-// assets/rec/ae-decompose-ui.mp4, 2560x1440 / 24fps / 403f):
-//
-//   cursor reaches Decompose   ~4.5s
-//   click + blue busy spinner  ~5.3-5.55s
-//   the 13 STROKE_* rows       cascade in ~4.96-5.83s
-//   nothing happens in AE      ~5.9-8.7s
-//   4 shift-clicks, red handles build on the crown  ~8.7-10.5s
-//   the group drag             ~10.6-13.05s
-//
-// The previous phase plan was written against the CAPTURE timeline rather
-// than the delivered file, so p2 sat on the take's idle gap: the "13
-// layers created" payoff was a single-frame flash and the remaining 21
-// frames were a freeze (r6 review, 12.75-13.50s: the intact 「筆」 and
-// the dense list hold almost unchanged across three samples). p3 also
-// started 0.8s before the drag begins, so the selected strokes sat
-// still and the actual movement was crushed into the last 0.6s.
-//
-//   p1  src 4.40-5.885 @1.32x (27f) — the cursor travels to the Restro
-//       panel and presses Decompose; the busy state and the thirteen
-//       STROKE_* rows cascade into the layer list. W_main is on the
-//       timeline (the proof, cropped to the layer-name column so the
-//       list fills the window instead of the empty AE panel); W_inset is
-//       cropped to the Decompose button itself.
-//   p2  src 8.70-10.15 @1.45x (24f) — the four strokes are shift-clicked
-//       and the red control points build on the crown. W_main stays on
-//       the timeline; W_inset cuts to the crown crop, where the handles
-//       appear.
-//   p3  src 10.15-12.95 @1.72x (39f) — the group drag. W_main is the
-//       crown crop (the payoff, the same picture that was in the inset);
-//       W_inset is the timeline, where the moved strokes' rows stay
-//       selected. The phase ends with the drag, so the scene no longer
-//       holds on a frozen result.
-const PHASES: {
-  srcStart: number;
-  dur: number;
-  rate: number;
-  main: Roi;
-  inset: Roi;
-  mainFit?: "cover" | "contain";
-  insetFit?: "cover" | "contain";
-}[] = [
-  { srcStart: 4.4, dur: 27, rate: 1.32, main: ROI_TIMELINE, inset: ROI_BUTTON },
-  {
-    srcStart: 8.7,
-    dur: 24,
-    rate: 1.45,
-    main: ROI_TIMELINE,
-    inset: ROI_CROWN,
-    insetFit: "contain",
-  },
-  {
-    srcStart: 10.15,
-    dur: 39,
-    rate: 1.72,
-    main: ROI_CROWN,
-    inset: ROI_TIMELINE,
-  },
-] as const;
+// ---------------------------------------------------------------------------
+// The three ROIs, in SOURCE pixels of assets/rec/ae-decompose-ui.mp4.
+// Each one was extracted from the delivered file at the exact rectangle
+// and read, so the crops are verified against the footage rather than
+// assumed.
+// ---------------------------------------------------------------------------
 
-// Frame + label spec (05 §3 / runbook §3.4): 1.5-2px dark frame
-// (#18181b / #3f3f46 — the old #ebebf0 matte disappears on the #f7f7f7
-// recording background) plus a modest coordinate label per window.
-const FRAME_COLOR = COLOR.chrome;
-const FRAME_W = 2;
+/**
+ * The comp viewer: the character 筆 (ink x955..1445 / y280..780) plus
+ * the corridor the four selected strokes travel through during the
+ * group drag (they end at x855..1260 / y215..375, carrying their red
+ * AE control handles). The rectangle keeps the whole glyph AND the
+ * separated strokes inside the frame at every source time of the scene,
+ * and leaves a white margin on the right for the panel window to sit
+ * over without ever covering a stroke.
+ */
+const ROI_VIEWER: Roi = { x: 835, y: 200, w: 640, h: 600 };
 
-interface WindowSpec {
-  id: string; // coordinate label prefix, e.g. "W_MAIN"
+/**
+ * The timeline's layer list: the row numbers (x106..113), the layer
+ * colour chips, the shape-layer stars (x134..144), the "Layer Name"
+ * header and every "STROKE_*_runs4" name (x150..254), rows y985..1242.
+ * The right edge stops in the empty gutter before the next column, so
+ * no name is ever cut.
+ */
+const ROI_LAYERS: Roi = { x: 84, y: 980, w: 192, h: 272 };
+
+/**
+ * The Restro plugin panel: the three function buttons with their
+ * captions — Decompose (icon x2442..2469 / y514..541, caption
+ * y552..559), Merge (icon y701..728, caption y739..749), Refine (icon
+ * y888..915, caption y926..933) — and the cursor that lands on
+ * Decompose.
+ */
+const ROI_PANEL: Roi = { x: 2418, y: 502, w: 74, h: 436 };
+
+// ---------------------------------------------------------------------------
+// The playhead. Source frames are integers (24 fps), so the segments
+// butt together exactly and the cut is a cut, not a drift.
+// ---------------------------------------------------------------------------
+
+interface Segment {
+  /** first source frame of the segment */
+  srcFrom: number;
+  /** last source frame of the segment (exclusive) */
+  srcTo: number;
+  /** screen frames the segment occupies */
+  frames: number;
+}
+
+const SEGMENTS: Segment[] = [
+  // t3.00 -> 4.58: the cursor crosses to the Restro panel and presses
+  // Decompose (the click lands exactly on the segment boundary, so it
+  // lands on the scene's cut — and on the last frame of the stage's
+  // assembly).
+  { srcFrom: 72, srcTo: 110, frames: 22 },
+  // t4.58 -> 5.83: the busy state on the button, and the thirteen
+  // STROKE_*_runs4 rows land in the layer list.
+  { srcFrom: 110, srcTo: 140, frames: 20 },
+  // t9.58 -> 10.50: the four shift-clicks; the red control handles
+  // build on the four strokes. (Cuts over the take's idle gap,
+  // t5.83..9.58, in which nothing in AE changes.)
+  { srcFrom: 230, srcTo: 252, frames: 10 },
+  // t10.50 -> 12.17: the fourth stroke joins the selection.
+  { srcFrom: 252, srcTo: 292, frames: 16 },
+  // t12.17 -> 13.04: the group drag — the strokes leave the character.
+  { srcFrom: 292, srcTo: 313, frames: 14 },
+  // t13.04 -> 13.50: the separated result holds.
+  { srcFrom: 313, srcTo: 324, frames: 8 },
+];
+
+const SEG_START: number[] = (() => {
+  const out: number[] = [];
+  let at = 0;
+  for (const s of SEGMENTS) {
+    out.push(at);
+    at += s.frames;
+  }
+  return out;
+})();
+
+// ---------------------------------------------------------------------------
+// The windows. Their inner boxes are sized to each ROI's aspect, so the
+// crop fills the window exactly — no letterbox, no accidental cut.
+// ---------------------------------------------------------------------------
+
+interface Arrive {
+  /** first screen frame of the arrival */
+  from: number;
+  /** last screen frame of the arrival */
+  to: number;
+  /** "travel" for the window that comes in from outside, "settle" for
+   *  the windows that are set down onto the stage */
+  kind: "travel" | "settle";
+  /** where the window comes from */
+  dx: number;
+  dy: number;
+}
+
+interface WinSpec {
+  id: string;
   x: number;
   y: number;
   w: number;
   h: number;
-  // Footage wiring — set `file`/`roi`/`clips` when ae-decompose-ui.mp4
-  // lands. `file === undefined` renders the placeholder panel instead.
-  file?: string;
-  roi?: Roi;
-  clips?: Clip[];
-  filter?: string;
-  // how the roi is placed in the window: "cover" fills it (crops the
-  // excess), "contain" fits the whole roi (letterboxes it)
-  fit?: "cover" | "contain";
+  roi: Roi;
+  arrive: Arrive;
+  /** the elevation: the deeper the window sits, the further back it is */
+  lift: "back" | "mid" | "front";
 }
 
-// Right-stage coordinates per runbook §3.4 (stage x = 480..1080):
-//   W_main  y=60..600   -> 600x540
-//   W_inset y=624..1020 -> 600x396
-const toClips = (which: "main" | "inset"): Clip[] =>
-  PHASES.map((p) => ({
-    srcStart: p.srcStart,
-    dur: p.dur,
-    playbackRate: p.rate,
-    roi: p[which],
-    fit: which === "inset" ? p.insetFit : p.mainFit,
-  }));
+/**
+ * The rig starts just inside the stage's left edge: the windows carry a
+ * drop shadow and the camera push widens the rig, and neither may
+ * bleed into the confirmed left information column (which ends at
+ * x460).
+ */
+const RIG_X = STAGE_MIN_X + 10;
 
-const WIN_MAIN: WindowSpec = {
-  id: "W_MAIN",
-  x: STAGE_MIN_X,
-  y: 60,
-  w: 600,
-  h: 540,
-  // The real take: timeline layer list for the press/generation phases,
-  // comp viewer for the drag payoff.
-  file: "ae-decompose-ui.mp4",
-  roi: ROI_TIMELINE,
-  clips: toClips("main"),
+const W_VIEW: WinSpec = {
+  id: "W_VIEW",
+  x: RIG_X,
+  y: 40,
+  w: 460,
+  h: 432,
+  roi: ROI_VIEWER,
+  // The largest window is set down last, on the beat of the click.
+  arrive: { from: 4, to: 13, kind: "settle", dx: -46, dy: 12 },
+  lift: "back",
 };
 
-const WIN_INSET: WindowSpec = {
-  id: "W_INSET",
-  x: STAGE_MIN_X,
-  y: 624,
-  w: 600,
-  h: 396,
-  // The same take cropped per phase: Restro panel for the press, comp
-  // viewer while the layers generate, timeline selection during the drag.
-  file: "ae-decompose-ui.mp4",
-  roi: ROI_BUTTON,
-  clips: toClips("inset"),
+const W_LAYERS: WinSpec = {
+  id: "W_LAYERS",
+  x: 617,
+  y: 500,
+  w: 340,
+  h: 480,
+  roi: ROI_LAYERS,
+  arrive: { from: 0, to: 7, kind: "settle", dx: -18, dy: 40 },
+  lift: "mid",
 };
 
-const WINDOWS: WindowSpec[] = [WIN_MAIN, WIN_INSET];
+const W_PANEL: WinSpec = {
+  id: "W_PANEL",
+  x: 935,
+  y: 40,
+  w: 112,
+  h: 640,
+  roi: ROI_PANEL,
+  // The narrowest window travels in from the right, over the white
+  // margin of the viewer — the first thing to arrive is the cause. It
+  // starts late enough that the outgoing gallery has already left the
+  // stage.
+  arrive: { from: -4, to: 4, kind: "travel", dx: 130, dy: 0 },
+  lift: "front",
+};
 
-const ramp = (t: number, a: number, b: number) =>
-  Math.min(1, Math.max(0, (t - a) / (b - a)));
-const smooth = (x: number) => x * x * (3 - 2 * x);
+const WINDOWS: WinSpec[] = [W_VIEW, W_LAYERS, W_PANEL];
 
-// Uniform-scale cover of `roi` inside w x h, then center the roi. Returns
-// the inner video box (source pixel size * scale) and its offset.
-function coverBox(roi: Roi, w: number, h: number, fit: "cover" | "contain" = "cover") {
-  const s =
-    fit === "contain" ? Math.min(w / roi.w, h / roi.h) : Math.max(w / roi.w, h / roi.h);
+// ---------------------------------------------------------------------------
+// Chrome. The frame weight and the frame colour are shared tokens; the
+// drop shadow is a LOCAL exception (tokens.ts has no elevation token
+// and must not be edited here). Its tint is COLOR.halo at a low alpha,
+// and it is kept small enough that the shadow of the leftmost window
+// never reaches x460.
+// ---------------------------------------------------------------------------
+
+const FRAME_W = LINE.card;
+const FRAME_COLOR = COLOR.chrome;
+
+const SHADOW: Record<WinSpec["lift"], string> = {
+  back: "0 6px 16px rgba(16, 20, 24, 0.20)",
+  mid: "0 8px 18px rgba(16, 20, 24, 0.22)",
+  front: "0 10px 20px rgba(16, 20, 24, 0.24)",
+};
+
+/** Uniform cover of `roi` inside a w x h box, then centre the roi. */
+function coverBox(roi: Roi, w: number, h: number) {
+  const s = Math.max(w / roi.w, h / roi.h);
   return {
     scale: s,
     width: SRC_W * s,
@@ -235,22 +248,26 @@ function coverBox(roi: Roi, w: number, h: number, fit: "cover" | "contain" = "co
   };
 }
 
-// One footage clip inside a window's inner viewport (content box is
-// w-2*FRAME_W by h-2*FRAME_W). Returns null when the window has no
-// footage wired — the caller renders the placeholder panel instead.
-const WindowFootage: React.FC<{ win: WindowSpec }> = ({ win }) => {
+/**
+ * One window's footage: the whole playhead, laid into the window's
+ * content box. Every window renders the SAME segments at the SAME
+ * source times, so the three views of the take are synchronised.
+ */
+const WindowFootage: React.FC<{ win: WinSpec }> = ({ win }) => {
   const innerW = win.w - FRAME_W * 2;
   const innerH = win.h - FRAME_W * 2;
-  const clips = win.clips;
-  if (!win.file || !win.roi || !clips?.length) return null;
+  const vb = coverBox(win.roi, innerW, innerH);
   return (
     <>
-      {clips.map((clip, i) => {
-        const from = F_IN + clips.slice(0, i).reduce((a, c) => a + c.dur, 0);
-        const roi = clip.roi ?? win.roi!;
-        const vb = coverBox(roi, innerW, innerH, clip.fit ?? win.fit);
+      {SEGMENTS.map((s, i) => {
+        const rate = (s.srcTo - s.srcFrom) / s.frames;
         return (
-          <Sequence key={i} from={from} durationInFrames={clip.dur} layout="none">
+          <Sequence
+            key={i}
+            from={F_IN + SEG_START[i]}
+            durationInFrames={s.frames}
+            layout="none"
+          >
             <div
               style={{
                 position: "absolute",
@@ -258,13 +275,12 @@ const WindowFootage: React.FC<{ win: WindowSpec }> = ({ win }) => {
                 top: vb.top,
                 width: vb.width,
                 height: vb.height,
-                filter: win.filter,
               }}
             >
               <Video
-                src={staticFile(`assets/rec/${win.file}`)}
-                trimBefore={Math.round(clip.srcStart * FPS)}
-                playbackRate={clip.playbackRate ?? 1}
+                src={staticFile("assets/rec/ae-decompose-ui.mp4")}
+                trimBefore={s.srcFrom}
+                playbackRate={rate}
                 muted
                 style={{ width: "100%", height: "100%", display: "block" }}
               />
@@ -276,37 +292,55 @@ const WindowFootage: React.FC<{ win: WindowSpec }> = ({ win }) => {
   );
 };
 
-// Explicit placeholder for a window whose runbook footage is not yet
-// recorded. It is a neutral field with no text: a development message in
-// the finished frame would read as a mistake in the film.
-const WindowPlaceholder: React.FC<{ win: WindowSpec }> = ({ win }) => (
-  <div
-    style={{
-      position: "absolute",
-      left: FRAME_W,
-      top: FRAME_W,
-      width: win.w - FRAME_W * 2,
-      height: win.h - FRAME_W * 2,
-      background: AE_UI.placeholder,
-    }}
-  />
-);
+/**
+ * The arrival of one window: the movement carries it, and a four-frame
+ * opacity ramp rides along at the head of the arrival so the window is
+ * not simply switched on.
+ */
+function arrivalOf(win: WinSpec, f: number) {
+  const { from, to, kind, dx, dy } = win.arrive;
+  const u = seg(f, from, to);
+  const opacity = seg(f, from, from + 2);
+  if (kind === "travel") {
+    // A camera arrive: a short head, a long glide, a gentle stop.
+    const p = aepTravel(u, { head: 0.28, tail: 0.72 });
+    return {
+      opacity,
+      transform: `translate(${(1 - p) * dx}px, ${(1 - p) * dy}px) scale(${
+        0.94 + 0.06 * p
+      })`,
+    };
+  }
+  // Set down: a small pull-back, the travel, a hair of overshoot.
+  const p = aepSettle(u, { anticipate: 0.18, pullback: 0.12, overshoot: 0.05 });
+  return {
+    opacity,
+    transform: `translate(${(1 - p) * dx}px, ${(1 - p) * dy}px) scale(${
+      0.96 + 0.04 * p
+    })`,
+  };
+}
 
-const DWindow: React.FC<{ win: WindowSpec }> = ({ win }) => {
-  const hasFootage = Boolean(win.file && win.roi && win.clips?.length);
+const DWindow: React.FC<{ win: WinSpec; f: number }> = ({ win, f }) => {
+  const a = arrivalOf(win, f);
   return (
-    <div>
-      {/* dark frame + clipped content. The former coordinate label
-          ("W_MAIN · 480,60 · 600×540") was a development annotation: in
-          the finished frame it reads as a debug overlay rather than as
-          part of the film, so it is gone. */}
+    <div
+      style={{
+        position: "absolute",
+        left: win.x,
+        top: win.y,
+        width: win.w,
+        height: win.h,
+        opacity: a.opacity,
+        transform: a.transform,
+        transformOrigin: "50% 50%",
+        boxShadow: SHADOW[win.lift],
+      }}
+    >
       <div
         style={{
           position: "absolute",
-          left: win.x,
-          top: win.y,
-          width: win.w,
-          height: win.h,
+          inset: 0,
           border: `${FRAME_W}px solid ${FRAME_COLOR}`,
           boxSizing: "border-box",
         }}
@@ -322,7 +356,7 @@ const DWindow: React.FC<{ win: WindowSpec }> = ({ win }) => {
             background: AE_UI.backing,
           }}
         >
-          {hasFootage ? <WindowFootage win={win} /> : <WindowPlaceholder win={win} />}
+          <WindowFootage win={win} />
         </div>
       </div>
     </div>
@@ -330,61 +364,58 @@ const DWindow: React.FC<{ win: WindowSpec }> = ({ win }) => {
 };
 
 export const SceneD: React.FC<{ t: number }> = ({ t }) => {
-  // Render from the first dissolve frame (f277) so the windows fade in
-  // over the outgoing scene with footage already on screen.
-  if (t < T0 - 4 / 24 || t >= T1) return null;
+  // The scene's own window (f281..f370). The stage mounts it here, so
+  // there is no lead-in: the first frame is the first frame of the
+  // proof.
+  if (t < T0 || t >= T1) return null;
 
-  // No fade-out: art direction prefers hard cuts, and r34 review failed
-  // the tail — a fading viewport lost the proof legibility exactly at the
-  // scene's strongest result frame. The windows hold full opacity to the
-  // D->E cut (f370 -> f371), matching the scene's hard-cut grammar.
-  // The windows cross-dissolve with the outgoing gallery strip over the
-  // last four frames before the nominal boundary, so the stage is never
-  // empty at the cut.
-  // The windows arrive over a fifth of a second, over the gallery that is
-  // still dissolving out - the hand-off is an overlap, not a cut. The two
-  // windows land a beat apart (inset last) so the stage assembles in
-  // depth order instead of popping as one card, and the whole rig keeps a
-  // slow push through the hold so the recording never reads as a frozen
-  // screenshot.
-  const pin = smooth(ramp(t, T0, T0 + 0.16));
-  const opacity = pin;
-  const push = 0.016 * smooth(ramp(t, T0 + 1.1, T1 - 0.3));
+  const f = Math.round(t * FPS) - F_IN;
+
+  // ONE camera move for the whole rig: a slow shared push, so the
+  // three windows travel together and the stage never reads as a set
+  // of stills. The push is the only global motion; it is monotonic
+  // (aepTravel), never a drift or a wobble.
+  const push = aepTravel(seg(t, T0 + 0.25, T1 - 0.15));
+
+  // The rig's own centre, used as the camera's pivot.
+  const PIVOT = "768px 510px";
 
   // Left-column copy is chrome-owned (video/src/layout/LeftCopy.tsx,
-  // Issue #30) — scenes never paint the left information column.
+  // Issue #30) — scenes never paint the left information column, and
+  // nothing here is placed left of the stage.
+
+  // The rig recedes as the closing act takes over: the scene stays
+  // mounted for ten frames past the cut so the restored artwork can be
+  // seen travelling OUT of the viewer it came from, instead of the
+  // interface being switched off under it (the independent review of
+  // r38: "the application view disappears in a hard jump to the
+  // enlarged character; the artwork doesn't visibly travel out of the
+  // viewer").
+  const recede = 1 - seg(f, 90, 100);
 
   return (
-    <div style={{ position: "absolute", inset: 0, pointerEvents: "none" }}>
-      {opacity > 0 && (
-        <div
-          style={{
-            position: "absolute",
-            inset: 0,
-            opacity,
-            transform: `translateY(${(1 - pin) * 10}px) scale(${(0.985 + 0.015 * pin) * (1 + push)})`,
-            transformOrigin: "50% 50%",
-          }}
-        >
-          {WINDOWS.map((win, i) => {
-            const wi = smooth(ramp(t, T0 + i * 0.09, T0 + i * 0.09 + 0.2));
-            return (
-              <div
-                key={win.id}
-                style={{
-                  position: "absolute",
-                  inset: 0,
-                  opacity: wi,
-                  transform: `translateY(${(1 - wi) * 16}px) scale(${0.972 + 0.028 * wi})`,
-                  transformOrigin: "50% 50%",
-                }}
-              >
-                <DWindow win={win} />
-              </div>
-            );
-          })}
-        </div>
-      )}
+    <div
+      style={{
+        position: "absolute",
+        inset: 0,
+        pointerEvents: "none",
+        opacity: recede,
+      }}
+    >
+      <div
+        style={{
+          position: "absolute",
+          inset: 0,
+          transform: `translate(${-6 * push}px, ${-9 * push}px) scale(${
+            1 + 0.035 * push
+          })`,
+          transformOrigin: PIVOT,
+        }}
+      >
+        {WINDOWS.map((win) => (
+          <DWindow key={win.id} win={win} f={f} />
+        ))}
+      </div>
     </div>
   );
 };

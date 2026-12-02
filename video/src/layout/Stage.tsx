@@ -43,7 +43,10 @@ export const STAGE_SCENES: readonly StageScene[] = [
   // before the track's accent at 11.80 s. The gallery holds through the
   // hand-off (its window reaches past the boundary) so the stage is never
   // empty at the cut.
-  { id: "D", window: [281 / 24, 371 / 24], Component: SceneD },
+  // Scene D stays mounted ten frames past the cut: the closing act's
+  // restored artwork travels OUT of the comp-viewer window, and the
+  // interface has to still be there for that to read.
+  { id: "D", window: [281 / 24, 371 / 24 + 0.42], Component: SceneD },
   // E closing + product card (SPEC §5 E): [15.458, 20)
   { id: "E", window: [371 / 24, 20], Component: SceneE },
 ];

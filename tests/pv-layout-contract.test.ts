@@ -8,6 +8,7 @@ import {
   chromeBgCtx,
   chromeOverlayCtx,
   PROTECTED_MASTER_LAYERS,
+  RETYPESET_MASTER_LAYERS,
 } from "../video/src/layout/Chrome.tsx";
 import { STAGE_SCENES } from "../video/src/layout/Stage.tsx";
 
@@ -62,8 +63,21 @@ test("overlay ctx renders ONLY protected master layers; scenes cannot reach them
   const f = chromeOverlayCtx.layerFilter;
   assert.ok(f, "overlay ctx has no layerFilter");
   for (const i of PROTECTED_MASTER_LAYERS) {
+    // The description comp (10) and its matte source (8) are the two
+    // protected layers the chrome RE-SETS instead of drawing: the AEP's
+    // own description is set at 13/15pt, which is ~11px on the 1080
+    // output, and SPEC §4 (G4) requires the explanation to be re-set
+    // in the shared type scale. The chrome draws the same information
+    // (layout/DescriptionCopy.tsx); the guarantee that stands is that
+    // no SCENE can reach the protected column — which the base-plane
+    // exclusion below still enforces.
+    if (RETYPESET_MASTER_LAYERS.has(i)) {
+      assert.equal(f(master, layer(i), 10), false, `overlay still draws re-typeset layer ${i}`);
+      continue;
+    }
     assert.equal(f(master, layer(i), 10), true, `overlay drops protected layer ${i}`);
   }
+  assert.deepEqual([...RETYPESET_MASTER_LAYERS].sort((a, b) => a - b), [8, 10]);
   for (const i of [1, 11, 13, 14, 100, 232, 257]) {
     assert.equal(f(master, layer(i), 10), false, `overlay leaks stage layer ${i}`);
   }

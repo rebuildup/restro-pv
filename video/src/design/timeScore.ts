@@ -63,6 +63,34 @@ export const TIME = {
 } as const;
 
 /**
+ * The closing cue sheet (SPEC §5 E).
+ *
+ * The closing beats are shared: the stage draws the character, and the
+ * chrome draws the purchase information, so both have to read the same
+ * clock. The cue sheet lives here — in the film's time score, not in a
+ * scene and not in the chrome — because neither of them owns it alone.
+ *
+ *   15.458  the artwork returns: the restored character comes out of the
+ *           application's own viewer and grows into the film's framing
+ *   16.50   the character comes apart in its own writing order — the
+ *           strokes leave, one after another, in the order a hand makes
+ *   17.45   the film's opening image comes back: the giant 解 returns to
+ *           the confirmed thumbnail's own projection (SPEC §5 E:
+ *           「最終的に samune-v1-master.png の配置・構図に戻る」)
+ *   18.60   the purchase information is set, in the left column's own
+ *           empty band, in the confirmed type system
+ *   19.62   the film fades out on the confirmed frame
+ */
+export const ECUE = {
+  t0: 371 / 24,
+  artworkExit: 16.5,
+  kaiIn: 17.45,
+  kaiSettled: 18.45,
+  purchaseIn: 18.6,
+  endFade: 19.62,
+} as const;
+
+/**
  * The handoffs. Each scene inherits something from the one before, so a
  * boundary is a change of state in one continuous space rather than a
  * cut to a new world.

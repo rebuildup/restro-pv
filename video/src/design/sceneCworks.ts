@@ -9,15 +9,20 @@
 // The three works must not read as three versions of the same specimen —
 // one character, centred, on a flat ground, captioned underneath. Each work
 // therefore gets its OWN kind of space, its OWN composition and its OWN
-// motion law, and the three must be visibly different from each other:
+// motion law, and the three must be visibly different from each other.
 //
-//   01 墨帖 — SHEET. A copybook sheet lying askew on a dark desk,
-//     photographed from above. The sheet itself carries the structure
-//     (ruled guide lines, a vermilion margin rule, a 筆順 score column in
-//     the margin) and it casts a shadow, so the frame holds an object in a
-//     space rather than a character on a background. The character is
-//     written in the column right of the margin, off the centre of the
-//     frame.
+// The gallery is a continuous RIBBON of landscape plates, not a row of
+// cards (SPEC §5 C: 「1ターン1作品1カードを廃止し、複数作品が同時に見える
+// 状態を基本に、作品群を連続的・線形にスクロールする」). Every work is
+// therefore staged for a 600×430 LANDSCAPE cell, and each one is composed
+// for the band of its cell the audience sees FIRST (the ribbon comes up
+// from the bottom) and for the band it sees LAST (it leaves at the top):
+//
+//   01 墨帖 — SHEET. A copybook sheet lying askew on a dark desk, seen
+//     from above: a two-page SPREAD, with the copy column on the RIGHT
+//     page and the 筆順 score in the LEFT margin. The sheet casts a
+//     shadow and the desk shows past its corners, so the frame holds an
+//     object in a space rather than a character on a background.
 //     Motion law: WRITING — the ink is laid down along the direction the
 //     brush travelled, in the true writing order.
 //
@@ -34,12 +39,72 @@
 //     own paths with the air still moving behind them, and one of them
 //     leaves the character and goes on alone across the field.
 //     Motion law: FREE MOVEMENT — the strokes as independent objects.
+//
+// CELL SPACE. Every number below is in the 600×430 cell: (0,0) is the
+// cell's top-left corner and y grows down. The cell's head band carries
+// the gallery label (SCENE_C_LABEL), so a work's own composition starts
+// below it — a work's subject never climbs into the label.
+
+import { COLOR } from "./tokens.ts";
 
 /** The kind of space a gallery work is staged in. */
 type SceneCGround = "sheet" | "stage" | "field";
 
 /** The law that drives a work's motion. */
 type SceneCMotion = "write" | "separate" | "drift";
+
+/**
+ * The ribbon's cell: a landscape plate.
+ *
+ * The ribbon stacks the plates vertically with a PITCH of 470 for a plate
+ * of 430, so a band of 40 units of canvas runs between two plates — the
+ * gallery wall the works hang on. The stage window is 960 tall, so TWO
+ * plates are on screen at all times and all three overlap through most of
+ * the scene.
+ */
+export const SCENE_C_CELL = {
+  /** the plate's width (the stage window's width) */
+  w: 600,
+  /** the plate's height */
+  h: 430,
+  /** the distance from one plate's top to the next one's */
+  pitch: 470,
+} as const;
+
+/**
+ * The gallery label that sits at the HEAD of every plate.
+ *
+ * The label is above its work, not below it, because the ribbon travels
+ * upward: a label below its picture would arrive after the picture had
+ * already gone by, and a label above it leaves with the picture.
+ */
+export const SCENE_C_LABEL = {
+  /** the hairline rule that closes the label band */
+  ruleY: 52,
+  /** the label's text block */
+  textY: 4,
+  /** the label's left margin */
+  left: 36,
+} as const;
+
+/**
+ * The gallery's wall — the surface the plates hang on.
+ *
+ * The AEP's own scene-C card (a white window with a gold frame, drawn in
+ * the master's background) belongs to the old one-card-per-beat gallery.
+ * The SPEC frees the right stage to be re-authored (「右側の表現、題材、
+ * カード、窓数…は固定しない」), so scene C gives the stage its own wall
+ * and the plates ride on it. Without it the legacy card would show
+ * through the bands of wall between the plates, and the stage would keep
+ * a white panel where the ribbon has not reached yet.
+ */
+export const SCENE_C_WALL = {
+  /** the wall just under the top of the stage */
+  top: "#e6e1d6",
+  /** the wall at the bottom of the stage */
+  bottom: "#d3cec3",
+} as const;
+
 
 export interface SceneCWork {
   /** the kind of space the work is staged in */
@@ -60,17 +125,16 @@ export interface SceneCWork {
   ink: [number, number, number];
 }
 
-/** 墨帖 — the copybook page. */
+/** 墨帖 — the copybook spread. */
 export const SHEET_WORK: SceneCWork = {
   ground: "sheet",
   motion: "write",
-  // the sheet sits high and left of centre, its lower edge running
-  // toward the stage's bottom edge: the page occupies the height it is
-  // given instead of leaving a band of slack underneath. It is held a
-  // little further from the copy column so the confirmed grid beside the
-  // copy does not read against the page (r6 review).
-  anchor: [366, 375],
-  fitW: 320,
+  // The spread lies across the cell and the copy column sits on the RIGHT
+  // page, so the character's mass is well right of the cell's centre line
+  // and the 筆順 score keeps the left margin. The character is held high
+  // enough that the label band above it stays clear.
+  anchor: [430, 237],
+  fitW: 240,
   base: "#241f1a",
   titleInk: "#ece7db",
   ruleInk: "#5b5346",
@@ -81,10 +145,11 @@ export const SHEET_WORK: SceneCWork = {
 export const STAGE_WORK: SceneCWork = {
   ground: "stage",
   motion: "separate",
-  // the structure hangs right of centre, above the horizon, with the
-  // floor running to the bottom of the stage
-  anchor: [262, 250],
-  fitW: 372,
+  // The structure hangs right of centre, clear of the label band, with its
+  // feet just above the horizon and the floor running to the bottom of the
+  // plate. The room gives the separation somewhere to happen.
+  anchor: [340, 183],
+  fitW: 210,
   base: "#0b0d12",
   titleInk: "#eceae2",
   ruleInk: "#3a3d46",
@@ -95,20 +160,21 @@ export const STAGE_WORK: SceneCWork = {
 export const FIELD_WORK: SceneCWork = {
   ground: "field",
   motion: "drift",
-  // the strokes fly in from the left over the field, the departing
-  // stroke crossing the empty right third
-  anchor: [240, 250],
-  fitW: 420,
-  base: "#121821",
-  titleInk: "#e8e6df",
-  ruleInk: "#3c444f",
+  // The strokes fly in from the lower left over the field and the
+  // departing stroke crosses the empty right third, so the character's mass
+  // is left of the cell's centre line and the field runs out to the right.
+  anchor: [250, 180],
+  fitW: 190,
+  // A pale dusk ground: the strokes are deep ink and must read as
+  // silhouettes, and the plate is the one light work in the ribbon.
+  base: "#d8ccb2",
+  titleInk: "#3a342c",
+  ruleInk: "#8f8369",
   ink: [0.07, 0.075, 0.085],
 };
 
-import { COLOR } from "./tokens.ts";
-
 // ---------------------------------------------------------------------------
-// SHEET — the copybook page.
+// SHEET — the copybook spread.
 // ---------------------------------------------------------------------------
 
 export interface SheetGround {
@@ -130,11 +196,11 @@ export interface SheetGround {
   rulePitch: number;
   /** y of the first guide line — the written column stands on it */
   ruleTop: number;
-  /** x of the vermilion margin rule */
+  /** x of the vermilion margin rule (sheet px) */
   marginX: number;
-  /** x of the 筆順 score column */
+  /** x of the 筆順 score column (sheet px) */
   scoreX: number;
-  /** x of the writing column's own rules (the column the work stands in) */
+  /** x of the writing column's own rules (the RIGHT page of the spread) */
   columnX: number[];
   /** the desk the sheet lies on */
   desk: string;
@@ -161,18 +227,23 @@ export const SHEET_GROUND: SheetGround = {
   marginRule: "#b5432f",
   score: "#a79d88",
   seal: COLOR.brandRGB,
-  rulePitch: 66,
-  ruleTop: 40,
-  marginX: 34,
-  scoreX: 58,
-  columnX: [100, 470],
-  desk: "#2b251e",
-  deskLight: "#5c5343",
-  width: 520,
-  height: 700,
-  center: [310, 415],
-  tilt: -7,
-  shadow: "26px 30px 54px rgba(16,11,4,0.45), 0 2px 7px rgba(16,11,4,0.34)",
+  // The spread is wide and short, so the guide lines are closer together
+  // than on the old portrait page.
+  rulePitch: 38,
+  ruleTop: 22,
+  // The margin rule and the 筆順 score live in the LEFT margin; the copy
+  // column's own rules bound the RIGHT page.
+  marginX: 48,
+  scoreX: 78,
+  columnX: [272, 530],
+  desk: "#241f1a",
+  deskLight: "#4b4234",
+  width: 540,
+  height: 310,
+  center: [300, 237],
+  tilt: -4,
+  shadow:
+    "20px 26px 46px rgba(12,8,3,0.5), 0 2px 6px rgba(12,8,3,0.38)",
 };
 
 // ---------------------------------------------------------------------------
@@ -193,7 +264,7 @@ export interface StageGround {
 }
 
 export const STAGE_GROUND: StageGround = {
-  horizon: 470,
+  horizon: 280,
   floorFar: "#191d26",
   floorNear: "#080a0e",
   lamp: "rgba(146,166,206,0.16)",
@@ -211,6 +282,9 @@ export const STAGE_GROUND: StageGround = {
  * the middle, 牛 is written last and comes forward. Each part also tilts
  * a little, so the three read as separate plates rather than as one glyph
  * that has been sliced.
+ *
+ * The distances are the landscape ones: a part that recedes far enough to
+ * cross the label band would read as a piece of type, not as a plate.
  */
 export const STAGE_PARTS: {
   dx: number;
@@ -219,9 +293,9 @@ export const STAGE_PARTS: {
   rot: number;
   blur: number;
 }[] = [
-  { dx: -66, dy: -48, scale: 0.84, rot: -6, blur: 1.8 },
-  { dx: 4, dy: -8, scale: 1.0, rot: 1.5, blur: 0 },
-  { dx: 74, dy: 52, scale: 1.16, rot: 5.5, blur: 0 },
+  { dx: -52, dy: -22, scale: 0.86, rot: -5, blur: 1.8 },
+  { dx: 3, dy: -6, scale: 1.0, rot: 1.2, blur: 0 },
+  { dx: 58, dy: 40, scale: 1.14, rot: 4.5, blur: 0 },
 ];
 
 // ---------------------------------------------------------------------------
@@ -247,14 +321,14 @@ export interface FieldGround {
 
 export const FIELD_GROUND: FieldGround = {
   // A pale, hazy late-day field rather than a night one: the strokes
-  // are deep ink and must read as silhouettes. Against the previous dark
-  // sky the character and the sky differed by ~15 levels, so the subject
-  // of work 03 was unreadable while its cast shadow was not.
+  // are deep ink and must read as silhouettes. Against a dark sky the
+  // character and the sky differed by ~15 levels, so the subject of work
+  // 03 was unreadable while its cast shadow was not.
   skyTop: "#b6b1a6",
   skyLow: "#f2e5cd",
   groundFar: "#ded1b8",
   groundNear: "#b3a48b",
-  horizon: 540,
+  horizon: 265,
   sun: "rgba(255,222,168,0.75)",
   sunGlow: "rgba(255,214,150,0.3)",
 };
@@ -281,7 +355,10 @@ export interface FieldShadow {
 }
 
 export const FIELD_SHADOW: FieldShadow = {
-  far: 576,
+  // The shadow lands just under the horizon and stretches down the near
+  // ground, so the character hangs over the field instead of standing on
+  // a coloured blob.
+  far: 272,
   squash: 0.52,
   shear: 0.3,
   opacity: 0.19,
@@ -295,11 +372,9 @@ export interface FieldFlight {
   arrival: number;
   /** the beat between the three structural groups of the character */
   groupBeat: number;
-  /** the residual sway of the suspended character (cell px) */
-  sway: number;
-  /** when the departing stroke leaves (scene seconds, from the page turn) */
+  /** when the departing stroke leaves (scene seconds, from the cut) */
   flourishFrom: number;
-  /** when the departing stroke has gone (scene seconds, from the page turn) */
+  /** when the departing stroke has gone (scene seconds, from the cut) */
   flourishTo: number;
   /** how far the departing stroke travels (screen px) */
   flourishDx: number;
@@ -308,12 +383,13 @@ export interface FieldFlight {
 }
 
 export const FIELD_FLIGHT: FieldFlight = {
-  travel: 250,
-  arrival: 0.1,
-  groupBeat: 0.075,
-  sway: 5,
-  flourishFrom: 0.655,
-  flourishTo: 0.775,
-  flourishDx: 130,
-  flourishDy: 152,
+  travel: 210,
+  arrival: 0.2,
+  groupBeat: 0.17,
+  // the flourish is timed against the scene, not against a page turn: the
+  // character has to be complete and readable before a piece of it leaves.
+  flourishFrom: 3.45,
+  flourishTo: 3.68,
+  flourishDx: 200,
+  flourishDy: -12,
 };

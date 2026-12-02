@@ -1,14 +1,17 @@
 import React from "react";
-import { COLOR, TYPE } from "../design/tokens.ts";
+import { TYPE } from "../design/tokens.ts";
 import {
+  aepTravel,
   clamp01,
-  cleanShapes,
-  compStrokes,
   easeInOutCubic,
   easeOutBack,
   easeOutCubic,
-  recolorShapes,
   seg,
+} from "../design/easing.ts";
+import {
+  cleanShapes,
+  compStrokes,
+  recolorShapes,
   StrokeField,
 } from "./glyph.tsx";
 import type { StrokeItem } from "./glyph.tsx";
@@ -26,6 +29,9 @@ import {
   FIELD_GROUND,
   FIELD_SHADOW,
   FIELD_WORK,
+  SCENE_C_CELL,
+  SCENE_C_LABEL,
+  SCENE_C_WALL,
   SHEET_GROUND,
   SHEET_WORK,
   STAGE_GROUND,
@@ -34,30 +40,34 @@ import {
   type SceneCWork,
 } from "../design/sceneCworks.ts";
 
-// Scene C [191,281) per SPEC §5 C + docs/design/05-cards-and-sheets.md §2:
-// a gallery strip of THREE artworks, each an independent piece.
+// Scene C [191,281) — the works gallery.
 //
-// The three works are staged as three DIFFERENT kinds of picture, not as
-// one character on three backgrounds. The staging (ground, composition,
-// motion law) is specified in video/src/design/sceneCworks.ts; this file
-// renders it.
+// A continuous RIBBON of landscape plates.
 //
-//   Work 01 「墨帖」 — SHEET. A copybook sheet lying askew on a dark desk,
-//     photographed from above: the sheet casts a shadow and the desk shows
-//     past its corners, so the frame holds an object in a space. The sheet
-//     carries its own structure (ruled guide lines, a vermilion margin
-//     rule, a 筆順 score column) and the character is written in the
-//     writing column, right of the margin, off the centre of the frame.
-//     It is written in the order a human WRITES it (the plugin's FUDE
-//     S01..S13 numbering is an extraction index, not a writing order),
-//     each stroke revealed along the direction the brush travelled.
-//     Motion law: writing.
+// SPEC §5 C: 「1ターン1作品1カードを廃止し、複数作品が同時に見える状態を
+// 基本に、作品群を連続的・線形にスクロールする。個々の作例が固有の動きを
+// 持ち、同時に見えている時間でそれらの表現を認識できる構成。作品ごとの拍
+// 同期・中央で停止するページ送り・カードへの閉じ込めを前提にしない。」
+//
+// So the strip does not turn pages; it TRAVELS. Three works, each a
+// 600×430 plate, stacked with a 470 pitch (a band of canvas between the
+// plates), and the whole ribbon moves up through the stage window on ONE
+// near-linear ramp. Two works are on screen at all times and all three
+// overlap through most of the scene, so the gallery reads as a set of
+// simultaneous pictures rather than a sequence of cards.
+//
+//   Work 01 「墨帖」 — SHEET. A copybook SPREAD lying askew on a dark desk:
+//     the copy column is on the right page, the 筆順 score in the left
+//     margin, and the character is written in the order a human writes it
+//     (the plugin's FUDE S01..S13 numbering is an extraction index, not a
+//     writing order), each stroke revealed along the direction the brush
+//     travelled. Motion law: writing.
 //
 //   Work 02 「深解」 — STAGE. A dark room with a floor and a horizon. The
-//     16 pieces are not coloured by radius: they are split into the
-//     character's own structural parts (角 / 刀 / 牛), and each part sits at
-//     the depth of its place in the writing order, so the character comes
-//     apart in the order it was written. Motion law: separation in depth.
+//     16 pieces are split into the character's own structural parts
+//     (角 / 刀 / 牛), and each part sits at the depth of its place in the
+//     writing order, so the character comes apart in the order it was
+//     written. Motion law: separation in depth.
 //
 //   Work 03 「飛白」 — FIELD. An open dusk field with a light direction.
 //     A THIRD character, decomposed by the real Restro plugin in After
@@ -67,80 +77,92 @@ import {
 //     independent objects in flight and one of them leaves the character.
 //     Motion law: free movement.
 //
-// Timing. The scene covers 8 beats of the 128 BPM grid (0.46875s each).
-// The page-turn legs sit ON beats, and every work's finished state is held
-// long enough to be read (SPEC §5 C: 完成形が中央で数フレームしか見えない
-// 状態にしない):
-//
-//   beat   rel          what
-//   1-3    0.000-1.406  墨帖 — the writing is already under way when the
-//                       scene opens (it starts 0.32s before the cut) and
-//                       the last stroke lands at 0.90, the seal is pressed
-//                       at 0.93, the finished sheet is held 1.04..1.406
-//                       (0.37s)
-//   4      1.406-1.875  page turn (leg 1)
-//   5-6    1.875-2.812  深解 — the assembled character is held while the
-//                       page comes up, the parts leave in the writing
-//                       order 2.04..2.42, the separated structure is held
-//                       2.42..2.813 (0.40s)
-//   7      2.812-3.281  page turn (leg 2); 飛白's strokes arrive under
-//                       the turn and the character is complete at 3.09
-//   8      3.281-3.750  飛白 — the complete character held 3.09..3.47
-//                       (0.38s), one stroke leaves 3.47..3.59, then the
-//                       strip dissolves into D over the last four frames
-//
-// Window: x 480-1080, y 60-1020 (SPEC right zone). Cells are 600x960,
-// contiguous (pitch 960).
+// The scroll is NOT on the 128 BPM beat grid. A page turn is a beat
+// gesture; this scene is not a page turn. The travel is one continuous
+// ramp from rel 0 to rel 3.75, and the only other motion in the scene is
+// each work's own law — writing, separation, flight.
 
 const T0 = 191 / 24;
 const T1 = 281 / 24;
 
+/** the stage window (SPEC's right zone) */
 const WIN_X = 480;
 const WIN_Y = 60;
-const WIN_W = 600;
+const WIN_W = SCENE_C_CELL.w;
 const WIN_H = 960;
-const CELL_H = 960;
-const PITCH = CELL_H;
-const CELL_TOPS = [0, PITCH, PITCH * 2];
-const STRIP_H = PITCH * 3;
-/** the artwork area of a cell — the gallery footer sits below it */
-const ART_H = 880;
 
-// Slot boundaries (rel seconds), on the 128 BPM beat grid.
-const BEAT = 0.46875;
-/** the first page has landed and the second one starts to turn in */
-const W1_END = BEAT * 3; // 1.40625
-/** the second page has landed */
-const W2_START = BEAT * 4; // 1.875
-/** the second page starts to turn out */
-const W2_END = BEAT * 6; // 2.8125
-/** the third page has landed */
-const W3_LAND = BEAT * 7; // 3.28125
-/** 飛白's own clock starts with the page turn, so its strokes are already
-    in the air while the page is still coming up */
-const W3_START = W2_END;
-// The strip scrolls one page per work. With three works the third page
-// opens at W2_END; with two (the third material has not landed) the
-// second page simply holds for the rest of the scene.
-function scrollWaypoints(works: number): [number, number][] {
-  if (works >= 3)
-    return [
-      [0.0, CELL_TOPS[0]],
-      [W1_END, CELL_TOPS[0]],
-      [W2_START, CELL_TOPS[1]],
-      [W2_END, CELL_TOPS[1]],
-      [W3_LAND, CELL_TOPS[2]],
-      [3.75, CELL_TOPS[2]],
-    ];
-  return [
-    [0.0, CELL_TOPS[0]],
-    [W1_END, CELL_TOPS[0]],
-    [W2_START, CELL_TOPS[1]],
-    [3.75, CELL_TOPS[1]],
-  ];
+/** the ribbon's plates */
+const CELL_H = SCENE_C_CELL.h;
+const PITCH = SCENE_C_CELL.pitch;
+const CELL_TOPS = [0, PITCH, PITCH * 2];
+const STRIP_H = PITCH * 2 + CELL_H;
+
+/** the scene's own length (rel seconds) */
+const SCENE_LEN = 3.75;
+
+/**
+ * The ribbon's offset at the scene's open and at its close (screen px).
+ *
+ * At rel 0 the first plate sits in the upper half of the stage with the
+ * second already entering from the bottom; at rel 3.75 the second and third
+ * plates are both whole in the window and the first has gone.
+ *
+ * The opening offset is -110 rather than a deeper -240: at -240 the top
+ * 240 units of the stage stood empty for the first second and a half of
+ * the scene, which read as an unfilled panel rather than as a gallery
+ * wall. At -110 the stage is filled from the first frame, the copybook
+ * sheet stands in the upper half, and the dark room is already arriving
+ * from the bottom. The travel is 650 units over the scene — about 173
+ * units a second (a fifth of a plate a second: the ribbon must READ as
+ * scrolling, and the independent review of r38 read the slower travel
+ * as a frozen gallery).
+ */
+const SCROLL_FROM = -110;
+const SCROLL_TO = 540;
+
+// ---------------------------------------------------------------------------
+// The scroll
+// ---------------------------------------------------------------------------
+
+/** the fractions of the travel given to the ease at each end */
+const RAMP_HEAD = 0.12;
+const RAMP_TAIL = 0.12;
+
+/**
+ * The ribbon's travel, normalised to [0..1] over the scene.
+ *
+ * The scroll must not stop, so it cannot be `aepTravel` on its own — that
+ * curve comes to rest at both ends, because it is a camera ARRIVING. What
+ * the scroll takes from aepTravel is its HEAD and its TAIL: the film's own
+ * acceleration out of rest and its own settling back into rest, which are
+ * exactly the two short eases a continuous travel may have. Between them
+ * the ribbon runs at a constant speed.
+ *
+ * aepTravel's head is a position curve of x² (a constant acceleration
+ * from rest), so it is used directly: `aepTravel(x, {head:1, tail:1})`
+ * is x²/2, and its tail is the same shape mirrored.
+ */
+function ribbonRamp(u: number): number {
+  const x = clamp01(u);
+  const h = RAMP_HEAD;
+  const t = RAMP_TAIL;
+  // the glide's speed, as a fraction of the whole travel
+  const v = 1 / (1 - (h + t) / 2);
+  if (x < h) return (v * aepTravel(x, { head: 1, tail: 1 })) / h;
+  if (x > 1 - t) return 1 - (v * aepTravel(1 - x, { head: 1, tail: 1 })) / t;
+  return v * (h / 2 + (x - h));
 }
 
+/** The ribbon's offset (screen px, measured up from the window's top). */
+export function sceneCScroll(rel: number): number {
+  const u = clamp01(rel / SCENE_LEN);
+  return SCROLL_FROM + (SCROLL_TO - SCROLL_FROM) * ribbonRamp(u);
+}
+
+// ---------------------------------------------------------------------------
 // Per-work material and staging.
+// ---------------------------------------------------------------------------
+
 interface WorkSource {
   comp: string;
   pattern?: RegExp;
@@ -200,7 +222,7 @@ function resolveSource(
     }
     // The third work has no real material yet. The gallery does not fall
     // back to the brand Logo comp, and the 解 runs5 group of `bunkai` is
-    // the same artwork as work 02 (identical path data), so the strip
+    // the same artwork as work 02 (identical path data), so the ribbon
     // simply shows two works until the real decomposition is in the dump.
     return null;
   }
@@ -208,7 +230,7 @@ function resolveSource(
 }
 
 /**
- * The works the strip can show with the material currently in the dump.
+ * The works the ribbon can show with the material currently in the dump.
  * `has` lets a caller state which comps exist (the default is the real
  * dump), so the two-work fallback can be exercised without the dump.
  */
@@ -345,20 +367,6 @@ function buildData(): WorkPack[] {
   return cached;
 }
 
-// piecewise smooth scroll position
-function scrollY(rel: number, waypoints: [number, number][]): number {
-  if (rel <= waypoints[0][0]) return waypoints[0][1];
-  for (let i = 0; i < waypoints.length - 1; i++) {
-    const [t0, v0] = waypoints[i];
-    const [t1, v1] = waypoints[i + 1];
-    if (rel <= t1) {
-      const u = easeInOutCubic(clamp01((rel - t0) / (t1 - t0)));
-      return v0 + (v1 - v0) * u;
-    }
-  }
-  return waypoints[waypoints.length - 1][1];
-}
-
 // transform string helpers (comp space, origin 0,0; rotate about stroke
 // center then translate — same composition idiom as the other scenes)
 function transformAbout(
@@ -376,45 +384,138 @@ function transformAbout(
   );
 }
 
-// ---- W1 writing schedule ---------------------------------------------------
-// The writing is already under way when the scene opens: the schedule
-// starts before the cut, so the scene lands on a page that is being
-// written rather than on a blank sheet.
+// ---------------------------------------------------------------------------
+// The clocks.
+//
+// Each work's own animation is timed to when that work is ON STAGE, not
+// to a beat grid: the ribbon is always moving, so a work can begin its
+// motion while the one above it is still finishing.
+//
+//   墨帖  the writing is already under way when the scene opens (it starts
+//         before rel 0) and the last stroke lands at 0.90; the seal is
+//         pressed right after. It is the first plate on screen, so it is
+//         the first work to be read.
+//   深解  the parts leave the character from 0.98 to 1.58, while the plate
+//         is still whole in the window.
+//   飛白  the strokes arrive from 2.78 (the moment the plate's subject
+//         comes fully into the window) to 3.27, and one stroke leaves the
+//         character between 3.45 and 3.68.
+// ---------------------------------------------------------------------------
+
+// 墨帖 — the writing.
 const WRITE_START = -0.32;
 const WRITE_END = 0.9;
 /** the beat between two strokes */
 const BRUSH_GAP = 0.015;
 
-// The readable hold of each finished work (rel seconds). SPEC §5 C: the
-// finished form must not be on screen for only a few frames.
-export const SCENE_C_HOLDS = {
-  /** 墨帖 — the sealed sheet, from the seal settling to the page turn */
-  sheet: W1_END - (WRITE_END + 0.14),
-  /** 深解 — the separated structure, from the last part leaving to the turn */
-  stage: W2_END - (W2_START + 0.54),
-  /** 飛白 — the complete character, before its stroke leaves */
-  field: FIELD_FLIGHT.flourishFrom - 0.278,
-};
+// 深解 — the separation.
+const SEP_START = 0.98;
+/** the delay between one part leaving and the next */
+const SEP_STEP = 0.08;
+/** how long one part takes to leave */
+const SEP_DUR = 0.44;
 
-/** The slot boundaries of the three works, in rel seconds. */
+// 飛白 — the arrivals.
+const FLY_START = 2.25;
+
+/**
+ * When each work's own motion begins (rel seconds).
+ *
+ * The label waits for it: a plate whose subject has not started to move
+ * is still an empty picture, and a label over an empty picture names
+ * nothing. 墨帖 is already being written when the scene opens, and
+ * 深解's character is already standing in the room (its -1 is "from the
+ * first frame"), so only 飛白's label has to wait for its strokes to
+ * come in.
+ */
+const WORK_STARTS = [WRITE_START, -1, FLY_START];
+
+/**
+ * The scene's timing contract.
+ *
+ * The old slots were the 128 BPM page-turn legs. There are no legs now:
+ * the scene is one continuous travel, and these are the times the three
+ * works' own motions run inside it.
+ */
 export const SCENE_C_SLOTS = {
-  /** the 128 BPM beat the strip is built on */
-  beat: BEAT,
-  /** 墨帖's slot ends and the first page turn starts */
-  w1End: W1_END,
-  /** the second page has landed */
-  w2Start: W2_START,
-  /** 深解's slot ends and the second page turn starts */
-  w2End: W2_END,
-  /** the third page has landed */
-  w3Land: W3_LAND,
-  /** 飛白's own clock starts with the page turn */
-  w3Start: W3_START,
-  /** the writing is already under way when the scene opens */
+  /** the scene's own length (rel seconds) */
+  sceneLen: SCENE_LEN,
+  /** the ribbon's offset at the scene's open */
+  scrollFrom: SCROLL_FROM,
+  /** the ribbon's offset at the scene's close */
+  scrollTo: SCROLL_TO,
+  /** each plate's top inside the ribbon (cell px) */
+  cellTops: CELL_TOPS,
+  /** a plate's height (cell px) */
+  cellH: CELL_H,
+  /** the distance from one plate's top to the next's (cell px) */
+  pitch: PITCH,
+  /** 墨帖 — the writing is already under way when the scene opens */
   writeStart: WRITE_START,
   /** the last stroke of 墨帖 is laid down */
   writeEnd: WRITE_END,
+  /** 深解 — the first part leaves the character */
+  sepStart: SEP_START,
+  /** the last part has left */
+  sepEnd: SEP_START + SEP_DUR + SEP_STEP * 2,
+  /** 飛白 — the first stroke begins to arrive */
+  flyStart: FLY_START,
+  /** the last stroke has landed */
+  flyEnd:
+    FLY_START + 0.01 + FIELD_FLIGHT.groupBeat * 2 + FIELD_FLIGHT.arrival,
+  /** 飛白 — the departing stroke leaves */
+  flourishFrom: FIELD_FLIGHT.flourishFrom,
+  /** 飛白 — the departing stroke has gone */
+  flourishTo: FIELD_FLIGHT.flourishTo,
 };
+
+/**
+ * How long each finished work stays fully on stage — the readable hold
+ * the SPEC asks for (SPEC §5 C: the finished form must not be on screen
+ * for only a few frames).
+ *
+ * A work is "fully on stage" while its subject is inside the window: the
+ * ribbon takes a plate off at the top, so the subject has to be above the
+ * plate's own top edge for the plate to still hold it whole.
+ */
+export const SCENE_C_HOLDS = (() => {
+  const holdOf = (
+    done: number,
+    subjectTop: number,
+    subjectBottom: number,
+  ): number => {
+    // the last time the subject is wholly inside the window
+    let last = done;
+    for (let i = 0; i <= 240; i++) {
+      const rel = (SCENE_LEN * i) / 240;
+      if (rel < done) continue;
+      const s = sceneCScroll(rel);
+      if (subjectTop - s >= 0 && subjectBottom - s <= WIN_H) last = rel;
+    }
+    return Math.max(0, last - done);
+  };
+  const bandOf = (w: number): [number, number] => {
+    const work = WORK_SOURCES[w].staging;
+    // the characters are square to within a few percent, so the fitted
+    // width is the fitted height; the subject's band is its own extent
+    const half = work.fitW / 2;
+    return [
+      CELL_TOPS[w] + work.anchor[1] - half,
+      CELL_TOPS[w] + work.anchor[1] + half,
+    ];
+  };
+  const [s0, s1] = bandOf(0);
+  const [s1a, s1b] = bandOf(1);
+  const [s2a, s2b] = bandOf(2);
+  return {
+    /** 墨帖 — the sealed sheet, from the last stroke to the ribbon's taking it */
+    sheet: holdOf(WRITE_END, s0, s1),
+    /** 深解 — the separated structure, from the last part leaving to the end */
+    stage: holdOf(SCENE_C_SLOTS.sepEnd, s1a, s1b),
+    /** 飛白 — the complete character, from the last stroke landing */
+    field: holdOf(SCENE_C_SLOTS.flyEnd, s2a, s2b),
+  };
+})();
 
 interface WriteStep {
   index: number;
@@ -453,13 +554,12 @@ function buildWriteSchedule(
 }
 
 // ---------------------------------------------------------------------------
-// 墨帖 — SHEET. The copybook sheet, lying askew on a desk.
+// 墨帖 — SHEET. The copybook spread, lying askew on a desk.
 // ---------------------------------------------------------------------------
 
-const SheetCell: React.FC<{ pack: WorkPack; rel: number; ink?: number }> = ({
+const SheetCell: React.FC<{ pack: WorkPack; rel: number }> = ({
   pack,
   rel,
-  ink = 1,
 }) => {
   const G = SHEET_GROUND;
   // The writing order is derived from the real stroke geometry, never
@@ -524,6 +624,14 @@ const SheetCell: React.FC<{ pack: WorkPack; rel: number; ink?: number }> = ({
 
   return (
     <>
+      {/* the desk the spread lies on */}
+      <div
+        style={{
+          position: "absolute",
+          inset: 0,
+          background: `radial-gradient(124% 96% at 44% 42%, ${G.deskLight} 0%, ${G.desk} 68%)`,
+        }}
+      />
       {/* the sheet */}
       <div
         style={{
@@ -553,7 +661,7 @@ const SheetCell: React.FC<{ pack: WorkPack; rel: number; ink?: number }> = ({
             }}
           />
         ))}
-        {/* the writing column's own rules */}
+        {/* the writing column's own rules (the right page of the spread) */}
         {G.columnX.map((x) => (
           <div
             key={x}
@@ -590,7 +698,6 @@ const SheetCell: React.FC<{ pack: WorkPack; rel: number; ink?: number }> = ({
             height: pack.comp.height,
             transform: `translate(${(-sx).toFixed(2)}px,${(-sy).toFixed(2)}px) ${pack.fit.css}`,
             transformOrigin: "0 0",
-            opacity: ink,
           }}
         >
           <StrokeField
@@ -602,18 +709,9 @@ const SheetCell: React.FC<{ pack: WorkPack; rel: number; ink?: number }> = ({
             }
             strokeTransform={(s, i) => {
               const p = progress(i);
-              if (p >= 0.999) {
-                // The strokes do not travel with the page as one plane: as
-                // the page is taken, each stroke lifts off it a little, in
-                // the character's OWN writing order, so the order is
-                // legible in the movement (r6 review: the card drifts with
-                // no visible stroke animation).
-                const lead = (roles.roles[i].order - 1) * 0.016;
-                const l = easeOutCubic(seg(rel, W1_END - 0.18 + lead, W1_END + 0.24 + lead));
-                if (l <= 0.002) return "";
-                const k = pack.fit.k;
-                return transformAbout(s.center, 0, (-11 / k) * l, 0.9 * l, 1);
-              }
+              if (p >= 0.999) return "";
+              // A stroke that has not been written yet sits a hair above
+              // the paper, as if the brush were still on it.
               const inv = 1 - p;
               return transformAbout(s.center, 0, -10 * inv, 0, 1 + 0.05 * inv);
             }}
@@ -641,8 +739,8 @@ const SheetCell: React.FC<{ pack: WorkPack; rel: number; ink?: number }> = ({
                 position: "absolute",
                 left: m.x + 7,
                 top: m.y - 7,
-                fontFamily: "'Noto Sans JP', 'Hiragino Sans', sans-serif",
-                fontSize: 11,
+                fontFamily: TYPE.uiFont,
+                fontSize: TYPE.scale.meta,
                 letterSpacing: 0.5,
                 color: G.score,
                 opacity: m.done ? 0.95 : 0.2,
@@ -657,10 +755,10 @@ const SheetCell: React.FC<{ pack: WorkPack; rel: number; ink?: number }> = ({
           <div
             style={{
               position: "absolute",
-              left: charLeft + 26,
-              top: charBot + 16,
-              width: 28,
-              height: 28,
+              left: charLeft + 190,
+              top: charBot + 2,
+              width: 26,
+              height: 26,
               borderRadius: 2,
               background: `rgb(${G.seal.map((v) => Math.round(v * 255)).join(",")})`,
               opacity: sealOp * 0.92,
@@ -678,29 +776,25 @@ const SheetCell: React.FC<{ pack: WorkPack; rel: number; ink?: number }> = ({
 // 深解 — STAGE. The dark room and the separated structure.
 // ---------------------------------------------------------------------------
 
-const StageCell: React.FC<{
-  pack: WorkPack;
-  rel: number;
-  t: number;
-  ink?: number;
-}> = ({ pack, rel, t, ink = 1 }) => {
+const StageCell: React.FC<{ pack: WorkPack; rel: number }> = ({
+  pack,
+  rel,
+}) => {
   const G = STAGE_GROUND;
-  const s2 = rel - W2_START;
   // The parts come apart in the order the character is written: 角 (written
   // first) recedes first, 牛 (written last) comes forward last. The piece
   // ends on the separated structure — that IS the work.
-  const partSep = (k: number): number => {
-    const out = easeInOutCubic(seg(s2, 0.16 + k * 0.06, 0.42 + k * 0.06));
-    return out;
-  };
-  // the camera drifts around the suspended structure — but settles as
-  // the readable hold begins, so the separated structure comes to rest
-  // before the page turns instead of drifting into it (r34: blind review
-  // read the never-stopping drift as the parts still travelling).
-  const ph = t * 0.8;
-  const settle = 1 - easeInOutCubic(seg(s2, 0.5, 0.72));
-  const camRX = 1.6 * Math.sin(ph * 0.77) * settle;
-  const camRY = 2.2 * Math.sin(ph * 0.61 + 0.8) * settle;
+  const partSep = (k: number): number =>
+    easeInOutCubic(seg(rel, SEP_START + k * SEP_STEP, SEP_START + SEP_DUR + k * SEP_STEP));
+
+  // The room does not drift. The camera makes ONE move — a slow push in on
+  // the structure, timed to the separation — and then holds. A periodic
+  // sway would read as the parts still travelling (r34) and the SPEC
+  // forbids periodic drift as a default.
+  const push = easeOutCubic(
+    seg(rel, SEP_START - 0.24, SCENE_C_SLOTS.sepEnd + 0.2),
+  );
+  const zoom = 1 + 0.04 * push;
 
   const assembly = () => (
     <div
@@ -709,7 +803,6 @@ const StageCell: React.FC<{
         inset: 0,
         perspective: "1500px",
         perspectiveOrigin: "45% 26%",
-        opacity: ink,
       }}
     >
       <div
@@ -717,8 +810,8 @@ const StageCell: React.FC<{
           position: "absolute",
           inset: 0,
           transformStyle: "preserve-3d",
-          transform: `rotateX(${camRX.toFixed(3)}deg) rotateY(${camRY.toFixed(3)}deg)`,
-          transformOrigin: "45% 26%",
+          transform: `scale(${zoom.toFixed(4)})`,
+          transformOrigin: `${pack.src.staging.anchor[0]}px ${pack.src.staging.anchor[1]}px`,
         }}
       >
         {pack.parts.map((part, pi) => {
@@ -763,15 +856,17 @@ const StageCell: React.FC<{
                     // not one body: each member answers the plate's
                     // separation with its own delay, so a group reads as
                     // pieces that come apart rather than as one slice
-                    // that slides (r6 review: the strokes within each
-                    // group stay locked together, which is weak evidence
-                    // for individual stroke control). The 角/刀/牛
-                    // grouping itself is the real Restro output and is
-                    // untouched — only the movement inside it changes.
+                    // that slides (r6 review). The 角/刀/牛 grouping itself
+                    // is the real Restro output and is untouched — only
+                    // the movement inside it changes.
                     const m = members.length;
                     const lead = (i / Math.max(1, m - 1)) * 0.09;
                     const sepI = easeInOutCubic(
-                      seg(s2, 0.16 + pi * 0.06 + lead, 0.42 + pi * 0.06 + lead),
+                      seg(
+                        rel,
+                        SEP_START + pi * SEP_STEP + lead,
+                        SEP_START + SEP_DUR + pi * SEP_STEP + lead,
+                      ),
                     );
                     const lag = sep - sepI;
                     if (lag <= 0.002) return "";
@@ -811,7 +906,7 @@ const StageCell: React.FC<{
           left: 0,
           top: floorTop,
           width: WIN_W,
-          height: ART_H - floorTop,
+          height: CELL_H - floorTop,
           background: `linear-gradient(to bottom, ${G.floorFar} 0%, ${G.floorNear} 100%)`,
         }}
       />
@@ -821,7 +916,7 @@ const StageCell: React.FC<{
           left: 0,
           top: floorTop,
           width: WIN_W,
-          height: ART_H - floorTop,
+          height: CELL_H - floorTop,
           background: `radial-gradient(64% 42% at 46% 4%, rgba(154,172,212,0.12) 0%, rgba(0,0,0,0) 74%)`,
         }}
       />
@@ -838,16 +933,14 @@ const StageCell: React.FC<{
       />
       {/* the structure's reflection in the polished floor. The ghost is a
           narrow band just under the horizon: a reflection that filled the
-          lower half of the card read as an empty black plate rather than
+          lower half of the plate read as an empty black plate rather than
           as a room (r6 review). */}
       <div
         style={{
           position: "absolute",
           inset: 0,
-          WebkitMaskImage:
-            "linear-gradient(to bottom, rgba(0,0,0,0) 54%, rgba(0,0,0,0.7) 62%, rgba(0,0,0,0) 84%)",
-          maskImage:
-            "linear-gradient(to bottom, rgba(0,0,0,0) 54%, rgba(0,0,0,0.7) 62%, rgba(0,0,0,0) 84%)",
+          WebkitMaskImage: `linear-gradient(to bottom, rgba(0,0,0,0) ${G.horizon - 2}px, rgba(0,0,0,0.7) ${G.horizon + 12}px, rgba(0,0,0,0) ${G.horizon + 74}px)`,
+          maskImage: `linear-gradient(to bottom, rgba(0,0,0,0) ${G.horizon - 2}px, rgba(0,0,0,0.7) ${G.horizon + 12}px, rgba(0,0,0,0) ${G.horizon + 74}px)`,
         }}
       >
         <div
@@ -873,15 +966,13 @@ const StageCell: React.FC<{
 // 飛白 — FIELD. The open dusk field and the strokes in flight.
 // ---------------------------------------------------------------------------
 
-const FieldCell: React.FC<{ pack: WorkPack; rel: number; ink?: number }> = ({
+const FieldCell: React.FC<{ pack: WorkPack; rel: number }> = ({
   pack,
   rel,
-  ink = 1,
 }) => {
   const G = FIELD_GROUND;
   const F = FIELD_FLIGHT;
   const S = FIELD_SHADOW;
-  const s3 = rel - W3_START;
 
   // The character is split by its own structure into three groups: the
   // upper structure, the verticals, and the lower marks — the order the
@@ -909,11 +1000,12 @@ const FieldCell: React.FC<{ pack: WorkPack; rel: number; ink?: number }> = ({
     };
   };
 
-  const arrival = (i: number, at: number): number => {
-    const g = groupOf(i);
-    const start = 0.01 + g * F.groupBeat + (i % 4) * 0.006;
-    return easeOutCubic(clamp01(seg(at, start, start + F.arrival)));
-  };
+  // when one stroke begins its arrival
+  const arrivalStart = (i: number): number =>
+    FLY_START + 0.01 + groupOf(i) * F.groupBeat + (i % 4) * 0.006;
+
+  const arrival = (i: number, at: number): number =>
+    easeOutCubic(clamp01(seg(at, arrivalStart(i), arrivalStart(i) + F.arrival)));
 
   // One stroke leaves the character and goes on alone across the field.
   // It is one of the character's own bottom marks — 無 ends in four
@@ -934,8 +1026,8 @@ const FieldCell: React.FC<{ pack: WorkPack; rel: number; ink?: number }> = ({
     if (isFlourish) {
       const fl = easeInOutCubic(seg(at, F.flourishFrom, F.flourishTo));
       dx += F.flourishDx * fl;
-      dy += F.flourishDy * fl - 30 * Math.sin(Math.PI * fl);
-      rot += 20 * fl;
+      dy += F.flourishDy * fl;
+      rot += 18 * fl;
     }
     if (inv > 0.001) {
       const tv = travel(i);
@@ -943,18 +1035,17 @@ const FieldCell: React.FC<{ pack: WorkPack; rel: number; ink?: number }> = ({
       dy += tv.dy * inv;
       rot += (i % 2 === 0 ? 1 : -1) * 9 * inv;
     }
-    // The character is complete but not frozen: once every stroke has
-    // landed, each keeps its own slow drift, so the held work is a
-    // character made of independent pieces rather than a still frame
-    // (r6 review: only one stroke of 「無」 visibly travels, and the
-    // beat ends before the motion develops or settles).
-    const life = 3.4 * easeInOutCubic(seg(at, F.arrival + 0.16, F.arrival + 0.38));
-    if (life > 0.001) {
-      const ph = at * 1.45 + i * 0.83;
-      const k = pack.fit.k;
-      dx += ((life / k) * Math.sin(ph));
-      dy += ((life * 0.78 / k) * Math.cos(ph * 0.77));
-      rot += 0.55 * life * Math.sin(ph * 0.6);
+    // A stroke that has landed is not a frozen piece: it goes on a little
+    // further along the line it arrived on, decelerating to a stop. The
+    // travel is monotone — it never returns and never repeats, so the
+    // finished work can hold without turning into a sway.
+    const rest = easeOutCubic(
+      seg(at, arrivalStart(i) + F.arrival, arrivalStart(i) + F.arrival + 0.8),
+    );
+    if (rest > 0.001) {
+      const tv = travel(i);
+      dx -= tv.dx * 0.07 * rest;
+      dy -= tv.dy * 0.07 * rest;
     }
     if (dx === 0 && dy === 0 && rot === 0) return "";
     return transformAbout(s.center, dx, dy, rot, 1 - 0.03 * inv);
@@ -970,7 +1061,7 @@ const FieldCell: React.FC<{ pack: WorkPack; rel: number; ink?: number }> = ({
         height: pack.comp.height,
         transform: pack.fit.css,
         transformOrigin: "0 0",
-        opacity: opacity * ink,
+        opacity: opacity,
         filter: blur > 0 ? `blur(${blur}px)` : undefined,
       }}
     >
@@ -978,6 +1069,11 @@ const FieldCell: React.FC<{ pack: WorkPack; rel: number; ink?: number }> = ({
         comp={pack.comp}
         strokes={pack.ink}
         poseT={pack.poseT}
+        // a stroke is only in the air once its own arrival has begun: the
+        // plate may sit in the window for a second before the character
+        // starts to arrive, and it must not show a scattered character
+        // waiting for its turn.
+        strokeOpacity={(_s, i) => clamp01(arrival(i, at) / 0.35)}
         strokeTransform={(s, i) => strokeTransformAt(s, i, at)}
       />
     </div>
@@ -994,13 +1090,9 @@ const FieldCell: React.FC<{ pack: WorkPack; rel: number; ink?: number }> = ({
 
   return (
     <>
-      {/* The dusk. The far distance above the horizon is haze and the
-          ground below it keeps a wash of the film's own drafting grid, so
-          the third work stands in a PLACE and not on a hole in the frame.
-          The sky fades in over the top of the cell, so the gallery's
-          outgoing room dissolves into the next place instead of leaving a
-          panel edge behind (r6 review: a blank strip above 「無」 read as
-          a leftover panel edge). */}
+      {/* the dusk: a hazy sky over a pale field, with the last light on
+          the horizon at the left — the light direction the whole work
+          obeys */}
       <div
         style={{
           position: "absolute",
@@ -1008,7 +1100,7 @@ const FieldCell: React.FC<{ pack: WorkPack; rel: number; ink?: number }> = ({
           top: 0,
           width: WIN_W,
           height: G.horizon,
-          background: `linear-gradient(to bottom, rgba(182,177,166,0) 0%, rgba(182,177,166,0.6) 9%, rgba(242,229,205,0.92) 86%, rgba(242,229,205,0.95) 100%)`,
+          background: `linear-gradient(to bottom, ${G.skyTop} 0%, ${G.skyLow} 100%)`,
         }}
       />
       <div
@@ -1017,8 +1109,8 @@ const FieldCell: React.FC<{ pack: WorkPack; rel: number; ink?: number }> = ({
           left: 0,
           top: G.horizon,
           width: WIN_W,
-          height: ART_H - G.horizon,
-          background: `linear-gradient(to bottom, rgba(222,209,184,0.88) 0%, rgba(179,164,139,0.46) 44%, rgba(179,164,139,0) 100%)`,
+          height: CELL_H - G.horizon,
+          background: `linear-gradient(to bottom, ${G.groundFar} 0%, ${G.groundNear} 100%)`,
         }}
       />
       {/* the low sun at the left of the horizon: the light direction */}
@@ -1032,107 +1124,92 @@ const FieldCell: React.FC<{ pack: WorkPack; rel: number; ink?: number }> = ({
           background: `radial-gradient(closest-side, ${G.sun} 0%, ${G.sunGlow} 40%, rgba(0,0,0,0) 76%)`,
         }}
       />
+      {/* the shadow the suspended strokes cast on the field */}
       <div
         style={{
           position: "absolute",
           left: 0,
           top: 0,
           width: WIN_W,
-          height: ART_H,
-          transform: `translate(${Math.sin(s3 * 0.9).toFixed(2)}px,${(Math.cos(s3 * 0.72) * F.sway * 0.6).toFixed(2)}px)`,
+          height: CELL_H,
+          transformOrigin: "0 0",
+          transform: `translate(${shadowX.toFixed(2)}px,${shadowY.toFixed(2)}px) scaleY(${S.squash}) skewX(${shadowShear.toFixed(3)}deg)`,
+          opacity: S.opacity,
+          filter: `blur(${S.blur}px)`,
         }}
       >
-        {/* the shadow the suspended strokes cast on the field */}
-        <div
-          style={{
-            position: "absolute",
-            left: 0,
-            top: 0,
-            width: WIN_W,
-            height: ART_H,
-            transformOrigin: "0 0",
-            transform: `translate(${shadowX.toFixed(2)}px,${shadowY.toFixed(2)}px) scaleY(${S.squash}) skewX(${shadowShear.toFixed(3)}deg)`,
-            opacity: S.opacity,
-            filter: `blur(${S.blur}px)`,
-          }}
-        >
-          {field(s3, 1, 0)}
-        </div>
-        {/* the strokes themselves, with the air still moving behind them */}
-        {field(s3 - 0.1, 0.14, 7)}
-        {field(s3 - 0.05, 0.3, 4)}
-        {field(s3, 1, 0)}
+        {field(rel, 1, 0)}
       </div>
+      {/* the strokes themselves, with the air still moving behind them */}
+      {field(rel - 0.1, 0.14, 7)}
+      {field(rel - 0.05, 0.3, 4)}
+      {field(rel, 1, 0)}
     </>
   );
 };
 
 // ---------------------------------------------------------------------------
-// The gallery footer — identical on every piece (label only).
+// The gallery label — identical on every plate.
 // ---------------------------------------------------------------------------
 
-const Footer: React.FC<{
+const Caption: React.FC<{
   work: SceneCWork;
   index: number;
   title: string;
   op?: number;
 }> = ({ work, index, title, op = 1 }) => {
-  // The footer sits on whatever the work stands on: the enclosed stage
-  // has its own dark ground and keeps the work's ink, while the works on
-  // the drafting grid read in the film's own ink.
-  const onStage = work.ground === "stage";
-  const rule = onStage ? work.ruleInk : COLOR.rule;
-  const indexInk = onStage ? work.titleInk : COLOR.inkSoft;
-  const titleInk = onStage ? work.titleInk : COLOR.ink;
+  // The label is typeset on the work's own ground, so it reads in that
+  // work's ink: the room is dark and wants a pale label, the dusk field
+  // is pale and wants a dark one.
   return (
-  <>
-    <div
-      style={{
-        position: "absolute",
-        left: 0,
-        top: ART_H,
-        width: WIN_W,
-        height: 1,
-        background: rule,
-        opacity: 0.7 * op,
-      }}
-    />
-    <div
-      style={{
-        position: "absolute",
-        left: 36,
-        top: ART_H + 14,
-        display: "flex",
-        alignItems: "baseline",
-        gap: 12,
-      }}
-    >
-      <span
+    <>
+      <div
         style={{
-          fontFamily: TYPE.uiFont,
-          fontSize: TYPE.scale.meta,
-          fontWeight: TYPE.uiBold,
-          letterSpacing: 2.6,
-          color: indexInk,
-          opacity: 0.8 * op,
+          position: "absolute",
+          left: 0,
+          top: SCENE_C_LABEL.ruleY,
+          width: WIN_W,
+          height: 1,
+          background: work.ruleInk,
+          opacity: 0.7 * op,
+        }}
+      />
+      <div
+        style={{
+          position: "absolute",
+          left: SCENE_C_LABEL.left,
+          top: SCENE_C_LABEL.textY,
+          display: "flex",
+          alignItems: "baseline",
+          gap: 12,
         }}
       >
-        作例 {String(index).padStart(2, "0")}
-      </span>
-      <span
-        style={{
-          fontFamily: TYPE.uiFont,
-          fontSize: TYPE.scale.heading,
-          fontWeight: 700,
-          letterSpacing: 3,
-          color: titleInk,
-          opacity: op,
-        }}
-      >
-        {title}
-      </span>
-    </div>
-  </>
+        <span
+          style={{
+            fontFamily: TYPE.uiFont,
+            fontSize: TYPE.scale.meta,
+            fontWeight: TYPE.uiBold,
+            letterSpacing: 2.6,
+            color: work.titleInk,
+            opacity: 0.8 * op,
+          }}
+        >
+          作例 {String(index).padStart(2, "0")}
+        </span>
+        <span
+          style={{
+            fontFamily: TYPE.uiFont,
+            fontSize: TYPE.scale.heading,
+            fontWeight: 700,
+            letterSpacing: 3,
+            color: work.titleInk,
+            opacity: op,
+          }}
+        >
+          {title}
+        </span>
+      </div>
+    </>
   );
 };
 
@@ -1147,63 +1224,35 @@ export const SceneC: React.FC<{ t: number }> = ({ t }) => {
   if (t < T0 || t >= T1 + 0.24) return null;
   const works = buildData();
   const rel = t - T0;
-  const sy = scrollY(rel, scrollWaypoints(works.length));
-  // A work's caption belongs to the SETTLED page, not to the strip: it is
-  // fully legible while its cell is centred in the window and dissolves
-  // as the page turns, so a leaving work's label never sits under the
-  // incoming artwork claiming it (r3 review, ~11.0s).
+  const sy = sceneCScroll(rel);
+
+  // The label belongs to its work, and it is legible while the work is
+  // legible: the label's own opacity follows how much of the work's
+  // subject is inside the stage window. The ribbon is always moving, so
+  // a label that stayed at full strength would name a picture that has
+  // already gone by.
   const captionOp = (w: number): number => {
-    const d = Math.abs(sy - CELL_TOPS[w]);
-    // The caption belongs to the SETTLED page and is gone long before the
-    // page itself has left the window, so a half-turned page never leaves
-    // a label hanging in the gap between two half-cropped glyphs
-    // (r6 review, ~9.5s).
-    return clamp01(1 - (d - 130) / 180);
+    const work = works[w].src.staging;
+    const half = work.fitW / 2;
+    const top = CELL_TOPS[w] + work.anchor[1] - half - sy;
+    const bot = CELL_TOPS[w] + work.anchor[1] + half - sy;
+    const vis = Math.max(0, Math.min(WIN_H, bot) - Math.max(0, top));
+    const frac = vis / Math.max(1, work.fitW);
+    // the label does not appear before its work does: it needs a tenth of
+    // the subject on stage to be there at all, it is fully legible once
+    // two fifths of it is there, and it waits for the work's own motion
+    // to have begun.
+    const started = clamp01((rel - (WORK_STARTS[w] ?? 0)) / 0.3);
+    return clamp01((frac - 0.1) / 0.3) * started;
   };
-  // The ink travels WITH its page. An earlier version faded the sheet's
-  // ink out as the page left, to keep two cropped glyphs from competing
-  // (r6 review, ~9.5s). But the page was still on screen while its
-  // writing faded, so the gallery showed a BLANK cream page with a
-  // lone red seal on it — read as an unexplained floating marker on an
-  // empty field (blind review of r29, 9.5s). The outgoing glyph is dark
-  // on a pale page and the incoming one is light on a dark room, so they
-  // never compete; the page is simply taken.
-  const inkOp = (_w: number): number => 1;
-  // The dark room does not end on a hard edge: as the page turns out,
-  // its floor dissolves into the grid instead of leaving a panel line
-  // behind (r6 review: the outgoing black card leaves a blank strip
-  // above 「無」 that reads as a leftover panel edge). While the cell is
-  // settled the mask is off, so the room is a complete world.
-  const roomOut = (w: number): number =>
-    works[w].src.staging.ground === "stage"
-      ? clamp01((sy - CELL_TOPS[w]) / 260)
-      : 0;
-  // Anticipation before a page turn: the outgoing cell lifts a few pixels
-  // in the last beat of its slot, so the scroll reads as a page being
-  // taken rather than a cut (r3 review, ~9.0-9.25s). The third work has
-  // no outgoing turn inside the scene.
-  const TURN_START = [W1_END, W2_END, Number.POSITIVE_INFINITY];
-  const liftOf = (w: number): number => {
-    const ts = TURN_START[w];
-    if (!Number.isFinite(ts)) return 0;
-    // lift into the turn, release as the scroll carries the page away
-    return (
-      easeOutCubic(seg(rel, ts - 0.3, ts)) *
-      (1 - easeInOutCubic(seg(rel, ts + 0.04, ts + 0.3)))
-    );
-  };
+
   // the strip dissolves into the D scene over the last four frames, so
   // the stage is never empty at the cut
   // The gallery dissolves into scene D's opening: it holds through the
   // boundary and fades over the fifth of a second in which D's windows
-  // arrive, so the stage is never empty at the cut.
-  // r32 blind review, unmet 6: the old ramp (rel 3.583-3.97) started
-  // fading BEFORE scene D even mounted (D's T0 is rel ~3.75), so for
-  // ~0.4s both layers were half-transparent and the AE panel read as a
-  // 40%-opacity gray mass over the artwork. The fade now waits until D's
-  // windows are already rising and collapses quickly behind them — the
-  // incoming footage establishes first and the outgoing gallery recedes
-  // underneath it, which is what a hand-off should look like.
+  // are already rising, so the incoming footage establishes first and the
+  // outgoing gallery recedes underneath it, which is what a hand-off
+  // should look like.
   const sceneOpacity = 1 - seg(rel, 3.8, 3.96);
 
   return (
@@ -1215,7 +1264,20 @@ export const SceneC: React.FC<{ t: number }> = ({ t }) => {
         pointerEvents: "none",
       }}
     >
-      {/* clipped strip window — thin frame, no card chrome (design-baseline) */}
+      {/* the gallery's wall — the stage window is the gallery's own space
+          for this scene, so the legacy AEP gallery card does not show
+          through the bands of wall between the plates */}
+      <div
+        style={{
+          position: "absolute",
+          left: WIN_X,
+          top: WIN_Y,
+          width: WIN_W,
+          height: WIN_H,
+          background: `linear-gradient(to bottom, ${SCENE_C_WALL.top} 0%, ${SCENE_C_WALL.bottom} 100%)`,
+        }}
+      />
+      {/* the ribbon, travelling up through the stage window */}
       <div
         style={{
           position: "absolute",
@@ -1237,7 +1299,6 @@ export const SceneC: React.FC<{ t: number }> = ({ t }) => {
         >
           {works.map((pack, w) => {
             const work = pack.src.staging;
-            const lift = liftOf(w);
             return (
               <div
                 key={w}
@@ -1247,41 +1308,20 @@ export const SceneC: React.FC<{ t: number }> = ({ t }) => {
                   top: CELL_TOPS[w],
                   width: WIN_W,
                   height: CELL_H,
-                  transform:
-                    lift > 0.001
-                      ? `translateY(${(-7 * lift).toFixed(2)}px) scale(${(1 + 0.012 * lift).toFixed(4)})`
-                      : undefined,
-                  transformOrigin: "50% 62%",
-                  // The gallery stands in the film's space: the sheet
-                  // lies on the drafting grid and the strokes fly over it.
-                  // Only the enclosed stage work keeps a world of its own.
-                  background: work.ground === "stage" ? work.base : "transparent",
                   overflow: "hidden",
-                  // the room's floor dissolves as the page turns out
-                  maskImage:
-                    roomOut(w) > 0.01
-                      ? `linear-gradient(to bottom, #000 0%, #000 ${(
-                          100 - roomOut(w) * 32
-                        ).toFixed(1)}%, rgba(0,0,0,0) 100%)`
-                      : undefined,
-                  WebkitMaskImage:
-                    roomOut(w) > 0.01
-                      ? `linear-gradient(to bottom, #000 0%, #000 ${(
-                          100 - roomOut(w) * 32
-                        ).toFixed(1)}%, rgba(0,0,0,0) 100%)`
-                      : undefined,
+                  background: work.base,
                 }}
               >
                 {work.ground === "sheet" && (
-                  <SheetCell pack={pack} rel={rel} ink={inkOp(w)} />
+                  <SheetCell pack={pack} rel={rel} />
                 )}
                 {work.ground === "stage" && (
-                  <StageCell pack={pack} rel={rel} t={t} ink={inkOp(w)} />
+                  <StageCell pack={pack} rel={rel} />
                 )}
                 {work.ground === "field" && (
-                  <FieldCell pack={pack} rel={rel} ink={inkOp(w)} />
+                  <FieldCell pack={pack} rel={rel} />
                 )}
-                <Footer
+                <Caption
                   work={work}
                   index={w + 1}
                   title={pack.src.title}

@@ -142,7 +142,7 @@ const TAB_TEXT_PENDING = COLOR.muted;
 // darker one invented for the implementation.
 const VERTEX_BLUE = STEP.s3.ink;
 const MARKER_HALO = COLOR.halo;
-const TAB_FONT_SIZE = 25;
+const TAB_FONT_SIZE = 28;
 // the card's own height: the label must sit inside the card, not on
 // its rules (the AEP's 29px card with a 30px label did not)
 const TAB_CARD_H = 34;
@@ -222,7 +222,18 @@ const LENS_OUT = 7.917;
 // under the dashed source ring (which the T transform puts at screen
 // (727.2, 377.7) with r 57.4) and clear of both the analysed stem (screen
 // x 841..903) and the bottom tab stack (master y 855.5 and down).
-const LENS_SCREEN_CENTER: [number, number] = [690, 588];
+//
+// r38: the disc is bigger (see the rig call below), so the centre drops
+// to 600 — the enlarged circle then spans screen y 439..761, clear of
+// the source ring above (ends 443) and of the pending step cards below
+// (start 760).
+const LENS_SCREEN_CENTER: [number, number] = [690, 600];
+// The lens chain (r38): the source region and the magnification both
+// grow, so the magnified picture shows more of the drawing instead of
+// the same patch harder. Display = 168 * 2.75 = 462 master px, which is
+// 322px on the 1080x1080 output.
+const LENS_SOURCE_D = 168;
+const LENS_ZOOM = 2.75;
 
 function lensStepIndex(t: number): number {
   // The lens shows the running step's analysis, so it follows the stage.
@@ -844,7 +855,20 @@ export const SceneB: React.FC<{ t: number }> = ({ t }) => {
     // magnifier covers the left side of 「筆」 throughout). It is now a
     // 214px disc, tangent to its source ring, and its face is not
     // opaque — the character reads through it.
-    lensZoom: 2.2,
+    //
+    // r38 (the current SPEC's B clause): 「レンズ自体の画面上の表示面積を
+    // 十分に拡大し、詳細な処理が見えるようにする。内部倍率を上げるだけ
+    // では不足。」 The 214px disc failed that: on the 1080x1080 output it
+    // was a pale disc in which the analysis could not be read at all —
+    // the vertex markers, the extended contours and the inferred region
+    // were all sub-pixel. The lens is now 322px on the output (a 462px
+    // master disc) and its source region grows with it (168 master px
+    // against 140), so the magnified picture shows MORE of the drawing,
+    // not merely the same patch harder. The disc's centre moves down to
+    // (690, 600) so the bigger circle still clears the dashed source ring
+    // above it and the pending step cards below.
+    lensZoom: LENS_ZOOM,
+    lensSourceDiameter: LENS_SOURCE_D,
   });
   const rect = (id: string) => rig.nodes.get(id)!.worldRect!;
 
@@ -1332,7 +1356,6 @@ export const SceneB: React.FC<{ t: number }> = ({ t }) => {
   const LENS_CX = lensDisp.x + lensDisp.w / 2;
   const LENS_CY = lensDisp.y + lensDisp.h / 2;
   const LENS_R = lensDisp.w / 2; // 154 master px (308px display diameter)
-  const LENS_ZOOM = 2.2; // display/source (the rig's lensZoom must match)
 
   const lensAlpha =
     ramp(t, LENS_FADE_IN[0], LENS_FADE_IN[1]) *
@@ -1574,7 +1597,7 @@ export const SceneB: React.FC<{ t: number }> = ({ t }) => {
               // through the loupe, so the local change stays connected to
               // the whole glyph (r6 review: the inset covers much of
               // 「筆」 and makes the local change hard to connect to it).
-              background: "rgba(255,255,255,0.88)",
+              background: "rgba(255,255,255,0.86)",
               opacity: lensAlpha,
             }}
           >
@@ -1591,7 +1614,7 @@ export const SceneB: React.FC<{ t: number }> = ({ t }) => {
             >
               {/* the glyph's own linework recedes inside the loupe so the
                   running step's ink is the single reading (r4 review) */}
-              {charLayers(lensStep, 0.38, "scene-b-ink-inset-lens", true)}
+              {charLayers(lensStep, 0.5, "scene-b-ink-inset-lens", true)}
               {analysisLayers("lens", lensStep, true)}
               {/* step 4's reading IS the split — magnify the pieces too */}
               {lensStep === 3 && (

@@ -342,6 +342,11 @@ export function applyMasterPatches(): void {
   // GHOST_ZONE, REG_TX) are bumped by the same +40 to stay registered.
   {
     const HERO_SHIFT = 130;
+    // The parent null carries the 3D rotation and the camera perspective
+    // the confirmed thumbnail is drawn in; it has to live as long as its
+    // children do.
+    const null3 = m.layers.find((l) => l.index === 238);
+    if (null3) null3.outPoint = 20;
     for (const l of m.layers) {
       if (l.index < 239 || l.index > 254) continue;
       // r31: the hero runs to the A1->A2 cut, so the SAME character is on
@@ -350,7 +355,17 @@ export function applyMasterPatches(): void {
       // 解の投影・位置・運動を継承し交差へ接近する"). The hero's own keys
       // end at the AEP's rest pose (1.79167), so the extra frames are
       // the settle, not new material.
-      l.outPoint = 45 / 24;
+      //
+      // r38: the hero's OUT POINT now runs to the end of the film. The
+      // closing frame has to be the confirmed thumbnail's own character
+      // (SPEC §5 E: 「最終的に samune-v1-master.png の配置・構図に戻る」),
+      // and that character is these very layers rendered through the
+      // master's own camera and its 3D null — a look-alike drawn by the
+      // scene would be a different picture wearing the same shape. The
+      // layers are therefore kept alive to the end and are hidden from
+      // the base plane by a window (layout/Chrome.tsx HERO_GROUP), so the
+      // closing scene can show them alone, at their AEP rest pose.
+      l.outPoint = 20;
       // r31: the take-apart is a CASCADE, not a simultaneous twitch. The
       // AEP's keys attack every stroke at once (0.29167), which on a
       // character this large reads as a wobble rather than a stroke
@@ -522,6 +537,23 @@ export function applyMasterPatches(): void {
 // Confirmed AEP structural restoration keeps grid-solid continuous at 100%
 // and brand lockup [15..18] visible through 0..20s (dimGridForWindows &
 // hideBrandLockupForEndCard intentionally retired per Issue #32 layout fix).
+/**
+ * The A1 hero group: the master null "Null 3 (runs4)" (238) and its
+ * sixteen stroke children (239..254).
+ *
+ * These layers ARE the confirmed thumbnail's character — the master
+ * renders them through its own camera and the null's 20-degree Y
+ * rotation, which is why the opening frame matches
+ * assets/images/samune-v1-master.png exactly. The closing frame has to
+ * be the same character coming back (SPEC §5 E), so the group is kept
+ * alive to the end of the film and hidden from the base plane by a
+ * window; scene E draws it alone, at its AEP rest pose.
+ */
+export const HERO_GROUP = new Set<number>([
+  238,
+  ...Array.from({ length: 16 }, (_, i) => 239 + i),
+]);
+
 export const D_HIDDEN = new Set([13]); // PV ops
 export const D_WINDOW: [number, number] = [11.71, 15.46];
 

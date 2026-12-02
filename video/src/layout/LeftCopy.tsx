@@ -59,24 +59,55 @@ export const LeftCopy: React.FC<{ t: number }> = ({ t }) => {
           color: "#111",
         }}
       >
+        {/* The micro label is a label, not a whisper: at 1080x1080 the
+            old 13px sat at ~11 effective pixels and disappeared against
+            the drafting grid. The shared scale's meta size is 16px with
+            the confirmed tracking, and the body line below it is set in
+            the confirmed ink rather than in a grey that the grid ate. */}
         <div
           style={{
-            fontSize: 13,
-            fontWeight: 700,
-            letterSpacing: 2.6,
-            marginBottom: 14,
-            color: "#111",
+            fontSize: TYPE.scale.meta,
+            fontWeight: TYPE.uiBold,
+            letterSpacing: TYPE.tracking.meta * 12,
+            marginBottom: 16,
+            color: COLOR.ink,
           }}
         >
           AE WORKFLOW
         </div>
-        <div style={{ fontSize: TYPE.scale.heading, fontWeight: TYPE.uiBold, lineHeight: 1.3, letterSpacing: 0.4 }}>
+        <div
+          style={{
+            fontSize: TYPE.scale.heading,
+            fontWeight: TYPE.uiBold,
+            lineHeight: TYPE.leading.heading,
+            letterSpacing: TYPE.tracking.heading,
+            color: COLOR.ink,
+          }}
+        >
           After Effectsで、
         </div>
-        <div style={{ fontSize: TYPE.scale.heading, fontWeight: TYPE.uiBold, lineHeight: 1.3, letterSpacing: 0.4 }}>
+        <div
+          style={{
+            fontSize: TYPE.scale.heading,
+            fontWeight: TYPE.uiBold,
+            lineHeight: TYPE.leading.heading,
+            letterSpacing: TYPE.tracking.heading,
+            color: COLOR.ink,
+          }}
+        >
           そのまま動かせる。
         </div>
-        <div style={{ marginTop: 14, fontSize: TYPE.scale.body, fontWeight: TYPE.uiRegular, color: COLOR.inkSoft, lineHeight: 1.5 }}>
+        <div
+          style={{
+            marginTop: 16,
+            fontSize: TYPE.scale.body,
+            fontWeight: TYPE.uiRegular,
+            color: COLOR.ink,
+            opacity: 0.72,
+            lineHeight: TYPE.leading.body,
+            letterSpacing: TYPE.tracking.body,
+          }}
+        >
           分解した筆画がレイヤーとして動く
         </div>
       </div>
