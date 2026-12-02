@@ -4,6 +4,8 @@
 
 **状態: IN_PROGRESS。** r37 と r50 はオーナー視覚受入不合格で失効。r45 はその反復の途中候補であり、末尾に未達の項目を明示する。**READY_FOR_OWNER_REVIEW の宣言ではない。**
 
+r51（作業中）: Scene C を 5 作例の連続リボンへ拡張（`aabb21d`）、Scene D を 4 機能並行の 4 窓へ再構成（`ed839f8`、実テイクは `ccaeb5f`）、A2 題材の実測調査を `verification/a2-subject/` に固定（`05a14db`）、候補 `verification/pv-remotion.mp4` を再生成（`cce025e`）。A2 題材の実装・E の実機比較・P0–P4 証拠の再生成は未了。
+
 [r50 の候補・証拠索引（履歴）](https://github.com/rebuildup/restro-pv/blob/c6df2415e0dd887954497b181d28ea23727c764f/verification/goal/README.md)。旧 PROVED / READY 判定は失効。実素材の出所など現行候補への対応が確認できる証拠は再利用可。
 
 r38（独立レビューを最初に受けた候補）から r45 までの反復と、各ラウンドの指摘・対応・残存を §5 に記録する。
@@ -126,9 +128,9 @@ Scene B の工程色（赤→緑→青→黄）は AEP の実値のまま B 場�
 | --- | --- | --- |
 | 筆画への分解 | `PV glyph` の FUDE S01..S13 | Scene B の解析対象、Scene C 作例 01、Scene E の復元作品 |
 | 構造の分離 | `bunkai` runs4（実分解 16 片） | Scene C 作例 02 |
-| 第三の漢字 | `NEWMAT 無`（実機分解） | Scene C 作例 03 |
-| 実プラグイン操作 | `assets/rec/ae-decompose-ui.mp4` | Scene D（**Decompose 一操作のみ**。複数機能は §6 の未達） |
-| 新規取得の復元素材 | `verification/rec-newmat2/NEWMAT2.aep`（16 文字 × 2 書体、実プラグイン実行 32 回）と `occlusion.json`（重なり測定） | **候補映像への採用は未達**（§6） |
+| 第三の漢字 | `NEWMAT 無`（実機分解） | Scene C 作例 03（飛白） |
+| 実プラグイン操作 | `assets/rec/ae-{decompose-take2,merge-ui,refine-ui,stroke-edit-ui}.mp4`（REC-FUNC で別コマンドを別テイク収録） | Scene D 4 窓並行（r51 で複数機能化 ✓） |
+| 新規取得の復元素材 | `verification/rec-newmat2/NEWMAT2.aep`（16 文字 × 2 書体、実プラグイン実行 32 回）と `occlusion.json`（重なり測定） | Scene C 作例 夢・龍に採用 ✓。A2 題材「東」の計測は `verification/a2-subject/`（実装は未了） |
 
 ### 回収したイージングと検証契約
 
@@ -175,10 +177,10 @@ Scene A2 の画は重心まわりの回転＋平行移動（`choreography.ts` �
 | 成果 | 状態 | 根拠・残存 |
 | --- | --- | --- |
 | **G1** 視線誘導・タイミング・意味と運動の継承。違和感で優位性が伝わり、種明かしで詳細が理解できる | **IN_PROGRESS** | A1→A2 の受け渡しは同じ master レイヤー・同じカメラ（14px/frame ✓）、A2 は推論→復元の 2 拍を持つ。**ただし A2 の題材が「単純な交差の復元」のままである**（§6-A） |
-| **G2** 作品群の増加と複数同時表示・連続線形スクロール／複数機能の並行提示 | **IN_PROGRESS** | C: 連続スクロール ✓（4px / 12px ✓）、2 作品同時表示 ✓。**作品群の増加が未達**（§6-C）。D: **複数機能の並行提示が未達**（§6-D） |
+| **G2** 作品群の増加と複数同時表示・連続線形スクロール／複数機能の並行提示 | **IN_PROGRESS** | C: 連続スクロール ✓、5 作例の同時表示 ✓（r51）。D: 4 機能の並行提示を実装 ✓（r51、独立レビュー待ち） |
 | **G3** 確定ブランド・共通空間・動的レイアウト。終盤の不要要素削減と確定サムネの実際の構図へ回帰 | **PROVED** | 白プレートと新設計の reprise mark を撤去。終盤フレームのインク箱は確定サムネと**完全一致**（460..1079 / 195..667 ✓）。左列は確定 brand lockup を保持 |
 | **G4** 共有定義の反映、型トークンの再設計、イージングの回収と検証、揺れ・フェードへの依存解消 | **IN_PROGRESS** | 型尺度と説明欄の再設定 ✓、イージングの回収と接続修復 ✓（端点・接続は検証済み ✓）。**実機 AE との連続フレーム比較が未実施**（§6-E）。A1 の元 AEP 収束による静止区間 13 対（§1） |
-| **G5** 実素材・実機機能の事実性 | **IN_PROGRESS** | 3 作例と Scene D の実録画は実素材 ✓。**複数機能の録画が未達**（§6-D）、音楽との関係の設計が未達（§6-F） |
+| **G5** 実素材・実機機能の事実性 | **IN_PROGRESS** | 5 作例と Scene D の 4 機能実テイクは実素材 ✓（対応は `verification/asset-ledger.md`）。音楽との関係は §P5 に記録済み |
 
 ---
 
@@ -203,11 +205,11 @@ Scene A2 の画は重心まわりの回転＋平行移動（`choreography.ts` �
 
 | ID | 未達 | 必要なこと |
 | --- | --- | --- |
-| **A** | **Scene A2 の題材が「単純な交差の復元」のまま**（r50 でも、A2 で囲いの「解」を大きく見せただけでも、焦点となる処理は従来の交差縦画・横画の復元のまま ✗） | 実機で取得した復元素材（`verification/rec-newmat2/`）から、**stroke が他の stroke の下に隠れる題材**を選び直す。測定済み: 東（7 画、2 画が完全に隠れる、最大隠れ率 1.00）、夢（14 画、3 画が完全に隠れる）、風、濃、霸。東は「日」の箱の縦画が箱の中に隠れるため、隠れた中間の復元が画面で読める |
+| **A** | **Scene A2 の題材が「単純な交差の復元」のまま**（r50 でも、A2 で囲いの「解」を大きく見せただけでも、焦点となる処理は従来の交差縦画・横画の復元のまま ✗） | 実機で取得した復元素材（`verification/rec-newmat2/`）から、**stroke が他の stroke の下に隠れる題材**を選び直す。**題材は「東」に決定**（`verification/a2-subject/`）: gothic で STROKE_002_runs6 / STROKE_003_runs2 の 2 画が STROKE_001_runs4 の内側に 100% 隠蔽、mincho では二重隠蔽もある。完成字形からは存在が読めない筆画を実プラグインが復元した、という因果がそのまま画面の問いになる |
 | **B** | **Scene A2 の実装が master の「解」前提**（交差クラスタの座標・accent 帯・ゴースト域が master ヒーローの位置に依存） | A2 を新題材の comp へ差し替え、交差クラスタと隠れた帯を実測から求め直す |
-| **C** | **作品群の増加**（旧 3 作例のみ） | 新規取得の 16 文字から字形・技法の实质的に違う作品を選び、既存の 3 作例に対する純増として候補映像に採用する |
-| **D** | **Scene D が複数機能の並行提示になっていない**（Decompose 一操作の 3 窓表示 ✗） | 実機収録が必要。After Effects 2027 の Electron 描画 UI は合成クリックが届かないため、操作は ExtendScript からプラグインのコマンドを呼んで実行し、その間に AE ウィンドウを WGC で録画する（クリック不要）。プラグインの実ボタンは「Decompose」「Merge」「Refine」の 3 つで、実画面上のキャプションとして確認済み |
-| **E** | **元 AEP のイージング再現の実機比較**（移植側の自己評価のみ） | `tools/eval-ae-reference.ts` で実機 AE の評価値を取得し、docs/design/01-theme-tokens.md §3.2 の許容差で連続フレーム比較する。AE セッションの直列化のため未実施 |
+| **C** | ~~作品群の増加~~ → **r51 で解消**（`aabb21d`） | Scene C は 5 作例（墨帖・夢・深解・飛白・龍）を連続リボン上に同時表示。夢（NEWMAT2 idx81）と龍（NEWMAT2 idx104）は新規取得の実機分解素材を採用。対応は `verification/asset-ledger.md` |
+| **D** | ~~Scene D が複数機能の並行提示になっていない~~ → **r51 で実装**（`ccaeb5f` + `ed839f8`） | `verification/rec-func/` で Decompose / Merge / Refine / stroke 編集の **4 つの異なる実プラグイン操作**を別テイクとして実機収録し（`assets/rec/ae-{decompose-take2,merge-ui,refine-ui,stroke-edit-ui}.mp4`）、Scene D は 4 窓並行表示に再構成。各テイクの reply（items/created/removed）で操作の因果を確認済み。`ae-panel-ui.mp4` はパネルが画面に安定して写らず未採用（`verification/asset-ledger.md`） |
+| **E** | **元 AEP のイージング再現の実機比較**（移植側の自己評価のみ） | `tools/eval-ae-reference.ts` で実機 AE の評価値を取得し、docs/design/01-theme-tokens.md §3.2 の許容差で連続フレーム比較する。**r51 時点で実機評価を実行中** |
 | **F** | **音楽との関係**（G5） | **設計済み・記録済み**（下 §P5）。映像の場面切换は拍格子に置かず（SPEC §3）、音の実際のPhraseの解決点の実測（`verification/music-r44.json`: 129.2 BPM / 区切り 0・7・14.5s / 分解 65 onset）と映像の場面切换（7.958s と 15.458s）が、Phrase終端の **0.958s後** に一致する配置になっている。|
 
 ---
