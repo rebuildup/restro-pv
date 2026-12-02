@@ -283,8 +283,15 @@ def main():
         fh.write(TAKE_AEP.replace("\\", "/"))
     print("opening the take project...")
     sys.stdout.flush()
-    run_jsx(OPEN_JSX, timeout=180,
-            marker=os.path.join(FUNC_DIR, "open-result.txt"))
+    open_marker = os.path.join(FUNC_DIR, "open-result.txt")
+    open_ok = run_jsx(OPEN_JSX, timeout=180, marker=open_marker)
+    open_result = ""
+    if os.path.exists(open_marker):
+        try:
+            open_result = open(open_marker, encoding="utf-8").read()[:200]
+        except OSError:
+            pass
+    print("project open ok=%s result=%r" % (open_ok, open_result))
     time.sleep(4.0)
     print("project opened")
     prep = {}
@@ -311,8 +318,11 @@ def main():
         print("ABORT: no composition canvas found")
         return 3
     if len(buttons) < 3:
-        print("ABORT: the Restro panel is not on screen")
-        return 3
+        # The bright-blob detector is only a framing aid: the operation
+        # itself is driven by rec-func-op.jsx through app.executeCommand,
+        # and the panel take still records whatever the toggle opened.
+        # Abort only when the canvas itself is missing.
+        print("WARNING: panel buttons not measured; recording without button framing")
 
     # 3. record
     rec = subprocess.Popen([sys.executable, os.path.join(REC_D, "wgc-rec2.py"),

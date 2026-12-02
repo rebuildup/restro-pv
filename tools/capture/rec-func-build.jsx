@@ -95,12 +95,16 @@
     removeFile(READY_FILE);
     removeFile(DONE_FILE);
 
-    // Empty the current project in place: no legacy comps, and the
-    // workspace stays on screen (a new project would raise the Home
-    // screen over it).
-    try {
-      while (app.project.numItems > 0) app.project.item(app.project.numItems).remove();
-    } catch (e) { log("CLEAR fail " + serr(e)); }
+    // Rebuild only this take's comp. Emptying the whole project made After
+    // Effects raise its Home screen over the workspace, which hid the
+    // composition canvas and the Restro panel from the recorder; the take
+    // only needs REC-FUNC itself gone before it is rebuilt.
+    for (var ri = app.project.numItems; ri >= 1; ri--) {
+      try {
+        var it = app.project.item(ri);
+        if (it instanceof CompItem && it.name === COMP_NAME) it.remove();
+      } catch (e) {}
+    }
     log("CLEARED items=" + app.project.numItems);
 
     var comp = app.project.items.addComp(COMP_NAME, W, H, 1.0, DUR, FPS);

@@ -1555,6 +1555,14 @@ export const SceneC: React.FC<{ t: number }> = ({ t }) => {
         >
           {works.map((pack, w) => {
             const work = pack.src.staging;
+            const plateTop = cellTops(works.length)[w];
+            // The ribbon is one translated strip, but a plate that is
+            // wholly above or below the window has no pixels to paint —
+            // cull it so off-stage works do not keep five glyph fields
+            // (and their masks/transforms) mounted through the scene.
+            if (plateTop - sy >= WIN_H || plateTop + CELL_H - sy <= 0) {
+              return null;
+            }
             return (
               <div
                 key={w}

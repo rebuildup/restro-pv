@@ -21,6 +21,7 @@ desktop:
 
 The frame sequences stay on the machine (D:\\pv-tmp\\rec-func\\<mode>).
 """
+import builtins
 import ctypes
 import ctypes.wintypes as wt
 import os
@@ -135,7 +136,7 @@ def main():
         os.remove(log_path)
     except OSError:
         pass
-    real_print = print
+    real_print = builtins.print
 
     def print(*a, **k):  # noqa: A001 - keep the log file and the console in sync
         real_print(*a, **k)
