@@ -1,0 +1,6 @@
+- **6.00–6.75:** The reveal holds on nearly the same magnified diagram. The blue highlights change, but there’s little visible lead-lag or stroke-by-stroke motion, so it reads more like a paused explainer than an unfolding process.
+- **7.00–7.75:** The gold shapes fill in broadly over the character rather than resolving as distinct strokes. The result feels illustrative; the frames don’t establish that this is a real Restro output or plugin operation.
+- **8.00–8.75:** The two artworks are visible, but their stacked panels appear almost locked in place, with only subtle crop/scale changes. No clear continuous ribbon scroll or incoming third artwork is visible.
+
+**Overall:** Strong graphic identity, but this slice’s motion and product proof feel more like a designed explainer than a film of a real process.
+

@@ -1,6 +1,0 @@
-- **15.5:** The sudden dark slab behind the character reads like a leftover viewer panel; it disappears by 15.75 without a clear transition.
-- **16.75–17.25:** The character’s breakup reads mostly as pieces vanishing or floating in place, rather than visibly separating in writing order.
-- **17.5–17.75:** The returning glyph is so oversized that it’s clipped by the right and bottom edges, obscuring its form.
-
-**Overall:** The AE interface and stroke layers establish product credibility, but the closing motion feels more like staged stills than a continuous, deliberate sequence.
-

@@ -8,7 +8,7 @@ approval: never
 sandbox: read-only
 reasoning effort: high
 reasoning summaries: none
-session id: 01a234e5-3d92-78e3-85bd-97faebcc8898
+session id: 01a2351e-9c2b-75b3-a430-07e1bfad1454
 --------
 user
 IMPORTANT: Do NOT use any tools, do NOT read files, do NOT run commands. The attached image is a contact sheet: 12 frames sampled 0.25s apart from a 20s promo video, left-to-right top-to-bottom. Answer directly and immediately from the image alone.
@@ -26,5 +26,22 @@ Judge harshly as a film:
 
 hook: SessionStart
 hook: SessionStart Completed
-ERROR: You’ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at Dec 7th, 2026 9:57 AM.
-ERROR: You’ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at Dec 7th, 2026 9:57 AM.
+codex
+- **3.00–3.50s** — The red guides sit left of the black vertical stroke, with one guide running through the stroke itself. The overlay reads as a sliding highlight, and the three sampled poses barely advance the explanation.
+- **3.75–4.25s** — Oversized gray strokes pile up behind the crossing, then give way to a faint process card. The highlighted crossing has no clear visual handoff to the full 「筆」, so the transition loses the point of interest.
+- **4.25–5.75s** — The left column crowds itself. At 4.25s the tagline overlaps the incoming explanation. Once the text settles, the English caption and tagline still nearly touch. The dark grid cuts through both blocks and competes with the fine diagram lines.
+- **4.50s** — The red scan line sticks out past the left edge of the process frame, making the scan look misaligned with its target.
+- **5.00–5.75s** — An empty white step bar crosses the stage as the magnifier arrives. The lens then covers much of 「筆」, with pale duplicate contours competing with the green extensions. The viewer has to work to map the enlarged lines back to the character.
+- **3.00–5.75s** — The slice shows a stylized explanation of contour analysis. It gives the viewer no visible plugin operation or separated stroke output to verify that Restro performed the work.
+
+**Overall** — It reads like an animated technical poster, with the handoff losing the very crossing the film needs viewers to follow.
+tokens used
+28,380
+- **3.00–3.50s** — The red guides sit left of the black vertical stroke, with one guide running through the stroke itself. The overlay reads as a sliding highlight, and the three sampled poses barely advance the explanation.
+- **3.75–4.25s** — Oversized gray strokes pile up behind the crossing, then give way to a faint process card. The highlighted crossing has no clear visual handoff to the full 「筆」, so the transition loses the point of interest.
+- **4.25–5.75s** — The left column crowds itself. At 4.25s the tagline overlaps the incoming explanation. Once the text settles, the English caption and tagline still nearly touch. The dark grid cuts through both blocks and competes with the fine diagram lines.
+- **4.50s** — The red scan line sticks out past the left edge of the process frame, making the scan look misaligned with its target.
+- **5.00–5.75s** — An empty white step bar crosses the stage as the magnifier arrives. The lens then covers much of 「筆」, with pale duplicate contours competing with the green extensions. The viewer has to work to map the enlarged lines back to the character.
+- **3.00–5.75s** — The slice shows a stylized explanation of contour analysis. It gives the viewer no visible plugin operation or separated stroke output to verify that Restro performed the work.
+
+**Overall** — It reads like an animated technical poster, with the handoff losing the very crossing the film needs viewers to follow.

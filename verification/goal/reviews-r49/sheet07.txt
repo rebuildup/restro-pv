@@ -1,0 +1,6 @@
+- **18.0–19.75s:** The closing character and layout appear essentially locked across the sampled frames; there’s no visible return motion or settling. The purchase CTA is absent through 18.5s, then appears by 18.75s with no evident reveal.
+- **20.0–20.75s:** The frames are black, an abrupt loss of the closing card.
+- **Product truth:** This slice shows a finished character, not stroke restoration or plugin operation.
+
+**Overall:** Strong scale contrast and a clear purchase placement, but the static hold and black tail make the ending feel unfinished.
+
