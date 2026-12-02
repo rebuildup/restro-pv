@@ -1,6 +1,4 @@
 // Generated index — do not edit by hand.
-
-import type { CompSpec, FootageSpec } from "../model/types.ts";
 import { comp_01 } from "./01-Baseline.ts";
 import { comp_02 } from "./02-bunkai.ts";
 import { comp_03 } from "./03-description.ts";
@@ -76,6 +74,39 @@ import { comp_72 } from "./72-TMP probe.ts";
 import { comp_73 } from "./73-TMP_fude.ts";
 import { comp_74 } from "./74-NEWMAT 無.ts";
 import { comp_75 } from "./75-NEWMAT 無 mincho.ts";
+import { comp_76 } from "./76-NEWMAT 舞 gothic.ts";
+import { comp_77 } from "./77-NEWMAT 舞 mincho.ts";
+import { comp_78 } from "./78-NEWMAT 無 gothic.ts";
+import { comp_79 } from "./79-NEWMAT 無 mincho.ts";
+import { comp_80 } from "./80-NEWMAT 夢 gothic.ts";
+import { comp_81 } from "./81-NEWMAT 夢 mincho.ts";
+import { comp_82 } from "./82-NEWMAT 露 gothic.ts";
+import { comp_83 } from "./83-NEWMAT 露 mincho.ts";
+import { comp_84 } from "./84-NEWMAT 霸 gothic.ts";
+import { comp_85 } from "./85-NEWMAT 霸 mincho.ts";
+import { comp_86 } from "./86-NEWMAT 東 gothic.ts";
+import { comp_87 } from "./87-NEWMAT 東 mincho.ts";
+import { comp_88 } from "./88-NEWMAT 織 gothic.ts";
+import { comp_89 } from "./89-NEWMAT 織 mincho.ts";
+import { comp_90 } from "./90-NEWMAT 風 gothic.ts";
+import { comp_91 } from "./91-NEWMAT 風 mincho.ts";
+import { comp_92 } from "./92-NEWMAT 濃 gothic.ts";
+import { comp_93 } from "./93-NEWMAT 濃 mincho.ts";
+import { comp_94 } from "./94-NEWMAT 壽 gothic.ts";
+import { comp_95 } from "./95-NEWMAT 壽 mincho.ts";
+import { comp_96 } from "./96-NEWMAT 書 gothic.ts";
+import { comp_97 } from "./97-NEWMAT 書 mincho.ts";
+import { comp_98 } from "./98-NEWMAT 森 gothic.ts";
+import { comp_99 } from "./99-NEWMAT 森 mincho.ts";
+import { comp_100 } from "./100-NEWMAT 磨 gothic.ts";
+import { comp_101 } from "./101-NEWMAT 磨 mincho.ts";
+import { comp_102 } from "./102-NEWMAT 響 gothic.ts";
+import { comp_103 } from "./103-NEWMAT 響 mincho.ts";
+import { comp_104 } from "./104-NEWMAT 龍 gothic.ts";
+import { comp_105 } from "./105-NEWMAT 龍 mincho.ts";
+import { comp_106 } from "./106-NEWMAT 龜 gothic.ts";
+import { comp_107 } from "./107-NEWMAT 龜 mincho.ts";
+import type { CompSpec, FootageSpec } from '../model/types.ts';
 
 export const GENERATED_COMPS: CompSpec[] = [
   comp_01,
@@ -153,6 +184,38 @@ export const GENERATED_COMPS: CompSpec[] = [
   comp_73,
   comp_74,
   comp_75,
+  comp_76,
+  comp_77,
+  comp_78,
+  comp_79,
+  comp_80,
+  comp_81,
+  comp_82,
+  comp_83,
+  comp_84,
+  comp_85,
+  comp_86,
+  comp_87,
+  comp_88,
+  comp_89,
+  comp_90,
+  comp_91,
+  comp_92,
+  comp_93,
+  comp_94,
+  comp_95,
+  comp_96,
+  comp_97,
+  comp_98,
+  comp_99,
+  comp_100,
+  comp_101,
+  comp_102,
+  comp_103,
+  comp_104,
+  comp_105,
+  comp_106,
+  comp_107,
 ];
 
 export const GENERATED_FOOTAGE: FootageSpec[] = [
@@ -216,80 +279,4 @@ export const GENERATED_FOOTAGE: FootageSpec[] = [
   },
 ];
 
-export const COMP_NAMES = [
-  "Baseline",
-  "bunkai",
-  "description",
-  "kai-zoom",
-  "master",
-  "PV glyph",
-  "PV glyph A",
-  "PV glyph A2",
-  "PV glyph B",
-  "PV glyph C",
-  "PV glyph EE",
-  "PV glyph WA",
-  "PV glyph WB",
-  "PV glyph WC",
-  "STEP1 outline",
-  "STEP2 draft",
-  "STEP3 draft",
-  "STEP4 draft",
-  "TMP_widecopy",
-  "bunkai [checkpoint before foldgroups]",
-  "bunkai [checkpoint before structure-sync]",
-  "kai-zoom [checkpoint before foldgroups]",
-  "master [checkpoint before 4s step matte rebuild]",
-  "master [checkpoint before foldgroups]",
-  "master [checkpoint before grid-guide]",
-  "master [checkpoint before kg-clone]",
-  "master [checkpoint before matte restructure]",
-  "master [checkpoint before S3 rig]",
-  "master [checkpoint before S4 container]",
-  "master [checkpoint before S4 container] 2",
-  "master [checkpoint before S4 container] 3",
-  "master [checkpoint before S4 match]",
-  "master [checkpoint before S4 slots v2]",
-  "master [checkpoint before S4 slots v3]",
-  "master [checkpoint before S4 slots]",
-  "master [checkpoint before shy-fold]",
-  "master [checkpoint matte + bg strokes + text32 baseline]",
-  "STEP1 outline [checkpoint before wipe removal]",
-  "STEP2 extend [checkpoint before wipe removal]",
-  "STEP3 infer [checkpoint before wipe removal]",
-  "BG decomposed strokes",
-  "Comp 1",
-  "Heading",
-  "lens content",
-  "Lens magnifier",
-  "Logo",
-  "overlay",
-  "PV A2",
-  "PV end",
-  "PV frame C",
-  "PV matte C",
-  "PV ops",
-  "PV probe char",
-  "PV reel C",
-  "PV reel cell 1",
-  "PV reel cell 2",
-  "PV reel cell 3",
-  "PV reel strip",
-  "PV reel window",
-  "PV showreel",
-  "PV TEST copy",
-  "PV work A",
-  "PV work B",
-  "PV work C",
-  "S4 REC container",
-  "S4 REC container",
-  "S4 REC container",
-  "TMP ae-decompose-ops",
-  "TMP ae-reprocess",
-  "TMP ae-stroke-animate",
-  "TMP bunkai probe",
-  "TMP probe",
-  "TMP_fude",
-  "NEWMAT 無",
-  "NEWMAT 無 mincho",
-];
+export const COMP_NAMES = ["Baseline","bunkai","description","kai-zoom","master","PV glyph","PV glyph A","PV glyph A2","PV glyph B","PV glyph C","PV glyph EE","PV glyph WA","PV glyph WB","PV glyph WC","STEP1 outline","STEP2 draft","STEP3 draft","STEP4 draft","TMP_widecopy","bunkai [checkpoint before foldgroups]","bunkai [checkpoint before structure-sync]","kai-zoom [checkpoint before foldgroups]","master [checkpoint before 4s step matte rebuild]","master [checkpoint before foldgroups]","master [checkpoint before grid-guide]","master [checkpoint before kg-clone]","master [checkpoint before matte restructure]","master [checkpoint before S3 rig]","master [checkpoint before S4 container]","master [checkpoint before S4 container] 2","master [checkpoint before S4 container] 3","master [checkpoint before S4 match]","master [checkpoint before S4 slots v2]","master [checkpoint before S4 slots v3]","master [checkpoint before S4 slots]","master [checkpoint before shy-fold]","master [checkpoint matte + bg strokes + text32 baseline]","STEP1 outline [checkpoint before wipe removal]","STEP2 extend [checkpoint before wipe removal]","STEP3 infer [checkpoint before wipe removal]","BG decomposed strokes","Comp 1","Heading","lens content","Lens magnifier","Logo","overlay","PV A2","PV end","PV frame C","PV matte C","PV ops","PV probe char","PV reel C","PV reel cell 1","PV reel cell 2","PV reel cell 3","PV reel strip","PV reel window","PV showreel","PV TEST copy","PV work A","PV work B","PV work C","S4 REC container","S4 REC container","S4 REC container","TMP ae-decompose-ops","TMP ae-reprocess","TMP ae-stroke-animate","TMP bunkai probe","TMP probe","TMP_fude","NEWMAT 無","NEWMAT 無 mincho","NEWMAT 舞 gothic","NEWMAT 舞 mincho","NEWMAT 無 gothic","NEWMAT 無 mincho","NEWMAT 夢 gothic","NEWMAT 夢 mincho","NEWMAT 露 gothic","NEWMAT 露 mincho","NEWMAT 霸 gothic","NEWMAT 霸 mincho","NEWMAT 東 gothic","NEWMAT 東 mincho","NEWMAT 織 gothic","NEWMAT 織 mincho","NEWMAT 風 gothic","NEWMAT 風 mincho","NEWMAT 濃 gothic","NEWMAT 濃 mincho","NEWMAT 壽 gothic","NEWMAT 壽 mincho","NEWMAT 書 gothic","NEWMAT 書 mincho","NEWMAT 森 gothic","NEWMAT 森 mincho","NEWMAT 磨 gothic","NEWMAT 磨 mincho","NEWMAT 響 gothic","NEWMAT 響 mincho","NEWMAT 龍 gothic","NEWMAT 龍 mincho","NEWMAT 龜 gothic","NEWMAT 龜 mincho"];

@@ -1,0 +1,5524 @@
+{
+  "generated": "2026-12-02T07:40:17.967Z",
+  "method": {
+    "raster": "1280x720, comp space, 1 px = 1 comp px",
+    "curve": "cubic bezier flattened into 24 segments per curve",
+    "fill": "non-zero winding (the rule AE uses for fills)",
+    "overlapPx": "pixels covered by both strokes of the pair",
+    "hiddenFrac": "overlapPx(i,j) / area(i) — the share of stroke i that lies under stroke j",
+    "overlapRatio": "pixels covered by >=2 strokes / pixels covered by >=1 stroke"
+  },
+  "results": [
+    {
+      "char": "無",
+      "face": "gothic",
+      "comp": "NEWMAT 無 gothic",
+      "font": "NotoSansJP-Medium",
+      "strokeCount": 12,
+      "areaPx": {
+        "STROKE_011_runs4": 4797,
+        "STROKE_010_runs4": 3821,
+        "STROKE_009_runs4": 3611,
+        "STROKE_008_runs4": 4554,
+        "STROKE_007_runs4": 16000,
+        "STROKE_006_runs4": 9000,
+        "STROKE_005_runs4": 8325,
+        "STROKE_004_runs4": 8251,
+        "STROKE_003_runs4": 8775,
+        "STROKE_002_runs4": 16107,
+        "STROKE_001_runs4": 12279,
+        "STROKE_000_runs4": 6923
+      },
+      "unionPx": 88215,
+      "overlapPx": 13689,
+      "overlapRatio": 0.15517769086889985,
+      "maxHiddenFrac": 0.17488789237668162,
+      "maxHiddenFracStroke": "STROKE_004_runs4",
+      "maxHiddenFracUnder": "STROKE_002_runs4",
+      "maxHiddenPx": 1560,
+      "maxHiddenPxPair": [
+        "STROKE_006_runs4",
+        "STROKE_002_runs4"
+      ],
+      "maxHiddenPxFrac": 0.17333333333333334,
+      "fullyHidden": [],
+      "pairs": [
+        {
+          "a": "STROKE_006_runs4",
+          "b": "STROKE_002_runs4",
+          "overlapPx": 1560,
+          "hiddenFracA": 0.17333333333333334,
+          "hiddenFracB": 0.09685230024213075
+        },
+        {
+          "a": "STROKE_003_runs4",
+          "b": "STROKE_002_runs4",
+          "overlapPx": 1521,
+          "hiddenFracA": 0.17333333333333334,
+          "hiddenFracB": 0.09443099273607748
+        },
+        {
+          "a": "STROKE_005_runs4",
+          "b": "STROKE_002_runs4",
+          "overlapPx": 1443,
+          "hiddenFracA": 0.17333333333333334,
+          "hiddenFracB": 0.08958837772397095
+        },
+        {
+          "a": "STROKE_004_runs4",
+          "b": "STROKE_002_runs4",
+          "overlapPx": 1443,
+          "hiddenFracA": 0.17488789237668162,
+          "hiddenFracB": 0.08958837772397095
+        },
+        {
+          "a": "STROKE_006_runs4",
+          "b": "STROKE_001_runs4",
+          "overlapPx": 1000,
+          "hiddenFracA": 0.1111111111111111,
+          "hiddenFracB": 0.08143985666585227
+        },
+        {
+          "a": "STROKE_003_runs4",
+          "b": "STROKE_000_runs4",
+          "overlapPx": 962,
+          "hiddenFracA": 0.10962962962962963,
+          "hiddenFracB": 0.13895709952332805
+        },
+        {
+          "a": "STROKE_005_runs4",
+          "b": "STROKE_001_runs4",
+          "overlapPx": 925,
+          "hiddenFracA": 0.1111111111111111,
+          "hiddenFracB": 0.07533186741591334
+        },
+        {
+          "a": "STROKE_004_runs4",
+          "b": "STROKE_001_runs4",
+          "overlapPx": 925,
+          "hiddenFracA": 0.11210762331838565,
+          "hiddenFracB": 0.07533186741591334
+        },
+        {
+          "a": "STROKE_001_runs4",
+          "b": "STROKE_000_runs4",
+          "overlapPx": 915,
+          "hiddenFracA": 0.07451746884925482,
+          "hiddenFracB": 0.13216813520150225
+        },
+        {
+          "a": "STROKE_007_runs4",
+          "b": "STROKE_006_runs4",
+          "overlapPx": 880,
+          "hiddenFracA": 0.055,
+          "hiddenFracB": 0.09777777777777778
+        },
+        {
+          "a": "STROKE_007_runs4",
+          "b": "STROKE_003_runs4",
+          "overlapPx": 858,
+          "hiddenFracA": 0.053625,
+          "hiddenFracB": 0.09777777777777778
+        },
+        {
+          "a": "STROKE_007_runs4",
+          "b": "STROKE_005_runs4",
+          "overlapPx": 814,
+          "hiddenFracA": 0.050875,
+          "hiddenFracB": 0.09777777777777778
+        },
+        {
+          "a": "STROKE_003_runs4",
+          "b": "STROKE_001_runs4",
+          "overlapPx": 781,
+          "hiddenFracA": 0.08900284900284901,
+          "hiddenFracB": 0.06360452805603062
+        },
+        {
+          "a": "STROKE_007_runs4",
+          "b": "STROKE_004_runs4",
+          "overlapPx": 740,
+          "hiddenFracA": 0.04625,
+          "hiddenFracB": 0.08968609865470852
+        }
+      ]
+    },
+    {
+      "char": "龍",
+      "face": "gothic",
+      "comp": "NEWMAT 龍 gothic",
+      "font": "NotoSansJP-Medium",
+      "strokeCount": 22,
+      "areaPx": {
+        "STROKE_021_runs3": 6342,
+        "STROKE_020_runs4": 2539,
+        "STROKE_019_runs4": 4158,
+        "STROKE_018_runs3": 9801,
+        "STROKE_017_runs4": 3796,
+        "STROKE_016_runs4": 3926,
+        "STROKE_015_runs5": 5662,
+        "STROKE_014_runs4": 4386,
+        "STROKE_013_runs5": 5712,
+        "STROKE_012_runs4": 5166,
+        "STROKE_011_runs4": 5880,
+        "STROKE_010_runs3": 2809,
+        "STROKE_009_runs4": 9717,
+        "STROKE_008_runs4": 9280,
+        "STROKE_007_runs4": 3828,
+        "STROKE_006_runs4": 3828,
+        "STROKE_005_runs5": 4800,
+        "STROKE_004_runs4": 8094,
+        "STROKE_003_runs5": 2162,
+        "STROKE_002_runs4": 2099,
+        "STROKE_001_runs4": 7363,
+        "STROKE_000_runs4": 2436
+      },
+      "unionPx": 96357,
+      "overlapPx": 17427,
+      "overlapRatio": 0.18085868177714126,
+      "maxHiddenFrac": 0.5947223316266247,
+      "maxHiddenFracStroke": "STROKE_020_runs4",
+      "maxHiddenFracUnder": "STROKE_021_runs3",
+      "maxHiddenPx": 1510,
+      "maxHiddenPxPair": [
+        "STROKE_021_runs3",
+        "STROKE_020_runs4"
+      ],
+      "maxHiddenPxFrac": 0.5947223316266247,
+      "fullyHidden": [],
+      "pairs": [
+        {
+          "a": "STROKE_021_runs3",
+          "b": "STROKE_020_runs4",
+          "overlapPx": 1510,
+          "hiddenFracA": 0.23809523809523808,
+          "hiddenFracB": 0.5947223316266247
+        },
+        {
+          "a": "STROKE_015_runs5",
+          "b": "STROKE_014_runs4",
+          "overlapPx": 1462,
+          "hiddenFracA": 0.2582126457082303,
+          "hiddenFracB": 0.3333333333333333
+        },
+        {
+          "a": "STROKE_014_runs4",
+          "b": "STROKE_013_runs5",
+          "overlapPx": 1462,
+          "hiddenFracA": 0.3333333333333333,
+          "hiddenFracB": 0.25595238095238093
+        },
+        {
+          "a": "STROKE_021_runs3",
+          "b": "STROKE_018_runs3",
+          "overlapPx": 1460,
+          "hiddenFracA": 0.23021128981393882,
+          "hiddenFracB": 0.14896439138863382
+        },
+        {
+          "a": "STROKE_010_runs3",
+          "b": "STROKE_009_runs4",
+          "overlapPx": 1423,
+          "hiddenFracA": 0.5065859736561054,
+          "hiddenFracB": 0.14644437583616343
+        },
+        {
+          "a": "STROKE_008_runs4",
+          "b": "STROKE_005_runs5",
+          "overlapPx": 1280,
+          "hiddenFracA": 0.13793103448275862,
+          "hiddenFracB": 0.26666666666666666
+        },
+        {
+          "a": "STROKE_013_runs5",
+          "b": "STROKE_012_runs4",
+          "overlapPx": 924,
+          "hiddenFracA": 0.16176470588235295,
+          "hiddenFracB": 0.17886178861788618
+        },
+        {
+          "a": "STROKE_001_runs4",
+          "b": "STROKE_000_runs4",
+          "overlapPx": 882,
+          "hiddenFracA": 0.1197881298383811,
+          "hiddenFracB": 0.3620689655172414
+        },
+        {
+          "a": "STROKE_012_runs4",
+          "b": "STROKE_011_runs4",
+          "overlapPx": 875,
+          "hiddenFracA": 0.16937669376693767,
+          "hiddenFracB": 0.1488095238095238
+        },
+        {
+          "a": "STROKE_009_runs4",
+          "b": "STROKE_005_runs5",
+          "overlapPx": 736,
+          "hiddenFracA": 0.07574354224554904,
+          "hiddenFracB": 0.15333333333333332
+        },
+        {
+          "a": "STROKE_019_runs4",
+          "b": "STROKE_018_runs3",
+          "overlapPx": 729,
+          "hiddenFracA": 0.17532467532467533,
+          "hiddenFracB": 0.0743801652892562
+        },
+        {
+          "a": "STROKE_008_runs4",
+          "b": "STROKE_007_runs4",
+          "overlapPx": 696,
+          "hiddenFracA": 0.075,
+          "hiddenFracB": 0.18181818181818182
+        },
+        {
+          "a": "STROKE_008_runs4",
+          "b": "STROKE_006_runs4",
+          "overlapPx": 696,
+          "hiddenFracA": 0.075,
+          "hiddenFracB": 0.18181818181818182
+        },
+        {
+          "a": "STROKE_018_runs3",
+          "b": "STROKE_015_runs5",
+          "overlapPx": 672,
+          "hiddenFracA": 0.06856443220079583,
+          "hiddenFracB": 0.11868597668668315
+        },
+        {
+          "a": "STROKE_018_runs3",
+          "b": "STROKE_016_runs4",
+          "overlapPx": 650,
+          "hiddenFracA": 0.06631976328946027,
+          "hiddenFracB": 0.16556291390728478
+        },
+        {
+          "a": "STROKE_009_runs4",
+          "b": "STROKE_007_runs4",
+          "overlapPx": 609,
+          "hiddenFracA": 0.06267366471133065,
+          "hiddenFracB": 0.1590909090909091
+        },
+        {
+          "a": "STROKE_009_runs4",
+          "b": "STROKE_006_runs4",
+          "overlapPx": 609,
+          "hiddenFracA": 0.06267366471133065,
+          "hiddenFracB": 0.1590909090909091
+        },
+        {
+          "a": "STROKE_018_runs3",
+          "b": "STROKE_017_runs4",
+          "overlapPx": 598,
+          "hiddenFracA": 0.06101418222630344,
+          "hiddenFracB": 0.15753424657534246
+        },
+        {
+          "a": "STROKE_004_runs4",
+          "b": "STROKE_002_runs4",
+          "overlapPx": 49,
+          "hiddenFracA": 0.00605386706202125,
+          "hiddenFracB": 0.023344449737970462
+        },
+        {
+          "a": "STROKE_004_runs4",
+          "b": "STROKE_003_runs5",
+          "overlapPx": 41,
+          "hiddenFracA": 0.00506548060291574,
+          "hiddenFracB": 0.018963922294172063
+        },
+        {
+          "a": "STROKE_003_runs5",
+          "b": "STROKE_001_runs4",
+          "overlapPx": 33,
+          "hiddenFracA": 0.015263644773358002,
+          "hiddenFracB": 0.004481868803476844
+        },
+        {
+          "a": "STROKE_020_runs4",
+          "b": "STROKE_019_runs4",
+          "overlapPx": 17,
+          "hiddenFracA": 0.00669554942890902,
+          "hiddenFracB": 0.004088504088504088
+        },
+        {
+          "a": "STROKE_002_runs4",
+          "b": "STROKE_001_runs4",
+          "overlapPx": 14,
+          "hiddenFracA": 0.006669842782277275,
+          "hiddenFracB": 0.0019013988863235095
+        }
+      ]
+    },
+    {
+      "char": "壽",
+      "face": "gothic",
+      "comp": "NEWMAT 壽 gothic",
+      "font": "NotoSansJP-Medium",
+      "strokeCount": 17,
+      "areaPx": {
+        "STROKE_016_runs5": 2999,
+        "STROKE_015_runs3": 2161,
+        "STROKE_014_runs4": 3451,
+        "STROKE_013_runs4": 2157,
+        "STROKE_012_runs4": 5664,
+        "STROKE_011_runs5": 3822,
+        "STROKE_010_runs4": 4332,
+        "STROKE_009_runs4": 6420,
+        "STROKE_008_runs5": 3332,
+        "STROKE_007_runs4": 13632,
+        "STROKE_006_runs4": 8575,
+        "STROKE_005_runs4": 2193,
+        "STROKE_004_runs4": 6384,
+        "STROKE_003_runs4": 11780,
+        "STROKE_002_runs4": 8721,
+        "STROKE_001_runs4": 4048,
+        "STROKE_000_runs4": 11542
+      },
+      "unionPx": 91925,
+      "overlapPx": 9288,
+      "overlapRatio": 0.10103889039978244,
+      "maxHiddenFrac": 0.5284590467376215,
+      "maxHiddenFracStroke": "STROKE_015_runs3",
+      "maxHiddenFracUnder": "STROKE_012_runs4",
+      "maxHiddenPx": 1276,
+      "maxHiddenPxPair": [
+        "STROKE_001_runs4",
+        "STROKE_000_runs4"
+      ],
+      "maxHiddenPxFrac": 0.31521739130434784,
+      "fullyHidden": [],
+      "pairs": [
+        {
+          "a": "STROKE_001_runs4",
+          "b": "STROKE_000_runs4",
+          "overlapPx": 1276,
+          "hiddenFracA": 0.31521739130434784,
+          "hiddenFracB": 0.11055276381909548
+        },
+        {
+          "a": "STROKE_012_runs4",
+          "b": "STROKE_009_runs4",
+          "overlapPx": 1200,
+          "hiddenFracA": 0.211864406779661,
+          "hiddenFracB": 0.18691588785046728
+        },
+        {
+          "a": "STROKE_015_runs3",
+          "b": "STROKE_012_runs4",
+          "overlapPx": 1142,
+          "hiddenFracA": 0.5284590467376215,
+          "hiddenFracB": 0.20162429378531074
+        },
+        {
+          "a": "STROKE_014_runs4",
+          "b": "STROKE_011_runs5",
+          "overlapPx": 1131,
+          "hiddenFracA": 0.3277310924369748,
+          "hiddenFracB": 0.29591836734693877
+        },
+        {
+          "a": "STROKE_011_runs5",
+          "b": "STROKE_008_runs5",
+          "overlapPx": 1092,
+          "hiddenFracA": 0.2857142857142857,
+          "hiddenFracB": 0.3277310924369748
+        },
+        {
+          "a": "STROKE_002_runs4",
+          "b": "STROKE_001_runs4",
+          "overlapPx": 748,
+          "hiddenFracA": 0.08576998050682261,
+          "hiddenFracB": 0.18478260869565216
+        },
+        {
+          "a": "STROKE_005_runs4",
+          "b": "STROKE_004_runs4",
+          "overlapPx": 731,
+          "hiddenFracA": 0.3333333333333333,
+          "hiddenFracB": 0.11450501253132832
+        },
+        {
+          "a": "STROKE_006_runs4",
+          "b": "STROKE_005_runs4",
+          "overlapPx": 645,
+          "hiddenFracA": 0.07521865889212828,
+          "hiddenFracB": 0.29411764705882354
+        },
+        {
+          "a": "STROKE_016_runs5",
+          "b": "STROKE_003_runs4",
+          "overlapPx": 419,
+          "hiddenFracA": 0.1397132377459153,
+          "hiddenFracB": 0.03556876061120543
+        },
+        {
+          "a": "STROKE_014_runs4",
+          "b": "STROKE_010_runs4",
+          "overlapPx": 377,
+          "hiddenFracA": 0.1092436974789916,
+          "hiddenFracB": 0.08702677746999077
+        },
+        {
+          "a": "STROKE_010_runs4",
+          "b": "STROKE_008_runs5",
+          "overlapPx": 364,
+          "hiddenFracA": 0.0840258541089566,
+          "hiddenFracB": 0.1092436974789916
+        },
+        {
+          "a": "STROKE_012_runs4",
+          "b": "STROKE_007_runs4",
+          "overlapPx": 160,
+          "hiddenFracA": 0.02824858757062147,
+          "hiddenFracB": 0.011737089201877934
+        },
+        {
+          "a": "STROKE_013_runs4",
+          "b": "STROKE_009_runs4",
+          "overlapPx": 3,
+          "hiddenFracA": 0.0013908205841446453,
+          "hiddenFracB": 0.00046728971962616824
+        }
+      ]
+    },
+    {
+      "char": "磨",
+      "face": "gothic",
+      "comp": "NEWMAT 磨 gothic",
+      "font": "NotoSansJP-Medium",
+      "strokeCount": 17,
+      "areaPx": {
+        "STROKE_016_runs4": 6432,
+        "STROKE_015_runs4": 5324,
+        "STROKE_014_runs4": 5124,
+        "STROKE_013_runs6": 8032,
+        "STROKE_012_runs4": 7338,
+        "STROKE_011_runs4": 11725,
+        "STROKE_010_runs4": 3113,
+        "STROKE_009_runs4": 3249,
+        "STROKE_008_runs8": 2136,
+        "STROKE_007_runs4": 3255,
+        "STROKE_006_runs4": 5075,
+        "STROKE_005_runs4": 4862,
+        "STROKE_004_runs4": 4929,
+        "STROKE_003_runs4": 4805,
+        "STROKE_002_runs4": 14313,
+        "STROKE_001_runs4": 2745,
+        "STROKE_000_runs4": 15729
+      },
+      "unionPx": 95758,
+      "overlapPx": 10465,
+      "overlapRatio": 0.10928590822698887,
+      "maxHiddenFrac": 0.3770491803278688,
+      "maxHiddenFracStroke": "STROKE_001_runs4",
+      "maxHiddenFracUnder": "STROKE_002_runs4",
+      "maxHiddenPx": 1408,
+      "maxHiddenPxPair": [
+        "STROKE_015_runs4",
+        "STROKE_013_runs6"
+      ],
+      "maxHiddenPxFrac": 0.2644628099173554,
+      "fullyHidden": [],
+      "pairs": [
+        {
+          "a": "STROKE_015_runs4",
+          "b": "STROKE_013_runs6",
+          "overlapPx": 1408,
+          "hiddenFracA": 0.2644628099173554,
+          "hiddenFracB": 0.1752988047808765
+        },
+        {
+          "a": "STROKE_014_runs4",
+          "b": "STROKE_013_runs6",
+          "overlapPx": 1344,
+          "hiddenFracA": 0.26229508196721313,
+          "hiddenFracB": 0.16733067729083664
+        },
+        {
+          "a": "STROKE_014_runs4",
+          "b": "STROKE_012_runs4",
+          "overlapPx": 1323,
+          "hiddenFracA": 0.2581967213114754,
+          "hiddenFracB": 0.1802943581357318
+        },
+        {
+          "a": "STROKE_013_runs6",
+          "b": "STROKE_012_runs4",
+          "overlapPx": 1220,
+          "hiddenFracA": 0.15189243027888447,
+          "hiddenFracB": 0.16625783592259472
+        },
+        {
+          "a": "STROKE_006_runs4",
+          "b": "STROKE_004_runs4",
+          "overlapPx": 1085,
+          "hiddenFracA": 0.21379310344827587,
+          "hiddenFracB": 0.22012578616352202
+        },
+        {
+          "a": "STROKE_005_runs4",
+          "b": "STROKE_003_runs4",
+          "overlapPx": 1054,
+          "hiddenFracA": 0.21678321678321677,
+          "hiddenFracB": 0.21935483870967742
+        },
+        {
+          "a": "STROKE_002_runs4",
+          "b": "STROKE_001_runs4",
+          "overlapPx": 1035,
+          "hiddenFracA": 0.07231188430098512,
+          "hiddenFracB": 0.3770491803278688
+        },
+        {
+          "a": "STROKE_012_runs4",
+          "b": "STROKE_011_runs4",
+          "overlapPx": 797,
+          "hiddenFracA": 0.10861270100844916,
+          "hiddenFracB": 0.06797441364605544
+        },
+        {
+          "a": "STROKE_002_runs4",
+          "b": "STROKE_000_runs4",
+          "overlapPx": 780,
+          "hiddenFracA": 0.05449591280653951,
+          "hiddenFracB": 0.04958992942971581
+        },
+        {
+          "a": "STROKE_007_runs4",
+          "b": "STROKE_005_runs4",
+          "overlapPx": 668,
+          "hiddenFracA": 0.20522273425499232,
+          "hiddenFracB": 0.13739201974496093
+        },
+        {
+          "a": "STROKE_009_runs4",
+          "b": "STROKE_006_runs4",
+          "overlapPx": 651,
+          "hiddenFracA": 0.20036934441366575,
+          "hiddenFracB": 0.12827586206896552
+        },
+        {
+          "a": "STROKE_016_runs4",
+          "b": "STROKE_015_runs4",
+          "overlapPx": 608,
+          "hiddenFracA": 0.0945273631840796,
+          "hiddenFracB": 0.11419984973703982
+        },
+        {
+          "a": "STROKE_016_runs4",
+          "b": "STROKE_014_runs4",
+          "overlapPx": 544,
+          "hiddenFracA": 0.0845771144278607,
+          "hiddenFracB": 0.10616705698672912
+        },
+        {
+          "a": "STROKE_010_runs4",
+          "b": "STROKE_006_runs4",
+          "overlapPx": 498,
+          "hiddenFracA": 0.1599743013170575,
+          "hiddenFracB": 0.09812807881773399
+        },
+        {
+          "a": "STROKE_009_runs4",
+          "b": "STROKE_004_runs4",
+          "overlapPx": 396,
+          "hiddenFracA": 0.12188365650969529,
+          "hiddenFracB": 0.08034083992696288
+        },
+        {
+          "a": "STROKE_007_runs4",
+          "b": "STROKE_003_runs4",
+          "overlapPx": 394,
+          "hiddenFracA": 0.12104454685099847,
+          "hiddenFracB": 0.08199791883454735
+        },
+        {
+          "a": "STROKE_008_runs8",
+          "b": "STROKE_005_runs4",
+          "overlapPx": 315,
+          "hiddenFracA": 0.14747191011235955,
+          "hiddenFracB": 0.06478815302344713
+        },
+        {
+          "a": "STROKE_010_runs4",
+          "b": "STROKE_004_runs4",
+          "overlapPx": 240,
+          "hiddenFracA": 0.07709604882749758,
+          "hiddenFracB": 0.048691418137553254
+        },
+        {
+          "a": "STROKE_010_runs4",
+          "b": "STROKE_009_runs4",
+          "overlapPx": 93,
+          "hiddenFracA": 0.029874718920655317,
+          "hiddenFracB": 0.028624192059095107
+        }
+      ]
+    },
+    {
+      "char": "舞",
+      "face": "gothic",
+      "comp": "NEWMAT 舞 gothic",
+      "font": "NotoSansJP-Medium",
+      "strokeCount": 16,
+      "areaPx": {
+        "STROKE_015_runs4": 7854,
+        "STROKE_014_runs6": 8447,
+        "STROKE_013_runs4": 7644,
+        "STROKE_012_runs4": 3132,
+        "STROKE_011_runs4": 2434,
+        "STROKE_010_runs4": 6834,
+        "STROKE_009_runs4": 2938,
+        "STROKE_008_runs4": 5015,
+        "STROKE_007_runs4": 13755,
+        "STROKE_006_runs4": 6160,
+        "STROKE_005_runs4": 5544,
+        "STROKE_004_runs4": 5688,
+        "STROKE_003_runs4": 6006,
+        "STROKE_002_runs4": 14724,
+        "STROKE_001_runs4": 10989,
+        "STROKE_000_runs4": 4905
+      },
+      "unionPx": 94188,
+      "overlapPx": 17569,
+      "overlapRatio": 0.18653119293328238,
+      "maxHiddenFrac": 0.2498298162014976,
+      "maxHiddenFracStroke": "STROKE_009_runs4",
+      "maxHiddenFracUnder": "STROKE_008_runs4",
+      "maxHiddenPx": 1440,
+      "maxHiddenPxPair": [
+        "STROKE_006_runs4",
+        "STROKE_002_runs4"
+      ],
+      "maxHiddenPxFrac": 0.23376623376623376,
+      "fullyHidden": [],
+      "pairs": [
+        {
+          "a": "STROKE_006_runs4",
+          "b": "STROKE_002_runs4",
+          "overlapPx": 1440,
+          "hiddenFracA": 0.23376623376623376,
+          "hiddenFracB": 0.097799511002445
+        },
+        {
+          "a": "STROKE_003_runs4",
+          "b": "STROKE_002_runs4",
+          "overlapPx": 1404,
+          "hiddenFracA": 0.23376623376623376,
+          "hiddenFracB": 0.09535452322738386
+        },
+        {
+          "a": "STROKE_004_runs4",
+          "b": "STROKE_002_runs4",
+          "overlapPx": 1332,
+          "hiddenFracA": 0.23417721518987342,
+          "hiddenFracB": 0.09046454767726161
+        },
+        {
+          "a": "STROKE_013_runs4",
+          "b": "STROKE_010_runs4",
+          "overlapPx": 1326,
+          "hiddenFracA": 0.17346938775510204,
+          "hiddenFracB": 0.19402985074626866
+        },
+        {
+          "a": "STROKE_005_runs4",
+          "b": "STROKE_002_runs4",
+          "overlapPx": 1296,
+          "hiddenFracA": 0.23376623376623376,
+          "hiddenFracB": 0.08801955990220049
+        },
+        {
+          "a": "STROKE_015_runs4",
+          "b": "STROKE_013_runs4",
+          "overlapPx": 1287,
+          "hiddenFracA": 0.1638655462184874,
+          "hiddenFracB": 0.1683673469387755
+        },
+        {
+          "a": "STROKE_006_runs4",
+          "b": "STROKE_001_runs4",
+          "overlapPx": 880,
+          "hiddenFracA": 0.14285714285714285,
+          "hiddenFracB": 0.08008008008008008
+        },
+        {
+          "a": "STROKE_003_runs4",
+          "b": "STROKE_001_runs4",
+          "overlapPx": 855,
+          "hiddenFracA": 0.14235764235764237,
+          "hiddenFracB": 0.07780507780507781
+        },
+        {
+          "a": "STROKE_004_runs4",
+          "b": "STROKE_001_runs4",
+          "overlapPx": 812,
+          "hiddenFracA": 0.14275668073136427,
+          "hiddenFracB": 0.07389207389207389
+        },
+        {
+          "a": "STROKE_005_runs4",
+          "b": "STROKE_001_runs4",
+          "overlapPx": 792,
+          "hiddenFracA": 0.14285714285714285,
+          "hiddenFracB": 0.07207207207207207
+        },
+        {
+          "a": "STROKE_009_runs4",
+          "b": "STROKE_008_runs4",
+          "overlapPx": 734,
+          "hiddenFracA": 0.2498298162014976,
+          "hiddenFracB": 0.14636091724825523
+        },
+        {
+          "a": "STROKE_001_runs4",
+          "b": "STROKE_000_runs4",
+          "overlapPx": 726,
+          "hiddenFracA": 0.06606606606606606,
+          "hiddenFracB": 0.14801223241590214
+        },
+        {
+          "a": "STROKE_012_runs4",
+          "b": "STROKE_010_runs4",
+          "overlapPx": 720,
+          "hiddenFracA": 0.22988505747126436,
+          "hiddenFracB": 0.10535557506584724
+        },
+        {
+          "a": "STROKE_015_runs4",
+          "b": "STROKE_012_runs4",
+          "overlapPx": 684,
+          "hiddenFracA": 0.08708938120702826,
+          "hiddenFracB": 0.21839080459770116
+        },
+        {
+          "a": "STROKE_007_runs4",
+          "b": "STROKE_006_runs4",
+          "overlapPx": 680,
+          "hiddenFracA": 0.04943656852053799,
+          "hiddenFracB": 0.11038961038961038
+        },
+        {
+          "a": "STROKE_007_runs4",
+          "b": "STROKE_003_runs4",
+          "overlapPx": 663,
+          "hiddenFracA": 0.048200654307524536,
+          "hiddenFracB": 0.11038961038961038
+        },
+        {
+          "a": "STROKE_007_runs4",
+          "b": "STROKE_004_runs4",
+          "overlapPx": 621,
+          "hiddenFracA": 0.04514721919302072,
+          "hiddenFracB": 0.10917721518987342
+        },
+        {
+          "a": "STROKE_007_runs4",
+          "b": "STROKE_005_runs4",
+          "overlapPx": 612,
+          "hiddenFracA": 0.04449291166848419,
+          "hiddenFracB": 0.11038961038961038
+        },
+        {
+          "a": "STROKE_014_runs6",
+          "b": "STROKE_009_runs4",
+          "overlapPx": 440,
+          "hiddenFracA": 0.052089499230496036,
+          "hiddenFracB": 0.14976174268209666
+        },
+        {
+          "a": "STROKE_003_runs4",
+          "b": "STROKE_000_runs4",
+          "overlapPx": 325,
+          "hiddenFracA": 0.05411255411255411,
+          "hiddenFracB": 0.06625891946992865
+        },
+        {
+          "a": "STROKE_014_runs6",
+          "b": "STROKE_011_runs4",
+          "overlapPx": 298,
+          "hiddenFracA": 0.03527879720610868,
+          "hiddenFracB": 0.12243221035332785
+        },
+        {
+          "a": "STROKE_011_runs4",
+          "b": "STROKE_008_runs4",
+          "overlapPx": 246,
+          "hiddenFracA": 0.10106820049301561,
+          "hiddenFracB": 0.04905284147557328
+        },
+        {
+          "a": "STROKE_008_runs4",
+          "b": "STROKE_007_runs4",
+          "overlapPx": 20,
+          "hiddenFracA": 0.003988035892323031,
+          "hiddenFracB": 0.0014540167211922936
+        }
+      ]
+    },
+    {
+      "char": "東",
+      "face": "gothic",
+      "comp": "NEWMAT 東 gothic",
+      "font": "NotoSansJP-Medium",
+      "strokeCount": 7,
+      "areaPx": {
+        "STROKE_006_runs4": 9387,
+        "STROKE_005_runs4": 9357,
+        "STROKE_004_runs4": 19642,
+        "STROKE_003_runs2": 10368,
+        "STROKE_002_runs6": 11116,
+        "STROKE_001_runs4": 42487,
+        "STROKE_000_runs4": 16605
+      },
+      "unionPx": 85618,
+      "overlapPx": 20145,
+      "overlapRatio": 0.2352893083230162,
+      "maxHiddenFrac": 1,
+      "maxHiddenFracStroke": "STROKE_003_runs2",
+      "maxHiddenFracUnder": "STROKE_001_runs4",
+      "maxHiddenPx": 11116,
+      "maxHiddenPxPair": [
+        "STROKE_002_runs6",
+        "STROKE_001_runs4"
+      ],
+      "maxHiddenPxFrac": 1,
+      "fullyHidden": [
+        {
+          "stroke": "STROKE_002_runs6",
+          "under": "STROKE_001_runs4",
+          "areaPx": 11116
+        },
+        {
+          "stroke": "STROKE_003_runs2",
+          "under": "STROKE_001_runs4",
+          "areaPx": 10368
+        }
+      ],
+      "pairs": [
+        {
+          "a": "STROKE_002_runs6",
+          "b": "STROKE_001_runs4",
+          "overlapPx": 11116,
+          "hiddenFracA": 1,
+          "hiddenFracB": 0.26163297008496716
+        },
+        {
+          "a": "STROKE_003_runs2",
+          "b": "STROKE_001_runs4",
+          "overlapPx": 10368,
+          "hiddenFracA": 1,
+          "hiddenFracB": 0.2440275849083249
+        },
+        {
+          "a": "STROKE_004_runs4",
+          "b": "STROKE_001_runs4",
+          "overlapPx": 7958,
+          "hiddenFracA": 0.405152224824356,
+          "hiddenFracB": 0.18730435191941064
+        },
+        {
+          "a": "STROKE_003_runs2",
+          "b": "STROKE_002_runs6",
+          "overlapPx": 7712,
+          "hiddenFracA": 0.7438271604938271,
+          "hiddenFracB": 0.6937747391147895
+        },
+        {
+          "a": "STROKE_004_runs4",
+          "b": "STROKE_002_runs6",
+          "overlapPx": 4876,
+          "hiddenFracA": 0.24824355971896955,
+          "hiddenFracB": 0.4386469953220583
+        },
+        {
+          "a": "STROKE_004_runs4",
+          "b": "STROKE_000_runs4",
+          "overlapPx": 1886,
+          "hiddenFracA": 0.09601873536299765,
+          "hiddenFracB": 0.11358024691358025
+        },
+        {
+          "a": "STROKE_004_runs4",
+          "b": "STROKE_003_runs2",
+          "overlapPx": 1472,
+          "hiddenFracA": 0.07494145199063232,
+          "hiddenFracB": 0.1419753086419753
+        },
+        {
+          "a": "STROKE_005_runs4",
+          "b": "STROKE_001_runs4",
+          "overlapPx": 873,
+          "hiddenFracA": 0.09329913433792883,
+          "hiddenFracB": 0.02054746157648222
+        },
+        {
+          "a": "STROKE_006_runs4",
+          "b": "STROKE_001_runs4",
+          "overlapPx": 788,
+          "hiddenFracA": 0.08394588260360072,
+          "hiddenFracB": 0.01854684962459105
+        },
+        {
+          "a": "STROKE_005_runs4",
+          "b": "STROKE_004_runs4",
+          "overlapPx": 529,
+          "hiddenFracA": 0.05653521427808058,
+          "hiddenFracB": 0.026932084309133488
+        },
+        {
+          "a": "STROKE_006_runs4",
+          "b": "STROKE_004_runs4",
+          "overlapPx": 437,
+          "hiddenFracA": 0.04655374454032172,
+          "hiddenFracB": 0.02224824355971897
+        }
+      ]
+    },
+    {
+      "char": "龜",
+      "face": "gothic",
+      "comp": "NEWMAT 龜 gothic",
+      "font": "NotoSansJP-Medium",
+      "strokeCount": 25,
+      "areaPx": {
+        "STROKE_024_runs5": 2060,
+        "STROKE_023_runs4": 4321,
+        "STROKE_022_runs4": 3162,
+        "STROKE_021_runs4": 3870,
+        "STROKE_020_runs4": 2369,
+        "STROKE_019_runs5": 2040,
+        "STROKE_018_runs5": 6195,
+        "STROKE_017_runs4": 2332,
+        "STROKE_016_runs4": 2761,
+        "STROKE_015_runs4": 20453,
+        "STROKE_014_runs5": 2080,
+        "STROKE_013_runs4": 11063,
+        "STROKE_012_runs4": 3104,
+        "STROKE_011_runs4": 3840,
+        "STROKE_010_runs4": 2369,
+        "STROKE_009_runs5": 4228,
+        "STROKE_008_runs5": 2163,
+        "STROKE_007_runs4": 3456,
+        "STROKE_006_runs5": 2912,
+        "STROKE_005_runs5": 3400,
+        "STROKE_004_runs4": 3276,
+        "STROKE_003_runs5": 7938,
+        "STROKE_002_runs7": 2951,
+        "STROKE_001_runs4": 5898,
+        "STROKE_000_runs4": 3837
+      },
+      "unionPx": 92506,
+      "overlapPx": 19263,
+      "overlapRatio": 0.20823514150433486,
+      "maxHiddenFrac": 0.3482142857142857,
+      "maxHiddenFracStroke": "STROKE_006_runs5",
+      "maxHiddenFracUnder": "STROKE_004_runs4",
+      "maxHiddenPx": 1140,
+      "maxHiddenPxPair": [
+        "STROKE_021_runs4",
+        "STROKE_015_runs4"
+      ],
+      "maxHiddenPxFrac": 0.29457364341085274,
+      "fullyHidden": [],
+      "pairs": [
+        {
+          "a": "STROKE_021_runs4",
+          "b": "STROKE_015_runs4",
+          "overlapPx": 1140,
+          "hiddenFracA": 0.29457364341085274,
+          "hiddenFracB": 0.055737544614481986
+        },
+        {
+          "a": "STROKE_015_runs4",
+          "b": "STROKE_011_runs4",
+          "overlapPx": 1140,
+          "hiddenFracA": 0.055737544614481986,
+          "hiddenFracB": 0.296875
+        },
+        {
+          "a": "STROKE_007_runs4",
+          "b": "STROKE_005_runs5",
+          "overlapPx": 1080,
+          "hiddenFracA": 0.3125,
+          "hiddenFracB": 0.3176470588235294
+        },
+        {
+          "a": "STROKE_005_runs5",
+          "b": "STROKE_003_runs5",
+          "overlapPx": 1080,
+          "hiddenFracA": 0.3176470588235294,
+          "hiddenFracB": 0.1360544217687075
+        },
+        {
+          "a": "STROKE_023_runs4",
+          "b": "STROKE_018_runs5",
+          "overlapPx": 1015,
+          "hiddenFracA": 0.2348993288590604,
+          "hiddenFracB": 0.1638418079096045
+        },
+        {
+          "a": "STROKE_006_runs5",
+          "b": "STROKE_004_runs4",
+          "overlapPx": 1014,
+          "hiddenFracA": 0.3482142857142857,
+          "hiddenFracB": 0.30952380952380953
+        },
+        {
+          "a": "STROKE_018_runs5",
+          "b": "STROKE_009_runs5",
+          "overlapPx": 980,
+          "hiddenFracA": 0.15819209039548024,
+          "hiddenFracB": 0.23178807947019867
+        },
+        {
+          "a": "STROKE_015_runs4",
+          "b": "STROKE_003_runs5",
+          "overlapPx": 836,
+          "hiddenFracA": 0.04087419938395345,
+          "hiddenFracB": 0.10531620055429579
+        },
+        {
+          "a": "STROKE_013_runs4",
+          "b": "STROKE_003_runs5",
+          "overlapPx": 777,
+          "hiddenFracA": 0.07023411371237458,
+          "hiddenFracB": 0.09788359788359788
+        },
+        {
+          "a": "STROKE_012_runs4",
+          "b": "STROKE_008_runs5",
+          "overlapPx": 672,
+          "hiddenFracA": 0.21649484536082475,
+          "hiddenFracB": 0.3106796116504854
+        },
+        {
+          "a": "STROKE_003_runs5",
+          "b": "STROKE_002_runs7",
+          "overlapPx": 672,
+          "hiddenFracA": 0.08465608465608465,
+          "hiddenFracB": 0.2277194171467299
+        },
+        {
+          "a": "STROKE_014_runs5",
+          "b": "STROKE_012_runs4",
+          "overlapPx": 640,
+          "hiddenFracA": 0.3076923076923077,
+          "hiddenFracB": 0.20618556701030927
+        },
+        {
+          "a": "STROKE_024_runs5",
+          "b": "STROKE_022_runs4",
+          "overlapPx": 620,
+          "hiddenFracA": 0.30097087378640774,
+          "hiddenFracB": 0.19607843137254902
+        },
+        {
+          "a": "STROKE_022_runs4",
+          "b": "STROKE_019_runs5",
+          "overlapPx": 620,
+          "hiddenFracA": 0.19607843137254902,
+          "hiddenFracB": 0.30392156862745096
+        },
+        {
+          "a": "STROKE_017_runs4",
+          "b": "STROKE_016_runs4",
+          "overlapPx": 620,
+          "hiddenFracA": 0.2658662092624357,
+          "hiddenFracB": 0.22455632017385005
+        },
+        {
+          "a": "STROKE_004_runs4",
+          "b": "STROKE_001_runs4",
+          "overlapPx": 615,
+          "hiddenFracA": 0.18772893772893773,
+          "hiddenFracB": 0.10427263479145472
+        },
+        {
+          "a": "STROKE_001_runs4",
+          "b": "STROKE_000_runs4",
+          "overlapPx": 606,
+          "hiddenFracA": 0.10274669379450661,
+          "hiddenFracB": 0.15793588741204065
+        },
+        {
+          "a": "STROKE_021_runs4",
+          "b": "STROKE_013_runs4",
+          "overlapPx": 570,
+          "hiddenFracA": 0.14728682170542637,
+          "hiddenFracB": 0.05152309500135587
+        },
+        {
+          "a": "STROKE_012_runs4",
+          "b": "STROKE_011_runs4",
+          "overlapPx": 570,
+          "hiddenFracA": 0.18363402061855671,
+          "hiddenFracB": 0.1484375
+        },
+        {
+          "a": "STROKE_022_runs4",
+          "b": "STROKE_021_runs4",
+          "overlapPx": 540,
+          "hiddenFracA": 0.17077798861480076,
+          "hiddenFracB": 0.13953488372093023
+        },
+        {
+          "a": "STROKE_013_runs4",
+          "b": "STROKE_011_runs4",
+          "overlapPx": 540,
+          "hiddenFracA": 0.04881135315917925,
+          "hiddenFracB": 0.140625
+        },
+        {
+          "a": "STROKE_013_runs4",
+          "b": "STROKE_009_runs5",
+          "overlapPx": 532,
+          "hiddenFracA": 0.04808822200126548,
+          "hiddenFracB": 0.12582781456953643
+        },
+        {
+          "a": "STROKE_023_runs4",
+          "b": "STROKE_013_runs4",
+          "overlapPx": 493,
+          "hiddenFracA": 0.11409395973154363,
+          "hiddenFracB": 0.04456295760643587
+        },
+        {
+          "a": "STROKE_002_runs7",
+          "b": "STROKE_000_runs4",
+          "overlapPx": 489,
+          "hiddenFracA": 0.16570654015587935,
+          "hiddenFracB": 0.127443315089914
+        },
+        {
+          "a": "STROKE_013_runs4",
+          "b": "STROKE_007_runs4",
+          "overlapPx": 486,
+          "hiddenFracA": 0.04393021784326132,
+          "hiddenFracB": 0.140625
+        },
+        {
+          "a": "STROKE_004_runs4",
+          "b": "STROKE_003_runs5",
+          "overlapPx": 378,
+          "hiddenFracA": 0.11538461538461539,
+          "hiddenFracB": 0.047619047619047616
+        },
+        {
+          "a": "STROKE_015_runs4",
+          "b": "STROKE_006_runs5",
+          "overlapPx": 260,
+          "hiddenFracA": 0.012712071578741505,
+          "hiddenFracB": 0.08928571428571429
+        },
+        {
+          "a": "STROKE_022_runs4",
+          "b": "STROKE_020_runs4",
+          "overlapPx": 253,
+          "hiddenFracA": 0.08001265022137888,
+          "hiddenFracB": 0.10679611650485436
+        },
+        {
+          "a": "STROKE_012_runs4",
+          "b": "STROKE_010_runs4",
+          "overlapPx": 253,
+          "hiddenFracA": 0.08150773195876289,
+          "hiddenFracB": 0.10679611650485436
+        },
+        {
+          "a": "STROKE_013_runs4",
+          "b": "STROKE_002_runs7",
+          "overlapPx": 142,
+          "hiddenFracA": 0.012835578052969357,
+          "hiddenFracB": 0.04811928159945781
+        },
+        {
+          "a": "STROKE_003_runs5",
+          "b": "STROKE_001_runs4",
+          "overlapPx": 86,
+          "hiddenFracA": 0.010833963214915596,
+          "hiddenFracB": 0.014581213970837573
+        },
+        {
+          "a": "STROKE_023_runs4",
+          "b": "STROKE_015_runs4",
+          "overlapPx": 81,
+          "hiddenFracA": 0.018745660726683638,
+          "hiddenFracB": 0.00396029922260793
+        },
+        {
+          "a": "STROKE_018_runs5",
+          "b": "STROKE_015_runs4",
+          "overlapPx": 81,
+          "hiddenFracA": 0.013075060532687652,
+          "hiddenFracB": 0.00396029922260793
+        }
+      ]
+    },
+    {
+      "char": "響",
+      "face": "gothic",
+      "comp": "NEWMAT 響 gothic",
+      "font": "NotoSansJP-Medium",
+      "strokeCount": 26,
+      "areaPx": {
+        "STROKE_025_runs4": 5474,
+        "STROKE_024_runs4": 4788,
+        "STROKE_023_runs4": 4760,
+        "STROKE_022_runs4": 4560,
+        "STROKE_021_runs6": 6984,
+        "STROKE_020_runs4": 12035,
+        "STROKE_019_runs4": 1654,
+        "STROKE_018_runs4": 1379,
+        "STROKE_017_runs4": 9128,
+        "STROKE_016_runs4": 1681,
+        "STROKE_015_runs4": 3999,
+        "STROKE_014_runs4": 2306,
+        "STROKE_013_runs4": 5466,
+        "STROKE_012_runs6": 4673,
+        "STROKE_011_runs5": 3434,
+        "STROKE_010_runs4": 6685,
+        "STROKE_009_runs5": 2784,
+        "STROKE_008_runs4": 5372,
+        "STROKE_007_runs4": 3684,
+        "STROKE_006_runs4": 2542,
+        "STROKE_005_runs7": 3143,
+        "STROKE_004_runs4": 3604,
+        "STROKE_003_runs4": 2300,
+        "STROKE_002_runs5": 3069,
+        "STROKE_001_runs5": 2668,
+        "STROKE_000_runs4": 2237
+      },
+      "unionPx": 97035,
+      "overlapPx": 13373,
+      "overlapRatio": 0.1378162518678827,
+      "maxHiddenFrac": 0.43902439024390244,
+      "maxHiddenFracStroke": "STROKE_016_runs4",
+      "maxHiddenFracUnder": "STROKE_017_runs4",
+      "maxHiddenPx": 1085,
+      "maxHiddenPxPair": [
+        "STROKE_010_runs4",
+        "STROKE_002_runs5"
+      ],
+      "maxHiddenPxFrac": 0.35353535353535354,
+      "fullyHidden": [],
+      "pairs": [
+        {
+          "a": "STROKE_010_runs4",
+          "b": "STROKE_002_runs5",
+          "overlapPx": 1085,
+          "hiddenFracA": 0.16230366492146597,
+          "hiddenFracB": 0.35353535353535354
+        },
+        {
+          "a": "STROKE_024_runs4",
+          "b": "STROKE_021_runs6",
+          "overlapPx": 1008,
+          "hiddenFracA": 0.21052631578947367,
+          "hiddenFracB": 0.14432989690721648
+        },
+        {
+          "a": "STROKE_022_runs4",
+          "b": "STROKE_021_runs6",
+          "overlapPx": 960,
+          "hiddenFracA": 0.21052631578947367,
+          "hiddenFracB": 0.13745704467353953
+        },
+        {
+          "a": "STROKE_009_runs5",
+          "b": "STROKE_004_runs4",
+          "overlapPx": 816,
+          "hiddenFracA": 0.29310344827586204,
+          "hiddenFracB": 0.22641509433962265
+        },
+        {
+          "a": "STROKE_004_runs4",
+          "b": "STROKE_001_runs5",
+          "overlapPx": 782,
+          "hiddenFracA": 0.2169811320754717,
+          "hiddenFracB": 0.29310344827586204
+        },
+        {
+          "a": "STROKE_012_runs6",
+          "b": "STROKE_005_runs7",
+          "overlapPx": 741,
+          "hiddenFracA": 0.15857051144874812,
+          "hiddenFracB": 0.2357620108176901
+        },
+        {
+          "a": "STROKE_017_runs4",
+          "b": "STROKE_016_runs4",
+          "overlapPx": 738,
+          "hiddenFracA": 0.08085013146362839,
+          "hiddenFracB": 0.43902439024390244
+        },
+        {
+          "a": "STROKE_013_runs4",
+          "b": "STROKE_011_runs5",
+          "overlapPx": 594,
+          "hiddenFracA": 0.10867178924259056,
+          "hiddenFracB": 0.1729761211415259
+        },
+        {
+          "a": "STROKE_011_runs5",
+          "b": "STROKE_007_runs4",
+          "overlapPx": 557,
+          "hiddenFracA": 0.16220151426907398,
+          "hiddenFracB": 0.15119435396308362
+        },
+        {
+          "a": "STROKE_009_runs5",
+          "b": "STROKE_008_runs4",
+          "overlapPx": 504,
+          "hiddenFracA": 0.1810344827586207,
+          "hiddenFracB": 0.09381980640357408
+        },
+        {
+          "a": "STROKE_015_runs4",
+          "b": "STROKE_014_runs4",
+          "overlapPx": 501,
+          "hiddenFracA": 0.12528132033008252,
+          "hiddenFracB": 0.21725932350390287
+        },
+        {
+          "a": "STROKE_015_runs4",
+          "b": "STROKE_008_runs4",
+          "overlapPx": 501,
+          "hiddenFracA": 0.12528132033008252,
+          "hiddenFracB": 0.09326135517498138
+        },
+        {
+          "a": "STROKE_008_runs4",
+          "b": "STROKE_003_runs4",
+          "overlapPx": 483,
+          "hiddenFracA": 0.08991064780342517,
+          "hiddenFracB": 0.21
+        },
+        {
+          "a": "STROKE_008_runs4",
+          "b": "STROKE_001_runs5",
+          "overlapPx": 483,
+          "hiddenFracA": 0.08991064780342517,
+          "hiddenFracB": 0.1810344827586207
+        },
+        {
+          "a": "STROKE_007_runs4",
+          "b": "STROKE_006_runs4",
+          "overlapPx": 459,
+          "hiddenFracA": 0.1245928338762215,
+          "hiddenFracB": 0.18056648308418569
+        },
+        {
+          "a": "STROKE_006_runs4",
+          "b": "STROKE_000_runs4",
+          "overlapPx": 434,
+          "hiddenFracA": 0.17073170731707318,
+          "hiddenFracB": 0.19400983459991059
+        },
+        {
+          "a": "STROKE_005_runs7",
+          "b": "STROKE_002_runs5",
+          "overlapPx": 433,
+          "hiddenFracA": 0.1377664651606745,
+          "hiddenFracB": 0.14108830237862496
+        },
+        {
+          "a": "STROKE_004_runs4",
+          "b": "STROKE_003_runs4",
+          "overlapPx": 414,
+          "hiddenFracA": 0.1148723640399556,
+          "hiddenFracB": 0.18
+        },
+        {
+          "a": "STROKE_025_runs4",
+          "b": "STROKE_022_runs4",
+          "overlapPx": 391,
+          "hiddenFracA": 0.07142857142857142,
+          "hiddenFracB": 0.08574561403508772
+        },
+        {
+          "a": "STROKE_023_runs4",
+          "b": "STROKE_022_runs4",
+          "overlapPx": 340,
+          "hiddenFracA": 0.07142857142857142,
+          "hiddenFracB": 0.07456140350877193
+        },
+        {
+          "a": "STROKE_025_runs4",
+          "b": "STROKE_024_runs4",
+          "overlapPx": 276,
+          "hiddenFracA": 0.05042016806722689,
+          "hiddenFracB": 0.05764411027568922
+        },
+        {
+          "a": "STROKE_024_runs4",
+          "b": "STROKE_023_runs4",
+          "overlapPx": 240,
+          "hiddenFracA": 0.05012531328320802,
+          "hiddenFracB": 0.05042016806722689
+        },
+        {
+          "a": "STROKE_020_runs4",
+          "b": "STROKE_019_runs4",
+          "overlapPx": 232,
+          "hiddenFracA": 0.01927710843373494,
+          "hiddenFracB": 0.14026602176541716
+        },
+        {
+          "a": "STROKE_019_runs4",
+          "b": "STROKE_017_runs4",
+          "overlapPx": 174,
+          "hiddenFracA": 0.10519951632406288,
+          "hiddenFracB": 0.01906222611744084
+        },
+        {
+          "a": "STROKE_020_runs4",
+          "b": "STROKE_018_runs4",
+          "overlapPx": 152,
+          "hiddenFracA": 0.012629829663481511,
+          "hiddenFracB": 0.11022480058013052
+        },
+        {
+          "a": "STROKE_018_runs4",
+          "b": "STROKE_017_runs4",
+          "overlapPx": 56,
+          "hiddenFracA": 0.04060913705583756,
+          "hiddenFracB": 0.006134969325153374
+        },
+        {
+          "a": "STROKE_017_runs4",
+          "b": "STROKE_013_runs4",
+          "overlapPx": 18,
+          "hiddenFracA": 0.001971954425942156,
+          "hiddenFracB": 0.003293084522502744
+        },
+        {
+          "a": "STROKE_014_runs4",
+          "b": "STROKE_009_runs5",
+          "overlapPx": 2,
+          "hiddenFracA": 0.0008673026886383347,
+          "hiddenFracB": 0.0007183908045977011
+        },
+        {
+          "a": "STROKE_014_runs4",
+          "b": "STROKE_004_runs4",
+          "overlapPx": 1,
+          "hiddenFracA": 0.0004336513443191674,
+          "hiddenFracB": 0.0002774694783573807
+        }
+      ]
+    },
+    {
+      "char": "書",
+      "face": "gothic",
+      "comp": "NEWMAT 書 gothic",
+      "font": "NotoSansJP-Medium",
+      "strokeCount": 12,
+      "areaPx": {
+        "STROKE_011_runs4": 7308,
+        "STROKE_010_runs4": 6424,
+        "STROKE_009_runs4": 6552,
+        "STROKE_008_runs4": 6132,
+        "STROKE_007_runs6": 8400,
+        "STROKE_006_runs4": 12772,
+        "STROKE_005_runs4": 10063,
+        "STROKE_004_runs5": 8478,
+        "STROKE_003_runs4": 11176,
+        "STROKE_002_runs4": 5590,
+        "STROKE_001_runs4": 12772,
+        "STROKE_000_runs5": 8316
+      },
+      "unionPx": 89934,
+      "overlapPx": 14049,
+      "overlapRatio": 0.15621455734205084,
+      "maxHiddenFrac": 0.23846153846153847,
+      "maxHiddenFracStroke": "STROKE_002_runs4",
+      "maxHiddenFracUnder": "STROKE_001_runs4",
+      "maxHiddenPx": 1364,
+      "maxHiddenPxPair": [
+        "STROKE_003_runs4",
+        "STROKE_001_runs4"
+      ],
+      "maxHiddenPxFrac": 0.1220472440944882,
+      "fullyHidden": [],
+      "pairs": [
+        {
+          "a": "STROKE_003_runs4",
+          "b": "STROKE_001_runs4",
+          "overlapPx": 1364,
+          "hiddenFracA": 0.1220472440944882,
+          "hiddenFracB": 0.10679611650485436
+        },
+        {
+          "a": "STROKE_002_runs4",
+          "b": "STROKE_001_runs4",
+          "overlapPx": 1333,
+          "hiddenFracA": 0.23846153846153847,
+          "hiddenFracB": 0.10436893203883495
+        },
+        {
+          "a": "STROKE_005_runs4",
+          "b": "STROKE_003_runs4",
+          "overlapPx": 1276,
+          "hiddenFracA": 0.12680115273775217,
+          "hiddenFracB": 0.1141732283464567
+        },
+        {
+          "a": "STROKE_010_runs4",
+          "b": "STROKE_007_runs6",
+          "overlapPx": 1232,
+          "hiddenFracA": 0.1917808219178082,
+          "hiddenFracB": 0.14666666666666667
+        },
+        {
+          "a": "STROKE_004_runs5",
+          "b": "STROKE_003_runs4",
+          "overlapPx": 1188,
+          "hiddenFracA": 0.14012738853503184,
+          "hiddenFracB": 0.1062992125984252
+        },
+        {
+          "a": "STROKE_003_runs4",
+          "b": "STROKE_000_runs5",
+          "overlapPx": 1188,
+          "hiddenFracA": 0.1062992125984252,
+          "hiddenFracB": 0.14285714285714285
+        },
+        {
+          "a": "STROKE_008_runs4",
+          "b": "STROKE_007_runs6",
+          "overlapPx": 1176,
+          "hiddenFracA": 0.1917808219178082,
+          "hiddenFracB": 0.14
+        },
+        {
+          "a": "STROKE_004_runs5",
+          "b": "STROKE_002_runs4",
+          "overlapPx": 1161,
+          "hiddenFracA": 0.13694267515923567,
+          "hiddenFracB": 0.2076923076923077
+        },
+        {
+          "a": "STROKE_002_runs4",
+          "b": "STROKE_000_runs5",
+          "overlapPx": 1161,
+          "hiddenFracA": 0.2076923076923077,
+          "hiddenFracB": 0.1396103896103896
+        },
+        {
+          "a": "STROKE_006_runs4",
+          "b": "STROKE_003_runs4",
+          "overlapPx": 880,
+          "hiddenFracA": 0.0689007203257125,
+          "hiddenFracB": 0.07874015748031496
+        },
+        {
+          "a": "STROKE_011_runs4",
+          "b": "STROKE_008_runs4",
+          "overlapPx": 609,
+          "hiddenFracA": 0.08333333333333333,
+          "hiddenFracB": 0.09931506849315068
+        },
+        {
+          "a": "STROKE_009_runs4",
+          "b": "STROKE_008_runs4",
+          "overlapPx": 546,
+          "hiddenFracA": 0.08333333333333333,
+          "hiddenFracB": 0.08904109589041095
+        },
+        {
+          "a": "STROKE_011_runs4",
+          "b": "STROKE_010_runs4",
+          "overlapPx": 493,
+          "hiddenFracA": 0.06746031746031746,
+          "hiddenFracB": 0.07674346201743462
+        },
+        {
+          "a": "STROKE_010_runs4",
+          "b": "STROKE_009_runs4",
+          "overlapPx": 442,
+          "hiddenFracA": 0.06880448318804483,
+          "hiddenFracB": 0.06746031746031746
+        }
+      ]
+    },
+    {
+      "char": "風",
+      "face": "gothic",
+      "comp": "NEWMAT 風 gothic",
+      "font": "NotoSansJP-Medium",
+      "strokeCount": 9,
+      "areaPx": {
+        "STROKE_008_runs4": 18825,
+        "STROKE_007_runs7": 8108,
+        "STROKE_006_runs4": 4118,
+        "STROKE_005_runs4": 2356,
+        "STROKE_004_runs4": 19758,
+        "STROKE_003_runs4": 9424,
+        "STROKE_002_runs4": 6933,
+        "STROKE_001_runs4": 11120,
+        "STROKE_000_runs4": 16839
+      },
+      "unionPx": 86911,
+      "overlapPx": 8214,
+      "overlapRatio": 0.09451047623430867,
+      "maxHiddenFrac": 1,
+      "maxHiddenFracStroke": "STROKE_005_runs4",
+      "maxHiddenFracUnder": "STROKE_004_runs4",
+      "maxHiddenPx": 4940,
+      "maxHiddenPxPair": [
+        "STROKE_004_runs4",
+        "STROKE_003_runs4"
+      ],
+      "maxHiddenPxFrac": 0.5241935483870968,
+      "fullyHidden": [
+        {
+          "stroke": "STROKE_005_runs4",
+          "under": "STROKE_004_runs4",
+          "areaPx": 2356
+        },
+        {
+          "stroke": "STROKE_005_runs4",
+          "under": "STROKE_003_runs4",
+          "areaPx": 2356
+        }
+      ],
+      "pairs": [
+        {
+          "a": "STROKE_004_runs4",
+          "b": "STROKE_003_runs4",
+          "overlapPx": 4940,
+          "hiddenFracA": 0.2500253062050815,
+          "hiddenFracB": 0.5241935483870968
+        },
+        {
+          "a": "STROKE_005_runs4",
+          "b": "STROKE_004_runs4",
+          "overlapPx": 2356,
+          "hiddenFracA": 1,
+          "hiddenFracB": 0.11924283834396195
+        },
+        {
+          "a": "STROKE_005_runs4",
+          "b": "STROKE_003_runs4",
+          "overlapPx": 2356,
+          "hiddenFracA": 1,
+          "hiddenFracB": 0.25
+        },
+        {
+          "a": "STROKE_001_runs4",
+          "b": "STROKE_000_runs4",
+          "overlapPx": 840,
+          "hiddenFracA": 0.07553956834532374,
+          "hiddenFracB": 0.04988419739889542
+        },
+        {
+          "a": "STROKE_007_runs7",
+          "b": "STROKE_006_runs4",
+          "overlapPx": 763,
+          "hiddenFracA": 0.09410458806117415,
+          "hiddenFracB": 0.1852841185041282
+        },
+        {
+          "a": "STROKE_008_runs4",
+          "b": "STROKE_001_runs4",
+          "overlapPx": 720,
+          "hiddenFracA": 0.03824701195219123,
+          "hiddenFracB": 0.06474820143884892
+        },
+        {
+          "a": "STROKE_007_runs7",
+          "b": "STROKE_003_runs4",
+          "overlapPx": 683,
+          "hiddenFracA": 0.08423778983719783,
+          "hiddenFracB": 0.07247453310696095
+        },
+        {
+          "a": "STROKE_003_runs4",
+          "b": "STROKE_002_runs4",
+          "overlapPx": 268,
+          "hiddenFracA": 0.028438030560271648,
+          "hiddenFracB": 0.03865570460118275
+        }
+      ]
+    },
+    {
+      "char": "夢",
+      "face": "gothic",
+      "comp": "NEWMAT 夢 gothic",
+      "font": "NotoSansJP-Medium",
+      "strokeCount": 14,
+      "areaPx": {
+        "STROKE_013_runs4": 3641,
+        "STROKE_012_runs6": 11897,
+        "STROKE_011_runs4": 5025,
+        "STROKE_010_runs5": 6278,
+        "STROKE_009_runs4": 3360,
+        "STROKE_008_runs6": 13668,
+        "STROKE_007_runs4": 3280,
+        "STROKE_006_runs2": 3589,
+        "STROKE_005_runs2": 3589,
+        "STROKE_004_runs8": 2886,
+        "STROKE_003_runs4": 25920,
+        "STROKE_002_runs4": 14911,
+        "STROKE_001_runs4": 3740,
+        "STROKE_000_runs4": 3655
+      },
+      "unionPx": 86670,
+      "overlapPx": 15874,
+      "overlapRatio": 0.18315449405792084,
+      "maxHiddenFrac": 1,
+      "maxHiddenFracStroke": "STROKE_006_runs2",
+      "maxHiddenFracUnder": "STROKE_003_runs4",
+      "maxHiddenPx": 3589,
+      "maxHiddenPxPair": [
+        "STROKE_006_runs2",
+        "STROKE_003_runs4"
+      ],
+      "maxHiddenPxFrac": 1,
+      "fullyHidden": [
+        {
+          "stroke": "STROKE_006_runs2",
+          "under": "STROKE_003_runs4",
+          "areaPx": 3589
+        },
+        {
+          "stroke": "STROKE_005_runs2",
+          "under": "STROKE_003_runs4",
+          "areaPx": 3589
+        },
+        {
+          "stroke": "STROKE_004_runs8",
+          "under": "STROKE_003_runs4",
+          "areaPx": 2886
+        }
+      ],
+      "pairs": [
+        {
+          "a": "STROKE_006_runs2",
+          "b": "STROKE_003_runs4",
+          "overlapPx": 3589,
+          "hiddenFracA": 1,
+          "hiddenFracB": 0.1384645061728395
+        },
+        {
+          "a": "STROKE_005_runs2",
+          "b": "STROKE_003_runs4",
+          "overlapPx": 3589,
+          "hiddenFracA": 1,
+          "hiddenFracB": 0.1384645061728395
+        },
+        {
+          "a": "STROKE_004_runs8",
+          "b": "STROKE_003_runs4",
+          "overlapPx": 2886,
+          "hiddenFracA": 1,
+          "hiddenFracB": 0.11134259259259259
+        },
+        {
+          "a": "STROKE_002_runs4",
+          "b": "STROKE_001_runs4",
+          "overlapPx": 1628,
+          "hiddenFracA": 0.10918114143920596,
+          "hiddenFracB": 0.43529411764705883
+        },
+        {
+          "a": "STROKE_002_runs4",
+          "b": "STROKE_000_runs4",
+          "overlapPx": 1591,
+          "hiddenFracA": 0.10669975186104218,
+          "hiddenFracB": 0.43529411764705883
+        },
+        {
+          "a": "STROKE_006_runs2",
+          "b": "STROKE_004_runs8",
+          "overlapPx": 1443,
+          "hiddenFracA": 0.4020618556701031,
+          "hiddenFracB": 0.5
+        },
+        {
+          "a": "STROKE_005_runs2",
+          "b": "STROKE_004_runs8",
+          "overlapPx": 1443,
+          "hiddenFracA": 0.4020618556701031,
+          "hiddenFracB": 0.5
+        },
+        {
+          "a": "STROKE_009_runs4",
+          "b": "STROKE_008_runs6",
+          "overlapPx": 1428,
+          "hiddenFracA": 0.425,
+          "hiddenFracB": 0.1044776119402985
+        },
+        {
+          "a": "STROKE_008_runs6",
+          "b": "STROKE_007_runs4",
+          "overlapPx": 1394,
+          "hiddenFracA": 0.10199004975124377,
+          "hiddenFracB": 0.425
+        },
+        {
+          "a": "STROKE_011_runs4",
+          "b": "STROKE_010_runs5",
+          "overlapPx": 862,
+          "hiddenFracA": 0.17154228855721393,
+          "hiddenFracB": 0.13730487416374643
+        },
+        {
+          "a": "STROKE_012_runs6",
+          "b": "STROKE_011_runs4",
+          "overlapPx": 530,
+          "hiddenFracA": 0.04454904597797764,
+          "hiddenFracB": 0.1054726368159204
+        },
+        {
+          "a": "STROKE_013_runs4",
+          "b": "STROKE_012_runs6",
+          "overlapPx": 490,
+          "hiddenFracA": 0.13457841252403185,
+          "hiddenFracB": 0.04118685382869631
+        },
+        {
+          "a": "STROKE_010_runs5",
+          "b": "STROKE_008_runs6",
+          "overlapPx": 404,
+          "hiddenFracA": 0.06435170436444727,
+          "hiddenFracB": 0.029558091893473807
+        },
+        {
+          "a": "STROKE_013_runs4",
+          "b": "STROKE_010_runs5",
+          "overlapPx": 378,
+          "hiddenFracA": 0.10381763251853886,
+          "hiddenFracB": 0.060210258043963044
+        },
+        {
+          "a": "STROKE_013_runs4",
+          "b": "STROKE_011_runs4",
+          "overlapPx": 9,
+          "hiddenFracA": 0.0024718483932985444,
+          "hiddenFracB": 0.001791044776119403
+        }
+      ]
+    },
+    {
+      "char": "森",
+      "face": "gothic",
+      "comp": "NEWMAT 森 gothic",
+      "font": "NotoSansJP-Medium",
+      "strokeCount": 12,
+      "areaPx": {
+        "STROKE_011_runs4": 6007,
+        "STROKE_010_runs4": 6452,
+        "STROKE_009_runs4": 10038,
+        "STROKE_008_runs6": 3107,
+        "STROKE_007_runs4": 5853,
+        "STROKE_006_runs4": 9799,
+        "STROKE_005_runs4": 8056,
+        "STROKE_004_runs4": 7068,
+        "STROKE_003_runs4": 8233,
+        "STROKE_002_runs4": 8028,
+        "STROKE_001_runs4": 9020,
+        "STROKE_000_runs4": 14313
+      },
+      "unionPx": 84969,
+      "overlapPx": 8999,
+      "overlapRatio": 0.10590921394861655,
+      "maxHiddenFrac": 0.22043010752688172,
+      "maxHiddenFracStroke": "STROKE_004_runs4",
+      "maxHiddenFracUnder": "STROKE_006_runs4",
+      "maxHiddenPx": 1716,
+      "maxHiddenPxPair": [
+        "STROKE_001_runs4",
+        "STROKE_000_runs4"
+      ],
+      "maxHiddenPxFrac": 0.1902439024390244,
+      "fullyHidden": [],
+      "pairs": [
+        {
+          "a": "STROKE_001_runs4",
+          "b": "STROKE_000_runs4",
+          "overlapPx": 1716,
+          "hiddenFracA": 0.1902439024390244,
+          "hiddenFracB": 0.11989100817438691
+        },
+        {
+          "a": "STROKE_009_runs4",
+          "b": "STROKE_005_runs4",
+          "overlapPx": 1596,
+          "hiddenFracA": 0.1589958158995816,
+          "hiddenFracB": 0.19811320754716982
+        },
+        {
+          "a": "STROKE_006_runs4",
+          "b": "STROKE_004_runs4",
+          "overlapPx": 1558,
+          "hiddenFracA": 0.1589958158995816,
+          "hiddenFracB": 0.22043010752688172
+        },
+        {
+          "a": "STROKE_002_runs4",
+          "b": "STROKE_000_runs4",
+          "overlapPx": 1128,
+          "hiddenFracA": 0.14050822122571002,
+          "hiddenFracB": 0.07880947390484175
+        },
+        {
+          "a": "STROKE_003_runs4",
+          "b": "STROKE_000_runs4",
+          "overlapPx": 1101,
+          "hiddenFracA": 0.13373011053079073,
+          "hiddenFracB": 0.07692307692307693
+        },
+        {
+          "a": "STROKE_007_runs4",
+          "b": "STROKE_006_runs4",
+          "overlapPx": 890,
+          "hiddenFracA": 0.15205877327866052,
+          "hiddenFracB": 0.09082559444841311
+        },
+        {
+          "a": "STROKE_010_runs4",
+          "b": "STROKE_005_runs4",
+          "overlapPx": 886,
+          "hiddenFracA": 0.13732176069435834,
+          "hiddenFracB": 0.1099801390268123
+        },
+        {
+          "a": "STROKE_007_runs4",
+          "b": "STROKE_004_runs4",
+          "overlapPx": 722,
+          "hiddenFracA": 0.12335554416538527,
+          "hiddenFracB": 0.10215053763440861
+        },
+        {
+          "a": "STROKE_010_runs4",
+          "b": "STROKE_009_runs4",
+          "overlapPx": 694,
+          "hiddenFracA": 0.10756354618722877,
+          "hiddenFracB": 0.06913727834229927
+        },
+        {
+          "a": "STROKE_008_runs6",
+          "b": "STROKE_006_runs4",
+          "overlapPx": 669,
+          "hiddenFracA": 0.21532024460894753,
+          "hiddenFracB": 0.0682722726808858
+        },
+        {
+          "a": "STROKE_011_runs4",
+          "b": "STROKE_005_runs4",
+          "overlapPx": 660,
+          "hiddenFracA": 0.10987181621441651,
+          "hiddenFracB": 0.08192651439920556
+        },
+        {
+          "a": "STROKE_011_runs4",
+          "b": "STROKE_009_runs4",
+          "overlapPx": 552,
+          "hiddenFracA": 0.09189279174296654,
+          "hiddenFracB": 0.05499103407053198
+        },
+        {
+          "a": "STROKE_003_runs4",
+          "b": "STROKE_001_runs4",
+          "overlapPx": 426,
+          "hiddenFracA": 0.05174298554597352,
+          "hiddenFracB": 0.047228381374722836
+        },
+        {
+          "a": "STROKE_002_runs4",
+          "b": "STROKE_001_runs4",
+          "overlapPx": 413,
+          "hiddenFracA": 0.05144494270054808,
+          "hiddenFracB": 0.04578713968957871
+        }
+      ]
+    },
+    {
+      "char": "織",
+      "face": "gothic",
+      "comp": "NEWMAT 織 gothic",
+      "font": "NotoSansJP-Medium",
+      "strokeCount": 21,
+      "areaPx": {
+        "STROKE_020_runs4": 3534,
+        "STROKE_019_runs4": 9421,
+        "STROKE_018_runs5": 5775,
+        "STROKE_017_runs4": 6685,
+        "STROKE_016_runs4": 2730,
+        "STROKE_015_runs5": 18456,
+        "STROKE_014_runs5": 3534,
+        "STROKE_013_runs4": 9860,
+        "STROKE_012_runs4": 2320,
+        "STROKE_011_runs4": 2082,
+        "STROKE_010_runs4": 3393,
+        "STROKE_009_runs4": 5148,
+        "STROKE_008_runs4": 2680,
+        "STROKE_007_runs4": 2810,
+        "STROKE_006_runs4": 7416,
+        "STROKE_005_runs4": 3842,
+        "STROKE_004_runs6": 4937,
+        "STROKE_003_runs4": 3378,
+        "STROKE_002_runs4": 3337,
+        "STROKE_001_runs4": 5826,
+        "STROKE_000_runs5": 3738
+      },
+      "unionPx": 99540,
+      "overlapPx": 11274,
+      "overlapRatio": 0.11326100060277275,
+      "maxHiddenFrac": 0.30701754385964913,
+      "maxHiddenFracStroke": "STROKE_020_runs4",
+      "maxHiddenFracUnder": "STROKE_018_runs5",
+      "maxHiddenPx": 1854,
+      "maxHiddenPxPair": [
+        "STROKE_019_runs4",
+        "STROKE_015_runs5"
+      ],
+      "maxHiddenPxFrac": 0.19679439549941619,
+      "fullyHidden": [],
+      "pairs": [
+        {
+          "a": "STROKE_019_runs4",
+          "b": "STROKE_015_runs5",
+          "overlapPx": 1854,
+          "hiddenFracA": 0.19679439549941619,
+          "hiddenFracB": 0.10045513654096229
+        },
+        {
+          "a": "STROKE_015_runs5",
+          "b": "STROKE_013_runs4",
+          "overlapPx": 1245,
+          "hiddenFracA": 0.06745773732119636,
+          "hiddenFracB": 0.1262677484787018
+        },
+        {
+          "a": "STROKE_020_runs4",
+          "b": "STROKE_018_runs5",
+          "overlapPx": 1085,
+          "hiddenFracA": 0.30701754385964913,
+          "hiddenFracB": 0.18787878787878787
+        },
+        {
+          "a": "STROKE_018_runs5",
+          "b": "STROKE_014_runs5",
+          "overlapPx": 1085,
+          "hiddenFracA": 0.18787878787878787,
+          "hiddenFracB": 0.30701754385964913
+        },
+        {
+          "a": "STROKE_004_runs6",
+          "b": "STROKE_003_runs4",
+          "overlapPx": 770,
+          "hiddenFracA": 0.15596516102896496,
+          "hiddenFracB": 0.22794552989934871
+        },
+        {
+          "a": "STROKE_009_runs4",
+          "b": "STROKE_008_runs4",
+          "overlapPx": 720,
+          "hiddenFracA": 0.13986013986013987,
+          "hiddenFracB": 0.26865671641791045
+        },
+        {
+          "a": "STROKE_020_runs4",
+          "b": "STROKE_017_runs4",
+          "overlapPx": 651,
+          "hiddenFracA": 0.18421052631578946,
+          "hiddenFracB": 0.09738219895287958
+        },
+        {
+          "a": "STROKE_017_runs4",
+          "b": "STROKE_014_runs5",
+          "overlapPx": 651,
+          "hiddenFracA": 0.09738219895287958,
+          "hiddenFracB": 0.18421052631578946
+        },
+        {
+          "a": "STROKE_004_runs6",
+          "b": "STROKE_001_runs4",
+          "overlapPx": 631,
+          "hiddenFracA": 0.12781041118087907,
+          "hiddenFracB": 0.10830758668039822
+        },
+        {
+          "a": "STROKE_002_runs4",
+          "b": "STROKE_001_runs4",
+          "overlapPx": 543,
+          "hiddenFracA": 0.16272100689241834,
+          "hiddenFracB": 0.09320288362512873
+        },
+        {
+          "a": "STROKE_017_runs4",
+          "b": "STROKE_016_runs4",
+          "overlapPx": 540,
+          "hiddenFracA": 0.08077786088257292,
+          "hiddenFracB": 0.1978021978021978
+        },
+        {
+          "a": "STROKE_002_runs4",
+          "b": "STROKE_000_runs5",
+          "overlapPx": 515,
+          "hiddenFracA": 0.15433023673958646,
+          "hiddenFracB": 0.13777421080791868
+        },
+        {
+          "a": "STROKE_006_runs4",
+          "b": "STROKE_004_runs6",
+          "overlapPx": 489,
+          "hiddenFracA": 0.06593851132686084,
+          "hiddenFracB": 0.09904800486125177
+        },
+        {
+          "a": "STROKE_018_runs5",
+          "b": "STROKE_016_runs4",
+          "overlapPx": 450,
+          "hiddenFracA": 0.07792207792207792,
+          "hiddenFracB": 0.16483516483516483
+        },
+        {
+          "a": "STROKE_020_runs4",
+          "b": "STROKE_019_runs4",
+          "overlapPx": 88,
+          "hiddenFracA": 0.02490096208262592,
+          "hiddenFracB": 0.009340834306336906
+        },
+        {
+          "a": "STROKE_019_runs4",
+          "b": "STROKE_018_runs5",
+          "overlapPx": 88,
+          "hiddenFracA": 0.009340834306336906,
+          "hiddenFracB": 0.015238095238095238
+        },
+        {
+          "a": "STROKE_012_runs4",
+          "b": "STROKE_009_runs4",
+          "overlapPx": 16,
+          "hiddenFracA": 0.006896551724137931,
+          "hiddenFracB": 0.003108003108003108
+        },
+        {
+          "a": "STROKE_013_runs4",
+          "b": "STROKE_011_runs4",
+          "overlapPx": 14,
+          "hiddenFracA": 0.0014198782961460446,
+          "hiddenFracB": 0.0067243035542747355
+        },
+        {
+          "a": "STROKE_013_runs4",
+          "b": "STROKE_012_runs4",
+          "overlapPx": 13,
+          "hiddenFracA": 0.0013184584178498986,
+          "hiddenFracB": 0.005603448275862069
+        },
+        {
+          "a": "STROKE_013_runs4",
+          "b": "STROKE_003_runs4",
+          "overlapPx": 2,
+          "hiddenFracA": 0.00020283975659229209,
+          "hiddenFracB": 0.0005920663114268798
+        }
+      ]
+    },
+    {
+      "char": "濃",
+      "face": "gothic",
+      "comp": "NEWMAT 濃 gothic",
+      "font": "NotoSansJP-Medium",
+      "strokeCount": 16,
+      "areaPx": {
+        "STROKE_015_runs4": 9260,
+        "STROKE_014_runs4": 6944,
+        "STROKE_013_runs5": 5002,
+        "STROKE_012_runs4": 6354,
+        "STROKE_011_runs4": 2321,
+        "STROKE_010_runs4": 3705,
+        "STROKE_009_runs4": 8587,
+        "STROKE_008_runs4": 5535,
+        "STROKE_007_runs4": 8704,
+        "STROKE_006_runs2": 6864,
+        "STROKE_005_runs6": 6923,
+        "STROKE_004_runs4": 29592,
+        "STROKE_003_runs4": 5482,
+        "STROKE_002_runs4": 5390,
+        "STROKE_001_runs4": 3695,
+        "STROKE_000_runs4": 3708
+      },
+      "unionPx": 92071,
+      "overlapPx": 17248,
+      "overlapRatio": 0.1873336881319851,
+      "maxHiddenFrac": 1,
+      "maxHiddenFracStroke": "STROKE_006_runs2",
+      "maxHiddenFracUnder": "STROKE_004_runs4",
+      "maxHiddenPx": 6923,
+      "maxHiddenPxPair": [
+        "STROKE_005_runs6",
+        "STROKE_004_runs4"
+      ],
+      "maxHiddenPxFrac": 1,
+      "fullyHidden": [
+        {
+          "stroke": "STROKE_005_runs6",
+          "under": "STROKE_004_runs4",
+          "areaPx": 6923
+        },
+        {
+          "stroke": "STROKE_006_runs2",
+          "under": "STROKE_004_runs4",
+          "areaPx": 6864
+        }
+      ],
+      "pairs": [
+        {
+          "a": "STROKE_005_runs6",
+          "b": "STROKE_004_runs4",
+          "overlapPx": 6923,
+          "hiddenFracA": 1,
+          "hiddenFracB": 0.23394836442281697
+        },
+        {
+          "a": "STROKE_006_runs2",
+          "b": "STROKE_004_runs4",
+          "overlapPx": 6864,
+          "hiddenFracA": 1,
+          "hiddenFracB": 0.23195458231954583
+        },
+        {
+          "a": "STROKE_004_runs4",
+          "b": "STROKE_003_runs4",
+          "overlapPx": 4432,
+          "hiddenFracA": 0.14977020816436876,
+          "hiddenFracB": 0.8084640642101423
+        },
+        {
+          "a": "STROKE_004_runs4",
+          "b": "STROKE_002_runs4",
+          "overlapPx": 4375,
+          "hiddenFracA": 0.1478440118951068,
+          "hiddenFracB": 0.8116883116883117
+        },
+        {
+          "a": "STROKE_005_runs6",
+          "b": "STROKE_003_runs4",
+          "overlapPx": 2956,
+          "hiddenFracA": 0.42698252202802256,
+          "hiddenFracB": 0.5392192630426852
+        },
+        {
+          "a": "STROKE_005_runs6",
+          "b": "STROKE_002_runs4",
+          "overlapPx": 2905,
+          "hiddenFracA": 0.4196157735085945,
+          "hiddenFracB": 0.538961038961039
+        },
+        {
+          "a": "STROKE_006_runs2",
+          "b": "STROKE_005_runs6",
+          "overlapPx": 2886,
+          "hiddenFracA": 0.42045454545454547,
+          "hiddenFracB": 0.4168712985699841
+        },
+        {
+          "a": "STROKE_006_runs2",
+          "b": "STROKE_003_runs4",
+          "overlapPx": 935,
+          "hiddenFracA": 0.1362179487179487,
+          "hiddenFracB": 0.17055819044144474
+        },
+        {
+          "a": "STROKE_006_runs2",
+          "b": "STROKE_002_runs4",
+          "overlapPx": 910,
+          "hiddenFracA": 0.13257575757575757,
+          "hiddenFracB": 0.16883116883116883
+        },
+        {
+          "a": "STROKE_015_runs4",
+          "b": "STROKE_007_runs4",
+          "overlapPx": 768,
+          "hiddenFracA": 0.08293736501079914,
+          "hiddenFracB": 0.08823529411764706
+        },
+        {
+          "a": "STROKE_015_runs4",
+          "b": "STROKE_009_runs4",
+          "overlapPx": 610,
+          "hiddenFracA": 0.06587473002159827,
+          "hiddenFracB": 0.07103761499941773
+        },
+        {
+          "a": "STROKE_013_runs5",
+          "b": "STROKE_010_runs4",
+          "overlapPx": 574,
+          "hiddenFracA": 0.11475409836065574,
+          "hiddenFracB": 0.15492577597840756
+        },
+        {
+          "a": "STROKE_012_runs4",
+          "b": "STROKE_009_runs4",
+          "overlapPx": 541,
+          "hiddenFracA": 0.0851432168712622,
+          "hiddenFracB": 0.06300221264702457
+        },
+        {
+          "a": "STROKE_010_runs4",
+          "b": "STROKE_009_runs4",
+          "overlapPx": 468,
+          "hiddenFracA": 0.12631578947368421,
+          "hiddenFracB": 0.05450098986840573
+        },
+        {
+          "a": "STROKE_012_runs4",
+          "b": "STROKE_011_runs4",
+          "overlapPx": 408,
+          "hiddenFracA": 0.06421152030217187,
+          "hiddenFracB": 0.17578629900904783
+        },
+        {
+          "a": "STROKE_013_runs5",
+          "b": "STROKE_012_runs4",
+          "overlapPx": 21,
+          "hiddenFracA": 0.004198320671731308,
+          "hiddenFracB": 0.0033050047214353163
+        },
+        {
+          "a": "STROKE_011_runs4",
+          "b": "STROKE_009_runs4",
+          "overlapPx": 11,
+          "hiddenFracA": 0.004739336492890996,
+          "hiddenFracB": 0.0012810061721206475
+        }
+      ]
+    },
+    {
+      "char": "霸",
+      "face": "gothic",
+      "comp": "NEWMAT 霸 gothic",
+      "font": "NotoSansJP-Medium",
+      "strokeCount": 23,
+      "areaPx": {
+        "STROKE_022_runs3": 2635,
+        "STROKE_021_runs4": 5964,
+        "STROKE_020_runs4": 3683,
+        "STROKE_019_runs4": 6660,
+        "STROKE_018_runs4": 9078,
+        "STROKE_017_runs4": 8917,
+        "STROKE_016_runs4": 814,
+        "STROKE_015_runs4": 10591,
+        "STROKE_014_runs4": 3393,
+        "STROKE_013_runs5": 3014,
+        "STROKE_012_runs5": 2940,
+        "STROKE_011_runs4": 2856,
+        "STROKE_010_runs4": 3861,
+        "STROKE_009_runs4": 5886,
+        "STROKE_008_runs4": 2420,
+        "STROKE_007_runs4": 2398,
+        "STROKE_006_runs4": 2178,
+        "STROKE_005_runs4": 2156,
+        "STROKE_004_runs4": 3075,
+        "STROKE_003_runs4": 6450,
+        "STROKE_002_runs5": 2925,
+        "STROKE_001_runs5": 10322,
+        "STROKE_000_runs4": 10509
+      },
+      "unionPx": 95791,
+      "overlapPx": 16120,
+      "overlapRatio": 0.1682830328527732,
+      "maxHiddenFrac": 1,
+      "maxHiddenFracStroke": "STROKE_016_runs4",
+      "maxHiddenFracUnder": "STROKE_019_runs4",
+      "maxHiddenPx": 2479,
+      "maxHiddenPxPair": [
+        "STROKE_019_runs4",
+        "STROKE_015_runs4"
+      ],
+      "maxHiddenPxFrac": 0.37222222222222223,
+      "fullyHidden": [
+        {
+          "stroke": "STROKE_016_runs4",
+          "under": "STROKE_019_runs4",
+          "areaPx": 814
+        },
+        {
+          "stroke": "STROKE_016_runs4",
+          "under": "STROKE_015_runs4",
+          "areaPx": 814
+        }
+      ],
+      "pairs": [
+        {
+          "a": "STROKE_019_runs4",
+          "b": "STROKE_015_runs4",
+          "overlapPx": 2479,
+          "hiddenFracA": 0.37222222222222223,
+          "hiddenFracB": 0.23406666037201398
+        },
+        {
+          "a": "STROKE_022_runs3",
+          "b": "STROKE_018_runs4",
+          "overlapPx": 1190,
+          "hiddenFracA": 0.45161290322580644,
+          "hiddenFracB": 0.13108614232209737
+        },
+        {
+          "a": "STROKE_003_runs4",
+          "b": "STROKE_001_runs5",
+          "overlapPx": 1118,
+          "hiddenFracA": 0.17333333333333334,
+          "hiddenFracB": 0.10831234256926953
+        },
+        {
+          "a": "STROKE_004_runs4",
+          "b": "STROKE_001_runs5",
+          "overlapPx": 1066,
+          "hiddenFracA": 0.3466666666666667,
+          "hiddenFracB": 0.10327455919395466
+        },
+        {
+          "a": "STROKE_021_runs4",
+          "b": "STROKE_019_runs4",
+          "overlapPx": 1036,
+          "hiddenFracA": 0.17370892018779344,
+          "hiddenFracB": 0.15555555555555556
+        },
+        {
+          "a": "STROKE_002_runs5",
+          "b": "STROKE_001_runs5",
+          "overlapPx": 1014,
+          "hiddenFracA": 0.3466666666666667,
+          "hiddenFracB": 0.0982367758186398
+        },
+        {
+          "a": "STROKE_012_runs5",
+          "b": "STROKE_009_runs4",
+          "overlapPx": 945,
+          "hiddenFracA": 0.32142857142857145,
+          "hiddenFracB": 0.16055045871559634
+        },
+        {
+          "a": "STROKE_011_runs4",
+          "b": "STROKE_009_runs4",
+          "overlapPx": 918,
+          "hiddenFracA": 0.32142857142857145,
+          "hiddenFracB": 0.1559633027522936
+        },
+        {
+          "a": "STROKE_019_runs4",
+          "b": "STROKE_016_runs4",
+          "overlapPx": 814,
+          "hiddenFracA": 0.12222222222222222,
+          "hiddenFracB": 1
+        },
+        {
+          "a": "STROKE_016_runs4",
+          "b": "STROKE_015_runs4",
+          "overlapPx": 814,
+          "hiddenFracA": 1,
+          "hiddenFracB": 0.07685770937588518
+        },
+        {
+          "a": "STROKE_013_runs5",
+          "b": "STROKE_012_runs5",
+          "overlapPx": 770,
+          "hiddenFracA": 0.25547445255474455,
+          "hiddenFracB": 0.2619047619047619
+        },
+        {
+          "a": "STROKE_013_runs5",
+          "b": "STROKE_011_runs4",
+          "overlapPx": 748,
+          "hiddenFracA": 0.24817518248175183,
+          "hiddenFracB": 0.2619047619047619
+        },
+        {
+          "a": "STROKE_003_runs4",
+          "b": "STROKE_000_runs4",
+          "overlapPx": 731,
+          "hiddenFracA": 0.11333333333333333,
+          "hiddenFracB": 0.06955942525454373
+        },
+        {
+          "a": "STROKE_018_runs4",
+          "b": "STROKE_010_runs4",
+          "overlapPx": 693,
+          "hiddenFracA": 0.07633840052875082,
+          "hiddenFracB": 0.1794871794871795
+        },
+        {
+          "a": "STROKE_020_runs4",
+          "b": "STROKE_017_runs4",
+          "overlapPx": 635,
+          "hiddenFracA": 0.1724137931034483,
+          "hiddenFracB": 0.07121229112930358
+        },
+        {
+          "a": "STROKE_019_runs4",
+          "b": "STROKE_013_runs5",
+          "overlapPx": 629,
+          "hiddenFracA": 0.09444444444444444,
+          "hiddenFracB": 0.20869276708692766
+        },
+        {
+          "a": "STROKE_020_runs4",
+          "b": "STROKE_018_runs4",
+          "overlapPx": 609,
+          "hiddenFracA": 0.16535433070866143,
+          "hiddenFracB": 0.06708526107072042
+        },
+        {
+          "a": "STROKE_018_runs4",
+          "b": "STROKE_014_runs4",
+          "overlapPx": 609,
+          "hiddenFracA": 0.06708526107072042,
+          "hiddenFracB": 0.1794871794871795
+        },
+        {
+          "a": "STROKE_017_runs4",
+          "b": "STROKE_010_runs4",
+          "overlapPx": 495,
+          "hiddenFracA": 0.05551194347874846,
+          "hiddenFracB": 0.1282051282051282
+        },
+        {
+          "a": "STROKE_017_runs4",
+          "b": "STROKE_014_runs4",
+          "overlapPx": 435,
+          "hiddenFracA": 0.04878322305708198,
+          "hiddenFracB": 0.1282051282051282
+        }
+      ]
+    },
+    {
+      "char": "露",
+      "face": "gothic",
+      "comp": "NEWMAT 露 gothic",
+      "font": "NotoSansJP-Medium",
+      "strokeCount": 22,
+      "areaPx": {
+        "STROKE_021_runs4": 3584,
+        "STROKE_020_runs7": 6320,
+        "STROKE_019_runs4": 3838,
+        "STROKE_018_runs4": 3774,
+        "STROKE_017_runs4": 3414,
+        "STROKE_016_runs6": 4030,
+        "STROKE_015_runs4": 2250,
+        "STROKE_014_runs4": 4673,
+        "STROKE_013_runs4": 6525,
+        "STROKE_012_runs7": 7461,
+        "STROKE_011_runs4": 10803,
+        "STROKE_010_runs4": 3144,
+        "STROKE_009_runs4": 3658,
+        "STROKE_008_runs4": 2369,
+        "STROKE_007_runs4": 2346,
+        "STROKE_006_runs4": 2139,
+        "STROKE_005_runs4": 2116,
+        "STROKE_004_runs4": 3280,
+        "STROKE_003_runs4": 6536,
+        "STROKE_002_runs4": 3120,
+        "STROKE_001_runs6": 11088,
+        "STROKE_000_runs4": 10447
+      },
+      "unionPx": 94507,
+      "overlapPx": 12225,
+      "overlapRatio": 0.12935549747637742,
+      "maxHiddenFrac": 0.35,
+      "maxHiddenFracStroke": "STROKE_004_runs4",
+      "maxHiddenFracUnder": "STROKE_001_runs6",
+      "maxHiddenPx": 1204,
+      "maxHiddenPxPair": [
+        "STROKE_003_runs4",
+        "STROKE_001_runs6"
+      ],
+      "maxHiddenPxFrac": 0.18421052631578946,
+      "fullyHidden": [],
+      "pairs": [
+        {
+          "a": "STROKE_003_runs4",
+          "b": "STROKE_001_runs6",
+          "overlapPx": 1204,
+          "hiddenFracA": 0.18421052631578946,
+          "hiddenFracB": 0.10858585858585859
+        },
+        {
+          "a": "STROKE_004_runs4",
+          "b": "STROKE_001_runs6",
+          "overlapPx": 1148,
+          "hiddenFracA": 0.35,
+          "hiddenFracB": 0.10353535353535354
+        },
+        {
+          "a": "STROKE_013_runs4",
+          "b": "STROKE_012_runs7",
+          "overlapPx": 1117,
+          "hiddenFracA": 0.17118773946360152,
+          "hiddenFracB": 0.14971183487468168
+        },
+        {
+          "a": "STROKE_002_runs4",
+          "b": "STROKE_001_runs6",
+          "overlapPx": 1092,
+          "hiddenFracA": 0.35,
+          "hiddenFracB": 0.09848484848484848
+        },
+        {
+          "a": "STROKE_019_runs4",
+          "b": "STROKE_016_runs6",
+          "overlapPx": 988,
+          "hiddenFracA": 0.25742574257425743,
+          "hiddenFracB": 0.24516129032258063
+        },
+        {
+          "a": "STROKE_018_runs4",
+          "b": "STROKE_016_runs6",
+          "overlapPx": 962,
+          "hiddenFracA": 0.2549019607843137,
+          "hiddenFracB": 0.23870967741935484
+        },
+        {
+          "a": "STROKE_003_runs4",
+          "b": "STROKE_000_runs4",
+          "overlapPx": 774,
+          "hiddenFracA": 0.11842105263157894,
+          "hiddenFracB": 0.07408825500143582
+        },
+        {
+          "a": "STROKE_021_runs4",
+          "b": "STROKE_019_runs4",
+          "overlapPx": 672,
+          "hiddenFracA": 0.1875,
+          "hiddenFracB": 0.1750911933298593
+        },
+        {
+          "a": "STROKE_021_runs4",
+          "b": "STROKE_018_runs4",
+          "overlapPx": 672,
+          "hiddenFracA": 0.1875,
+          "hiddenFracB": 0.178060413354531
+        },
+        {
+          "a": "STROKE_020_runs7",
+          "b": "STROKE_014_runs4",
+          "overlapPx": 664,
+          "hiddenFracA": 0.10506329113924051,
+          "hiddenFracB": 0.14209287395677295
+        },
+        {
+          "a": "STROKE_010_runs4",
+          "b": "STROKE_009_runs4",
+          "overlapPx": 576,
+          "hiddenFracA": 0.183206106870229,
+          "hiddenFracB": 0.15746309458720611
+        },
+        {
+          "a": "STROKE_015_runs4",
+          "b": "STROKE_014_runs4",
+          "overlapPx": 540,
+          "hiddenFracA": 0.24,
+          "hiddenFracB": 0.1155574577359298
+        },
+        {
+          "a": "STROKE_013_runs4",
+          "b": "STROKE_009_runs4",
+          "overlapPx": 523,
+          "hiddenFracA": 0.08015325670498084,
+          "hiddenFracB": 0.14297430289775834
+        },
+        {
+          "a": "STROKE_014_runs4",
+          "b": "STROKE_011_runs4",
+          "overlapPx": 458,
+          "hiddenFracA": 0.09800984378343676,
+          "hiddenFracB": 0.04239563084328427
+        },
+        {
+          "a": "STROKE_012_runs7",
+          "b": "STROKE_010_runs4",
+          "overlapPx": 450,
+          "hiddenFracA": 0.06031363088057901,
+          "hiddenFracB": 0.1431297709923664
+        },
+        {
+          "a": "STROKE_020_runs7",
+          "b": "STROKE_017_runs4",
+          "overlapPx": 439,
+          "hiddenFracA": 0.06946202531645569,
+          "hiddenFracB": 0.12858816637375511
+        },
+        {
+          "a": "STROKE_018_runs4",
+          "b": "STROKE_012_runs7",
+          "overlapPx": 73,
+          "hiddenFracA": 0.019342872284048754,
+          "hiddenFracB": 0.009784211231738373
+        },
+        {
+          "a": "STROKE_016_runs6",
+          "b": "STROKE_012_runs7",
+          "overlapPx": 73,
+          "hiddenFracA": 0.018114143920595533,
+          "hiddenFracB": 0.009784211231738373
+        },
+        {
+          "a": "STROKE_013_runs4",
+          "b": "STROKE_010_runs4",
+          "overlapPx": 69,
+          "hiddenFracA": 0.010574712643678161,
+          "hiddenFracB": 0.02194656488549618
+        },
+        {
+          "a": "STROKE_019_runs4",
+          "b": "STROKE_013_runs4",
+          "overlapPx": 41,
+          "hiddenFracA": 0.01068264721208963,
+          "hiddenFracB": 0.0062835249042145595
+        },
+        {
+          "a": "STROKE_016_runs6",
+          "b": "STROKE_013_runs4",
+          "overlapPx": 41,
+          "hiddenFracA": 0.010173697270471464,
+          "hiddenFracB": 0.0062835249042145595
+        },
+        {
+          "a": "STROKE_015_runs4",
+          "b": "STROKE_012_runs7",
+          "overlapPx": 15,
+          "hiddenFracA": 0.006666666666666667,
+          "hiddenFracB": 0.002010454362685967
+        }
+      ]
+    },
+    {
+      "char": "無",
+      "face": "mincho",
+      "comp": "NEWMAT 無 mincho",
+      "font": "MSMincho",
+      "strokeCount": 12,
+      "areaPx": {
+        "STROKE_011_runs4": 2538,
+        "STROKE_010_runs4": 3451,
+        "STROKE_009_runs4": 2737,
+        "STROKE_008_runs4": 3286,
+        "STROKE_007_runs8": 11340,
+        "STROKE_006_runs4": 7279,
+        "STROKE_005_runs4": 6777,
+        "STROKE_004_runs4": 6777,
+        "STROKE_003_runs4": 7366,
+        "STROKE_002_runs12": 12122,
+        "STROKE_001_runs6": 9408,
+        "STROKE_000_runs6": 5003
+      },
+      "unionPx": 67798,
+      "overlapPx": 9647,
+      "overlapRatio": 0.1422903330481725,
+      "maxHiddenFrac": 0.16650009994003598,
+      "maxHiddenFracStroke": "STROKE_000_runs6",
+      "maxHiddenFracUnder": "STROKE_003_runs4",
+      "maxHiddenPx": 841,
+      "maxHiddenPxPair": [
+        "STROKE_006_runs4",
+        "STROKE_002_runs12"
+      ],
+      "maxHiddenPxFrac": 0.11553784860557768,
+      "fullyHidden": [],
+      "pairs": [
+        {
+          "a": "STROKE_006_runs4",
+          "b": "STROKE_002_runs12",
+          "overlapPx": 841,
+          "hiddenFracA": 0.11553784860557768,
+          "hiddenFracB": 0.06937799043062201
+        },
+        {
+          "a": "STROKE_003_runs4",
+          "b": "STROKE_002_runs12",
+          "overlapPx": 841,
+          "hiddenFracA": 0.1141732283464567,
+          "hiddenFracB": 0.06937799043062201
+        },
+        {
+          "a": "STROKE_003_runs4",
+          "b": "STROKE_000_runs6",
+          "overlapPx": 833,
+          "hiddenFracA": 0.11308715720879718,
+          "hiddenFracB": 0.16650009994003598
+        },
+        {
+          "a": "STROKE_006_runs4",
+          "b": "STROKE_001_runs6",
+          "overlapPx": 812,
+          "hiddenFracA": 0.11155378486055777,
+          "hiddenFracB": 0.08630952380952381
+        },
+        {
+          "a": "STROKE_003_runs4",
+          "b": "STROKE_001_runs6",
+          "overlapPx": 812,
+          "hiddenFracA": 0.11023622047244094,
+          "hiddenFracB": 0.08630952380952381
+        },
+        {
+          "a": "STROKE_007_runs8",
+          "b": "STROKE_006_runs4",
+          "overlapPx": 783,
+          "hiddenFracA": 0.06904761904761905,
+          "hiddenFracB": 0.10756972111553785
+        },
+        {
+          "a": "STROKE_007_runs8",
+          "b": "STROKE_003_runs4",
+          "overlapPx": 783,
+          "hiddenFracA": 0.06904761904761905,
+          "hiddenFracB": 0.1062992125984252
+        },
+        {
+          "a": "STROKE_005_runs4",
+          "b": "STROKE_002_runs12",
+          "overlapPx": 783,
+          "hiddenFracA": 0.11553784860557768,
+          "hiddenFracB": 0.0645933014354067
+        },
+        {
+          "a": "STROKE_004_runs4",
+          "b": "STROKE_002_runs12",
+          "overlapPx": 783,
+          "hiddenFracA": 0.11553784860557768,
+          "hiddenFracB": 0.0645933014354067
+        },
+        {
+          "a": "STROKE_005_runs4",
+          "b": "STROKE_001_runs6",
+          "overlapPx": 756,
+          "hiddenFracA": 0.11155378486055777,
+          "hiddenFracB": 0.08035714285714286
+        },
+        {
+          "a": "STROKE_004_runs4",
+          "b": "STROKE_001_runs6",
+          "overlapPx": 756,
+          "hiddenFracA": 0.11155378486055777,
+          "hiddenFracB": 0.08035714285714286
+        },
+        {
+          "a": "STROKE_007_runs8",
+          "b": "STROKE_005_runs4",
+          "overlapPx": 729,
+          "hiddenFracA": 0.06428571428571428,
+          "hiddenFracB": 0.10756972111553785
+        },
+        {
+          "a": "STROKE_007_runs8",
+          "b": "STROKE_004_runs4",
+          "overlapPx": 729,
+          "hiddenFracA": 0.06428571428571428,
+          "hiddenFracB": 0.10756972111553785
+        },
+        {
+          "a": "STROKE_001_runs6",
+          "b": "STROKE_000_runs6",
+          "overlapPx": 684,
+          "hiddenFracA": 0.07270408163265306,
+          "hiddenFracB": 0.13671796921846893
+        }
+      ]
+    },
+    {
+      "char": "龍",
+      "face": "mincho",
+      "comp": "NEWMAT 龍 mincho",
+      "font": "MSMincho",
+      "strokeCount": 22,
+      "areaPx": {
+        "STROKE_021_runs4": 1643,
+        "STROKE_020_runs2": 3608,
+        "STROKE_019_runs6": 6623,
+        "STROKE_018_runs7": 6322,
+        "STROKE_017_runs2": 3608,
+        "STROKE_016_runs5": 3936,
+        "STROKE_015_runs3": 4893,
+        "STROKE_014_runs3": 1343,
+        "STROKE_013_runs3": 3652,
+        "STROKE_012_runs7": 7344,
+        "STROKE_011_runs3": 3402,
+        "STROKE_010_runs3": 3444,
+        "STROKE_009_runs4": 4125,
+        "STROKE_008_runs5": 2880,
+        "STROKE_007_runs6": 4125,
+        "STROKE_006_runs6": 4111,
+        "STROKE_005_runs3": 4758,
+        "STROKE_004_runs5": 5832,
+        "STROKE_003_runs6": 2000,
+        "STROKE_002_runs4": 1773,
+        "STROKE_001_runs5": 5096,
+        "STROKE_000_runs4": 2378
+      },
+      "unionPx": 73994,
+      "overlapPx": 12902,
+      "overlapRatio": 0.1743654890937103,
+      "maxHiddenFrac": 0.6023827252419955,
+      "maxHiddenFracStroke": "STROKE_014_runs3",
+      "maxHiddenFracUnder": "STROKE_015_runs3",
+      "maxHiddenPx": 809,
+      "maxHiddenPxPair": [
+        "STROKE_015_runs3",
+        "STROKE_014_runs3"
+      ],
+      "maxHiddenPxFrac": 0.6023827252419955,
+      "fullyHidden": [],
+      "pairs": [
+        {
+          "a": "STROKE_015_runs3",
+          "b": "STROKE_014_runs3",
+          "overlapPx": 809,
+          "hiddenFracA": 0.1653382382996117,
+          "hiddenFracB": 0.6023827252419955
+        },
+        {
+          "a": "STROKE_015_runs3",
+          "b": "STROKE_012_runs7",
+          "overlapPx": 808,
+          "hiddenFracA": 0.16513386470468017,
+          "hiddenFracB": 0.11002178649237472
+        },
+        {
+          "a": "STROKE_021_runs4",
+          "b": "STROKE_019_runs6",
+          "overlapPx": 788,
+          "hiddenFracA": 0.4796104686548996,
+          "hiddenFracB": 0.11897931451004076
+        },
+        {
+          "a": "STROKE_006_runs6",
+          "b": "STROKE_005_runs3",
+          "overlapPx": 780,
+          "hiddenFracA": 0.18973485769885673,
+          "hiddenFracB": 0.16393442622950818
+        },
+        {
+          "a": "STROKE_001_runs5",
+          "b": "STROKE_000_runs4",
+          "overlapPx": 775,
+          "hiddenFracA": 0.15208006279434852,
+          "hiddenFracB": 0.32590412111017664
+        },
+        {
+          "a": "STROKE_012_runs7",
+          "b": "STROKE_009_runs4",
+          "overlapPx": 750,
+          "hiddenFracA": 0.10212418300653595,
+          "hiddenFracB": 0.18181818181818182
+        },
+        {
+          "a": "STROKE_009_runs4",
+          "b": "STROKE_008_runs5",
+          "overlapPx": 750,
+          "hiddenFracA": 0.18181818181818182,
+          "hiddenFracB": 0.2604166666666667
+        },
+        {
+          "a": "STROKE_008_runs5",
+          "b": "STROKE_007_runs6",
+          "overlapPx": 750,
+          "hiddenFracA": 0.2604166666666667,
+          "hiddenFracB": 0.18181818181818182
+        },
+        {
+          "a": "STROKE_007_runs6",
+          "b": "STROKE_006_runs6",
+          "overlapPx": 750,
+          "hiddenFracA": 0.18181818181818182,
+          "hiddenFracB": 0.18243736317197762
+        },
+        {
+          "a": "STROKE_019_runs6",
+          "b": "STROKE_016_runs5",
+          "overlapPx": 720,
+          "hiddenFracA": 0.10871206401932659,
+          "hiddenFracB": 0.18292682926829268
+        },
+        {
+          "a": "STROKE_018_runs7",
+          "b": "STROKE_016_runs5",
+          "overlapPx": 696,
+          "hiddenFracA": 0.11009174311926606,
+          "hiddenFracB": 0.17682926829268292
+        },
+        {
+          "a": "STROKE_020_runs2",
+          "b": "STROKE_019_runs6",
+          "overlapPx": 660,
+          "hiddenFracA": 0.18292682926829268,
+          "hiddenFracB": 0.09965272535104937
+        },
+        {
+          "a": "STROKE_019_runs6",
+          "b": "STROKE_017_runs2",
+          "overlapPx": 660,
+          "hiddenFracA": 0.09965272535104937,
+          "hiddenFracB": 0.18292682926829268
+        },
+        {
+          "a": "STROKE_013_runs3",
+          "b": "STROKE_012_runs7",
+          "overlapPx": 660,
+          "hiddenFracA": 0.18072289156626506,
+          "hiddenFracB": 0.08986928104575163
+        },
+        {
+          "a": "STROKE_020_runs2",
+          "b": "STROKE_018_runs7",
+          "overlapPx": 638,
+          "hiddenFracA": 0.17682926829268292,
+          "hiddenFracB": 0.10091743119266056
+        },
+        {
+          "a": "STROKE_018_runs7",
+          "b": "STROKE_017_runs2",
+          "overlapPx": 638,
+          "hiddenFracA": 0.10091743119266056,
+          "hiddenFracB": 0.17682926829268292
+        },
+        {
+          "a": "STROKE_012_runs7",
+          "b": "STROKE_011_runs3",
+          "overlapPx": 630,
+          "hiddenFracA": 0.0857843137254902,
+          "hiddenFracB": 0.18518518518518517
+        },
+        {
+          "a": "STROKE_012_runs7",
+          "b": "STROKE_010_runs3",
+          "overlapPx": 630,
+          "hiddenFracA": 0.0857843137254902,
+          "hiddenFracB": 0.18292682926829268
+        },
+        {
+          "a": "STROKE_004_runs5",
+          "b": "STROKE_003_runs6",
+          "overlapPx": 10,
+          "hiddenFracA": 0.0017146776406035665,
+          "hiddenFracB": 0.005
+        }
+      ]
+    },
+    {
+      "char": "壽",
+      "face": "mincho",
+      "comp": "NEWMAT 壽 mincho",
+      "font": "MSMincho",
+      "strokeCount": 17,
+      "areaPx": {
+        "STROKE_016_runs4": 1937,
+        "STROKE_015_runs3": 3013,
+        "STROKE_014_runs4": 1703,
+        "STROKE_013_runs6": 4217,
+        "STROKE_012_runs5": 2842,
+        "STROKE_011_runs6": 3132,
+        "STROKE_010_runs6": 5568,
+        "STROKE_009_runs5": 3013,
+        "STROKE_008_runs4": 10320,
+        "STROKE_007_runs5": 6840,
+        "STROKE_006_runs2": 2015,
+        "STROKE_005_runs5": 5054,
+        "STROKE_004_runs6": 2056,
+        "STROKE_003_runs6": 9482,
+        "STROKE_002_runs5": 7238,
+        "STROKE_001_runs6": 3102,
+        "STROKE_000_runs6": 9131
+      },
+      "unionPx": 73531,
+      "overlapPx": 7132,
+      "overlapRatio": 0.09699310494893311,
+      "maxHiddenFrac": 0.3326848249027237,
+      "maxHiddenFracStroke": "STROKE_004_runs6",
+      "maxHiddenFracUnder": "STROKE_003_runs6",
+      "maxHiddenPx": 713,
+      "maxHiddenPxPair": [
+        "STROKE_001_runs6",
+        "STROKE_000_runs6"
+      ],
+      "maxHiddenPxFrac": 0.22985170857511283,
+      "fullyHidden": [],
+      "pairs": [
+        {
+          "a": "STROKE_001_runs6",
+          "b": "STROKE_000_runs6",
+          "overlapPx": 713,
+          "hiddenFracA": 0.22985170857511283,
+          "hiddenFracB": 0.07808564231738035
+        },
+        {
+          "a": "STROKE_013_runs6",
+          "b": "STROKE_010_runs6",
+          "overlapPx": 696,
+          "hiddenFracA": 0.16504624140384158,
+          "hiddenFracB": 0.125
+        },
+        {
+          "a": "STROKE_004_runs6",
+          "b": "STROKE_003_runs6",
+          "overlapPx": 684,
+          "hiddenFracA": 0.3326848249027237,
+          "hiddenFracB": 0.07213668002531111
+        },
+        {
+          "a": "STROKE_015_runs3",
+          "b": "STROKE_012_runs5",
+          "overlapPx": 667,
+          "hiddenFracA": 0.22137404580152673,
+          "hiddenFracB": 0.23469387755102042
+        },
+        {
+          "a": "STROKE_012_runs5",
+          "b": "STROKE_009_runs5",
+          "overlapPx": 667,
+          "hiddenFracA": 0.23469387755102042,
+          "hiddenFracB": 0.22137404580152673
+        },
+        {
+          "a": "STROKE_002_runs5",
+          "b": "STROKE_001_runs6",
+          "overlapPx": 651,
+          "hiddenFracA": 0.08994197292069632,
+          "hiddenFracB": 0.20986460348162475
+        },
+        {
+          "a": "STROKE_015_runs3",
+          "b": "STROKE_011_runs6",
+          "overlapPx": 621,
+          "hiddenFracA": 0.20610687022900764,
+          "hiddenFracB": 0.19827586206896552
+        },
+        {
+          "a": "STROKE_011_runs6",
+          "b": "STROKE_009_runs5",
+          "overlapPx": 621,
+          "hiddenFracA": 0.19827586206896552,
+          "hiddenFracB": 0.20610687022900764
+        },
+        {
+          "a": "STROKE_007_runs5",
+          "b": "STROKE_006_runs2",
+          "overlapPx": 620,
+          "hiddenFracA": 0.09064327485380116,
+          "hiddenFracB": 0.3076923076923077
+        },
+        {
+          "a": "STROKE_016_runs4",
+          "b": "STROKE_013_runs6",
+          "overlapPx": 603,
+          "hiddenFracA": 0.31130614352090863,
+          "hiddenFracB": 0.1429926488024662
+        },
+        {
+          "a": "STROKE_006_runs2",
+          "b": "STROKE_005_runs5",
+          "overlapPx": 589,
+          "hiddenFracA": 0.2923076923076923,
+          "hiddenFracB": 0.11654135338345864
+        }
+      ]
+    },
+    {
+      "char": "磨",
+      "face": "mincho",
+      "comp": "NEWMAT 磨 mincho",
+      "font": "MSMincho",
+      "strokeCount": 17,
+      "areaPx": {
+        "STROKE_016_runs2": 5760,
+        "STROKE_015_runs5": 3660,
+        "STROKE_014_runs4": 3683,
+        "STROKE_013_runs4": 6150,
+        "STROKE_012_runs4": 5669,
+        "STROKE_011_runs5": 8970,
+        "STROKE_010_runs3": 2167,
+        "STROKE_009_runs3": 3052,
+        "STROKE_008_runs3": 3101,
+        "STROKE_007_runs7": 3858,
+        "STROKE_006_runs3": 3071,
+        "STROKE_005_runs8": 3657,
+        "STROKE_004_runs6": 3749,
+        "STROKE_003_runs6": 3726,
+        "STROKE_002_runs5": 10976,
+        "STROKE_001_runs4": 2284,
+        "STROKE_000_runs5": 11408
+      },
+      "unionPx": 74582,
+      "overlapPx": 8001,
+      "overlapRatio": 0.10727789547075701,
+      "maxHiddenFrac": 0.37828371278458844,
+      "maxHiddenFracStroke": "STROKE_001_runs4",
+      "maxHiddenFracUnder": "STROKE_002_runs5",
+      "maxHiddenPx": 864,
+      "maxHiddenPxPair": [
+        "STROKE_002_runs5",
+        "STROKE_001_runs4"
+      ],
+      "maxHiddenPxFrac": 0.37828371278458844,
+      "fullyHidden": [],
+      "pairs": [
+        {
+          "a": "STROKE_002_runs5",
+          "b": "STROKE_001_runs4",
+          "overlapPx": 864,
+          "hiddenFracA": 0.07871720116618076,
+          "hiddenFracB": 0.37828371278458844
+        },
+        {
+          "a": "STROKE_002_runs5",
+          "b": "STROKE_000_runs5",
+          "overlapPx": 840,
+          "hiddenFracA": 0.07653061224489796,
+          "hiddenFracB": 0.07363253856942496
+        },
+        {
+          "a": "STROKE_008_runs3",
+          "b": "STROKE_007_runs7",
+          "overlapPx": 800,
+          "hiddenFracA": 0.2579812963560142,
+          "hiddenFracB": 0.20736132711249353
+        },
+        {
+          "a": "STROKE_006_runs3",
+          "b": "STROKE_005_runs8",
+          "overlapPx": 783,
+          "hiddenFracA": 0.25496580918267664,
+          "hiddenFracB": 0.21410992616899097
+        },
+        {
+          "a": "STROKE_009_runs3",
+          "b": "STROKE_007_runs7",
+          "overlapPx": 765,
+          "hiddenFracA": 0.25065530799475755,
+          "hiddenFracB": 0.19828926905132194
+        },
+        {
+          "a": "STROKE_015_runs5",
+          "b": "STROKE_013_runs4",
+          "overlapPx": 750,
+          "hiddenFracA": 0.20491803278688525,
+          "hiddenFracB": 0.12195121951219512
+        },
+        {
+          "a": "STROKE_014_runs4",
+          "b": "STROKE_013_runs4",
+          "overlapPx": 725,
+          "hiddenFracA": 0.1968503937007874,
+          "hiddenFracB": 0.11788617886178862
+        },
+        {
+          "a": "STROKE_016_runs2",
+          "b": "STROKE_015_runs5",
+          "overlapPx": 696,
+          "hiddenFracA": 0.12083333333333333,
+          "hiddenFracB": 0.1901639344262295
+        },
+        {
+          "a": "STROKE_014_runs4",
+          "b": "STROKE_012_runs4",
+          "overlapPx": 680,
+          "hiddenFracA": 0.18463209340211784,
+          "hiddenFracB": 0.11995060857294056
+        },
+        {
+          "a": "STROKE_016_runs2",
+          "b": "STROKE_014_runs4",
+          "overlapPx": 672,
+          "hiddenFracA": 0.11666666666666667,
+          "hiddenFracB": 0.1824599511267988
+        },
+        {
+          "a": "STROKE_013_runs4",
+          "b": "STROKE_012_runs4",
+          "overlapPx": 651,
+          "hiddenFracA": 0.10585365853658536,
+          "hiddenFracB": 0.11483506791321221
+        },
+        {
+          "a": "STROKE_012_runs4",
+          "b": "STROKE_011_runs5",
+          "overlapPx": 608,
+          "hiddenFracA": 0.10724995590051155,
+          "hiddenFracB": 0.0677814938684504
+        },
+        {
+          "a": "STROKE_007_runs7",
+          "b": "STROKE_004_runs6",
+          "overlapPx": 598,
+          "hiddenFracA": 0.15500259201658892,
+          "hiddenFracB": 0.15950920245398773
+        },
+        {
+          "a": "STROKE_008_runs3",
+          "b": "STROKE_004_runs6",
+          "overlapPx": 578,
+          "hiddenFracA": 0.18639148661722024,
+          "hiddenFracB": 0.15417444651907175
+        },
+        {
+          "a": "STROKE_005_runs8",
+          "b": "STROKE_003_runs6",
+          "overlapPx": 575,
+          "hiddenFracA": 0.15723270440251572,
+          "hiddenFracB": 0.15432098765432098
+        },
+        {
+          "a": "STROKE_006_runs3",
+          "b": "STROKE_003_runs6",
+          "overlapPx": 572,
+          "hiddenFracA": 0.18625854770433084,
+          "hiddenFracB": 0.15351583467525495
+        },
+        {
+          "a": "STROKE_009_runs3",
+          "b": "STROKE_004_runs6",
+          "overlapPx": 570,
+          "hiddenFracA": 0.18676277850589776,
+          "hiddenFracB": 0.15204054414510537
+        },
+        {
+          "a": "STROKE_010_runs3",
+          "b": "STROKE_005_runs8",
+          "overlapPx": 509,
+          "hiddenFracA": 0.2348869404706968,
+          "hiddenFracB": 0.1391851244189226
+        },
+        {
+          "a": "STROKE_009_runs3",
+          "b": "STROKE_008_runs3",
+          "overlapPx": 494,
+          "hiddenFracA": 0.1618610747051114,
+          "hiddenFracB": 0.15930345049983877
+        },
+        {
+          "a": "STROKE_010_runs3",
+          "b": "STROKE_006_runs3",
+          "overlapPx": 334,
+          "hiddenFracA": 0.15413013382556529,
+          "hiddenFracB": 0.10875936177140996
+        },
+        {
+          "a": "STROKE_010_runs3",
+          "b": "STROKE_003_runs6",
+          "overlapPx": 93,
+          "hiddenFracA": 0.04291647438855561,
+          "hiddenFracB": 0.0249597423510467
+        }
+      ]
+    },
+    {
+      "char": "舞",
+      "face": "mincho",
+      "comp": "NEWMAT 舞 mincho",
+      "font": "MSMincho",
+      "strokeCount": 16,
+      "areaPx": {
+        "STROKE_015_runs7": 6050,
+        "STROKE_014_runs3": 2189,
+        "STROKE_013_runs8": 6326,
+        "STROKE_012_runs9": 6252,
+        "STROKE_011_runs2": 2756,
+        "STROKE_010_runs7": 5200,
+        "STROKE_009_runs5": 2866,
+        "STROKE_008_runs7": 3806,
+        "STROKE_007_runs9": 10348,
+        "STROKE_006_runs4": 4956,
+        "STROKE_005_runs4": 4779,
+        "STROKE_004_runs4": 4779,
+        "STROKE_003_runs4": 5133,
+        "STROKE_002_runs12": 10920,
+        "STROKE_001_runs6": 8710,
+        "STROKE_000_runs6": 3753
+      },
+      "unionPx": 74899,
+      "overlapPx": 13546,
+      "overlapRatio": 0.1808568872748635,
+      "maxHiddenFrac": 0.3330287802649612,
+      "maxHiddenFracStroke": "STROKE_014_runs3",
+      "maxHiddenFracUnder": "STROKE_013_runs8",
+      "maxHiddenPx": 780,
+      "maxHiddenPxPair": [
+        "STROKE_012_runs9",
+        "STROKE_010_runs7"
+      ],
+      "maxHiddenPxFrac": 0.15,
+      "fullyHidden": [],
+      "pairs": [
+        {
+          "a": "STROKE_012_runs9",
+          "b": "STROKE_010_runs7",
+          "overlapPx": 780,
+          "hiddenFracA": 0.12476007677543186,
+          "hiddenFracB": 0.15
+        },
+        {
+          "a": "STROKE_003_runs4",
+          "b": "STROKE_002_runs12",
+          "overlapPx": 754,
+          "hiddenFracA": 0.14689265536723164,
+          "hiddenFracB": 0.06904761904761905
+        },
+        {
+          "a": "STROKE_003_runs4",
+          "b": "STROKE_001_runs6",
+          "overlapPx": 754,
+          "hiddenFracA": 0.14689265536723164,
+          "hiddenFracB": 0.08656716417910448
+        },
+        {
+          "a": "STROKE_015_runs7",
+          "b": "STROKE_012_runs9",
+          "overlapPx": 750,
+          "hiddenFracA": 0.12396694214876033,
+          "hiddenFracB": 0.1199616122840691
+        },
+        {
+          "a": "STROKE_014_runs3",
+          "b": "STROKE_013_runs8",
+          "overlapPx": 729,
+          "hiddenFracA": 0.3330287802649612,
+          "hiddenFracB": 0.11523869743914006
+        },
+        {
+          "a": "STROKE_006_runs4",
+          "b": "STROKE_002_runs12",
+          "overlapPx": 728,
+          "hiddenFracA": 0.14689265536723164,
+          "hiddenFracB": 0.06666666666666667
+        },
+        {
+          "a": "STROKE_006_runs4",
+          "b": "STROKE_001_runs6",
+          "overlapPx": 728,
+          "hiddenFracA": 0.14689265536723164,
+          "hiddenFracB": 0.08358208955223881
+        },
+        {
+          "a": "STROKE_007_runs9",
+          "b": "STROKE_003_runs4",
+          "overlapPx": 725,
+          "hiddenFracA": 0.07006184770003865,
+          "hiddenFracB": 0.14124293785310735
+        },
+        {
+          "a": "STROKE_005_runs4",
+          "b": "STROKE_002_runs12",
+          "overlapPx": 702,
+          "hiddenFracA": 0.14689265536723164,
+          "hiddenFracB": 0.06428571428571428
+        },
+        {
+          "a": "STROKE_005_runs4",
+          "b": "STROKE_001_runs6",
+          "overlapPx": 702,
+          "hiddenFracA": 0.14689265536723164,
+          "hiddenFracB": 0.08059701492537313
+        },
+        {
+          "a": "STROKE_004_runs4",
+          "b": "STROKE_002_runs12",
+          "overlapPx": 702,
+          "hiddenFracA": 0.14689265536723164,
+          "hiddenFracB": 0.06428571428571428
+        },
+        {
+          "a": "STROKE_004_runs4",
+          "b": "STROKE_001_runs6",
+          "overlapPx": 702,
+          "hiddenFracA": 0.14689265536723164,
+          "hiddenFracB": 0.08059701492537313
+        },
+        {
+          "a": "STROKE_007_runs9",
+          "b": "STROKE_006_runs4",
+          "overlapPx": 700,
+          "hiddenFracA": 0.0676459219172787,
+          "hiddenFracB": 0.14124293785310735
+        },
+        {
+          "a": "STROKE_007_runs9",
+          "b": "STROKE_005_runs4",
+          "overlapPx": 675,
+          "hiddenFracA": 0.06522999613451874,
+          "hiddenFracB": 0.14124293785310735
+        },
+        {
+          "a": "STROKE_007_runs9",
+          "b": "STROKE_004_runs4",
+          "overlapPx": 675,
+          "hiddenFracA": 0.06522999613451874,
+          "hiddenFracB": 0.14124293785310735
+        },
+        {
+          "a": "STROKE_013_runs8",
+          "b": "STROKE_009_runs5",
+          "overlapPx": 654,
+          "hiddenFracA": 0.10338286436926968,
+          "hiddenFracB": 0.22819260293091417
+        },
+        {
+          "a": "STROKE_015_runs7",
+          "b": "STROKE_011_runs2",
+          "overlapPx": 650,
+          "hiddenFracA": 0.10743801652892562,
+          "hiddenFracB": 0.2358490566037736
+        },
+        {
+          "a": "STROKE_011_runs2",
+          "b": "STROKE_010_runs7",
+          "overlapPx": 650,
+          "hiddenFracA": 0.2358490566037736,
+          "hiddenFracB": 0.125
+        },
+        {
+          "a": "STROKE_001_runs6",
+          "b": "STROKE_000_runs6",
+          "overlapPx": 609,
+          "hiddenFracA": 0.06991963260619977,
+          "hiddenFracB": 0.16227018385291767
+        },
+        {
+          "a": "STROKE_009_runs5",
+          "b": "STROKE_008_runs7",
+          "overlapPx": 535,
+          "hiddenFracA": 0.18667131891137473,
+          "hiddenFracB": 0.14056752496058855
+        },
+        {
+          "a": "STROKE_003_runs4",
+          "b": "STROKE_000_runs6",
+          "overlapPx": 385,
+          "hiddenFracA": 0.07500487044613287,
+          "hiddenFracB": 0.10258459898747668
+        },
+        {
+          "a": "STROKE_008_runs7",
+          "b": "STROKE_007_runs9",
+          "overlapPx": 10,
+          "hiddenFracA": 0.002627430373095113,
+          "hiddenFracB": 0.0009663703131039815
+        },
+        {
+          "a": "STROKE_008_runs7",
+          "b": "STROKE_003_runs4",
+          "overlapPx": 3,
+          "hiddenFracA": 0.0007882291119285339,
+          "hiddenFracB": 0.0005844535359438924
+        }
+      ]
+    },
+    {
+      "char": "東",
+      "face": "mincho",
+      "comp": "NEWMAT 東 mincho",
+      "font": "MSMincho",
+      "strokeCount": 7,
+      "areaPx": {
+        "STROKE_006_runs3": 7065,
+        "STROKE_005_runs3": 7018,
+        "STROKE_004_runs13": 13767,
+        "STROKE_003_runs4": 7848,
+        "STROKE_002_runs8": 6432,
+        "STROKE_001_runs6": 33774,
+        "STROKE_000_runs6": 12300
+      },
+      "unionPx": 66322,
+      "overlapPx": 14378,
+      "overlapRatio": 0.21679080847984078,
+      "maxHiddenFrac": 1,
+      "maxHiddenFracStroke": "STROKE_002_runs8",
+      "maxHiddenFracUnder": "STROKE_003_runs4",
+      "maxHiddenPx": 7848,
+      "maxHiddenPxPair": [
+        "STROKE_003_runs4",
+        "STROKE_001_runs6"
+      ],
+      "maxHiddenPxFrac": 1,
+      "fullyHidden": [
+        {
+          "stroke": "STROKE_003_runs4",
+          "under": "STROKE_001_runs6",
+          "areaPx": 7848
+        },
+        {
+          "stroke": "STROKE_002_runs8",
+          "under": "STROKE_003_runs4",
+          "areaPx": 6432
+        },
+        {
+          "stroke": "STROKE_002_runs8",
+          "under": "STROKE_001_runs6",
+          "areaPx": 6432
+        }
+      ],
+      "pairs": [
+        {
+          "a": "STROKE_003_runs4",
+          "b": "STROKE_001_runs6",
+          "overlapPx": 7848,
+          "hiddenFracA": 1,
+          "hiddenFracB": 0.23236809379996448
+        },
+        {
+          "a": "STROKE_003_runs4",
+          "b": "STROKE_002_runs8",
+          "overlapPx": 6432,
+          "hiddenFracA": 0.8195718654434251,
+          "hiddenFracB": 1
+        },
+        {
+          "a": "STROKE_002_runs8",
+          "b": "STROKE_001_runs6",
+          "overlapPx": 6432,
+          "hiddenFracA": 1,
+          "hiddenFracB": 0.19044235210516966
+        },
+        {
+          "a": "STROKE_004_runs13",
+          "b": "STROKE_001_runs6",
+          "overlapPx": 5472,
+          "hiddenFracA": 0.3974722161691,
+          "hiddenFracB": 0.16201812044768166
+        },
+        {
+          "a": "STROKE_004_runs13",
+          "b": "STROKE_000_runs6",
+          "overlapPx": 960,
+          "hiddenFracA": 0.06973196774896491,
+          "hiddenFracB": 0.07804878048780488
+        },
+        {
+          "a": "STROKE_004_runs13",
+          "b": "STROKE_003_runs4",
+          "overlapPx": 768,
+          "hiddenFracA": 0.05578557419917193,
+          "hiddenFracB": 0.09785932721712538
+        },
+        {
+          "a": "STROKE_004_runs13",
+          "b": "STROKE_002_runs8",
+          "overlapPx": 768,
+          "hiddenFracA": 0.05578557419917193,
+          "hiddenFracB": 0.11940298507462686
+        },
+        {
+          "a": "STROKE_005_runs3",
+          "b": "STROKE_001_runs6",
+          "overlapPx": 527,
+          "hiddenFracA": 0.07509261897976631,
+          "hiddenFracB": 0.015603718836975188
+        },
+        {
+          "a": "STROKE_006_runs3",
+          "b": "STROKE_001_runs6",
+          "overlapPx": 522,
+          "hiddenFracA": 0.07388535031847134,
+          "hiddenFracB": 0.015455675963759104
+        },
+        {
+          "a": "STROKE_005_runs3",
+          "b": "STROKE_004_runs13",
+          "overlapPx": 243,
+          "hiddenFracA": 0.03462524935879168,
+          "hiddenFracB": 0.017650904336456743
+        },
+        {
+          "a": "STROKE_006_runs3",
+          "b": "STROKE_004_runs13",
+          "overlapPx": 182,
+          "hiddenFracA": 0.02576079263977353,
+          "hiddenFracB": 0.013220018885741265
+        }
+      ]
+    },
+    {
+      "char": "龜",
+      "face": "mincho",
+      "comp": "NEWMAT 龜 mincho",
+      "font": "MSMincho",
+      "strokeCount": 24,
+      "areaPx": {
+        "STROKE_023_runs3": 1827,
+        "STROKE_022_runs4": 1872,
+        "STROKE_021_runs3": 3795,
+        "STROKE_020_runs7": 2496,
+        "STROKE_019_runs7": 5248,
+        "STROKE_018_runs5": 1751,
+        "STROKE_017_runs5": 4654,
+        "STROKE_016_runs6": 2103,
+        "STROKE_015_runs8": 2434,
+        "STROKE_014_runs4": 1785,
+        "STROKE_013_runs7": 14685,
+        "STROKE_012_runs8": 8451,
+        "STROKE_011_runs7": 2328,
+        "STROKE_010_runs7": 5354,
+        "STROKE_009_runs4": 3795,
+        "STROKE_008_runs5": 1872,
+        "STROKE_007_runs3": 3045,
+        "STROKE_006_runs4": 2970,
+        "STROKE_005_runs5": 2407,
+        "STROKE_004_runs3": 2492,
+        "STROKE_003_runs7": 7260,
+        "STROKE_002_runs6": 2230,
+        "STROKE_001_runs7": 4750,
+        "STROKE_000_runs7": 3814
+      },
+      "unionPx": 77230,
+      "overlapPx": 15426,
+      "overlapRatio": 0.19974103327722387,
+      "maxHiddenFrac": 0.4126984126984127,
+      "maxHiddenFracStroke": "STROKE_023_runs3",
+      "maxHiddenFracUnder": "STROKE_013_runs7",
+      "maxHiddenPx": 754,
+      "maxHiddenPxPair": [
+        "STROKE_023_runs3",
+        "STROKE_013_runs7"
+      ],
+      "maxHiddenPxFrac": 0.4126984126984127,
+      "fullyHidden": [],
+      "pairs": [
+        {
+          "a": "STROKE_023_runs3",
+          "b": "STROKE_013_runs7",
+          "overlapPx": 754,
+          "hiddenFracA": 0.4126984126984127,
+          "hiddenFracB": 0.051344909771876064
+        },
+        {
+          "a": "STROKE_002_runs6",
+          "b": "STROKE_000_runs7",
+          "overlapPx": 694,
+          "hiddenFracA": 0.3112107623318386,
+          "hiddenFracB": 0.18196119559517568
+        },
+        {
+          "a": "STROKE_013_runs7",
+          "b": "STROKE_010_runs7",
+          "overlapPx": 672,
+          "hiddenFracA": 0.04576098059244127,
+          "hiddenFracB": 0.12551363466567053
+        },
+        {
+          "a": "STROKE_012_runs8",
+          "b": "STROKE_010_runs7",
+          "overlapPx": 648,
+          "hiddenFracA": 0.07667731629392971,
+          "hiddenFracB": 0.12103100485618229
+        },
+        {
+          "a": "STROKE_019_runs7",
+          "b": "STROKE_013_runs7",
+          "overlapPx": 644,
+          "hiddenFracA": 0.12271341463414634,
+          "hiddenFracB": 0.043854273067756216
+        },
+        {
+          "a": "STROKE_005_runs5",
+          "b": "STROKE_003_runs7",
+          "overlapPx": 638,
+          "hiddenFracA": 0.26506024096385544,
+          "hiddenFracB": 0.08787878787878788
+        },
+        {
+          "a": "STROKE_021_runs3",
+          "b": "STROKE_012_runs8",
+          "overlapPx": 621,
+          "hiddenFracA": 0.16363636363636364,
+          "hiddenFracB": 0.07348242811501597
+        },
+        {
+          "a": "STROKE_019_runs7",
+          "b": "STROKE_012_runs8",
+          "overlapPx": 621,
+          "hiddenFracA": 0.11833079268292683,
+          "hiddenFracB": 0.07348242811501597
+        },
+        {
+          "a": "STROKE_012_runs8",
+          "b": "STROKE_009_runs4",
+          "overlapPx": 621,
+          "hiddenFracA": 0.07348242811501597,
+          "hiddenFracB": 0.16363636363636364
+        },
+        {
+          "a": "STROKE_006_runs4",
+          "b": "STROKE_004_runs3",
+          "overlapPx": 616,
+          "hiddenFracA": 0.2074074074074074,
+          "hiddenFracB": 0.24719101123595505
+        },
+        {
+          "a": "STROKE_004_runs3",
+          "b": "STROKE_003_runs7",
+          "overlapPx": 616,
+          "hiddenFracA": 0.24719101123595505,
+          "hiddenFracB": 0.08484848484848485
+        },
+        {
+          "a": "STROKE_007_runs3",
+          "b": "STROKE_005_runs5",
+          "overlapPx": 609,
+          "hiddenFracA": 0.2,
+          "hiddenFracB": 0.25301204819277107
+        },
+        {
+          "a": "STROKE_003_runs7",
+          "b": "STROKE_001_runs7",
+          "overlapPx": 602,
+          "hiddenFracA": 0.08292011019283746,
+          "hiddenFracB": 0.12673684210526315
+        },
+        {
+          "a": "STROKE_021_runs3",
+          "b": "STROKE_017_runs5",
+          "overlapPx": 598,
+          "hiddenFracA": 0.15757575757575756,
+          "hiddenFracB": 0.12849162011173185
+        },
+        {
+          "a": "STROKE_017_runs5",
+          "b": "STROKE_009_runs4",
+          "overlapPx": 598,
+          "hiddenFracA": 0.12849162011173185,
+          "hiddenFracB": 0.15757575757575756
+        },
+        {
+          "a": "STROKE_013_runs7",
+          "b": "STROKE_006_runs4",
+          "overlapPx": 594,
+          "hiddenFracA": 0.04044943820224719,
+          "hiddenFracB": 0.2
+        },
+        {
+          "a": "STROKE_004_runs3",
+          "b": "STROKE_001_runs7",
+          "overlapPx": 593,
+          "hiddenFracA": 0.23796147672552168,
+          "hiddenFracB": 0.1248421052631579
+        },
+        {
+          "a": "STROKE_013_runs7",
+          "b": "STROKE_003_runs7",
+          "overlapPx": 588,
+          "hiddenFracA": 0.04004085801838611,
+          "hiddenFracB": 0.08099173553719008
+        },
+        {
+          "a": "STROKE_001_runs7",
+          "b": "STROKE_000_runs7",
+          "overlapPx": 574,
+          "hiddenFracA": 0.12084210526315789,
+          "hiddenFracB": 0.15049816465652857
+        },
+        {
+          "a": "STROKE_012_runs8",
+          "b": "STROKE_007_runs3",
+          "overlapPx": 567,
+          "hiddenFracA": 0.0670926517571885,
+          "hiddenFracB": 0.18620689655172415
+        },
+        {
+          "a": "STROKE_012_runs8",
+          "b": "STROKE_003_runs7",
+          "overlapPx": 567,
+          "hiddenFracA": 0.0670926517571885,
+          "hiddenFracB": 0.07809917355371901
+        },
+        {
+          "a": "STROKE_011_runs7",
+          "b": "STROKE_010_runs7",
+          "overlapPx": 512,
+          "hiddenFracA": 0.21993127147766323,
+          "hiddenFracB": 0.09562943593574898
+        },
+        {
+          "a": "STROKE_020_runs7",
+          "b": "STROKE_019_runs7",
+          "overlapPx": 504,
+          "hiddenFracA": 0.20192307692307693,
+          "hiddenFracB": 0.09603658536585366
+        },
+        {
+          "a": "STROKE_003_runs7",
+          "b": "STROKE_002_runs6",
+          "overlapPx": 479,
+          "hiddenFracA": 0.06597796143250689,
+          "hiddenFracB": 0.2147982062780269
+        },
+        {
+          "a": "STROKE_022_runs4",
+          "b": "STROKE_020_runs7",
+          "overlapPx": 432,
+          "hiddenFracA": 0.23076923076923078,
+          "hiddenFracB": 0.17307692307692307
+        },
+        {
+          "a": "STROKE_011_runs7",
+          "b": "STROKE_008_runs5",
+          "overlapPx": 432,
+          "hiddenFracA": 0.18556701030927836,
+          "hiddenFracB": 0.23076923076923078
+        },
+        {
+          "a": "STROKE_020_runs7",
+          "b": "STROKE_018_runs5",
+          "overlapPx": 408,
+          "hiddenFracA": 0.16346153846153846,
+          "hiddenFracB": 0.23300970873786409
+        },
+        {
+          "a": "STROKE_014_runs4",
+          "b": "STROKE_011_runs7",
+          "overlapPx": 408,
+          "hiddenFracA": 0.22857142857142856,
+          "hiddenFracB": 0.17525773195876287
+        },
+        {
+          "a": "STROKE_016_runs6",
+          "b": "STROKE_015_runs8",
+          "overlapPx": 392,
+          "hiddenFracA": 0.1864003804089396,
+          "hiddenFracB": 0.16105176663927692
+        },
+        {
+          "a": "STROKE_021_runs3",
+          "b": "STROKE_019_runs7",
+          "overlapPx": 270,
+          "hiddenFracA": 0.07114624505928854,
+          "hiddenFracB": 0.051448170731707314
+        },
+        {
+          "a": "STROKE_012_runs8",
+          "b": "STROKE_002_runs6",
+          "overlapPx": 78,
+          "hiddenFracA": 0.009229676961306355,
+          "hiddenFracB": 0.03497757847533632
+        }
+      ]
+    },
+    {
+      "char": "響",
+      "face": "mincho",
+      "comp": "NEWMAT 響 mincho",
+      "font": "MSMincho",
+      "strokeCount": 26,
+      "areaPx": {
+        "STROKE_025_runs2": 5620,
+        "STROKE_024_runs6": 3450,
+        "STROKE_023_runs7": 3364,
+        "STROKE_022_runs2": 5058,
+        "STROKE_021_runs5": 5358,
+        "STROKE_020_runs6": 9660,
+        "STROKE_019_runs4": 1640,
+        "STROKE_018_runs4": 1162,
+        "STROKE_017_runs7": 7304,
+        "STROKE_016_runs4": 1498,
+        "STROKE_015_runs5": 3145,
+        "STROKE_014_runs7": 4268,
+        "STROKE_013_runs5": 1743,
+        "STROKE_012_runs6": 2606,
+        "STROKE_011_runs7": 3673,
+        "STROKE_010_runs5": 5211,
+        "STROKE_009_runs6": 4250,
+        "STROKE_008_runs3": 2520,
+        "STROKE_007_runs5": 3156,
+        "STROKE_006_runs4": 2226,
+        "STROKE_005_runs6": 2209,
+        "STROKE_004_runs6": 2600,
+        "STROKE_003_runs2": 2394,
+        "STROKE_002_runs4": 1997,
+        "STROKE_001_runs3": 2592,
+        "STROKE_000_runs5": 2520
+      },
+      "unionPx": 79262,
+      "overlapPx": 11962,
+      "overlapRatio": 0.15091721127400268,
+      "maxHiddenFrac": 0.4205607476635514,
+      "maxHiddenFracStroke": "STROKE_016_runs4",
+      "maxHiddenFracUnder": "STROKE_017_runs7",
+      "maxHiddenPx": 648,
+      "maxHiddenPxPair": [
+        "STROKE_010_runs5",
+        "STROKE_001_runs3"
+      ],
+      "maxHiddenPxFrac": 0.25,
+      "fullyHidden": [],
+      "pairs": [
+        {
+          "a": "STROKE_010_runs5",
+          "b": "STROKE_001_runs3",
+          "overlapPx": 648,
+          "hiddenFracA": 0.12435233160621761,
+          "hiddenFracB": 0.25
+        },
+        {
+          "a": "STROKE_017_runs7",
+          "b": "STROKE_016_runs4",
+          "overlapPx": 630,
+          "hiddenFracA": 0.08625410733844469,
+          "hiddenFracB": 0.4205607476635514
+        },
+        {
+          "a": "STROKE_025_runs2",
+          "b": "STROKE_024_runs6",
+          "overlapPx": 580,
+          "hiddenFracA": 0.10320284697508897,
+          "hiddenFracB": 0.1681159420289855
+        },
+        {
+          "a": "STROKE_025_runs2",
+          "b": "STROKE_023_runs7",
+          "overlapPx": 580,
+          "hiddenFracA": 0.10320284697508897,
+          "hiddenFracB": 0.1724137931034483
+        },
+        {
+          "a": "STROKE_024_runs6",
+          "b": "STROKE_021_runs5",
+          "overlapPx": 570,
+          "hiddenFracA": 0.16521739130434782,
+          "hiddenFracB": 0.10638297872340426
+        },
+        {
+          "a": "STROKE_023_runs7",
+          "b": "STROKE_021_runs5",
+          "overlapPx": 551,
+          "hiddenFracA": 0.16379310344827586,
+          "hiddenFracB": 0.10283687943262411
+        },
+        {
+          "a": "STROKE_015_runs5",
+          "b": "STROKE_009_runs6",
+          "overlapPx": 551,
+          "hiddenFracA": 0.1751987281399046,
+          "hiddenFracB": 0.12964705882352942
+        },
+        {
+          "a": "STROKE_024_runs6",
+          "b": "STROKE_022_runs2",
+          "overlapPx": 522,
+          "hiddenFracA": 0.15130434782608695,
+          "hiddenFracB": 0.10320284697508897
+        },
+        {
+          "a": "STROKE_023_runs7",
+          "b": "STROKE_022_runs2",
+          "overlapPx": 522,
+          "hiddenFracA": 0.15517241379310345,
+          "hiddenFracB": 0.10320284697508897
+        },
+        {
+          "a": "STROKE_007_runs5",
+          "b": "STROKE_006_runs4",
+          "overlapPx": 506,
+          "hiddenFracA": 0.1603295310519645,
+          "hiddenFracB": 0.22731356693620844
+        },
+        {
+          "a": "STROKE_014_runs7",
+          "b": "STROKE_012_runs6",
+          "overlapPx": 505,
+          "hiddenFracA": 0.1183223992502343,
+          "hiddenFracB": 0.19378357636224097
+        },
+        {
+          "a": "STROKE_009_runs6",
+          "b": "STROKE_008_runs3",
+          "overlapPx": 500,
+          "hiddenFracA": 0.11764705882352941,
+          "hiddenFracB": 0.1984126984126984
+        },
+        {
+          "a": "STROKE_009_runs6",
+          "b": "STROKE_000_runs5",
+          "overlapPx": 500,
+          "hiddenFracA": 0.11764705882352941,
+          "hiddenFracB": 0.1984126984126984
+        },
+        {
+          "a": "STROKE_008_runs3",
+          "b": "STROKE_004_runs6",
+          "overlapPx": 500,
+          "hiddenFracA": 0.1984126984126984,
+          "hiddenFracB": 0.19230769230769232
+        },
+        {
+          "a": "STROKE_004_runs6",
+          "b": "STROKE_000_runs5",
+          "overlapPx": 500,
+          "hiddenFracA": 0.19230769230769232,
+          "hiddenFracB": 0.1984126984126984
+        },
+        {
+          "a": "STROKE_012_runs6",
+          "b": "STROKE_007_runs5",
+          "overlapPx": 489,
+          "hiddenFracA": 0.1876438986953185,
+          "hiddenFracB": 0.15494296577946767
+        },
+        {
+          "a": "STROKE_020_runs6",
+          "b": "STROKE_019_runs4",
+          "overlapPx": 478,
+          "hiddenFracA": 0.0494824016563147,
+          "hiddenFracB": 0.2914634146341463
+        },
+        {
+          "a": "STROKE_009_runs6",
+          "b": "STROKE_003_runs2",
+          "overlapPx": 475,
+          "hiddenFracA": 0.11176470588235295,
+          "hiddenFracB": 0.1984126984126984
+        },
+        {
+          "a": "STROKE_004_runs6",
+          "b": "STROKE_003_runs2",
+          "overlapPx": 475,
+          "hiddenFracA": 0.18269230769230768,
+          "hiddenFracB": 0.1984126984126984
+        },
+        {
+          "a": "STROKE_006_runs4",
+          "b": "STROKE_002_runs4",
+          "overlapPx": 451,
+          "hiddenFracA": 0.20260557053009884,
+          "hiddenFracB": 0.2258387581372058
+        },
+        {
+          "a": "STROKE_011_runs7",
+          "b": "STROKE_005_runs6",
+          "overlapPx": 425,
+          "hiddenFracA": 0.11570922951265995,
+          "hiddenFracB": 0.1923947487550928
+        },
+        {
+          "a": "STROKE_015_runs5",
+          "b": "STROKE_013_runs5",
+          "overlapPx": 423,
+          "hiddenFracA": 0.13449920508744037,
+          "hiddenFracB": 0.24268502581755594
+        },
+        {
+          "a": "STROKE_005_runs6",
+          "b": "STROKE_001_runs3",
+          "overlapPx": 402,
+          "hiddenFracA": 0.18198279764599365,
+          "hiddenFracB": 0.1550925925925926
+        },
+        {
+          "a": "STROKE_020_runs6",
+          "b": "STROKE_018_runs4",
+          "overlapPx": 96,
+          "hiddenFracA": 0.009937888198757764,
+          "hiddenFracB": 0.08261617900172118
+        },
+        {
+          "a": "STROKE_019_runs4",
+          "b": "STROKE_017_runs7",
+          "overlapPx": 57,
+          "hiddenFracA": 0.03475609756097561,
+          "hiddenFracB": 0.0078039430449069
+        },
+        {
+          "a": "STROKE_018_runs4",
+          "b": "STROKE_017_runs7",
+          "overlapPx": 25,
+          "hiddenFracA": 0.021514629948364887,
+          "hiddenFracB": 0.0034227820372398684
+        },
+        {
+          "a": "STROKE_017_runs7",
+          "b": "STROKE_014_runs7",
+          "overlapPx": 1,
+          "hiddenFracA": 0.00013691128148959474,
+          "hiddenFracB": 0.00023430178069353328
+        }
+      ]
+    },
+    {
+      "char": "書",
+      "face": "mincho",
+      "comp": "NEWMAT 書 mincho",
+      "font": "MSMincho",
+      "strokeCount": 12,
+      "areaPx": {
+        "STROKE_011_runs2": 6877,
+        "STROKE_010_runs6": 4495,
+        "STROKE_009_runs7": 4380,
+        "STROKE_008_runs2": 6279,
+        "STROKE_007_runs5": 6900,
+        "STROKE_006_runs5": 10056,
+        "STROKE_005_runs6": 7788,
+        "STROKE_004_runs6": 6510,
+        "STROKE_003_runs12": 8423,
+        "STROKE_002_runs7": 3906,
+        "STROKE_001_runs8": 9568,
+        "STROKE_000_runs7": 6688
+      },
+      "unionPx": 72229,
+      "overlapPx": 9641,
+      "overlapRatio": 0.13347824281105927,
+      "maxHiddenFrac": 0.18253968253968253,
+      "maxHiddenFracStroke": "STROKE_002_runs7",
+      "maxHiddenFracUnder": "STROKE_001_runs8",
+      "maxHiddenPx": 736,
+      "maxHiddenPxPair": [
+        "STROKE_006_runs5",
+        "STROKE_003_runs12"
+      ],
+      "maxHiddenPxFrac": 0.08737979342277098,
+      "fullyHidden": [],
+      "pairs": [
+        {
+          "a": "STROKE_006_runs5",
+          "b": "STROKE_003_runs12",
+          "overlapPx": 736,
+          "hiddenFracA": 0.07319013524264122,
+          "hiddenFracB": 0.08737979342277098
+        },
+        {
+          "a": "STROKE_003_runs12",
+          "b": "STROKE_001_runs8",
+          "overlapPx": 736,
+          "hiddenFracA": 0.08737979342277098,
+          "hiddenFracB": 0.07692307692307693
+        },
+        {
+          "a": "STROKE_010_runs6",
+          "b": "STROKE_007_runs5",
+          "overlapPx": 713,
+          "hiddenFracA": 0.15862068965517243,
+          "hiddenFracB": 0.10333333333333333
+        },
+        {
+          "a": "STROKE_002_runs7",
+          "b": "STROKE_001_runs8",
+          "overlapPx": 713,
+          "hiddenFracA": 0.18253968253968253,
+          "hiddenFracB": 0.07451923076923077
+        },
+        {
+          "a": "STROKE_005_runs6",
+          "b": "STROKE_003_runs12",
+          "overlapPx": 704,
+          "hiddenFracA": 0.0903954802259887,
+          "hiddenFracB": 0.08358067196960703
+        },
+        {
+          "a": "STROKE_003_runs12",
+          "b": "STROKE_000_runs7",
+          "overlapPx": 704,
+          "hiddenFracA": 0.08358067196960703,
+          "hiddenFracB": 0.10526315789473684
+        },
+        {
+          "a": "STROKE_011_runs2",
+          "b": "STROKE_010_runs6",
+          "overlapPx": 690,
+          "hiddenFracA": 0.10033444816053512,
+          "hiddenFracB": 0.15350389321468297
+        },
+        {
+          "a": "STROKE_011_runs2",
+          "b": "STROKE_009_runs7",
+          "overlapPx": 690,
+          "hiddenFracA": 0.10033444816053512,
+          "hiddenFracB": 0.15753424657534246
+        },
+        {
+          "a": "STROKE_009_runs7",
+          "b": "STROKE_007_runs5",
+          "overlapPx": 690,
+          "hiddenFracA": 0.15753424657534246,
+          "hiddenFracB": 0.1
+        },
+        {
+          "a": "STROKE_002_runs7",
+          "b": "STROKE_000_runs7",
+          "overlapPx": 682,
+          "hiddenFracA": 0.1746031746031746,
+          "hiddenFracB": 0.10197368421052631
+        },
+        {
+          "a": "STROKE_004_runs6",
+          "b": "STROKE_003_runs12",
+          "overlapPx": 672,
+          "hiddenFracA": 0.1032258064516129,
+          "hiddenFracB": 0.07978155051644308
+        },
+        {
+          "a": "STROKE_004_runs6",
+          "b": "STROKE_002_runs7",
+          "overlapPx": 651,
+          "hiddenFracA": 0.1,
+          "hiddenFracB": 0.16666666666666666
+        },
+        {
+          "a": "STROKE_010_runs6",
+          "b": "STROKE_008_runs2",
+          "overlapPx": 630,
+          "hiddenFracA": 0.14015572858731926,
+          "hiddenFracB": 0.10033444816053512
+        },
+        {
+          "a": "STROKE_009_runs7",
+          "b": "STROKE_008_runs2",
+          "overlapPx": 630,
+          "hiddenFracA": 0.14383561643835616,
+          "hiddenFracB": 0.10033444816053512
+        }
+      ]
+    },
+    {
+      "char": "風",
+      "face": "mincho",
+      "comp": "NEWMAT 風 mincho",
+      "font": "MSMincho",
+      "strokeCount": 9,
+      "areaPx": {
+        "STROKE_008_runs5": 13605,
+        "STROKE_007_runs6": 6319,
+        "STROKE_006_runs5": 3160,
+        "STROKE_005_runs6": 13973,
+        "STROKE_004_runs7": 7901,
+        "STROKE_003_runs4": 3234,
+        "STROKE_002_runs9": 5704,
+        "STROKE_001_runs5": 9600,
+        "STROKE_000_runs5": 12118
+      },
+      "unionPx": 67189,
+      "overlapPx": 7704,
+      "overlapRatio": 0.11466162615904389,
+      "maxHiddenFrac": 0.9993815708101422,
+      "maxHiddenFracStroke": "STROKE_003_runs4",
+      "maxHiddenFracUnder": "STROKE_002_runs9",
+      "maxHiddenPx": 3232,
+      "maxHiddenPxPair": [
+        "STROKE_003_runs4",
+        "STROKE_002_runs9"
+      ],
+      "maxHiddenPxFrac": 0.9993815708101422,
+      "fullyHidden": [
+        {
+          "stroke": "STROKE_003_runs4",
+          "under": "STROKE_002_runs9",
+          "areaPx": 3234
+        }
+      ],
+      "pairs": [
+        {
+          "a": "STROKE_003_runs4",
+          "b": "STROKE_002_runs9",
+          "overlapPx": 3232,
+          "hiddenFracA": 0.9993815708101422,
+          "hiddenFracB": 0.5666199158485273
+        },
+        {
+          "a": "STROKE_005_runs6",
+          "b": "STROKE_004_runs7",
+          "overlapPx": 1377,
+          "hiddenFracA": 0.09854719816789523,
+          "hiddenFracB": 0.174281736489052
+        },
+        {
+          "a": "STROKE_008_runs5",
+          "b": "STROKE_001_runs5",
+          "overlapPx": 900,
+          "hiddenFracA": 0.06615214994487321,
+          "hiddenFracB": 0.09375
+        },
+        {
+          "a": "STROKE_001_runs5",
+          "b": "STROKE_000_runs5",
+          "overlapPx": 900,
+          "hiddenFracA": 0.09375,
+          "hiddenFracB": 0.07426968146558838
+        },
+        {
+          "a": "STROKE_004_runs7",
+          "b": "STROKE_002_runs9",
+          "overlapPx": 784,
+          "hiddenFracA": 0.09922794582964181,
+          "hiddenFracB": 0.13744740532959326
+        },
+        {
+          "a": "STROKE_004_runs7",
+          "b": "STROKE_003_runs4",
+          "overlapPx": 722,
+          "hiddenFracA": 0.09138083786862422,
+          "hiddenFracB": 0.22325293753865183
+        },
+        {
+          "a": "STROKE_007_runs6",
+          "b": "STROKE_004_runs7",
+          "overlapPx": 657,
+          "hiddenFracA": 0.10397214749169173,
+          "hiddenFracB": 0.08315403113529933
+        },
+        {
+          "a": "STROKE_007_runs6",
+          "b": "STROKE_006_runs5",
+          "overlapPx": 574,
+          "hiddenFracA": 0.09083715777812945,
+          "hiddenFracB": 0.18164556962025316
+        }
+      ]
+    },
+    {
+      "char": "夢",
+      "face": "mincho",
+      "comp": "NEWMAT 夢 mincho",
+      "font": "MSMincho",
+      "strokeCount": 14,
+      "areaPx": {
+        "STROKE_013_runs3": 2796,
+        "STROKE_012_runs9": 9069,
+        "STROKE_011_runs6": 4861,
+        "STROKE_010_runs4": 5120,
+        "STROKE_009_runs4": 2340,
+        "STROKE_008_runs5": 2262,
+        "STROKE_007_runs7": 10028,
+        "STROKE_006_runs2": 2592,
+        "STROKE_005_runs2": 2592,
+        "STROKE_004_runs8": 2808,
+        "STROKE_003_runs4": 20820,
+        "STROKE_002_runs7": 2873,
+        "STROKE_001_runs7": 2874,
+        "STROKE_000_runs8": 11676
+      },
+      "unionPx": 68857,
+      "overlapPx": 11046,
+      "overlapRatio": 0.16041941995730283,
+      "maxHiddenFrac": 1,
+      "maxHiddenFracStroke": "STROKE_006_runs2",
+      "maxHiddenFracUnder": "STROKE_003_runs4",
+      "maxHiddenPx": 2808,
+      "maxHiddenPxPair": [
+        "STROKE_004_runs8",
+        "STROKE_003_runs4"
+      ],
+      "maxHiddenPxFrac": 1,
+      "fullyHidden": [
+        {
+          "stroke": "STROKE_004_runs8",
+          "under": "STROKE_003_runs4",
+          "areaPx": 2808
+        },
+        {
+          "stroke": "STROKE_006_runs2",
+          "under": "STROKE_003_runs4",
+          "areaPx": 2592
+        },
+        {
+          "stroke": "STROKE_005_runs2",
+          "under": "STROKE_003_runs4",
+          "areaPx": 2592
+        }
+      ],
+      "pairs": [
+        {
+          "a": "STROKE_004_runs8",
+          "b": "STROKE_003_runs4",
+          "overlapPx": 2808,
+          "hiddenFracA": 1,
+          "hiddenFracB": 0.13487031700288185
+        },
+        {
+          "a": "STROKE_006_runs2",
+          "b": "STROKE_003_runs4",
+          "overlapPx": 2592,
+          "hiddenFracA": 1,
+          "hiddenFracB": 0.1244956772334294
+        },
+        {
+          "a": "STROKE_005_runs2",
+          "b": "STROKE_003_runs4",
+          "overlapPx": 2592,
+          "hiddenFracA": 1,
+          "hiddenFracB": 0.1244956772334294
+        },
+        {
+          "a": "STROKE_006_runs2",
+          "b": "STROKE_004_runs8",
+          "overlapPx": 1404,
+          "hiddenFracA": 0.5416666666666666,
+          "hiddenFracB": 0.5
+        },
+        {
+          "a": "STROKE_005_runs2",
+          "b": "STROKE_004_runs8",
+          "overlapPx": 1404,
+          "hiddenFracA": 0.5416666666666666,
+          "hiddenFracB": 0.5
+        },
+        {
+          "a": "STROKE_002_runs7",
+          "b": "STROKE_000_runs8",
+          "overlapPx": 868,
+          "hiddenFracA": 0.30212321615036547,
+          "hiddenFracB": 0.07434052757793765
+        },
+        {
+          "a": "STROKE_001_runs7",
+          "b": "STROKE_000_runs8",
+          "overlapPx": 868,
+          "hiddenFracA": 0.30201809324982604,
+          "hiddenFracB": 0.07434052757793765
+        },
+        {
+          "a": "STROKE_012_runs9",
+          "b": "STROKE_011_runs6",
+          "overlapPx": 776,
+          "hiddenFracA": 0.08556621457713089,
+          "hiddenFracB": 0.15963793458136186
+        },
+        {
+          "a": "STROKE_009_runs4",
+          "b": "STROKE_007_runs7",
+          "overlapPx": 750,
+          "hiddenFracA": 0.32051282051282054,
+          "hiddenFracB": 0.07479058635819705
+        },
+        {
+          "a": "STROKE_008_runs5",
+          "b": "STROKE_007_runs7",
+          "overlapPx": 725,
+          "hiddenFracA": 0.32051282051282054,
+          "hiddenFracB": 0.07229756681292382
+        },
+        {
+          "a": "STROKE_013_runs3",
+          "b": "STROKE_012_runs9",
+          "overlapPx": 643,
+          "hiddenFracA": 0.22997138769670958,
+          "hiddenFracB": 0.07090087109934944
+        },
+        {
+          "a": "STROKE_011_runs6",
+          "b": "STROKE_010_runs4",
+          "overlapPx": 642,
+          "hiddenFracA": 0.13207159020777617,
+          "hiddenFracB": 0.125390625
+        },
+        {
+          "a": "STROKE_010_runs4",
+          "b": "STROKE_007_runs7",
+          "overlapPx": 590,
+          "hiddenFracA": 0.115234375,
+          "hiddenFracB": 0.05883526126844835
+        }
+      ]
+    },
+    {
+      "char": "森",
+      "face": "mincho",
+      "comp": "NEWMAT 森 mincho",
+      "font": "MSMincho",
+      "strokeCount": 12,
+      "areaPx": {
+        "STROKE_011_runs3": 4734,
+        "STROKE_010_runs7": 7019,
+        "STROKE_009_runs3": 4998,
+        "STROKE_008_runs3": 3052,
+        "STROKE_007_runs3": 4504,
+        "STROKE_006_runs8": 7250,
+        "STROKE_005_runs6": 6177,
+        "STROKE_004_runs6": 5423,
+        "STROKE_003_runs3": 6299,
+        "STROKE_002_runs3": 6170,
+        "STROKE_001_runs7": 6398,
+        "STROKE_000_runs6": 10528
+      },
+      "unionPx": 65621,
+      "overlapPx": 5660,
+      "overlapRatio": 0.08625287636579754,
+      "maxHiddenFrac": 0.2490170380078637,
+      "maxHiddenFracStroke": "STROKE_008_runs3",
+      "maxHiddenFracUnder": "STROKE_006_runs8",
+      "maxHiddenPx": 870,
+      "maxHiddenPxPair": [
+        "STROKE_006_runs8",
+        "STROKE_004_runs6"
+      ],
+      "maxHiddenPxFrac": 0.16042780748663102,
+      "fullyHidden": [],
+      "pairs": [
+        {
+          "a": "STROKE_006_runs8",
+          "b": "STROKE_004_runs6",
+          "overlapPx": 870,
+          "hiddenFracA": 0.12,
+          "hiddenFracB": 0.16042780748663102
+        },
+        {
+          "a": "STROKE_001_runs7",
+          "b": "STROKE_000_runs6",
+          "overlapPx": 868,
+          "hiddenFracA": 0.13566739606126915,
+          "hiddenFracB": 0.08244680851063829
+        },
+        {
+          "a": "STROKE_010_runs7",
+          "b": "STROKE_005_runs6",
+          "overlapPx": 841,
+          "hiddenFracA": 0.11981763784014816,
+          "hiddenFracB": 0.13615023474178403
+        },
+        {
+          "a": "STROKE_008_runs3",
+          "b": "STROKE_006_runs8",
+          "overlapPx": 760,
+          "hiddenFracA": 0.2490170380078637,
+          "hiddenFracB": 0.10482758620689656
+        },
+        {
+          "a": "STROKE_002_runs3",
+          "b": "STROKE_000_runs6",
+          "overlapPx": 643,
+          "hiddenFracA": 0.10421393841166937,
+          "hiddenFracB": 0.06107522796352584
+        },
+        {
+          "a": "STROKE_003_runs3",
+          "b": "STROKE_000_runs6",
+          "overlapPx": 629,
+          "hiddenFracA": 0.099857120177806,
+          "hiddenFracB": 0.05974544072948328
+        },
+        {
+          "a": "STROKE_009_runs3",
+          "b": "STROKE_005_runs6",
+          "overlapPx": 599,
+          "hiddenFracA": 0.11984793917567027,
+          "hiddenFracB": 0.0969726404403432
+        },
+        {
+          "a": "STROKE_007_runs3",
+          "b": "STROKE_004_runs6",
+          "overlapPx": 579,
+          "hiddenFracA": 0.1285523978685613,
+          "hiddenFracB": 0.10676747187903375
+        },
+        {
+          "a": "STROKE_007_runs3",
+          "b": "STROKE_006_runs8",
+          "overlapPx": 570,
+          "hiddenFracA": 0.12655417406749556,
+          "hiddenFracB": 0.07862068965517241
+        },
+        {
+          "a": "STROKE_011_runs3",
+          "b": "STROKE_005_runs6",
+          "overlapPx": 563,
+          "hiddenFracA": 0.1189269117025771,
+          "hiddenFracB": 0.09114456856079002
+        },
+        {
+          "a": "STROKE_008_runs3",
+          "b": "STROKE_007_runs3",
+          "overlapPx": 401,
+          "hiddenFracA": 0.13138925294888598,
+          "hiddenFracB": 0.08903197158081705
+        },
+        {
+          "a": "STROKE_010_runs7",
+          "b": "STROKE_009_runs3",
+          "overlapPx": 339,
+          "hiddenFracA": 0.048297478273258296,
+          "hiddenFracB": 0.06782713085234093
+        },
+        {
+          "a": "STROKE_011_runs3",
+          "b": "STROKE_010_runs7",
+          "overlapPx": 299,
+          "hiddenFracA": 0.06316011829319815,
+          "hiddenFracB": 0.04259866077788859
+        },
+        {
+          "a": "STROKE_003_runs3",
+          "b": "STROKE_001_runs7",
+          "overlapPx": 120,
+          "hiddenFracA": 0.019050642959199872,
+          "hiddenFracB": 0.018755861206627072
+        },
+        {
+          "a": "STROKE_002_runs3",
+          "b": "STROKE_001_runs7",
+          "overlapPx": 102,
+          "hiddenFracA": 0.01653160453808752,
+          "hiddenFracB": 0.01594248202563301
+        },
+        {
+          "a": "STROKE_008_runs3",
+          "b": "STROKE_004_runs6",
+          "overlapPx": 19,
+          "hiddenFracA": 0.006225425950196592,
+          "hiddenFracB": 0.003503595795685045
+        },
+        {
+          "a": "STROKE_011_runs3",
+          "b": "STROKE_009_runs3",
+          "overlapPx": 1,
+          "hiddenFracA": 0.00021123785382340515,
+          "hiddenFracB": 0.00020008003201280514
+        }
+      ]
+    },
+    {
+      "char": "織",
+      "face": "mincho",
+      "comp": "NEWMAT 織 mincho",
+      "font": "MSMincho",
+      "strokeCount": 21,
+      "areaPx": {
+        "STROKE_020_runs3": 2928,
+        "STROKE_019_runs8": 6803,
+        "STROKE_018_runs7": 4650,
+        "STROKE_017_runs6": 4347,
+        "STROKE_016_runs2": 2783,
+        "STROKE_015_runs5": 2928,
+        "STROKE_014_runs9": 14158,
+        "STROKE_013_runs6": 7644,
+        "STROKE_012_runs6": 1798,
+        "STROKE_011_runs4": 1637,
+        "STROKE_010_runs4": 2563,
+        "STROKE_009_runs5": 3825,
+        "STROKE_008_runs4": 2238,
+        "STROKE_007_runs4": 2257,
+        "STROKE_006_runs3": 5994,
+        "STROKE_005_runs5": 2932,
+        "STROKE_004_runs6": 3798,
+        "STROKE_003_runs6": 2690,
+        "STROKE_002_runs4": 2650,
+        "STROKE_001_runs5": 4877,
+        "STROKE_000_runs4": 3108
+      },
+      "unionPx": 77643,
+      "overlapPx": 8955,
+      "overlapRatio": 0.1153355743595688,
+      "maxHiddenFrac": 0.3127792672028597,
+      "maxHiddenFracStroke": "STROKE_008_runs4",
+      "maxHiddenFracUnder": "STROKE_009_runs5",
+      "maxHiddenPx": 1024,
+      "maxHiddenPxPair": [
+        "STROKE_019_runs8",
+        "STROKE_014_runs9"
+      ],
+      "maxHiddenPxFrac": 0.1505218286050272,
+      "fullyHidden": [],
+      "pairs": [
+        {
+          "a": "STROKE_019_runs8",
+          "b": "STROKE_014_runs9",
+          "overlapPx": 1024,
+          "hiddenFracA": 0.1505218286050272,
+          "hiddenFracB": 0.07232659980223195
+        },
+        {
+          "a": "STROKE_014_runs9",
+          "b": "STROKE_013_runs6",
+          "overlapPx": 724,
+          "hiddenFracA": 0.05113716626642181,
+          "hiddenFracB": 0.09471480900052329
+        },
+        {
+          "a": "STROKE_009_runs5",
+          "b": "STROKE_008_runs4",
+          "overlapPx": 700,
+          "hiddenFracA": 0.1830065359477124,
+          "hiddenFracB": 0.3127792672028597
+        },
+        {
+          "a": "STROKE_006_runs3",
+          "b": "STROKE_004_runs6",
+          "overlapPx": 664,
+          "hiddenFracA": 0.11077744411077745,
+          "hiddenFracB": 0.17482885729331227
+        },
+        {
+          "a": "STROKE_020_runs3",
+          "b": "STROKE_017_runs6",
+          "overlapPx": 648,
+          "hiddenFracA": 0.22131147540983606,
+          "hiddenFracB": 0.14906832298136646
+        },
+        {
+          "a": "STROKE_017_runs6",
+          "b": "STROKE_015_runs5",
+          "overlapPx": 648,
+          "hiddenFracA": 0.14906832298136646,
+          "hiddenFracB": 0.22131147540983606
+        },
+        {
+          "a": "STROKE_020_runs3",
+          "b": "STROKE_018_runs7",
+          "overlapPx": 600,
+          "hiddenFracA": 0.20491803278688525,
+          "hiddenFracB": 0.12903225806451613
+        },
+        {
+          "a": "STROKE_018_runs7",
+          "b": "STROKE_015_runs5",
+          "overlapPx": 600,
+          "hiddenFracA": 0.12903225806451613,
+          "hiddenFracB": 0.20491803278688525
+        },
+        {
+          "a": "STROKE_017_runs6",
+          "b": "STROKE_016_runs2",
+          "overlapPx": 598,
+          "hiddenFracA": 0.13756613756613756,
+          "hiddenFracB": 0.21487603305785125
+        },
+        {
+          "a": "STROKE_004_runs6",
+          "b": "STROKE_001_runs5",
+          "overlapPx": 596,
+          "hiddenFracA": 0.1569246972090574,
+          "hiddenFracB": 0.12220627434898503
+        },
+        {
+          "a": "STROKE_018_runs7",
+          "b": "STROKE_016_runs2",
+          "overlapPx": 575,
+          "hiddenFracA": 0.12365591397849462,
+          "hiddenFracB": 0.2066115702479339
+        },
+        {
+          "a": "STROKE_004_runs6",
+          "b": "STROKE_003_runs6",
+          "overlapPx": 555,
+          "hiddenFracA": 0.146129541864139,
+          "hiddenFracB": 0.20631970260223048
+        },
+        {
+          "a": "STROKE_002_runs4",
+          "b": "STROKE_001_runs5",
+          "overlapPx": 517,
+          "hiddenFracA": 0.1950943396226415,
+          "hiddenFracB": 0.10600779167521017
+        },
+        {
+          "a": "STROKE_002_runs4",
+          "b": "STROKE_000_runs4",
+          "overlapPx": 506,
+          "hiddenFracA": 0.1909433962264151,
+          "hiddenFracB": 0.1628056628056628
+        },
+        {
+          "a": "STROKE_020_runs3",
+          "b": "STROKE_019_runs8",
+          "overlapPx": 10,
+          "hiddenFracA": 0.0034153005464480873,
+          "hiddenFracB": 0.0014699397324709686
+        },
+        {
+          "a": "STROKE_019_runs8",
+          "b": "STROKE_017_runs6",
+          "overlapPx": 10,
+          "hiddenFracA": 0.0014699397324709686,
+          "hiddenFracB": 0.002300437083045779
+        }
+      ]
+    },
+    {
+      "char": "濃",
+      "face": "mincho",
+      "comp": "NEWMAT 濃 mincho",
+      "font": "MSMincho",
+      "strokeCount": 16,
+      "areaPx": {
+        "STROKE_015_runs7": 3843,
+        "STROKE_014_runs4": 2206,
+        "STROKE_013_runs4": 5064,
+        "STROKE_012_runs2": 3444,
+        "STROKE_011_runs5": 7104,
+        "STROKE_010_runs5": 6809,
+        "STROKE_009_runs5": 5079,
+        "STROKE_008_runs4": 4642,
+        "STROKE_007_runs5": 7325,
+        "STROKE_006_runs6": 5397,
+        "STROKE_005_runs10": 5366,
+        "STROKE_004_runs6": 23655,
+        "STROKE_003_runs8": 4305,
+        "STROKE_002_runs8": 4305,
+        "STROKE_001_runs4": 2750,
+        "STROKE_000_runs4": 2743
+      },
+      "unionPx": 73103,
+      "overlapPx": 14476,
+      "overlapRatio": 0.1980219690026401,
+      "maxHiddenFrac": 1,
+      "maxHiddenFracStroke": "STROKE_006_runs6",
+      "maxHiddenFracUnder": "STROKE_004_runs6",
+      "maxHiddenPx": 5397,
+      "maxHiddenPxPair": [
+        "STROKE_006_runs6",
+        "STROKE_004_runs6"
+      ],
+      "maxHiddenPxFrac": 1,
+      "fullyHidden": [
+        {
+          "stroke": "STROKE_006_runs6",
+          "under": "STROKE_004_runs6",
+          "areaPx": 5397
+        },
+        {
+          "stroke": "STROKE_005_runs10",
+          "under": "STROKE_004_runs6",
+          "areaPx": 5366
+        }
+      ],
+      "pairs": [
+        {
+          "a": "STROKE_006_runs6",
+          "b": "STROKE_004_runs6",
+          "overlapPx": 5397,
+          "hiddenFracA": 1,
+          "hiddenFracB": 0.2281547241597971
+        },
+        {
+          "a": "STROKE_005_runs10",
+          "b": "STROKE_004_runs6",
+          "overlapPx": 5366,
+          "hiddenFracA": 1,
+          "hiddenFracB": 0.22684421898118792
+        },
+        {
+          "a": "STROKE_004_runs6",
+          "b": "STROKE_003_runs8",
+          "overlapPx": 3276,
+          "hiddenFracA": 0.13849080532656943,
+          "hiddenFracB": 0.7609756097560976
+        },
+        {
+          "a": "STROKE_004_runs6",
+          "b": "STROKE_002_runs8",
+          "overlapPx": 3276,
+          "hiddenFracA": 0.13849080532656943,
+          "hiddenFracB": 0.7609756097560976
+        },
+        {
+          "a": "STROKE_005_runs10",
+          "b": "STROKE_003_runs8",
+          "overlapPx": 2158,
+          "hiddenFracA": 0.4021617592247484,
+          "hiddenFracB": 0.5012775842044135
+        },
+        {
+          "a": "STROKE_005_runs10",
+          "b": "STROKE_002_runs8",
+          "overlapPx": 2158,
+          "hiddenFracA": 0.4021617592247484,
+          "hiddenFracB": 0.5012775842044135
+        },
+        {
+          "a": "STROKE_006_runs6",
+          "b": "STROKE_005_runs10",
+          "overlapPx": 2142,
+          "hiddenFracA": 0.3968871595330739,
+          "hiddenFracB": 0.39918002236302647
+        },
+        {
+          "a": "STROKE_010_runs5",
+          "b": "STROKE_007_runs5",
+          "overlapPx": 700,
+          "hiddenFracA": 0.10280511088265532,
+          "hiddenFracB": 0.09556313993174062
+        },
+        {
+          "a": "STROKE_015_runs7",
+          "b": "STROKE_012_runs2",
+          "overlapPx": 661,
+          "hiddenFracA": 0.17200104085349988,
+          "hiddenFracB": 0.19192799070847852
+        },
+        {
+          "a": "STROKE_012_runs2",
+          "b": "STROKE_011_runs5",
+          "overlapPx": 644,
+          "hiddenFracA": 0.18699186991869918,
+          "hiddenFracB": 0.09065315315315316
+        },
+        {
+          "a": "STROKE_011_runs5",
+          "b": "STROKE_010_runs5",
+          "overlapPx": 635,
+          "hiddenFracA": 0.08938626126126126,
+          "hiddenFracB": 0.09325892201498018
+        },
+        {
+          "a": "STROKE_006_runs6",
+          "b": "STROKE_003_runs8",
+          "overlapPx": 546,
+          "hiddenFracA": 0.10116731517509728,
+          "hiddenFracB": 0.12682926829268293
+        },
+        {
+          "a": "STROKE_006_runs6",
+          "b": "STROKE_002_runs8",
+          "overlapPx": 546,
+          "hiddenFracA": 0.10116731517509728,
+          "hiddenFracB": 0.12682926829268293
+        },
+        {
+          "a": "STROKE_014_runs4",
+          "b": "STROKE_013_runs4",
+          "overlapPx": 495,
+          "hiddenFracA": 0.2243880326382593,
+          "hiddenFracB": 0.09774881516587677
+        },
+        {
+          "a": "STROKE_013_runs4",
+          "b": "STROKE_011_runs5",
+          "overlapPx": 484,
+          "hiddenFracA": 0.09557661927330174,
+          "hiddenFracB": 0.06813063063063063
+        }
+      ]
+    },
+    {
+      "char": "霸",
+      "face": "mincho",
+      "comp": "NEWMAT 霸 mincho",
+      "font": "MSMincho",
+      "strokeCount": 22,
+      "areaPx": {
+        "STROKE_021_runs6": 4862,
+        "STROKE_020_runs2": 3744,
+        "STROKE_019_runs9": 4968,
+        "STROKE_018_runs7": 7994,
+        "STROKE_017_runs8": 7002,
+        "STROKE_016_runs6": 729,
+        "STROKE_015_runs6": 9189,
+        "STROKE_014_runs2": 3496,
+        "STROKE_013_runs6": 2337,
+        "STROKE_012_runs8": 2160,
+        "STROKE_011_runs7": 2081,
+        "STROKE_010_runs5": 3825,
+        "STROKE_009_runs8": 4662,
+        "STROKE_008_runs4": 2106,
+        "STROKE_007_runs4": 2034,
+        "STROKE_006_runs4": 1995,
+        "STROKE_005_runs4": 1938,
+        "STROKE_004_runs4": 2250,
+        "STROKE_003_runs5": 5084,
+        "STROKE_002_runs5": 2175,
+        "STROKE_001_runs7": 8316,
+        "STROKE_000_runs5": 8208
+      },
+      "unionPx": 78797,
+      "overlapPx": 11629,
+      "overlapRatio": 0.14758176072693122,
+      "maxHiddenFrac": 1,
+      "maxHiddenFracStroke": "STROKE_016_runs6",
+      "maxHiddenFracUnder": "STROKE_019_runs9",
+      "maxHiddenPx": 1782,
+      "maxHiddenPxPair": [
+        "STROKE_019_runs9",
+        "STROKE_015_runs6"
+      ],
+      "maxHiddenPxFrac": 0.358695652173913,
+      "fullyHidden": [
+        {
+          "stroke": "STROKE_016_runs6",
+          "under": "STROKE_019_runs9",
+          "areaPx": 729
+        },
+        {
+          "stroke": "STROKE_016_runs6",
+          "under": "STROKE_015_runs6",
+          "areaPx": 729
+        }
+      ],
+      "pairs": [
+        {
+          "a": "STROKE_019_runs9",
+          "b": "STROKE_015_runs6",
+          "overlapPx": 1782,
+          "hiddenFracA": 0.358695652173913,
+          "hiddenFracB": 0.1939275220372184
+        },
+        {
+          "a": "STROKE_019_runs9",
+          "b": "STROKE_016_runs6",
+          "overlapPx": 729,
+          "hiddenFracA": 0.14673913043478262,
+          "hiddenFracB": 1
+        },
+        {
+          "a": "STROKE_016_runs6",
+          "b": "STROKE_015_runs6",
+          "overlapPx": 729,
+          "hiddenFracA": 1,
+          "hiddenFracB": 0.07933398628795299
+        },
+        {
+          "a": "STROKE_018_runs7",
+          "b": "STROKE_010_runs5",
+          "overlapPx": 725,
+          "hiddenFracA": 0.09069301976482362,
+          "hiddenFracB": 0.1895424836601307
+        },
+        {
+          "a": "STROKE_017_runs8",
+          "b": "STROKE_010_runs5",
+          "overlapPx": 725,
+          "hiddenFracA": 0.1035418451870894,
+          "hiddenFracB": 0.1895424836601307
+        },
+        {
+          "a": "STROKE_003_runs5",
+          "b": "STROKE_000_runs5",
+          "overlapPx": 713,
+          "hiddenFracA": 0.1402439024390244,
+          "hiddenFracB": 0.08686647173489279
+        },
+        {
+          "a": "STROKE_020_runs2",
+          "b": "STROKE_018_runs7",
+          "overlapPx": 696,
+          "hiddenFracA": 0.1858974358974359,
+          "hiddenFracB": 0.08706529897423067
+        },
+        {
+          "a": "STROKE_018_runs7",
+          "b": "STROKE_014_runs2",
+          "overlapPx": 667,
+          "hiddenFracA": 0.08343757818363773,
+          "hiddenFracB": 0.19078947368421054
+        },
+        {
+          "a": "STROKE_003_runs5",
+          "b": "STROKE_001_runs7",
+          "overlapPx": 651,
+          "hiddenFracA": 0.12804878048780488,
+          "hiddenFracB": 0.07828282828282829
+        },
+        {
+          "a": "STROKE_017_runs8",
+          "b": "STROKE_014_runs2",
+          "overlapPx": 644,
+          "hiddenFracA": 0.09197372179377321,
+          "hiddenFracB": 0.18421052631578946
+        },
+        {
+          "a": "STROKE_004_runs4",
+          "b": "STROKE_001_runs7",
+          "overlapPx": 630,
+          "hiddenFracA": 0.28,
+          "hiddenFracB": 0.07575757575757576
+        },
+        {
+          "a": "STROKE_020_runs2",
+          "b": "STROKE_017_runs8",
+          "overlapPx": 618,
+          "hiddenFracA": 0.16506410256410256,
+          "hiddenFracB": 0.08826049700085689
+        },
+        {
+          "a": "STROKE_002_runs5",
+          "b": "STROKE_001_runs7",
+          "overlapPx": 609,
+          "hiddenFracA": 0.28,
+          "hiddenFracB": 0.07323232323232323
+        },
+        {
+          "a": "STROKE_021_runs6",
+          "b": "STROKE_019_runs9",
+          "overlapPx": 594,
+          "hiddenFracA": 0.12217194570135746,
+          "hiddenFracB": 0.11956521739130435
+        },
+        {
+          "a": "STROKE_012_runs8",
+          "b": "STROKE_009_runs8",
+          "overlapPx": 546,
+          "hiddenFracA": 0.25277777777777777,
+          "hiddenFracB": 0.11711711711711711
+        },
+        {
+          "a": "STROKE_011_runs7",
+          "b": "STROKE_009_runs8",
+          "overlapPx": 525,
+          "hiddenFracA": 0.2522825564632388,
+          "hiddenFracB": 0.11261261261261261
+        },
+        {
+          "a": "STROKE_013_runs6",
+          "b": "STROKE_012_runs8",
+          "overlapPx": 494,
+          "hiddenFracA": 0.21138211382113822,
+          "hiddenFracB": 0.22870370370370371
+        },
+        {
+          "a": "STROKE_019_runs9",
+          "b": "STROKE_013_runs6",
+          "overlapPx": 486,
+          "hiddenFracA": 0.09782608695652174,
+          "hiddenFracB": 0.2079589216944801
+        },
+        {
+          "a": "STROKE_013_runs6",
+          "b": "STROKE_011_runs7",
+          "overlapPx": 475,
+          "hiddenFracA": 0.2032520325203252,
+          "hiddenFracB": 0.22825564632388276
+        },
+        {
+          "a": "STROKE_021_runs6",
+          "b": "STROKE_017_runs8",
+          "overlapPx": 49,
+          "hiddenFracA": 0.010078157136980667,
+          "hiddenFracB": 0.006998000571265353
+        }
+      ]
+    },
+    {
+      "char": "露",
+      "face": "mincho",
+      "comp": "NEWMAT 露 mincho",
+      "font": "MSMincho",
+      "strokeCount": 24,
+      "areaPx": {
+        "STROKE_023_runs2": 3322,
+        "STROKE_022_runs7": 4779,
+        "STROKE_021_runs5": 2781,
+        "STROKE_020_runs6": 2781,
+        "STROKE_019_runs4": 2895,
+        "STROKE_018_runs5": 3192,
+        "STROKE_017_runs3": 3942,
+        "STROKE_016_runs3": 2136,
+        "STROKE_015_runs8": 4912,
+        "STROKE_014_runs11": 5148,
+        "STROKE_013_runs4": 1682,
+        "STROKE_012_runs5": 8898,
+        "STROKE_011_runs10": 2951,
+        "STROKE_010_runs10": 3035,
+        "STROKE_009_runs5": 1367,
+        "STROKE_008_runs4": 1957,
+        "STROKE_007_runs4": 1919,
+        "STROKE_006_runs4": 1862,
+        "STROKE_005_runs4": 1843,
+        "STROKE_004_runs4": 2281,
+        "STROKE_003_runs5": 5022,
+        "STROKE_002_runs5": 2202,
+        "STROKE_001_runs7": 8892,
+        "STROKE_000_runs5": 8550
+      },
+      "unionPx": 75513,
+      "overlapPx": 11547,
+      "overlapRatio": 0.15291406777640937,
+      "maxHiddenFrac": 0.995243757431629,
+      "maxHiddenFracStroke": "STROKE_013_runs4",
+      "maxHiddenFracUnder": "STROKE_011_runs10",
+      "maxHiddenPx": 1674,
+      "maxHiddenPxPair": [
+        "STROKE_013_runs4",
+        "STROKE_011_runs10"
+      ],
+      "maxHiddenPxFrac": 0.995243757431629,
+      "fullyHidden": [],
+      "pairs": [
+        {
+          "a": "STROKE_013_runs4",
+          "b": "STROKE_011_runs10",
+          "overlapPx": 1674,
+          "hiddenFracA": 0.995243757431629,
+          "hiddenFracB": 0.5672653337851575
+        },
+        {
+          "a": "STROKE_011_runs10",
+          "b": "STROKE_009_runs5",
+          "overlapPx": 1356,
+          "hiddenFracA": 0.4595052524567943,
+          "hiddenFracB": 0.991953182150695
+        },
+        {
+          "a": "STROKE_003_runs5",
+          "b": "STROKE_000_runs5",
+          "overlapPx": 744,
+          "hiddenFracA": 0.14814814814814814,
+          "hiddenFracB": 0.08701754385964912
+        },
+        {
+          "a": "STROKE_003_runs5",
+          "b": "STROKE_001_runs7",
+          "overlapPx": 697,
+          "hiddenFracA": 0.13878932696136997,
+          "hiddenFracB": 0.0783850652271705
+        },
+        {
+          "a": "STROKE_011_runs10",
+          "b": "STROKE_010_runs10",
+          "overlapPx": 686,
+          "hiddenFracA": 0.23246357167062012,
+          "hiddenFracB": 0.2260296540362438
+        },
+        {
+          "a": "STROKE_010_runs10",
+          "b": "STROKE_009_runs5",
+          "overlapPx": 664,
+          "hiddenFracA": 0.21878088962108733,
+          "hiddenFracB": 0.4857351865398683
+        },
+        {
+          "a": "STROKE_004_runs4",
+          "b": "STROKE_001_runs7",
+          "overlapPx": 657,
+          "hiddenFracA": 0.28803156510302497,
+          "hiddenFracB": 0.07388663967611336
+        },
+        {
+          "a": "STROKE_017_runs3",
+          "b": "STROKE_016_runs3",
+          "overlapPx": 648,
+          "hiddenFracA": 0.1643835616438356,
+          "hiddenFracB": 0.30337078651685395
+        },
+        {
+          "a": "STROKE_002_runs5",
+          "b": "STROKE_001_runs7",
+          "overlapPx": 621,
+          "hiddenFracA": 0.28201634877384196,
+          "hiddenFracB": 0.06983805668016195
+        },
+        {
+          "a": "STROKE_022_runs7",
+          "b": "STROKE_017_runs3",
+          "overlapPx": 609,
+          "hiddenFracA": 0.12743251726302574,
+          "hiddenFracB": 0.15449010654490106
+        },
+        {
+          "a": "STROKE_022_runs7",
+          "b": "STROKE_019_runs4",
+          "overlapPx": 608,
+          "hiddenFracA": 0.12722326846620632,
+          "hiddenFracB": 0.21001727115716753
+        },
+        {
+          "a": "STROKE_023_runs2",
+          "b": "STROKE_021_runs5",
+          "overlapPx": 594,
+          "hiddenFracA": 0.17880794701986755,
+          "hiddenFracB": 0.21359223300970873
+        },
+        {
+          "a": "STROKE_017_runs3",
+          "b": "STROKE_012_runs5",
+          "overlapPx": 594,
+          "hiddenFracA": 0.1506849315068493,
+          "hiddenFracB": 0.0667565745111261
+        },
+        {
+          "a": "STROKE_015_runs8",
+          "b": "STROKE_014_runs11",
+          "overlapPx": 576,
+          "hiddenFracA": 0.11726384364820847,
+          "hiddenFracB": 0.11188811188811189
+        },
+        {
+          "a": "STROKE_023_runs2",
+          "b": "STROKE_020_runs6",
+          "overlapPx": 572,
+          "hiddenFracA": 0.17218543046357615,
+          "hiddenFracB": 0.20568140956490472
+        },
+        {
+          "a": "STROKE_021_runs5",
+          "b": "STROKE_018_runs5",
+          "overlapPx": 567,
+          "hiddenFracA": 0.20388349514563106,
+          "hiddenFracB": 0.17763157894736842
+        },
+        {
+          "a": "STROKE_020_runs6",
+          "b": "STROKE_018_runs5",
+          "overlapPx": 567,
+          "hiddenFracA": 0.20388349514563106,
+          "hiddenFracB": 0.17763157894736842
+        },
+        {
+          "a": "STROKE_014_runs11",
+          "b": "STROKE_010_runs10",
+          "overlapPx": 565,
+          "hiddenFracA": 0.10975135975135974,
+          "hiddenFracB": 0.18616144975288304
+        },
+        {
+          "a": "STROKE_015_runs8",
+          "b": "STROKE_013_runs4",
+          "overlapPx": 486,
+          "hiddenFracA": 0.0989413680781759,
+          "hiddenFracB": 0.28894173602853745
+        },
+        {
+          "a": "STROKE_015_runs8",
+          "b": "STROKE_011_runs10",
+          "overlapPx": 481,
+          "hiddenFracA": 0.09792345276872964,
+          "hiddenFracB": 0.16299559471365638
+        },
+        {
+          "a": "STROKE_015_runs8",
+          "b": "STROKE_010_runs10",
+          "overlapPx": 143,
+          "hiddenFracA": 0.029112377850162866,
+          "hiddenFracB": 0.047116968698517295
+        },
+        {
+          "a": "STROKE_015_runs8",
+          "b": "STROKE_009_runs5",
+          "overlapPx": 143,
+          "hiddenFracA": 0.029112377850162866,
+          "hiddenFracB": 0.10460863204096561
+        },
+        {
+          "a": "STROKE_013_runs4",
+          "b": "STROKE_010_runs10",
+          "overlapPx": 143,
+          "hiddenFracA": 0.0850178359096314,
+          "hiddenFracB": 0.047116968698517295
+        },
+        {
+          "a": "STROKE_013_runs4",
+          "b": "STROKE_009_runs5",
+          "overlapPx": 143,
+          "hiddenFracA": 0.0850178359096314,
+          "hiddenFracB": 0.10460863204096561
+        },
+        {
+          "a": "STROKE_021_runs5",
+          "b": "STROKE_015_runs8",
+          "overlapPx": 2,
+          "hiddenFracA": 0.000719165767709457,
+          "hiddenFracB": 0.00040716612377850165
+        },
+        {
+          "a": "STROKE_020_runs6",
+          "b": "STROKE_014_runs11",
+          "overlapPx": 2,
+          "hiddenFracA": 0.000719165767709457,
+          "hiddenFracB": 0.0003885003885003885
+        },
+        {
+          "a": "STROKE_018_runs5",
+          "b": "STROKE_015_runs8",
+          "overlapPx": 2,
+          "hiddenFracA": 0.0006265664160401002,
+          "hiddenFracB": 0.00040716612377850165
+        },
+        {
+          "a": "STROKE_018_runs5",
+          "b": "STROKE_014_runs11",
+          "overlapPx": 2,
+          "hiddenFracA": 0.0006265664160401002,
+          "hiddenFracB": 0.0003885003885003885
+        }
+      ]
+    }
+  ]
+}
