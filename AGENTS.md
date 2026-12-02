@@ -12,14 +12,16 @@ Restro のプロモーション PV を、**TypeScript を正本**として制作
 
 - 製品本体（Restro / Ae_Restro プラグイン）の開発は `rebuildup/Ae_Restro`。
   このリポジトリから Ae_Restro のソースを編集しない。
-- `legacy/`・`verification/` は移管した参照資料。編集せず、解析と検証に使う。
+- `legacy/` と過去の検証資料は改変せず、解析と検証に使う。現行候補・新規証跡は `verification/` に追加・更新する。
 - secret value・トークンはこのリポジトリに置かない。
 
 ## 正本
 
 | 対象 | 正本 |
 | --- | --- |
-| PV の構成・演出仕様 | `docs/SPEC.md` |
+| Goal / Proof / 停止条件 | `docs/GOAL.md` |
+| PV の構成・演出仕様 | `docs/SPEC.md`（表現要求の唯一の上位正本） |
+| 現行下位仕様と回収資料の区別 | `docs/design/README.md` |
 | Remotion 制作経路の運用 | `docs/remotion-pipeline.md` |
 | 確定レイアウト境界・旧制作の回収記録 | `docs/issue30-recovery.md` |
 | AE 経路の運用 | `docs/ae-pipeline.md` |
@@ -85,7 +87,7 @@ bun run test:ae     # ae-test（fake ホスト）
 | scene-transition | `transition-design` | シーン境界の連続性・断絶の設計 |
 
 Skill の実体は `.agents/skills/<name>/SKILL.md`（Claude Code は `.claude/skills/`）。
-外部導入分は `skills-lock.json` で source / commit / hash を固定する。
+着手・再開時に rebuildup/aude-skills の最新正式公開版を確認し、更新があれば適用する。外部導入分の source / commit / hash は `skills-lock.json` に採用証跡として記録する。
 `host-editing` はこの repository の自作 Skill で、lock 対象外。
 Web UI 向けの motion Skill（例: `motion-system`）はこの repository の対象外とした。
 

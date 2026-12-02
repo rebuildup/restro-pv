@@ -1,5 +1,8 @@
 # B. 構造レイアウト設計（グリッド・親リグ・3D空間・確定境界）
 
+> **参照・履歴資料（現行の制作仕様ではない）**：回収したグリッド・親子関係・投影の実測資料。旧左領域の画素固定は Description のタイポ改善を制約しない。現行の配置・変更範囲は SPEC §2・4。
+> 以下は改訂前の記録。旧本文中の「正本」「確定」「必須」は記録時点の位置づけであり、上記の現行仕様に従う。
+
 > ← [設計パッケージ目次へ戻る](./README.md)
 > 参照図版: [layout-kg-grid-overlay.png](./assets/layout-kg-grid-overlay.png) ／ [02-layout-parent-rig.png](./diagrams/02-layout-parent-rig.png) ／ [background-grid-plane.png](./assets/background-grid-plane.png) ／ [3d-projection-check.png](./verification/3d-projection-check.png)
 

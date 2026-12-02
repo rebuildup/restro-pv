@@ -1,5 +1,8 @@
 # E. カード／シート系表現設計（B アコーディオン・C ストリップ分離・D 操作窓）
 
+> **参照・履歴資料（現行の制作仕様ではない）**：旧構造の回収・設計例。B の寸法、C の1作品ずつのページ送り・固定カード、D の2窓固定は採用条件ではない。現行の目的と構成は SPEC §5 B/C/D。
+> 以下は改訂前の記録。旧本文中の「正本」「確定」「必須」は記録時点の位置づけであり、上記の現行仕様に従う。
+
 > ← [設計パッケージ目次へ戻る](./README.md)
 > 参照図版: [04-accordion-and-cards.png](./diagrams/04-accordion-and-cards.png) ／ [step1-4-intermediates.png](./assets/step1-4-intermediates.png)
 

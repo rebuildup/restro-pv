@@ -1,5 +1,8 @@
 # G. モーション設計（個別筆画の運動役割・相互作用・場面別文法）
 
+> **参照・履歴資料（現行の制作仕様ではない）**：§1–2 は元 AEP の運動・アンカー・曲線の回収分析。§3–4 の旧場面別案・閾値は参照例であり、旧十字・揺れ・作品単位の区間・終盤の独自案を採用条件にしない。現行のモーション仕様は 01-theme-tokens.md §3 と 10-time-and-space-score.md。
+> 以下は改訂前の記録。旧本文中の「正本」「確定」「必須」は記録時点の位置づけであり、上記の現行仕様に従う。
+
 > ← [設計パッケージ目次へ戻る](./README.md)
 > 参照図版: [06-motion-curves-and-vectors.png](./diagrams/06-motion-curves-and-vectors.png) ／ [08-per-stroke-choreography.png](./diagrams/08-per-stroke-choreography.png)
 > 状態基準オニオンスキン: [「解」runs4 実測](./diagrams/motion-kai-runs4-onion.png) ／ [「筆」STEP 4 実測](./diagrams/motion-fude-onion.png) ／ [Scene A2 新設計](./diagrams/motion-kai-designed-a2-onion.png)
