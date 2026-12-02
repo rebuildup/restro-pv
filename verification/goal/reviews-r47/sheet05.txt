@@ -1,0 +1,7 @@
+- **12.00–12.75:** The image holds almost completely still; no anticipation or progression makes the feature sequence feel underway.
+- **13.00–14.50:** The timeline fills with stroke layers, but the viewer barely changes for over a second. The stationary red handles read as an overlay, not visible decomposition in action.
+- **14.75:** The upper strokes shift abruptly while the lower character remains intact; the change reads more like a jump than a deliberate reveal.
+- **Throughout:** The viewer, timeline, and plugin stay locked in one fixed arrangement, so the promised changes in window scale and depth never register.
+
+**Overall:** Credible AE interface and stroke-layer evidence, but the feature beat feels mostly static, with its main result arriving as a late jump.
+

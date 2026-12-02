@@ -1,0 +1,7 @@
+- **15.5–15.75:** The artwork jumps from a dark application-like panel to the clean grid with little sense of emerging from the viewer.
+- **15.75–16.5:** The restored character holds almost unchanged for about 0.75 seconds; the pause makes the closing motion feel stalled.
+- **16.75–17.25:** The character comes apart, but the sampled frames don’t make the writing-order sequence easy to read; the red stroke vanishes before the remaining pieces clearly separate.
+- **17.5–17.75:** The returning opening character arrives oversized and cropped at the right edge, making the entrance feel abrupt.
+
+Overall: Strong, consistent graphic identity, but the closing beat reads more like a sequence of state changes than continuous, deliberately paced motion.
+

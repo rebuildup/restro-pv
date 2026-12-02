@@ -1,0 +1,7 @@
+- **9.0–9.75s:** The ribbon scrolls, but the *深解* pieces barely change position; their individual motion doesn’t read clearly.
+- **10.25–10.5s:** *飛白* jumps from a lone stroke to an almost complete *無* between samples, so the build feels abrupt rather than stroke-by-stroke.
+- **10.75–11.5s:** Both works hold nearly static; the *無*’s blurry fragments beneath it read as decoration, not restored strokes.
+- **11.75s:** The AE interface arrives faintly over the existing artwork; the plugin operation is too small and washed out to read as convincing product proof.
+
+**Overall:** Strong graphic consistency, but this slice leans on static compositions and quick reveals instead of legible, continuous stroke motion.
+

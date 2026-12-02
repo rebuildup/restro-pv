@@ -1,0 +1,6 @@
+- **18.0–19.75:** The returning character and layout appear essentially unchanged across the samples; there’s no visible entrance, anticipation, or settle to make the return feel intentional.
+- **~18.75:** The BOOTH purchase line appears abruptly, then holds; it reads more like a text pop-in than a designed reveal.
+- **18.0–19.75:** This slice shows the character as a static graphic, not stroke restoration or plugin operation—so the product’s core action isn’t reinforced here.
+
+**Overall:** Strong, consistent end-card composition, but the close feels static; the black frames from 20.0s align with the stated 20-second runtime.
+

@@ -1,0 +1,7 @@
+- **7.0–7.75s:** The gold stroke shapes appear resolved and then barely change; the reconstruction lacks readable stroke-by-stroke motion, overlap, or a settle.
+- **8.0s:** The explainer switches abruptly to the gallery, with no visible transition or overlap.
+- **8.0–8.75s:** The two artworks sit in a nearly unchanged vertical stack, not a continuously scrolling ribbon. The third, dusk-field artwork is absent from this slice.
+- **6.0–7.75s:** The reconstruction reads as a vector schematic; there’s no clear evidence of the actual plugin operation or a real restored result.
+
+**Overall:** Strong graphic identity, but the motion feels mostly static, and the gallery arrives as a hard layout change rather than a flowing next act.
+

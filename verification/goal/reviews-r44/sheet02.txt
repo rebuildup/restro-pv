@@ -1,0 +1,7 @@
+- **3.00–3.50:** The right-stage graphic is nearly frozen; at **3.75** it jumps to a much larger, partially cropped character. The held pose then scale jump feels abrupt rather than built through anticipation or overlap.
+- **4.00–4.25:** The switch into the reveal is a hard change: a faint character preview snaps to a solid pink silhouette, with no visible contour-tracing motion connecting the states.
+- **4.50–4.75:** The red line across the character reads as a static bar, not a contour being traced.
+- **5.00–5.75:** The green character and magnifier barely change across the sampled frames. The lens obscures much of the character, and its internal geometry does not clearly demonstrate inferred contours or restored strokes.
+
+**Overall:** A coherent infographic style, but this slice feels held and diagrammatic; it doesn’t convincingly show the promised restoration process in motion.
+

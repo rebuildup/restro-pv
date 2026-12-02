@@ -1,0 +1,6 @@
+- **9.25–10.0:** 「深解」 stays nearly frozen while the surrounding ribbon scrolls; the work’s motion doesn’t read clearly against the moving layout.
+- **10.25–10.75:** 「無」 goes from a single visible stroke to almost complete in about half a second, too quickly to read as stroke-by-stroke restoration.
+- **11.75:** The After Effects view arrives, but the plugin controls and layer details are tiny and partially washed out by the transition, so the real operation is hard to verify.
+
+**Overall:** Strong graphic consistency, but this slice leans on ribbon movement and character reveals more than legible product proof.
+

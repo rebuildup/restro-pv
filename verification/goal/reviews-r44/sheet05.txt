@@ -1,0 +1,6 @@
+- **12.00–12.75:** The image barely changes for four beats; the section feels held rather than deliberately moving.
+- **13.00–14.75:** The AE capture stays at one scale and position. The promised three differently sized, layered windows never read as a composition; the plugin panel and timeline remain attached to the same view.
+- **13.25–14.75:** The layer list and red handles suggest real AE footage, but the character stays visually intact. The footage doesn’t clearly show strokes separating or moving, so the restoration result is hard to read.
+
+**Overall:** Product-authentic details, but presented mostly as a static screen capture rather than a designed motion sequence.
+

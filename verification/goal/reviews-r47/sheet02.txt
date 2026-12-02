@@ -1,0 +1,8 @@
+- **3.0–3.5s:** The weirdness beat barely changes across three frames: the red selection shifts slightly, but the oversized character and grid feel held rather than deliberately animated.
+- **3.75s:** The transition becomes a crowded pile-up of enlarged gray glyphs behind the black character; it obscures the focal point instead of clearly resolving the weirdness act.
+- **4.0s:** The reveal arrives as a very faint, washed-out panel with ghosted copy and labels. The fade makes the handoff feel unfinished.
+- **4.25–4.75s:** The pink character and analysis panel hold almost unchanged; the red guide line appears, but there’s little visible trace progression or lead-in to the next step.
+- **5.0–5.75s:** The magnifier and green contour graphics look like a static diagram across these frames. The lens contains abstract intersecting lines, not clearly legible inferred vertices or separated brush strokes; the visuals don’t establish actual plugin operation.
+
+**Overall:** Strong graphic system, but this slice reads more like a sequence of designed boards than continuous, product-demonstrating motion.
+

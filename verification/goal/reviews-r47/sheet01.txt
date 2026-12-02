@@ -1,0 +1,6 @@
+- **0.0–1.75s:** The title holds almost unchanged for much of the slice; the large character shifts between overlapping arrangements without a clear, readable camera pan or stroke-by-stroke motion. The fine grid also competes with the type and character.
+- **2.0–2.25s:** The character changes arrangement abruptly rather than leading into the crossing-stroke reveal.
+- **2.5–2.75s:** The gray ghosting and red outline suggest a selected layer or annotation, but don’t clearly show a hidden stroke being inferred, separated, and restored. No plugin operation or result is legible.
+
+**Overall:** Strong scale contrast, but the motion reads more like a sequence of graphic states than a continuous product demonstration.
+
