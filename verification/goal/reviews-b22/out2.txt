@@ -1,0 +1,23 @@
+ ● skill(promotional-video)
+
+ ● skill(product-promo-video)                                                                     7s
+
+ ● skill(transition-design)                                                                       5s
+
+ ● Read ~\Desktop\restro-pv-23\verification\goal\sheets-r36\sheet03.png 1 line read              11s
+
+   [Image: Image file at path
+   C:\Users\rebui\Desktop\restro-pv-23\verification\goal\sheets-r36\sheet03.png [image/png]
+   2000x1500]
+
+ ● Read ~\Desktop\restro-pv-23\verification\goal\sheets-r36\sheet04.png 1 line read              18s
+
+   [Image: Image file at path
+   C:\Users\rebui\Desktop\restro-pv-23\verification\goal\sheets-r36\sheet04.png [image/png]
+   2000x1500]
+
+1. **8.0–9.5s:** The first gallery artwork (“筆”) barely changes across roughly 1.5 seconds. The long frozen hold makes the gallery feel like a static slide, not a moving showcase of the result.
+2. **11.75s:** The plugin interface first appears as a faint overlay on the outgoing artwork and copy. Neither image reads cleanly, so the actual product demonstration begins as visual mush rather than clear proof.
+
+**Overall:** Strong graphic consistency, but the gallery loses momentum and the handoff to product proof is muddy.
+

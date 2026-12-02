@@ -1,0 +1,24 @@
+ ● skill(product-promo-video)                                                                    16s
+
+ ● Read ~\Desktop\restro-pv-23\verification\goal\sheets-r37\sheet06.png 1 line read              33s
+
+   [Image: Image file at path
+   C:\Users\rebui\Desktop\restro-pv-23\verification\goal\sheets-r37\sheet06.png [image/png]
+   2000x1500]
+
+ ● Read ~\Desktop\restro-pv-23\verification\goal\sheets-r37\sheet05.png 1 line read              39s
+
+   [Image: Image file at path
+   C:\Users\rebui\Desktop\restro-pv-23\verification\goal\sheets-r37\sheet05.png [image/png]
+   2000x1500]
+
+1. **12.0–12.5s:** The Decompose control is blurry and tiny, with a large, empty black UI panel above it. The cursor and brief spinner signal an action, but the operation itself is hard to read.
+
+2. **12.75–15.25s:** The result sits beside dense, miniature layer rows and red selection handles. The rows imply separate strokes, but at this scale the character still reads mainly as one selected glyph; the key product proof is visually buried.
+
+3. **15.5–17.25s:** The returned character and red vertical stroke hold in almost the same pose for roughly 1.75 seconds. After the preceding UI sequence, this feels like a frozen hero frame rather than a deliberate, evolving payoff.
+
+4. **17.5–17.75s:** The artwork breaks into ghosted fragments, then snaps into a much smaller, rotated stack with a long gray bar. The abrupt scale and orientation change has no readable transition or settled endpoint in these frames.
+
+Overall: Strong black-red graphic identity, but the product demo is hard to parse and the artwork return stalls before a jarring exit.
+

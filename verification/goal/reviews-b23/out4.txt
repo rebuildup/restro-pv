@@ -1,0 +1,14 @@
+ ● skill(promotional-video)                                                                      15s
+
+ ● skill(product-promo-video)                                                                    10s
+
+ ● Read ~\Desktop\restro-pv-23\verification\goal\sheets-r37\sheet07.png 1 line read              21s
+
+   [Image: Image file at path
+   C:\Users\rebui\Desktop\restro-pv-23\verification\goal\sheets-r37\sheet07.png [image/png]
+   2000x1500]
+
+1. **18.25–19.75s:** The end card locks into an almost unchanged composition: logo, oversized character, grid, and purchase panel sit still for the remaining hold. The brief text reveal at the start doesn’t develop into a deliberate final beat, so the ending feels parked rather than resolved.
+
+Overall: Clean and legible, but the final two seconds end on a static sales card rather than a memorable motion finish.
+

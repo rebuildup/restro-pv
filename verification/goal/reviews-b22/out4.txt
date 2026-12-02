@@ -1,0 +1,14 @@
+ ● skill(promotional-video)
+
+ ● skill(product-promo-video)                                                                     6s
+
+ ● Read ~\Desktop\restro-pv-23\verification\goal\sheets-r36\sheet07.png 1 line read              10s
+
+   [Image: Image file at path
+   C:\Users\rebui\Desktop\restro-pv-23\verification\goal\sheets-r36\sheet07.png [image/png]
+   2000x1500]
+
+1. **18.25–19.75s** — The CTA settles into a near-static poster and stays there; the purchase URL and grey subtitle are also tiny relative to the card. The ending loses momentum, and its actionable detail is easy to miss.
+
+**Overall:** Strong, consistent end-card styling, but the close feels parked rather than finished.
+

@@ -1,0 +1,22 @@
+ ● skill(promotional-video)                                                                      17s
+
+ ● skill(product-promo-video)                                                                    25s
+
+ ● Read ~\Desktop\restro-pv-23\verification\goal\sheets-r37\sheet03.png 1 line read              14s
+
+   [Image: Image file at path
+   C:\Users\rebui\Desktop\restro-pv-23\verification\goal\sheets-r37\sheet03.png [image/png]
+   2000x1500]
+
+ ● Read ~\Desktop\restro-pv-23\verification\goal\sheets-r37\sheet04.png 1 line read              19s
+
+   [Image: Image file at path
+   C:\Users\rebui\Desktop\restro-pv-23\verification\goal\sheets-r37\sheet04.png [image/png]
+   2000x1500]
+
+1. **6.0–7.75s:** The “process” holds on one oversized character and a circular callout while the numbered status bars merely change emphasis. The character shifts from blue to tan chunks, but there’s no clear stroke-by-stroke cause and effect; it reads as a highlighted diagram, not a demonstration of individual brush-stroke restoration.
+2. **9.75–10.75s:** Artwork #02, “深解,” separates into two large character components that drift apart. Those are radicals, not individual brush strokes, so the gallery’s clearest motion implies a different capability from the one being sold.
+3. **11.5–11.75s:** The artwork-to-plugin handoff lands on a translucent UI over the previous image. The interface is too faint and tiny to read, so the first glimpse of the real product provides no legible operational proof.
+
+**Overall:** Visually polished but over-reliant on static layouts; the key claim is illustrated more clearly than it is proved.
+

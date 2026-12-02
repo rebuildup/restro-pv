@@ -1,0 +1,20 @@
+ ● skill(natural-japanese)                                                                       17s
+
+ ● Read ~\Desktop\restro-pv-23\verification\goal\sheets-r37\sheet02.png 1 line read              32s
+
+   [Image: Image file at path
+   C:\Users\rebui\Desktop\restro-pv-23\verification\goal\sheets-r37\sheet02.png [image/png]
+   2000x1500]
+
+ ● Read ~\Desktop\restro-pv-23\verification\goal\sheets-r37\sheet01.png 1 line read              37s
+
+   [Image: Image file at path
+   C:\Users\rebui\Desktop\restro-pv-23\verification\goal\sheets-r37\sheet01.png [image/png]
+   2000x1500]
+
+1. **0.0–1.75秒** — 巨大な黒い文字が右端で大きく切れたまま、左のロゴと説明もほぼ固定。文字の形は変わるが、変化が画面端の差し替えに見え、入り・抜けや視線誘導が弱い。背景の方眼も全面で目立ち、細い説明文と競合している。
+2. **2.0–3.5秒** — 巨大な文字が十字状の図形へ変わるが、3.0〜3.5秒は赤い縦棒と黒い横棒がほぼ同じ位置で止まる。交差・分解を見せる場面なのに、動きの手掛かりがなく、図形を置いただけに見える。
+3. **4.0–5.75秒** — 手順パネルと色付き文字の図解は表示されるものの、4.25〜4.75秒はほぼ静止。5秒以降も円形の拡大表示が文字に重なるだけで、筆画がどう復元・分離されるのか視覚的に追いにくい。左列の説明は小さく、図解との階層差も弱い。
+
+**全体印象:** 方眼上の固定レイアウトと静止時間が目立ち、文字の分解を見せる映像というより、図解スライドの連続に見える。
+

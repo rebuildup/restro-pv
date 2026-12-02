@@ -1,0 +1,24 @@
+ ● skill(product-promo-video)
+
+ ● Read ~\Desktop\restro-pv-23\verification\goal\sheets-r36\sheet01.png 1 line read              12s
+
+   [Image: Image file at path
+   C:\Users\rebui\Desktop\restro-pv-23\verification\goal\sheets-r36\sheet01.png [image/png]
+   2000x1500]
+
+ ● Read ~\Desktop\restro-pv-23\verification\goal\sheets-r36\sheet02.png 1 line read              14s
+
+   [Image: Image file at path
+   C:\Users\rebui\Desktop\restro-pv-23\verification\goal\sheets-r36\sheet02.png [image/png]
+   2000x1500]
+
+1. **0:00–0:01.75** — The giant black character fragments dominate and run off the right edge while the Restro lockup stays small and fixed on the left. The fragments change shape, but the sampled progression doesn’t clearly read as strokes assembling into a character; it reads as oversized, cropped glyph debris.
+
+2. **0:02–0:03.5** — A red vertical bar sits over a black cross-like form with almost no visible change across the sampled frames. It doesn’t demonstrate a stroke being restored; it looks like a red highlight laid over a static symbol.
+
+3. **0:03.75** — The title-scale character forms ghost over the incoming analysis layout. The overlapping translucent shapes and text make this transition look like a blend caught mid-failure, not a deliberate handoff.
+
+4. **0:04–0:05.75** — The process panel holds nearly static for long stretches, then switches from a pink character to a green one with a magnifier. The step labels and explanatory copy are tiny against the busy grid, so the four-step workflow is hard to parse and the magnifier reads as decoration rather than clear evidence of what changed.
+
+**Overall:** Strong graphic contrast, but the opening’s stroke-restoration claim is mostly asserted by abstract overlays rather than made legible through visible cause and effect.
+

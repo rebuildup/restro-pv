@@ -1,0 +1,7 @@
+
+
+Changes    +0 -0
+AI Credits 0.48 (3m 57s)
+Tokens     ↑ 81.4k (59.0k cached, 22.4k written) • ↓ 2.8k (2.5k reasoning)
+Resume     copilot --resume=7e32edac-f3d8-4be0-953a-93b028866a21
+copilot: process teardown did not finish after exit; forcing termination

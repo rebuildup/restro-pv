@@ -1,0 +1,24 @@
+ ● skill(product-promo-video)
+
+ ● Read ~\Desktop\restro-pv-23\verification\goal\sheets-r36\sheet06.png 1 line read              11s
+
+   [Image: Image file at path
+   C:\Users\rebui\Desktop\restro-pv-23\verification\goal\sheets-r36\sheet06.png [image/png]
+   2000x1500]
+
+ ● Read ~\Desktop\restro-pv-23\verification\goal\sheets-r36\sheet05.png 1 line read              14s
+
+   [Image: Image file at path
+   C:\Users\rebui\Desktop\restro-pv-23\verification\goal\sheets-r36\sheet05.png [image/png]
+   2000x1500]
+
+1. **12.0–13.0s:** The plugin UI and “Decompose” control are too small and soft to read at this scale. The cursor and brief spinner imply an operation, but the key interface action is difficult to follow as product proof.
+
+2. **15.25–15.5s:** The selected, node-marked character cuts abruptly to a giant solid glyph with a red stroke. The sudden change in scale and visual language has no readable transition, so the result feels swapped in rather than transformed.
+
+3. **15.5–17.25s:** The giant glyph holds almost unchanged for roughly two seconds beside the fixed brand column. With no visible lead-in, movement, or payoff during the hold, the stage reads as a static poster.
+
+4. **17.5–17.75s:** The glyph breaks into ghosted fragments, then collapses to a tiny mark. The scale drop is so abrupt that the motion reads as a stumble, not a deliberate handoff.
+
+**Overall:** There is credible stroke-layer evidence, but the UI proof is hard to read and the artwork section relies on a long hold followed by an abrupt, confusing collapse.
+
