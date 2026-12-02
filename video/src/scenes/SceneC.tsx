@@ -94,8 +94,18 @@ const WIN_H = 960;
 /** the ribbon's plates */
 const CELL_H = SCENE_C_CELL.h;
 const PITCH = SCENE_C_CELL.pitch;
-const CELL_TOPS = [0, PITCH, PITCH * 2];
-const STRIP_H = PITCH * 2 + CELL_H;
+/**
+ * The ribbon's plate positions.
+ *
+ * The ribbon's length follows the works it actually has: the material
+ * comes from the dump, and a work whose decomposition is not in the
+ * dump is not shown at all. The count is therefore a runtime value, and
+ * the plates are derived from it rather than fixed at three.
+ */
+const cellTops = (count: number): number[] =>
+  Array.from({ length: count }, (_, i) => i * PITCH);
+const stripHeight = (count: number): number =>
+  Math.max(0, count - 1) * PITCH + CELL_H;
 
 /** the scene's own length (rel seconds) */
 const SCENE_LEN = 3.75;
@@ -445,7 +455,7 @@ export const SCENE_C_SLOTS = {
   /** the ribbon's offset at the scene's close */
   scrollTo: SCROLL_TO,
   /** each plate's top inside the ribbon (cell px) */
-  cellTops: CELL_TOPS,
+  cellTops: cellTops(sceneCWorkSources().length),
   /** a plate's height (cell px) */
   cellH: CELL_H,
   /** the distance from one plate's top to the next's (cell px) */
@@ -499,10 +509,8 @@ export const SCENE_C_HOLDS = (() => {
     // the characters are square to within a few percent, so the fitted
     // width is the fitted height; the subject's band is its own extent
     const half = work.fitW / 2;
-    return [
-      CELL_TOPS[w] + work.anchor[1] - half,
-      CELL_TOPS[w] + work.anchor[1] + half,
-    ];
+    const top = cellTops(WORK_SOURCES.length)[w];
+    return [top + work.anchor[1] - half, top + work.anchor[1] + half];
   };
   const [s0, s1] = bandOf(0);
   const [s1a, s1b] = bandOf(1);
@@ -1234,8 +1242,8 @@ export const SceneC: React.FC<{ t: number }> = ({ t }) => {
   const captionOp = (w: number): number => {
     const work = works[w].src.staging;
     const half = work.fitW / 2;
-    const top = CELL_TOPS[w] + work.anchor[1] - half - sy;
-    const bot = CELL_TOPS[w] + work.anchor[1] + half - sy;
+    const top = cellTops(works.length)[w] + work.anchor[1] - half - sy;
+    const bot = cellTops(works.length)[w] + work.anchor[1] + half - sy;
     const vis = Math.max(0, Math.min(WIN_H, bot) - Math.max(0, top));
     const frac = vis / Math.max(1, work.fitW);
     // the label does not appear before its work does: it needs a tenth of
@@ -1294,7 +1302,7 @@ export const SceneC: React.FC<{ t: number }> = ({ t }) => {
             left: 0,
             top: -sy,
             width: WIN_W,
-            height: STRIP_H,
+            height: stripHeight(works.length),
           }}
         >
           {works.map((pack, w) => {
@@ -1305,7 +1313,7 @@ export const SceneC: React.FC<{ t: number }> = ({ t }) => {
                 style={{
                   position: "absolute",
                   left: 0,
-                  top: CELL_TOPS[w],
+                  top: cellTops(works.length)[w],
                   width: WIN_W,
                   height: CELL_H,
                   overflow: "hidden",
