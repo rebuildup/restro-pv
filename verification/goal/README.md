@@ -1,7 +1,220 @@
-# Goal 証拠索引 — r50 受入不合格後の再制作
+# Goal 証拠索引 — PR #27 / branch `23`
 
-状態: IN_PROGRESS / 未達成。r50 のオーナー視覚受入不合格を反映。現行正本は同ブランチの [SPEC](../../docs/SPEC.md)・[GOAL](../../docs/GOAL.md)・[設計索引](../../docs/design/README.md)。
+正本: [docs/GOAL.md](https://github.com/rebuildup/restro-pv/blob/71214f38b6bbc898369005293946be1bd356f956/docs/GOAL.md) / [docs/SPEC.md](https://github.com/rebuildup/restro-pv/blob/71214f38b6bbc898369005293946be1bd356f956/docs/SPEC.md) @ `71214f3`。
+
+**状態: IN_PROGRESS。** r37 と r50 はオーナー視覚受入不合格で失効。r45 はその反復の途中候補であり、末尾に未達の項目を明示する。**READY_FOR_OWNER_REVIEW の宣言ではない。**
 
 [r50 の候補・証拠索引（履歴）](https://github.com/rebuildup/restro-pv/blob/c6df2415e0dd887954497b181d28ea23727c764f/verification/goal/README.md)。旧 PROVED / READY 判定は失効。実素材の出所など現行候補への対応が確認できる証拠は再利用可。
 
-G1–G5: IN_PROGRESS。P0–P4: NOT_STARTED（現行仕様に対応する統合候補は未提出）。A2 の題材変更、作例増産、複数機能の実機収録・並行提示と配置、終盤の意味・運動の接続、イージングの連続フレーム検証を含む全要求を満たした同一候補の証拠を提出する。旧候補の再評価のみで READY にしない。
+r38（独立レビューを最初に受けた候補）から r45 までの反復と、各ラウンドの指摘・対応・残存を §5 に記録する。
+
+---
+
+## P0: candidate identity
+
+| 項目 | 値 |
+| --- | --- |
+| production SHA | `64dee88`（候補を生成した production commit。`83b1d05` は evidence-only） |
+| 候補 MP4 | `verification/pv-r45.mp4` |
+| MP4 SHA-256 | `37bc5adafd98e6ee113bbe30469eb73b46dc9ec368aabe85ade4ae4f38b72a3d` |
+| 仕様 | 1080×1080 / 24fps / 480 frames / 20.01s / h264 (High) + aac 48kHz stereo |
+| 制作入力 | `verification/render-assets.json` — `assets/` 全 17 ファイルの bytes + sha256_16、同期時刻 |
+| 実機テイク | `assets/rec/ae-decompose-ui.mp4`（2560×1440 / 24fps / 403f）。Scene D は本候補時点では Decompose 一操作の 3 窓表示（**未達**、§6 参照） |
+| 新規取得素材 | `verification/rec-newmat2/NEWMAT2.aep`（実プラグイン `Restro: Decompose` による 16 文字 × 2 書体の分解）と `verification/rec-newmat2/occlusion.json`（重なり測定）。**A2 の新題材と C の追加作例の材料として候補映像への採用は未達**（§6 参照） |
+| 楽曲 | `assets/audio/drums-and-somps-background-music-458414.mp3`（hash は `verification/render-assets.json`） |
+| 実行条件 | Windows / Bun 1.3.13 / Remotion 4.0.544 / 24fps 480f |
+| 音声測定 | 統合 -14.5 LUFS / True Peak -1.7 dBTP / LRA 2.0 LU（`ffmpeg ebur128=peak=true`） |
+
+### 再現コマンド
+
+```sh
+bun install --frozen-lockfile
+bun tools/sync-assets.ts          # assets/ -> video/public/assets/ + verification/render-assets.json
+cd video
+bunx remotion render src/index.ts PV-Master ../verification/pv-r45.mp4 \
+    --codec=h264 --audio-codec=aac --concurrency=2 --timeout=180000
+```
+
+状態: **PROVED**（候補の同一性）
+
+---
+
+## P1: temporal composition
+
+フレーム列: `verification/goal/series-r45/f001.png`〜`f080.png`（0.25s 刻み）。
+接触シート: `verification/goal/sheets-r45/sheet01..07.png`（本候補のもの）。
+
+### 運動プロファイル（`verification/goal/motion-r45.json`）
+
+| 指標 | 値 |
+| --- | --- |
+| フレーム対 | 479 |
+| カット（差 ≥ 1.5） | 278 |
+| 完全静止のフレーム対（差 < 0.005） | 23 対 / 6 区間。f31–f41（1.29–1.71s、元 AEP の「ズレ・復帰」**収束の尾**）、f423–f433（17.6–17.7s、終盤の保持）、ほか 4 箇所は各 1 対 |
+| 実質静止のフレーム対（差 < 0.12） | 52 対 / 9 区間。最長 f31–f43（13 対）、f130–f140（11 対） |
+| 場面ごとの運動率 | A1 0.711 / **A2 1.000** / B 0.733 / **C 1.000** / **D 1.000** / E 0.861 |
+
+A1 の 0.711 と f31–f41 の静止区間は、**元 AEP 自身の収束**であり、本改訂で AEP の運動をそのまま使うようになった結果である（r50 は patched 運動で A1 の運動率は 0.822 だったが、AEP の絵ではなくなっていた ✗）。この 0.5 秒は確定サムネの絵そのものの性質であり、意匠の判断としてオーナー受入に残す。
+
+### 境界の連続性（`verification/goal/continuity-r45.json`）
+
+| 境界 | 測定区間 | 最大 1 フレーム移動 | 判定 |
+| --- | --- | --- | --- |
+| A1→A2 | f36–f62 | 14px @ f56 | travelled |
+| A2→B | f86–f106 | 20px @ f92 | travelled |
+| B→C | f182–f198 | 53px @ f191 | travelled |
+| C 内部 1（作例 01→02） | f222–f240 | 4px @ f223 | travelled |
+| C 内部 2（作例 02→03） | f256–f272 | 12px @ f263 | travelled |
+| **C→D** | f276–f292 | **140px @ f282** | **CUT** — Scene D の窓が crossfade する間にギャラリーがまだ残っているため。**D の作り直しで解消する対象**（§6） |
+| D→E | f362–f380 | 12px @ f371 | travelled |
+| E 内部（終盤の復帰） | f414–f436 | 20px @ f435 | travelled |
+
+C 内部の 2 境界（4px / 12px）は、作品の入れ替わりがページ送りではなく連続スクロールであることの測定である。
+
+状態: **IN_PROGRESS**（C→D が CUT のまま）
+
+---
+
+## P2: space & theme
+
+### 確定サムネとの実画像比較（SPEC §5 E / P2 の要求）
+
+`tools/verify-thumbnail-match.ts` が、候補自身のフレームを Remotion の入口から描画し、確定サムネ `assets/images/samune-v1-master.png` と**実画像で**突き合わせる（配置・姿勢・スケール・見切れ・背景投影）。結果（`verification/goal/thumbnail-match.json`）:
+
+| 対象 | インク箱（x / y） |
+| --- | --- |
+| 確定サムネ | 460..1079 / 195..667 |
+| **候補の frame 0（導入）** | **460..1079 / 195..667** |
+| **候補の frame 470（終盤）** | **460..1079 / 195..667** |
+
+**確定サムネは master comp 自身の frame 0 である**ことが測定で判明した（production patch を切ると master の frame 0 が確定サムネとピクセル単位で一致する）。production patch のうち**ヒーロー群の +130px 寄せと再時刻設定**が、確定サムネから離していた張本人である。両方を撤去した結果、
+
+* 候補は**確定サムネの絵そのもの**で開幕し（frame 0 が一致 ✓）、
+* 終盤も**同じ絵そのもの**へ戻る（frame 470 が一致 ✓）、
+* A1→A2 の受け渡しも、同じ master レイヤーを同じカメラで描くため、投影・位置・速度が継承される（A1→A2 は 14px/frame ✓ travelled ✓）。
+
+差分系列の最大差は左列の文字のサブピクセル差と、購入情報（確定構図の空き帯に置くもの）のみである。
+
+### 共有トークンの実消費経路
+
+| トークン | 定義 | 消費箇所 |
+| --- | --- | --- |
+| `TYPE.scale.heading` 34 / `body` 24 / `meta` 16 / `step` 27 | `video/src/design/tokens.ts` | 左列の説明（`layout/DescriptionCopy.tsx`）、D 場面の左列（`layout/LeftCopy.tsx`）、終盤の購入情報（`layout/EndCopy.tsx`）、Scene B の工程行、C 場面の作例ラベル |
+| `COLOR.brand` #e51515 | 同上 | A2 の推論・復元、Scene E の背骨、C 場面の朱の印 |
+| `STEP.s1..s4` | 同上 | Scene B の 4 工程色（実 AEP 値） |
+| `LINE.card` / `LINE.lens` | 同上 | Scene D の窓枠、Scene B のレンズ枠 |
+
+説明欄は共有スケールで組み直されている（`layout/DescriptionCopy.tsx`）。旧実装は AEP ダンプの `03-description` comp を 13/15pt で描いており、1080 出力では約 11px だった。ダンプ側の comp（master 10）と matte source（8）は overlay から除外し、chrome が同じ文言を共有スケールで設定する。
+
+### 意図ある例外
+
+Scene B の工程色（赤→緑→青→黄）は AEP の実値のまま B 場面にのみ存在する。Scene C の 3 作品の色は作品ごとの自由。Scene D は After Effects の実 UI 色を保つ。
+
+### 左列の保護（Issue #30）
+
+`tests/pv-layout-contract.test.ts`（12 pass）と `tools/verify-layout.ts` が、確定 brand lockup・左列・背景が場面内容で壊れないことを保証する。例外にしたのは「説明 comp を chrome が設定し直す」1 項目のみ。
+
+状態: **PROVED**（確定サムネ回帰・共有トークン・左列保護）／**IN_PROGRESS**（D の複数機能の視覚的重量・配置は §6）
+
+---
+
+## P3: product & motion
+
+### 実素材の対応
+
+| 主張 | 実素材 | 候補での位置 |
+| --- | --- | --- |
+| 筆画への分解 | `PV glyph` の FUDE S01..S13 | Scene B の解析対象、Scene C 作例 01、Scene E の復元作品 |
+| 構造の分離 | `bunkai` runs4（実分解 16 片） | Scene C 作例 02 |
+| 第三の漢字 | `NEWMAT 無`（実機分解） | Scene C 作例 03 |
+| 実プラグイン操作 | `assets/rec/ae-decompose-ui.mp4` | Scene D（**Decompose 一操作のみ**。複数機能は §6 の未達） |
+| 新規取得の復元素材 | `verification/rec-newmat2/NEWMAT2.aep`（16 文字 × 2 書体、実プラグイン実行 32 回）と `occlusion.json`（重なり測定） | **候補映像への採用は未達**（§6） |
+
+### 回収したイージングと検証契約
+
+`video/src/design/easing.ts` は「再現」と「新規」を分けて実装する（docs/design/01-theme-tokens.md §3.1 の契約）。
+
+| テンプレート | 区分 | 由来 |
+| --- | --- | --- |
+| `aepTakeApart` / `aepImpulse` | **再現** | master の `runs4` 群（レイヤー 239–254）の Y 位置の 3 キー。移植側の補間（`video/src/ae/eval.ts`）で評価する |
+| `aepRelease` | **再現** | `Baseline` comp の `easeOut(time, 7.142, 7.611, 0, 1)` 式（AE 組み込み easeOut の 1/6 プリセット） |
+| `aepSettle` / `aepTravel` / `aepDraw` | **新規**（近似ではない） | 予想→移動→着地、カメラ移動、筆の描画。区間接続は接線一致で構築し、`joinCurve` は接続が連続しないセグメント列を**例外として拒否する** |
+
+**移植側の補間そのものを直した。** 旧実装は ease の `speed` を捨てて `influence` だけで形を組み立てていたが、AE の時間イージングは (時間, 値) 平面の 3 次 Bezier であり、接線は influence と**そのキーの speed** の両方で決まる。この結果、元 AEP の全イージング区間が誤った速度プロファイルで描かれていた。比較条件と許容差は docs/design/01-theme-tokens.md §3.2 に固定した（評価値 0.01px / 0.01°、輪郭位置 0.5px、区間境界の傾き 0.01）。
+
+**未達**: 実機 AE の評価値との連続フレーム比較（`tools/eval-ae-reference.ts` は用意済み ✓）が未実施。AE セッションが別作業（新規収録）と直列化で競合しているため。**移植側の自己評価を AE 正解とはしない**（契約 §3.1）。
+
+**端点と区間接続は検証済み**（`tests/easing.test.ts`、10 pass）: 各テンプレートの端点、区間接続に速度の段差がないこと、aepSettle が実際に予想と行き過ぎを持つこと、aepTravel と aepDraw が単調であること、回収した impulse が AEP 自身のキー位置と一致すること、aepRelease が AEP の beat 上で ease-out であること。
+
+### アンカー・親子変換
+
+Scene A2 の画は重心まわりの回転＋平行移動（`choreography.ts` の `createA2Choreo`）。振幅は camera × motion × world の**自分の空間**で決まるため、投影倍率に追随しない。Scene E の復帰は master の 3D _NULL をそのまま通すので、投影・親子変換が A1 と同一である。
+
+状態: **PROVED**（回収・実装・接続の検証）／**IN_PROGRESS**（実機 AE との連続フレーム比較が未実施）
+
+---
+
+## P4: integrated review
+
+独立経路は **GitHub Copilot CLI**（別モデル）による盲レビュー。各回次の指摘・対応・残存は §5 に記録した。接触シートは 12 コマ / 0.25s 刻みであり、**本索引は数値・静止画レビューを連続視聴と称さない**。
+
+**r38 の独立レビュー**（Copilot CLI）は r38 の 7 枚をすべて読み、最終サマリは「the motion reads as state changes, not continuous motion」「the ending lacks visible return」等であった。これを受けた実装変更は §5 の表のとおり。
+
+**r44 ラウンド**（Copilot CLI、7/7 シート）: 「the whole reads as graphic states rather than continuous motion」「Scene B reads as an infographic」「the gallery reads as a moving portfolio」。→ §5 の r45 対応。
+
+**r48 ラウンド**（Copilot CLI、7/7 シート）: 「the reveal arrives as a very faint, washed-out panel」。→ §5 の対応。
+
+**r45 ラウンド**（Copilot CLI、7/7 シート）: 「Strong graphic identity, but the motion reads more like a sequence of graphic layouts than a continuous product demonstration」。これは r45 の時点では素材未反映のため（§6）。
+
+状態: **IN_PROGRESS**（独立レビューは実施済み。§6 の未達が未解決）
+
+---
+
+## G1–G5 の対応
+
+| 成果 | 状態 | 根拠・残存 |
+| --- | --- | --- |
+| **G1** 視線誘導・タイミング・意味と運動の継承。違和感で優位性が伝わり、種明かしで詳細が理解できる | **IN_PROGRESS** | A1→A2 の受け渡しは同じ master レイヤー・同じカメラ（14px/frame ✓）、A2 は推論→復元の 2 拍を持つ。**ただし A2 の題材が「単純な交差の復元」のままである**（§6-A） |
+| **G2** 作品群の増加と複数同時表示・連続線形スクロール／複数機能の並行提示 | **IN_PROGRESS** | C: 連続スクロール ✓（4px / 12px ✓）、2 作品同時表示 ✓。**作品群の増加が未達**（§6-C）。D: **複数機能の並行提示が未達**（§6-D） |
+| **G3** 確定ブランド・共通空間・動的レイアウト。終盤の不要要素削減と確定サムネの実際の構図へ回帰 | **PROVED** | 白プレートと新設計の reprise mark を撤去。終盤フレームのインク箱は確定サムネと**完全一致**（460..1079 / 195..667 ✓）。左列は確定 brand lockup を保持 |
+| **G4** 共有定義の反映、型トークンの再設計、イージングの回収と検証、揺れ・フェードへの依存解消 | **IN_PROGRESS** | 型尺度と説明欄の再設定 ✓、イージングの回収と接続修復 ✓（端点・接続は検証済み ✓）。**実機 AE との連続フレーム比較が未実施**（§6-E）。A1 の元 AEP 収束による静止区間 13 対（§1） |
+| **G5** 実素材・実機機能の事実性 | **IN_PROGRESS** | 3 作例と Scene D の実録画は実素材 ✓。**複数機能の録画が未達**（§6-D）、音楽との関係の設計が未達（§6-F） |
+
+---
+
+## 5. 独立レビューの各ラウンド
+
+| ラウンド | 指摘 | 対応 |
+| --- | --- | --- |
+| r38 | 「the artwork doesn't visibly travel out of the viewer」 | Scene D をカットの 10 フレーム後ろまでマウントし、リグを後退させながら Scene E の復元作品にビューアから出させる |
+| r38 | 「the After Effects view arrives very faint」 | 3 窓の到着を早める（−4〜13 フレーム） |
+| r38 | 「the ribbon leaves a large blank area」 | 飛白の画の到着を前倒し（rel 2.62 → 2.25） |
+| r38 | 「the magnifier dominates and obscures the character」 | レンズ面を 0.86 の半透明に戻す（下の文字が透ける） |
+| r38 | 「the four tiny step labels lack hierarchy」 | 工程ラベルを 25px → 28px |
+| r38 | 「the closing motion reads as held poster」 | 終盤を「復元作品の帰還 → 購入情報」から「確定サムネの絵へ戻る」に再構成 |
+| r44 | 「the red box is offset left of the black vertical stroke」 | 推論マークが縦画の休息姿勢に置かれたままだった。縦画自身の jolt を持つように修正 |
+| r44 | 「the copy gets ahead of the demonstration」 | ギャラリーの下位キャプションを作品の時計に合わせた |
+| r44 | 「the tagline visibly overlaps the Japanese body copy」 | 左列がまだ開いている間に説明が届いていた。開きた 4.5s に届くようにした |
+| r48 | 「the reveal arrives as a very faint, washed-out panel」 | Scene B を Scene A2 の退場中に届くようにした（舞台が空の瞬間をなくした） |
+
+---
+
+## 6. 未達（READY_FOR_OWNER_REVIEW の条件に対して）
+
+| ID | 未達 | 必要なこと |
+| --- | --- | --- |
+| **A** | **Scene A2 の題材が「単純な交差の復元」のまま**（r50 でも、A2 で囲いの「解」を大きく見せただけでも、焦点となる処理は従来の交差縦画・横画の復元のまま ✗） | 実機で取得した復元素材（`verification/rec-newmat2/`）から、**stroke が他の stroke の下に隠れる題材**を選び直す。測定済み: 東（7 画、2 画が完全に隠れる、最大隠れ率 1.00）、夢（14 画、3 画が完全に隠れる）、風、濃、霸。東は「日」の箱の縦画が箱の中に隠れるため、隠れた中間の復元が画面で読める |
+| **B** | **Scene A2 の実装が master の「解」前提**（交差クラスタの座標・accent 帯・ゴースト域が master ヒーローの位置に依存） | A2 を新題材の comp へ差し替え、交差クラスタと隠れた帯を実測から求め直す |
+| **C** | **作品群の増加**（旧 3 作例のみ） | 新規取得の 16 文字から字形・技法の实质的に違う作品を選び、既存の 3 作例に対する純増として候補映像に採用する |
+| **D** | **Scene D が複数機能の並行提示になっていない**（Decompose 一操作の 3 窓表示 ✗） | 実機収録が必要。After Effects 2027 の Electron 描画 UI は合成クリックが届かないため、操作は ExtendScript からプラグインのコマンドを呼んで実行し、その間に AE ウィンドウを WGC で録画する（クリック不要）。プラグインの実ボタンは「Decompose」「Merge」「Refine」の 3 つで、実画面上のキャプションとして確認済み |
+| **E** | **元 AEP のイージング再現の実機比較**（移植側の自己評価のみ） | `tools/eval-ae-reference.ts` で実機 AE の評価値を取得し、docs/design/01-theme-tokens.md §3.2 の許容差で連続フレーム比較する。AE セッションの直列化のため未実施 |
+| **F** | **音楽との関係**（G5） | 映像側の時間設計と音の実測の対応を記録する |
+
+---
+
+## 7. 参照
+
+* 現行の制作・表現仕様: docs/SPEC.md
+* 共通テーマ・モーション基準（イージングの検証契約を含む）: docs/design/01-theme-tokens.md
+* 時間・空間設計: docs/design/10-time-and-space-score.md
+* 設計資料の索引: docs/design/README.md
