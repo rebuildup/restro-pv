@@ -209,7 +209,7 @@ Scene A2 の画は重心まわりの回転＋平行移動（`choreography.ts` �
 | **B** | **Scene A2 の実装が master の「解」前提**（交差クラスタの座標・accent 帯・ゴースト域が master ヒーローの位置に依存） | A2 を新題材の comp へ差し替え、交差クラスタと隠れた帯を実測から求め直す |
 | **C** | ~~作品群の増加~~ → **r51 で解消**（`aabb21d`） | Scene C は 5 作例（墨帖・夢・深解・飛白・龍）を連続リボン上に同時表示。夢（NEWMAT2 idx81）と龍（NEWMAT2 idx104）は新規取得の実機分解素材を採用。対応は `verification/asset-ledger.md` |
 | **D** | ~~Scene D が複数機能の並行提示になっていない~~ → **r51 で実装**（`ccaeb5f` + `ed839f8`） | `verification/rec-func/` で Decompose / Merge / Refine / stroke 編集の **4 つの異なる実プラグイン操作**を別テイクとして実機収録し（`assets/rec/ae-{decompose-take2,merge-ui,refine-ui,stroke-edit-ui}.mp4`）、Scene D は 4 窓並行表示に再構成。各テイクの reply（items/created/removed）で操作の因果を確認済み。`ae-panel-ui.mp4` はパネルが画面に安定して写らず未採用（`verification/asset-ledger.md`） |
-| **E** | **元 AEP のイージング再現の実機比較**（移植側の自己評価のみ） | `tools/eval-ae-reference.ts` で実機 AE の評価値を取得し、docs/design/01-theme-tokens.md §3.2 の許容差で連続フレーム比較する。**r51 時点で実機評価を実行中** |
+| **E** | **元 AEP のイージング再現の実機比較**（移植側の自己評価のみ） | `tools/eval-ae-reference.ts` で実機 AE の評価値を取得し、docs/design/01-theme-tokens.md §3.2 の許容差で連続フレーム比較する。**r51 で実機評価を試行したが未達**: (1) `eval-ae-reference.jsx` の FUDE 出力にカンマ欠落の構文バグがあり修正済み（`tools/analysis/eval-ae-reference.jsx`）。(2) 生成 JSON は全評価値が `null` で、プロパティの `.value`/`valueAtTime` アクセスがハングする症状を確認（interactive session で probe により再現。master の hero stroke 自体は dump 上 expression 無し・keyframe のみ）。(3) AE 2027 は GPU sanity test 失敗・クラッシュ修復プロンプト・session 0/1 の二重インスタンス化が断続的に発生し、安定した評価セッションの確保が次の課題 |
 | **F** | **音楽との関係**（G5） | **設計済み・記録済み**（下 §P5）。映像の場面切换は拍格子に置かず（SPEC §3）、音の実際のPhraseの解決点の実測（`verification/music-r44.json`: 129.2 BPM / 区切り 0・7・14.5s / 分解 65 onset）と映像の場面切换（7.958s と 15.458s）が、Phrase終端の **0.958s後** に一致する配置になっている。|
 
 ---

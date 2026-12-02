@@ -222,7 +222,7 @@
         w(q(fl.name) + ":{");
         w('"pos":' + vec(evalVecAt(ftg, "ADBE Position", bt)));
         w(',"scale":' + vec(evalVecAt(ftg, "ADBE Scale", bt)));
-        w('"op":' + num(evalNumAt(ftg, "ADBE Opacity", bt)));
+        w(',"op":' + num(evalNumAt(ftg, "ADBE Opacity", bt)));
         w("}");
       }
       w("}}");
