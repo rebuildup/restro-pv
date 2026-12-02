@@ -1,31 +1,37 @@
-// Prepare the After Effects state for one "function" recording take.
+// Prepare the After Effects state for one "function" recording take AND
+// run the function's own command while the camera is rolling.
 //
 // SPEC §5 D needs one take per plugin function, each independently
-// verifiable. This script builds the AE state for a take so that the
-// recorded action is the ONLY thing that changes on screen.
+// verifiable. The driver (verification/rec-func/run_func_take.py) starts
+// the recorder, then creates the gate file .tmp/rec-func/go; this script
+// is waiting for that gate, so the plugin command runs ON CAMERA, with
+// the real Restro panel, the composition viewer and the layer list in
+// frame.
 //
-// The mode is read from .tmp/rec-func/mode.txt and is one of
+// The mode is read from .tmp/rec-func/mode.txt:
 //
-//   decompose  one SOURCE text layer; the take clicks "Decompose"
-//   merge      the strokes already decomposed; the take selects them and
-//              clicks "Merge" (the layer list collapses to one layer)
-//   refine     the strokes already decomposed AND the source text layer
-//              kept (Refine needs its source); the take selects the
-//              strokes and clicks "Refine"
-//   animate    the strokes already decomposed and one of them carries
-//              Position keyframes; the take drags the stroke and plays
-//   panel      nothing but the panel; the take is a close-up of the
-//              Restro panel's buttons and captions
+//   decompose  one SOURCE text layer; the operation runs the real
+//              "Restro: Decompose" on it
+//   merge      the strokes are already decomposed and selected; the
+//              operation runs the real "Restro: Merge" (the layer list
+//              collapses to one layer)
+//   refine     the strokes are already decomposed and selected AND the
+//              source text layer is kept (Refine needs its source); the
+//              operation runs the real "Restro: Refine"
+//   animate    the strokes are already decomposed and one of them carries
+//              Position keyframes; the operation moves that keyframe, so
+//              the glyph separates on camera
+//   panel      no operation; the take is the Restro panel with its real
+//              button captions
 //
-// The project is emptied in place (rather than replaced with a new
-// project) so that After Effects keeps the workspace on screen: a new
-// project would put the Home screen over it.
-//
-// Outputs .tmp/rec-func/prep.json + prep.json.done
+// Markers: .tmp/rec-func/op-ready, .tmp/rec-func/op-done (+ .done)
 (function () {
   var ROOT = "C:/Users/rebui/Desktop/restro-pv-23";
   var DIR = ROOT + "/.tmp/rec-func";
   var MODE_FILE = DIR + "/mode.txt";
+  var GO_FILE = DIR + "/go";
+  var READY_FILE = DIR + "/op-ready";
+  var DONE_FILE = DIR + "/op-done";
   var OUT = DIR + "/prep.json";
   var LOG = DIR + "/prep.log";
   var AEP = ROOT + "/verification/rec-func/REC-FUNC.aep";
@@ -55,10 +61,16 @@
     }
     return out + '"';
   }
-
   function writeFile(path, content) {
     var f = new File(path); f.encoding = "UTF-8";
     f.open("w"); f.write(content); f.close();
+  }
+  function touch(path, content) {
+    var f = new File(path); f.encoding = "UTF-8";
+    f.open("w"); f.write(content); f.close();
+  }
+  function removeFile(path) {
+    try { var f = new File(path); if (f.exists) f.remove(); } catch (e) {}
   }
 
   var mode = "decompose";
@@ -79,18 +91,17 @@
     if (!folder.exists) folder.create();
     var vfolder = new Folder(ROOT + "/verification/rec-func");
     if (!vfolder.exists) vfolder.create();
+    removeFile(GO_FILE);
+    removeFile(READY_FILE);
+    removeFile(DONE_FILE);
 
     // Empty the current project in place: no legacy comps, and the
     // workspace stays on screen (a new project would raise the Home
     // screen over it).
-    var removed = 0;
     try {
-      while (app.project.numItems > 0) {
-        app.project.item(app.project.numItems).remove();
-        removed++;
-      }
+      while (app.project.numItems > 0) app.project.item(app.project.numItems).remove();
     } catch (e) { log("CLEAR fail " + serr(e)); }
-    log("CLEARED items=" + app.project.numItems + " removed=" + removed);
+    log("CLEARED items=" + app.project.numItems);
 
     var comp = app.project.items.addComp(COMP_NAME, W, H, 1.0, DUR, FPS);
     var bg = comp.layers.addSolid([0.968627, 0.968627, 0.968627], "BG", W, H, 1.0, DUR);
@@ -121,8 +132,11 @@
 
     var env = $;
     var decomposeId = app.findMenuCommandId("Restro: Decompose");
+    var mergeId = app.findMenuCommandId("Restro: Merge");
+    var refineId = app.findMenuCommandId("Restro: Refine");
     var panelId = app.findMenuCommandId("Restro");
-    log("CMDS decompose=" + decomposeId + " panel=" + panelId);
+    log("CMDS decompose=" + decomposeId + " merge=" + mergeId +
+        " refine=" + refineId + " panel=" + panelId);
 
     // Refine needs the source text layer to still exist, so the source
     // action is switched to "keep" for that take only.
@@ -137,7 +151,7 @@
     if (mode === "merge" || mode === "refine" || mode === "animate") {
       try { comp.openInViewer(); } catch (e) {}
       try { app.project.activeItem = comp; } catch (e) {}
-      $.sleep(400);
+      $.sleep(500);
       for (var s = 1; s <= comp.numLayers; s++) comp.layer(s).selected = false;
       tl.selected = true;
       try { app.updateUI(); } catch (e) {}
@@ -155,24 +169,23 @@
       log("STROKES n=" + strokes.length);
 
       if (mode === "merge" || mode === "refine") {
-        // Every stroke is selected, so the recorded click acts on all of
-        // them: Merge collapses the list, Refine re-fits every stroke.
         for (var k = 0; k < comp.numLayers; k++) comp.layer(k).selected = false;
         for (var k2 = 0; k2 < strokes.length; k2++) strokes[k2].selected = true;
         try { app.updateUI(); } catch (e) {}
       }
       if (mode === "animate") {
-        // One stroke carries Position keyframes: the take drags it and
-        // the glyph separates on its own.
+        // One stroke carries Position keyframes: the operation moves the
+        // keyframe, so the glyph separates on camera.
         var pick = strokes[Math.floor(strokes.length / 2)];
         if (pick) {
           var pos = pick.property("ADBE Transform Group").property("ADBE Position");
           var v = pos.value;
           pos.setValueAtTime(0, [v[0], v[1], v[2] || 0]);
           pos.setValueAtTime(1.0, [v[0] + 70, v[1] - 50, v[2] || 0]);
-          log("KEYFRAMES on " + pick.name);
+          log("KEYFRAMES on " + pick.name + " base=" + v[0] + "," + v[1]);
           info.animatedStroke = pick.name;
           info.animatedBase = [v[0], v[1]];
+          info.animatedLayerIndex = pick.index;
         }
         for (var k3 = 0; k3 < comp.numLayers; k3++) comp.layer(k3).selected = false;
         if (pick) pick.selected = true;
@@ -183,15 +196,13 @@
     // The Restro panel has to be on screen for the take.
     if (panelId) {
       try { app.executeCommand(panelId); } catch (e) { log("PANEL fail " + serr(e)); }
-      $.sleep(500);
+      $.sleep(600);
       log("PANEL opened");
     }
 
     try { comp.openInViewer(); } catch (e) {}
     try { app.project.activeItem = comp; } catch (e) {}
     try { app.updateUI(); } catch (e) {}
-
-    try { app.project.save(new File(AEP)); log("SAVED " + AEP); } catch (e) { log("SAVE fail " + serr(e)); }
 
     var names = [];
     for (var n = 1; n <= comp.numLayers; n++) names.push(n + ":" + comp.layer(n).name);
@@ -201,15 +212,94 @@
     info.layerCount = comp.numLayers;
     info.strokeCount = strokes.length;
     info.layerNames = names.join(" , ");
+    info.animatedStroke = info.animatedStroke || "";
+    info.animatedBase = info.animatedBase || null;
+    info.animatedLayerIndex = info.animatedLayerIndex || 0;
     writeFile(OUT, '{"mode":' + jstr(mode) + ',"ok":true,"font":' + jstr(font) +
       ',"comp":' + jstr(COMP_NAME) + ',"layerCount":' + comp.numLayers +
       ',"strokeCount":' + strokes.length +
       ',"decomposeReply":' + jstr(info.decomposeReply || "") +
-      ',"animatedStroke":' + jstr(info.animatedStroke || "") +
+      ',"animatedStroke":' + jstr(info.animatedStroke) +
       ',"animatedBase":' + (info.animatedBase ?
         "[" + info.animatedBase[0] + "," + info.animatedBase[1] + "]" : "null") +
+      ',"animatedLayerIndex":' + info.animatedLayerIndex +
       ',"layerNames":' + jstr(names.join(" , ")) + "}");
+    log("READY for the operation");
+
+    // ---- wait for the recorder, then run the function's own command ----
+    touch(READY_FILE, "ready");
+
+    if (mode === "clicktest") {
+      // No command from the script: the driver clicks the Restro panel's
+      // Decompose button and this loop watches whether the plugin ran.
+      var t0c = new Date().getTime();
+      var found = 0;
+      while (new Date().getTime() - t0c < 30000) {
+        var n = 0;
+        for (var c1 = 1; c1 <= comp.numLayers; c1++) {
+          try {
+            if (comp.layer(c1) instanceof ShapeLayer && /^STROKE_/.test(comp.layer(c1).name)) n++;
+          } catch (e) {}
+        }
+        if (n > 0) { found = n; break; }
+        $.sleep(250);
+      }
+      log("CLICKTEST strokes=" + found);
+      touch(DONE_FILE, "strokes=" + found);
+      flush();
+      var dd = new File(OUT + ".done");
+      dd.open("w"); dd.write("done"); dd.close();
+      return;
+    }
+
+    var waited = 0;
+    while (!new File(GO_FILE).exists && waited < 300000) { $.sleep(250); waited += 250; }
+    log("GO waitedMs=" + waited);
+    var opReply = "";
+    if (mode === "decompose") {
+      for (var d = 1; d <= comp.numLayers; d++) comp.layer(d).selected = false;
+      tl.selected = true;
+      try { app.updateUI(); } catch (e) {}
+      env.setenv("RESTRO_REPLY", "");
+      env.setenv("RESTRO_CALL", "");
+      app.executeCommand(decomposeId);
+      opReply = String(env.getenv("RESTRO_REPLY") || "");
+      log("OP decompose " + opReply);
+    } else if (mode === "merge") {
+      env.setenv("RESTRO_REPLY", "");
+      env.setenv("RESTRO_CALL", "");
+      app.executeCommand(mergeId);
+      opReply = String(env.getenv("RESTRO_REPLY") || "");
+      log("OP merge " + opReply);
+    } else if (mode === "refine") {
+      env.setenv("RESTRO_REPLY", "");
+      env.setenv("RESTRO_CALL", "");
+      app.executeCommand(refineId);
+      opReply = String(env.getenv("RESTRO_REPLY") || "");
+      log("OP refine " + opReply);
+    } else if (mode === "animate") {
+      // Move the keyframed stroke's keyframe: the glyph separates.
+      var idx = info.animatedLayerIndex;
+      var target = null;
+      for (var m = 1; m <= comp.numLayers; m++) {
+        var TL2 = comp.layer(m);
+        try { if (TL2.name === info.animatedStroke) target = TL2; } catch (e) {}
+      }
+      if (target) {
+        var p2 = target.property("ADBE Transform Group").property("ADBE Position");
+        p2.setValueAtTime(0, [info.animatedBase[0] + 120, info.animatedBase[1] - 90, 0]);
+        p2.setValueAtTime(1.0, [info.animatedBase[0] + 190, info.animatedBase[1] - 140, 0]);
+        log("OP animate moved " + info.animatedStroke);
+      } else {
+        log("OP animate FAILED: layer not found");
+      }
+    }
+    try { app.updateUI(); } catch (e) {}
+    $.sleep(1200);
+    touch(DONE_FILE, opReply);
     log("DONE");
+
+    try { app.project.save(new File(AEP)); log("SAVED " + AEP); } catch (e) { log("SAVE fail " + serr(e)); }
   } catch (e) {
     log("ERROR " + serr(e));
     try {

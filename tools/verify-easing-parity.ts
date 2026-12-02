@@ -25,13 +25,11 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-
+import { GENERATED_COMPS } from "../pv/generated/index.ts";
+import { child, evalNum, evalVec } from "../video/src/ae/eval.ts";
 import { applyMasterPatches } from "../video/src/ae/masterPatch.ts";
 import { masterComp } from "../video/src/ae/project.ts";
-import { GENERATED_COMPS } from "../pv/generated/index.ts";
 import { worldMatrix } from "../video/src/ae/transform.ts";
-import { child } from "../video/src/ae/eval.ts";
-import { evalNum, evalVec } from "../video/src/ae/eval.ts";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -77,7 +75,8 @@ interface Ref {
 
 if (!existsSync(referencePath)) {
   console.error(
-    "reference not found: " + referencePath +
+    "reference not found: " +
+      referencePath +
       "\nRun tools/eval-ae-reference.ts in a real After Effects first.",
   );
   process.exit(2);
@@ -132,9 +131,26 @@ const series: Array<{
   over: boolean;
 }> = [];
 
-const misses: Array<{ frame: number; t: number; layer: string; field: string; ae: number; port: number; diff: number; tolerance: number }> = [];
+const misses: Array<{
+  frame: number;
+  t: number;
+  layer: string;
+  field: string;
+  ae: number;
+  port: number;
+  diff: number;
+  tolerance: number;
+}> = [];
 
-function record(frame: number, t: number, layer: string, field: string, ae: number | null | undefined, port: number | null | undefined, tolerance: number) {
+function record(
+  frame: number,
+  t: number,
+  layer: string,
+  field: string,
+  ae: number | null | undefined,
+  port: number | null | undefined,
+  tolerance: number,
+) {
   const a = typeof ae === "number" ? ae : null;
   const p = typeof port === "number" ? port : null;
   const diff = a !== null && p !== null ? Math.abs(a - p) : null;
@@ -210,7 +226,14 @@ const report = {
   overTolerance: over.length,
   maxDifference: maxDiff,
   maxDifferenceAt: maxAt
-    ? { frame: maxAt.frame, t: maxAt.t, layer: maxAt.layer, field: maxAt.field, ae: maxAt.ae, port: maxAt.port }
+    ? {
+        frame: maxAt.frame,
+        t: maxAt.t,
+        layer: maxAt.layer,
+        field: maxAt.field,
+        ae: maxAt.ae,
+        port: maxAt.port,
+      }
     : null,
   misses: misses.slice(0, 200),
   series,

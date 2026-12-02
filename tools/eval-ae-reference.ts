@@ -34,7 +34,9 @@ function parseArgs(argv: string[]) {
     else positional.push(argv[i]);
   }
   if (positional.length !== 2) {
-    throw new Error("usage: bun tools/eval-ae-reference.ts <input.aep> <output.json> [--timeout ms]");
+    throw new Error(
+      "usage: bun tools/eval-ae-reference.ts <input.aep> <output.json> [--timeout ms]",
+    );
   }
   return { aep: resolve(positional[0]), out: resolve(positional[1]), timeoutMs };
 }

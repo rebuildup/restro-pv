@@ -78,8 +78,22 @@
     } catch (e) { log("LIST fail " + serr(e)); }
     log("WANTED " + wanted.join(" | "));
 
-    app.open(new File(AEP));
-    log("OPEN items=" + app.project.numItems);
+    // The acquisition leaves NEWMAT2.aep open in AE. Re-opening it would
+    // make After Effects ask "Save changes ... before closing?", so the
+    // file is only opened when the current project does not have the
+    // comps yet.
+    var haveComp = false;
+    for (var q0 = 1; q0 <= app.project.numItems; q0++) {
+      try {
+        if (app.project.item(q0) instanceof CompItem && app.project.item(q0).name === wanted[0]) haveComp = true;
+      } catch (e) {}
+    }
+    if (!haveComp) {
+      app.open(new File(AEP));
+      log("OPEN items=" + app.project.numItems);
+    } else {
+      log("ALREADY OPEN items=" + app.project.numItems);
+    }
 
     for (var w = 0; w < wanted.length; w++) {
       var compName = wanted[w];

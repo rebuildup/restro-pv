@@ -53,11 +53,9 @@ const outPath = resolve(ROOT, opt("--out", "verification/goal/thumbnail-match.js
  * is meaningless. The canvas colour is the film's own (COLOR.canvas).
  */
 function gray(file: string): Buffer {
-  const r = spawnSync(
-    FF,
-    ["-v", "error", "-i", file, "-f", "rawvideo", "-pix_fmt", "rgba", "-"],
-    { maxBuffer: 128 * 1024 * 1024 },
-  );
+  const r = spawnSync(FF, ["-v", "error", "-i", file, "-f", "rawvideo", "-pix_fmt", "rgba", "-"], {
+    maxBuffer: 128 * 1024 * 1024,
+  });
   if (r.status !== 0) throw new Error("ffmpeg failed on " + file);
   const rgba = r.stdout as Buffer;
   // The confirmed thumbnail carries an alpha channel. Read directly, its
@@ -67,8 +65,7 @@ function gray(file: string): Buffer {
   const out = Buffer.alloc(W * H);
   for (let i = 0; i < W * H; i++) {
     const a = rgba[i * 4 + 3] / 255;
-    const lum =
-      0.2126 * rgba[i * 4] + 0.7152 * rgba[i * 4 + 1] + 0.0722 * rgba[i * 4 + 2];
+    const lum = 0.2126 * rgba[i * 4] + 0.7152 * rgba[i * 4 + 1] + 0.0722 * rgba[i * 4 + 2];
     out[i] = Math.round(lum * a + 247 * (1 - a));
   }
   return out;
@@ -139,8 +136,7 @@ function difference(a: Buffer, b: Buffer) {
     maxDifferenceAt: maxAt >= 0 ? { x: maxAt % W, y: Math.floor(maxAt / W) } : null,
     differingPixels: differing,
     differingRatio: differing / (W * H),
-    strongDifferenceBox:
-      dMaxX >= 0 ? { minX: dMinX, minY: dMinY, maxX: dMaxX, maxY: dMaxY } : null,
+    strongDifferenceBox: dMaxX >= 0 ? { minX: dMinX, minY: dMinY, maxX: dMaxX, maxY: dMaxY } : null,
   };
 }
 

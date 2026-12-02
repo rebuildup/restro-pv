@@ -378,6 +378,45 @@ function main(): void {
   const outPath = join(output, "occlusion.json");
   writeFileSync(outPath, JSON.stringify(payload, null, 2));
   console.log("\nwrote " + outPath);
+
+  // Markdown tables for the acquisition record.
+  const md: string[] = [];
+  md.push("# 実復元筆画の重なり（occlusion）計測表");
+  md.push("");
+  md.push("生成: " + payload.generated);
+  md.push("");
+  md.push("方法: プラグインのベクタ経路（comp 座標, 1 px = 1 comp px）をベジェ曲線");
+  md.push(`から ${CURVE_SEGMENTS} 分割で多角形化し、非ゼロ winding でラスタライズした。`);
+  md.push("overlap = 2 枚以上の画に覆われる px / 1 枚以上の画に覆われる px。");
+  md.push("hiddenFrac(i|j) = pair の共通 px / 画 i の面積 = 画 i が画 j の下に隠れる割合。");
+  md.push("");
+  md.push("## 全体（hidden 面積の降順）");
+  md.push("");
+  md.push("| 字 | 面 | 画数 | union px | overlap | 最大の hidden 面積 | そのペア | 隠れる割合 | 完全に隠れる画 |");
+  md.push("| --- | --- | ---: | ---: | ---: | ---: | --- | ---: | --- |");
+  for (const r of ranking) {
+    const full = r.fullyHidden.length
+      ? r.fullyHidden.map((f) => `${f.stroke} (${f.areaPx}px)`).join(", ")
+      : "—";
+    md.push(
+      `| ${r.char} | ${r.face} | ${r.strokeCount} | ${r.unionPx} | ` +
+        `${(r.overlapRatio * 100).toFixed(2)}% | ${r.maxHiddenPx} | ` +
+        `${r.maxHiddenPxPair[0]} ∩ ${r.maxHiddenPxPair[1]} | ` +
+        `${(r.maxHiddenPxFrac * 100).toFixed(1)}% | ${full} |`,
+    );
+  }
+  md.push("");
+  md.push("## 画が他の画の完全に内側にあるもの（hidden 面積の降順）");
+  md.push("");
+  md.push("| 面積 px | 字 | 面 | 隠れる画 | 下にある画 |");
+  md.push("| ---: | --- | --- | --- | --- |");
+  for (const f of full) {
+    md.push(`| ${f.areaPx} | ${f.char} | ${f.face} | ${f.stroke} | ${f.under} |`);
+  }
+  md.push("");
+  const mdPath = join(output, "occlusion.md");
+  writeFileSync(mdPath, md.join("\n"));
+  console.log("wrote " + mdPath);
 }
 
 main();

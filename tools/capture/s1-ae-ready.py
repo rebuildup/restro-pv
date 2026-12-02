@@ -23,6 +23,8 @@ import time
 u = ctypes.windll.user32
 
 VK_SPACE = 0x20
+VK_TAB = 0x09
+VK_RETURN = 0x0D
 KEYEVENTF_KEYUP = 0x0002
 
 
@@ -83,10 +85,17 @@ def dismiss(dlg):
         return "clicked button %r" % b[2]
     u.SetForegroundWindow(h)
     time.sleep(0.3)
-    u.keybd_event(VK_SPACE, 0, 0, 0)
-    time.sleep(0.08)
-    u.keybd_event(VK_SPACE, 0, KEYEVENTF_KEYUP, 0)
-    return "sent SPACE"
+    # After Effects 2027 draws its dialogs in an Electron surface that
+    # ignores synthetic clicks, so the keyboard is the only way in:
+    # TAB moves the focus to the next button, ENTER presses it.
+    u.keybd_event(VK_TAB, 0, 0, 0)
+    time.sleep(0.1)
+    u.keybd_event(VK_TAB, 0, KEYEVENTF_KEYUP, 0)
+    time.sleep(0.35)
+    u.keybd_event(VK_RETURN, 0, 0, 0)
+    time.sleep(0.1)
+    u.keybd_event(VK_RETURN, 0, KEYEVENTF_KEYUP, 0)
+    return "sent TAB+ENTER"
 
 
 def main():
@@ -105,16 +114,25 @@ def main():
 
     while time.time() - t0 < timeout:
         wins = windows()
+        ae = [w for w in wins if w["cls"].startswith("AE_CApplication")]
+        # While the start-up splash is up (its window is titled exactly
+        # "Adobe After Effects") After Effects is still loading plugins and
+        # fonts. Nothing has to be dismissed then, and the splash's own
+        # window would otherwise be mistaken for a modal dialog.
+        splash = [w for w in ae if w["title"] == "Adobe After Effects"]
+        if splash:
+            say("splash up, waiting")
+            time.sleep(4)
+            continue
         dialogs = [w for w in wins if w["cls"] == "#32770" and w["visible"]]
         for d in dialogs:
             say("dismiss dialog hwnd=%s rect=%s -> %s" % (d["hwnd"], d["rect"], dismiss(d)))
             time.sleep(1.5)
             break
         else:
-            ae = [w for w in wins if w["cls"].startswith("AE_CApplication")]
             if ae:
                 w = ae[0]
-                if w["visible"] and w["title"] and w["title"] != "Adobe After Effects":
+                if w["visible"] and w["title"]:
                     say("AE ready: hwnd=%s title=%r rect=%s" % (w["hwnd"], w["title"], w["rect"]))
                     say("READY")
                     return 0
