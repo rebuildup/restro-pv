@@ -1,10 +1,12 @@
 # Goal 証拠索引 — PR #27 / branch `23`
 
-正本: [docs/GOAL.md](https://github.com/rebuildup/restro-pv/blob/71214f38b6bbc898369005293946be1bd356f956/docs/GOAL.md) / [docs/SPEC.md](https://github.com/rebuildup/restro-pv/blob/71214f38b6bbc898369005293946be1bd356f956/docs/SPEC.md) @ `71214f3`。
+正本: [docs/GOAL.md](https://github.com/rebuildup/restro-pv/blob/8e2e11667cd6aa32ff5e56a28631bd025641532a/docs/GOAL.md) / [docs/SPEC.md](https://github.com/rebuildup/restro-pv/blob/8e2e11667cd6aa32ff5e56a28631bd025641532a/docs/SPEC.md) @ `8e2e116`。
 
-**状態: IN_PROGRESS。** r37 と r50 はオーナー視覚受入不合格で失効。r45 はその反復の途中候補であり、末尾に未達の項目を明示する。**READY_FOR_OWNER_REVIEW の宣言ではない。**
+**状態: IN_PROGRESS。** r37・r50・r51 系の候補はオーナー視覚受入不合格または未達項目を残す。r52 は A2 題材を東の隠れ筆画へ置き換えた作業中候補であり、**READY_FOR_OWNER_REVIEW の宣言ではない**。
 
-r51（作業中）: Scene C を 5 作例の連続リボンへ拡張（`aabb21d`）、Scene D を 4 機能並行の 4 窓へ再構成（`ed839f8`、実テイクは `ccaeb5f`）、A2 題材の実測調査を `verification/a2-subject/` に固定（`05a14db`）、候補 `verification/pv-remotion.mp4` を再生成（`cce025e`）。A2 題材の実装・E の実機比較・P0–P4 証拠の再生成は未了。
+r52（作業中）: Scene A2 を解の交差題材から **東（NEWMAT 東 gothic）の隠れ筆画題材**へ再構成 — `STROKE_002_runs6`/`STROKE_003_runs2` が `STROKE_001_runs4` の下に完全に隠れる実測構造（`verification/a2-subject/`）を使い、「推定→分離→インク化→アクセント」の順で SPEC §5 A2 の主張を演じる。旧題材の choreo を計測していた `probe-a2-*` / `verify-local-motion.ts` は退役。候補 `verification/pv-remotion.mp4` を再生成中。E の実機比較・P0–P4 証拠の再生成は未了。
+
+r51: Scene C を 5 作例の連続リボンへ拡張（`aabb21d`）、Scene D を 4 機能並行の 4 窓へ再構成（`ed839f8`、実テイクは `ccaeb5f`）、A2 題材の実測調査を `verification/a2-subject/` に固定（`05a14db`）。
 
 [r50 の候補・証拠索引（履歴）](https://github.com/rebuildup/restro-pv/blob/c6df2415e0dd887954497b181d28ea23727c764f/verification/goal/README.md)。旧 PROVED / READY 判定は失効。実素材の出所など現行候補への対応が確認できる証拠は再利用可。
 
@@ -16,13 +18,13 @@ r38（独立レビューを最初に受けた候補）から r45 までの反復
 
 | 項目 | 値 |
 | --- | --- |
-| production SHA | `64dee88`（候補を生成した production commit。`83b1d05` は evidence-only） |
-| 候補 MP4 | `verification/pv-r45.mp4` |
-| MP4 SHA-256 | `37bc5adafd98e6ee113bbe30469eb73b46dc9ec368aabe85ade4ae4f38b72a3d` |
+| production SHA | `eb14e72`（r52 候補を生成した production commit。`dd19687` は evidence-only） |
+| 候補 MP4 | `verification/pv-remotion.mp4`（r52。旧 `pv-r45.mp4` は履歴） |
+| MP4 SHA-256 | `ac6221225a90f6ede4fe90c59c489309687814250f856038c0d04a13886c4520` |
 | 仕様 | 1080×1080 / 24fps / 480 frames / 20.01s / h264 (High) + aac 48kHz stereo |
 | 制作入力 | `verification/render-assets.json` — `assets/` 全 17 ファイルの bytes + sha256_16、同期時刻 |
-| 実機テイク | `assets/rec/ae-decompose-ui.mp4`（2560×1440 / 24fps / 403f）。Scene D は本候補時点では Decompose 一操作の 3 窓表示（**未達**、§6 参照） |
-| 新規取得素材 | `verification/rec-newmat2/NEWMAT2.aep`（実プラグイン `Restro: Decompose` による 16 文字 × 2 書体の分解）と `verification/rec-newmat2/occlusion.json`（重なり測定）。**A2 の新題材と C の追加作例の材料として候補映像への採用は未達**（§6 参照） |
+| 実機テイク | `assets/rec/ae-{decompose-take2,merge-ui,refine-ui,stroke-edit-ui}.mp4`（REC-FUNC で 4 機能を別テイク収録）。Scene D は 4 窓並行表示（r51 実装） |
+| 新規取得素材 | `verification/rec-newmat2/NEWMAT2.aep`（実プラグイン `Restro: Decompose`）と `verification/a2-subject/`（東の隠れ筆画の実測）。**r52 で A2 題材として採用**（Scene C の追加作例は r51 で採用済み） |
 | 楽曲 | `assets/audio/drums-and-somps-background-music-458414.mp3`（hash は `verification/render-assets.json`） |
 | 実行条件 | Windows / Bun 1.3.13 / Remotion 4.0.544 / 24fps 480f |
 | 音声測定 | 統合 -14.5 LUFS / True Peak -1.7 dBTP / LRA 2.0 LU（`ffmpeg ebur128=peak=true`） |
