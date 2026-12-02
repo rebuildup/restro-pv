@@ -84,8 +84,8 @@ export const SCENE_A2 = {
    *  STROKE_016 x STROKE_015 / x STROKE_017, after the masterPatch
    *  hero column shift). */
   crossings: [
-    [1064, 579],
-    [1064, 727],
+    [942, 579],
+    [942, 727],
   ] as Array<[number, number]>,
   // ---- field transform constants ----
   // r16 (A2 rework): the scene's SUBJECT is the crossing cluster
@@ -102,7 +102,7 @@ export const SCENE_A2 = {
   //                 what has to stay inside the frame)
   // The vertical itself lands at screen x 699..790 (91px wide) and the
   // two crossings at x 745 — the rail the accent marks.
-  ZC: [1064, 653] as [number, number],
+  ZC: [942, 653] as [number, number],
   // SC0 is the pre-drift origin; during the hold scx = SC0+DRIFT_IN[0],
   // scy = SC0+DRIFT_IN[1] (driftUp only engages after the scene fade).
   // r26: the frame is 23px lower, so the cluster — which is the only
@@ -123,7 +123,7 @@ export const SCENE_A2 = {
    * where the masterPatch's own +130px column clearance had to be added
    * by hand; the projected drawing already carries it.
    */
-  SC0: [1064, 653] as [number, number],
+  SC0: [942, 653] as [number, number],
   /**
    * r38 (the current SPEC's A2 clause): the subject must not be the
    * crossing strokes ALONE.
@@ -150,13 +150,12 @@ export const SCENE_A2 = {
    */
   /**
    * The pan's target, solved through the camera: the crossing lands on
-   * screen x=725, so the WHOLE cluster (the vertical and the two
-   * horizontals it crosses, ~490px on the output) sits inside the
-   * stage instead of running off the frame's right edge (the projection
-   * maps comp x to screen x at 1.407x at the character's depth —
-   * tools/probe/probe-a2-camera.ts).
+   * screen x=700, so the whole cluster (the vertical and the two
+   * horizontals it crosses) sits inside the stage instead of running
+   * off the frame's right edge (the projection maps comp x to screen x
+   * at 1.407x at the character's depth — tools/probe/probe-a2-camera.ts).
    */
-  SC1: [800, 653] as [number, number],
+  SC1: [700, 653] as [number, number],
   Z0: 1.0,
   Z1: 1.0,
   /**
@@ -237,7 +236,7 @@ export const SCENE_A2 = {
    *  gray wash (wu-a-r8 FAIL); the proof only needs the 元輪郭 around
    *  the two measured crossings — and the tighter zone keeps the ghost
    *  inside the crossing neighbourhood it belongs to. */
-  ghostZone: { x0: 990, y0: 520, x1: 1140, y1: 790 } as {
+  ghostZone: { x0: 868, y0: 520, x1: 1018, y1: 790 } as {
     x0: number;
     y0: number;
     x1: number;

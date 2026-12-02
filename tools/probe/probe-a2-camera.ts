@@ -30,7 +30,7 @@ const screenOf = (scx: number, scy: number, zoom: number, pt: [number, number]) 
   return transformPoint(cam, pt[0], pt[1], LAYER_Z);
 };
 
-for (const scx of [1064, 1000, 940, 900, 860, 820]) {
-  const s = screenOf(scx, ZC[1], 1, [1064, 653]);
+for (const scx of [942, 900, 860, 820, 780, 740]) {
+  const s = screenOf(scx, ZC[1], 1, [942, 653]);
   console.log("SC1x", scx, "-> crossing at screen", s.map((v) => +v.toFixed(1)).join(","));
 }

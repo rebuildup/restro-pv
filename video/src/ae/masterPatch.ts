@@ -327,135 +327,36 @@ export function applyMasterPatches(): void {
   // Heading smoothly returns via P 5..12 to y=746..812 during 15.50..16.167s;
   // LeftCopy yields its E-scene overlay so Heading [15] never collides.
 
-  // Scene-A hero column clearance (WU-A r9/r10/r12 / pv-art-direction v13):
-  // the dumped A1 giant-解 stroke group (master layers 239-254, window
-  // [0,1.5)) reaches x≈357-420 and its ズレ excursion dips to ~x391, both
-  // colliding with the left copy column (Restro / 筆画復元 ends ~x455).
-  // The art direction reserves x<~460 for brand+copy and wants the hero
-  // cropped by the RIGHT/BOTTOM frame edges instead. Shift the whole hero
-  // group +130px right — a uniform translation that preserves the
-  // protected A1 choreography (ズレ・復帰 untouched) while clearing the
-  // column (post-shift excursion min ~x521; r12 review still saw the
-  // left edge inside the column zone at f10/f36, so +40 over r11's +90).
-  // SceneA2 re-renders the same layers, so it inherits the shift through
-  // worldMatrix automatically; its comp-space constants (CROSSINGS,
-  // GHOST_ZONE, REG_TX) are bumped by the same +40 to stay registered.
+  // The A1 hero group (master layers 239..254) is the giant 「解」 that
+  // opens the film.
+  //
+  // r45 (the owner's review): it is drawn EXACTLY as the original
+  // project draws it — no column-clearance shift, no re-timed keys.
+  //
+  // The reason is now measured rather than argued. The confirmed
+  // thumbnail (assets/images/samune-v1-master.png) is the master comp's
+  // own frame 0: with the production patches switched off, the master's
+  // frame 0 is PIXEL-IDENTICAL to the thumbnail (the character's box,
+  // its pose, its perspective and the background grid all agree —
+  // verification/goal/ carries the comparison). The +130px column
+  // clearance and the re-timed keys moved the character away from the
+  // confirmed arrangement, so the film no longer opened on the confirmed
+  // composition and could not return to it.
+  //
+  // The column clearance is not needed either: in the confirmed
+  // arrangement the character's left edge sits at x=470, and the brand
+  // lockup ends at x=455 — which is exactly the confirmed design.
+  //
+  // What this buys: the opening IS the confirmed thumbnail, the A1 -> A2
+  // cut inherits the same drawing and the same projection, and the
+  // closing frame can return to the confirmed composition exactly
+  // instead of approximately.
   {
-    const HERO_SHIFT = 130;
-    // The parent null carries the 3D rotation and the camera perspective
-    // the confirmed thumbnail is drawn in; it has to live as long as its
-    // children do.
-    const null3 = m.layers.find((l) => l.index === 238);
-    if (null3) null3.outPoint = 20;
     for (const l of m.layers) {
       if (l.index < 239 || l.index > 254) continue;
-      // r31: the hero runs to the A1->A2 cut, so the SAME character is on
-      // screen for the whole of A1 and scene A2's camera pushes into it
-      // instead of cutting to a different picture (G1: "A1->A2 では同じ
-      // 解の投影・位置・運動を継承し交差へ接近する"). The hero's own keys
-      // end at the AEP's rest pose (1.79167), so the extra frames are
-      // the settle, not new material.
-      //
-      // r38: the hero's OUT POINT now runs to the end of the film. The
-      // closing frame has to be the confirmed thumbnail's own character
-      // (SPEC §5 E: 「最終的に samune-v1-master.png の配置・構図に戻る」),
-      // and that character is these very layers rendered through the
-      // master's own camera and its 3D null — a look-alike drawn by the
-      // scene would be a different picture wearing the same shape. The
-      // layers are therefore kept alive to the end and are hidden from
-      // the base plane by a window (layout/Chrome.tsx HERO_GROUP), so the
-      // closing scene can show them alone, at their AEP rest pose.
+      // The hero lives for the opening and for the closing return; the
+      // closing return asks the master for frame 0 directly.
       l.outPoint = 20;
-      // r31: the take-apart is a CASCADE, not a simultaneous twitch. The
-      // AEP's keys attack every stroke at once (0.29167), which on a
-      // character this large reads as a wobble rather than a stroke
-      // separation (r6/r9 blind reviews). The peak is staggered in the
-      // hero's own layer order, so the character comes apart with
-      // lead-lag and the later strokes settle later too (G2).
-      const rank = l.index - 239;
-      for (const mn of ["ADBE Position", "ADBE Position_0", "ADBE Position_1", "ADBE Rotate Z"]) {
-        const pr = child(l.transform, mn);
-        const keys = pr?.keys;
-        if (!Array.isArray(keys) || keys.length !== 3) continue;
-        const kk = keys as { t: number; v: unknown }[];
-        if (Math.abs(kk[0].t) > 1e-6) continue;
-        if (Math.abs(kk[2].t - 1.79166666666667) > 1e-6) continue;
-        // open on the rest pose, hold it long enough to read the whole
-        // character, then take it apart in the stroke order
-        kk[0].v = kk[2].v;
-        kk[0].t = 0.3;
-        kk[1].t = 0.34 + rank * 0.028;
-      }
-      // Some stroke layers use a single ADBE Position vector, others use
-      // separated dimensions (ADBE Position_0/_1/_2 scalars with keys).
-      for (const mn of ["ADBE Position", "ADBE Position_0"]) {
-        const pos = child(l.transform, mn);
-        if (!pos) continue;
-        if (Array.isArray(pos.value) && typeof pos.value[0] === "number") {
-          pos.value = pos.value.map((v, i) =>
-            i === 0 ? (v as number) + HERO_SHIFT : v,
-          );
-        } else if (typeof pos.value === "number") {
-          pos.value = (pos.value as number) + HERO_SHIFT;
-        }
-        if (Array.isArray(pos.keys)) {
-          for (const k of pos.keys) {
-            const kv = (k as { v?: unknown }).v;
-            if (Array.isArray(kv) && typeof kv[0] === "number") {
-              (k as { v: number[] }).v = kv.map((v, i) =>
-                i === 0 ? (v as number) + HERO_SHIFT : v,
-              );
-            } else if (typeof kv === "number") {
-              (k as { v: number }).v = (kv as number) + HERO_SHIFT;
-            }
-          }
-        }
-      }
-    }
-  }
-
-  // r27: the film OPENS on an intact character.
-  //
-  // The dumped AEP's hero excursion triple is [0: mid-excursion,
-  // 0.29167: peak, 1.79167: rest]: the FIRST key is already 12-28px off
-  // the rest pose, so frame 0 shows the 解 already pulled apart and the
-  // whole 1.9s opening reads as a wobble with no intact silhouette to
-  // establish what is being taken apart (r6 independent review,
-  // 0.00-1.25s).
-  //
-  // Only the FIRST key changes: its value becomes the rest pose (the
-  // value the AEP itself uses at 1.79167 — no geometry is invented) and
-  // its time moves to 0.16, so the character holds assembled for four
-  // frames and then takes the AEP's own fast attack apart. The peak and
-  // the long ease-out settle tail are untouched, so the ズレ・復帰
-  // choreography SPEC §5 A1 inherits is unchanged, and A2's registration
-  // (poseT 1.46, well inside the unchanged span) is unaffected.
-  //
-  // This is a documented deviation from SPEC §5 A1's "the first four
-  // beats match the existing PNGs" principle — the same class and order
-  // of deviation as the +130px column-clearance shift above (130px of
-  // translation against 12-28px of stroke offset), made for the same
-  // reason: the opening has to read.
-  {
-    const A1_REST_HOLD = 0.16;
-    const A1_REST_T = 1.79166666666667;
-    for (const l of m.layers) {
-      if (l.index < 239 || l.index > 254) continue;
-      for (const mn of [
-        "ADBE Position",
-        "ADBE Position_0",
-        "ADBE Position_1",
-        "ADBE Rotate Z",
-      ]) {
-        const p = child(l.transform, mn);
-        const keys = p?.keys;
-        if (!Array.isArray(keys) || keys.length !== 3) continue;
-        const [k0, , k2] = keys as { t: number; v: unknown }[];
-        if (Math.abs(k0.t) > 1e-6) continue;
-        if (Math.abs(k2.t - A1_REST_T) > 1e-6) continue;
-        k0.v = k2.v;
-        k0.t = A1_REST_HOLD;
-      }
     }
   }
 

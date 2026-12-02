@@ -418,7 +418,13 @@ export const SceneE: React.FC<{ t: number }> = ({ t }) => {
             transformOrigin: "540px 540px",
           }}
         >
-          <CompView comp={masterComp()} ctx={heroReturnCtx} t={t} />
+          {/* The closing frame asks the master for ITS OWN frame 0 —
+              the frame the confirmed thumbnail is. The measurement in
+              verification/goal/ shows that frame is pixel-identical to
+              assets/images/samune-v1-master.png, so the ending does not
+              merely resemble the confirmed composition: it IS it, down
+              to the character's pose and the background's projection. */}
+          <CompView comp={masterComp()} ctx={heroReturnCtx} t={0} />
         </div>
       )}
     </div>

@@ -184,7 +184,7 @@ const REG_CSS = `matrix(${REG_S},0,0,${REG_S},${REG_TX},${REG_TY})`;
 // outline-base strokes are long), so the mask is what actually confines
 // the ghost to the crossing. Center/radius in comp (=master) units.
 const GHOST_MASK =
-  "radial-gradient(130px 190px at 1064px 653px, #000 0px, #000 90px, transparent 195px)";
+  "radial-gradient(130px 190px at 942px 653px, #000 0px, #000 90px, transparent 195px)";
 
 // The camera's left crop for the A2 hero, in MASTER comp units.
 //
