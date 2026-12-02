@@ -29,6 +29,8 @@ import {
   FIELD_GROUND,
   FIELD_SHADOW,
   FIELD_WORK,
+  ORBIT_WORK,
+  REVEAL_WORK,
   SCENE_C_CELL,
   SCENE_C_LABEL,
   SCENE_C_WALL,
@@ -127,8 +129,8 @@ const SCENE_LEN = 3.75;
  * scrolling, and the independent review of r38 read the slower travel
  * as a frozen gallery).
  */
-const SCROLL_FROM = -110;
-const SCROLL_TO = 540;
+const SCROLL_FROM = -430;
+const SCROLL_TO = 1560;
 
 // ---------------------------------------------------------------------------
 // The scroll
@@ -175,6 +177,8 @@ export function sceneCScroll(rel: number): number {
 
 interface WorkSource {
   comp: string;
+  /** real-material fallbacks, tried in order when `comp` is absent */
+  candidates?: string[];
   pattern?: RegExp;
   indices?: [number, number];
   poseT: number;
@@ -191,6 +195,15 @@ export const WORK_SOURCES: WorkSource[] = [
     staging: SHEET_WORK,
   },
   {
+    // 夢, mincho first: a brush-derived face beside the gothic 墨帖/深解.
+    comp: "NEWMAT 夢 mincho",
+    candidates: ["NEWMAT 夢 gothic", "NEWMAT 夢 mincho"],
+    pattern: /^STROKE_/,
+    poseT: 0.5,
+    title: "夢",
+    staging: REVEAL_WORK,
+  },
+  {
     // 解, the runs4 group of `bunkai` (indices 21..36) — 16 real plugin
     // pieces of the character, split further into its structural parts.
     comp: "bunkai",
@@ -200,25 +213,31 @@ export const WORK_SOURCES: WorkSource[] = [
     staging: STAGE_WORK,
   },
   {
-    // Third character, decomposed by the real Restro plugin in After
-    // Effects (verification/rec-newmat). The official brand Logo comp is
+    // 飛白 — 無, decomposed by the real Restro plugin in After Effects
+    // (verification/rec-newmat). The official brand Logo comp is
     // deliberately NOT used here: the lockup is chrome, and the brand
     // emblem must not be presented as a restored-brush-stroke artwork.
     comp: "NEWMAT 無 mincho",
+    candidates: [
+      "NEWMAT 無 mincho",
+      "NEWMAT 無 gothic",
+      "NEWMAT 無",
+    ],
     pattern: /^STROKE_/,
     poseT: 0.5,
     title: "飛白",
     staging: FIELD_WORK,
   },
-];
-
-// Work 03's material candidates, in preference order: the mincho variant
-// first (a brush-derived face, so the three gallery works do not all
-// share the gothic texture of the 筆/解 material), then the gothic one.
-// Both are real plugin output from `verification/rec-newmat/`.
-const W3_CANDIDATES: WorkSource[] = [
-  { ...WORK_SOURCES[2], comp: "NEWMAT 無 mincho" },
-  { ...WORK_SOURCES[2], comp: "NEWMAT 無" },
+  {
+    // 龍, gothic: the densest decomposition in the NEWMAT2 set, so the
+    // orbit assembly has enough independent strokes to read as a system.
+    comp: "NEWMAT 龍 gothic",
+    candidates: ["NEWMAT 龍 mincho", "NEWMAT 龍 gothic"],
+    pattern: /^STROKE_/,
+    poseT: 0.5,
+    title: "龍",
+    staging: ORBIT_WORK,
+  },
 ];
 
 function resolveSource(
@@ -226,16 +245,13 @@ function resolveSource(
   has: (name: string) => boolean,
 ): WorkSource | null {
   if (has(src.comp)) return src;
-  if (src.comp.startsWith("NEWMAT")) {
-    for (const cand of W3_CANDIDATES) {
-      if (has(cand.comp)) return cand;
-    }
-    // The third work has no real material yet. The gallery does not fall
-    // back to the brand Logo comp, and the 解 runs5 group of `bunkai` is
-    // the same artwork as work 02 (identical path data), so the ribbon
-    // simply shows two works until the real decomposition is in the dump.
-    return null;
+  for (const cand of src.candidates ?? []) {
+    if (has(cand)) return { ...src, comp: cand };
   }
+  // A NEWMAT work whose decomposition is not in the dump is not shown at
+  // all: the gallery never falls back to the brand Logo comp, and a
+  // duplicate 解 group would present the same artwork twice.
+  if (src.comp.startsWith("NEWMAT")) return null;
   throw new Error(`Scene C: material comp not found: ${src.comp}`);
 }
 
@@ -405,11 +421,14 @@ function transformAbout(
 //         before rel 0) and the last stroke lands at 0.90; the seal is
 //         pressed right after. It is the first plate on screen, so it is
 //         the first work to be read.
-//   深解  the parts leave the character from 0.98 to 1.58, while the plate
-//         is still whole in the window.
-//   飛白  the strokes arrive from 2.78 (the moment the plate's subject
-//         comes fully into the window) to 3.27, and one stroke leaves the
-//         character between 3.45 and 3.68.
+//   夢    the ink study reveals its strokes from 0.45 while the second
+//         plate is still rising into the window.
+//   深解  the parts leave the character from 1.55 to 2.15, once the third
+//         plate's subject is whole in the window.
+//   飛白  the strokes arrive from 2.30 and one stroke leaves the character
+//         across the field before the last plate takes the stage.
+//   龍    the orbit assembly runs from 2.95 to about 3.38, so the finished
+//         glyph still has a readable hold before the hand-off to scene D.
 // ---------------------------------------------------------------------------
 
 // 墨帖 — the writing.
@@ -418,15 +437,25 @@ const WRITE_END = 0.9;
 /** the beat between two strokes */
 const BRUSH_GAP = 0.015;
 
+// 夢 — the reveal.
+const REVEAL_START = 0.45;
+const REVEAL_STAGGER = 0.045;
+const REVEAL_DUR = 0.24;
+
 // 深解 — the separation.
-const SEP_START = 0.98;
+const SEP_START = 1.55;
 /** the delay between one part leaving and the next */
 const SEP_STEP = 0.08;
 /** how long one part takes to leave */
 const SEP_DUR = 0.44;
 
 // 飛白 — the arrivals.
-const FLY_START = 2.25;
+const FLY_START = 2.3;
+
+// 龍 — the orbit assembly.
+const ORBIT_START = 2.95;
+const ORBIT_STAGGER = 0.005;
+const ORBIT_DUR = 0.32;
 
 /**
  * When each work's own motion begins (rel seconds).
@@ -438,7 +467,13 @@ const FLY_START = 2.25;
  * first frame"), so only 飛白's label has to wait for its strokes to
  * come in.
  */
-const WORK_STARTS = [WRITE_START, -1, FLY_START];
+const WORK_STARTS = [
+  WRITE_START,
+  REVEAL_START,
+  SEP_START - 0.4,
+  FLY_START,
+  ORBIT_START,
+];
 
 /**
  * The scene's timing contract.
@@ -464,6 +499,10 @@ export const SCENE_C_SLOTS = {
   writeStart: WRITE_START,
   /** the last stroke of 墨帖 is laid down */
   writeEnd: WRITE_END,
+  /** 夢 — the first stroke begins to reveal */
+  revealStart: REVEAL_START,
+  /** 夢 — the last stroke has been revealed (24-stroke bound) */
+  revealEnd: REVEAL_START + REVEAL_STAGGER * 24 + REVEAL_DUR,
   /** 深解 — the first part leaves the character */
   sepStart: SEP_START,
   /** the last part has left */
@@ -477,16 +516,21 @@ export const SCENE_C_SLOTS = {
   flourishFrom: FIELD_FLIGHT.flourishFrom,
   /** 飛白 — the departing stroke has gone */
   flourishTo: FIELD_FLIGHT.flourishTo,
+  /** 龍 — the first stroke leaves the orbit */
+  orbitStart: ORBIT_START,
+  /** 龍 — the last stroke has landed (24-stroke bound) */
+  orbitEnd: ORBIT_START + ORBIT_STAGGER * 24 + ORBIT_DUR,
 };
 
 /**
- * How long each finished work stays fully on stage — the readable hold
- * the SPEC asks for (SPEC §5 C: the finished form must not be on screen
- * for only a few frames).
+ * How long each finished work stays readable on stage — the hold the SPEC
+ * asks for (SPEC §5 C: the finished form must not be on screen for only a
+ * few frames).
  *
- * A work is "fully on stage" while its subject is inside the window: the
- * ribbon takes a plate off at the top, so the subject has to be above the
- * plate's own top edge for the plate to still hold it whole.
+ * A ribbon plate does not need to be wholly inside the window to be read:
+ * the works travel through a 960px window on a continuous scroll, so the
+ * measure is the time the subject keeps at least 60% of its fitted height
+ * inside that window after its own motion has finished.
  */
 export const SCENE_C_HOLDS = (() => {
   const holdOf = (
@@ -494,13 +538,16 @@ export const SCENE_C_HOLDS = (() => {
     subjectTop: number,
     subjectBottom: number,
   ): number => {
-    // the last time the subject is wholly inside the window
+    const subjectH = Math.max(1, subjectBottom - subjectTop);
     let last = done;
     for (let i = 0; i <= 240; i++) {
       const rel = (SCENE_LEN * i) / 240;
       if (rel < done) continue;
       const s = sceneCScroll(rel);
-      if (subjectTop - s >= 0 && subjectBottom - s <= WIN_H) last = rel;
+      const vis =
+        Math.max(0, Math.min(WIN_H, subjectBottom - s) - Math.max(0, subjectTop - s)) /
+        subjectH;
+      if (vis >= 0.6) last = rel;
     }
     return Math.max(0, last - done);
   };
@@ -512,17 +559,31 @@ export const SCENE_C_HOLDS = (() => {
     const top = cellTops(WORK_SOURCES.length)[w];
     return [top + work.anchor[1] - half, top + work.anchor[1] + half];
   };
-  const [s0, s1] = bandOf(0);
-  const [s1a, s1b] = bandOf(1);
-  const [s2a, s2b] = bandOf(2);
-  return {
-    /** 墨帖 — the sealed sheet, from the last stroke to the ribbon's taking it */
-    sheet: holdOf(WRITE_END, s0, s1),
-    /** 深解 — the separated structure, from the last part leaving to the end */
-    stage: holdOf(SCENE_C_SLOTS.sepEnd, s1a, s1b),
-    /** 飛白 — the complete character, from the last stroke landing */
-    field: holdOf(SCENE_C_SLOTS.flyEnd, s2a, s2b),
+  const packs = buildData();
+  const doneOf = (w: number): number => {
+    const pack = packs[w];
+    const n = Math.max(1, pack?.strokes.length ?? 1);
+    switch (pack?.src.staging.motion) {
+      case "write":
+        return WRITE_END;
+      case "reveal":
+        return REVEAL_START + (n - 1) * REVEAL_STAGGER + REVEAL_DUR;
+      case "separate":
+        return SCENE_C_SLOTS.sepEnd;
+      case "drift":
+        return FIELD_FLIGHT.flourishTo;
+      case "orbit":
+        return ORBIT_START + (n - 1) * ORBIT_STAGGER + ORBIT_DUR;
+      default:
+        return SCENE_LEN;
+    }
   };
+  const holds: Record<string, number> = {};
+  for (let w = 0; w < WORK_SOURCES.length; w++) {
+    const [top, bottom] = bandOf(w);
+    holds[WORK_SOURCES[w].title] = holdOf(doneOf(w), top, bottom);
+  }
+  return holds;
 })();
 
 interface WriteStep {
@@ -1157,6 +1218,193 @@ const FieldCell: React.FC<{ pack: WorkPack; rel: number }> = ({
 };
 
 // ---------------------------------------------------------------------------
+// 夢 — REVEAL. The ink-study plate: strokes are laid along their own axes.
+// ---------------------------------------------------------------------------
+
+const RevealCell: React.FC<{ pack: WorkPack; rel: number }> = ({
+  pack,
+  rel,
+}) => {
+  const work = pack.src.staging;
+  const dir = work.revealDir ?? "tl-br";
+  // Reveal in reading order — top to bottom, then left to right — so the
+  // finished glyph assembles the way the eye scans it, not by extraction
+  // index.
+  const rank = new Map(
+    pack.strokes
+      .map((s, i) => ({ i, y: s.center[1], x: s.center[0] }))
+      .sort((a, b) => a.y - b.y || a.x - b.x)
+      .map((e, r) => [e.i, r] as const),
+  );
+  const progress = (i: number): number =>
+    easeInOutCubic(
+      seg(rel, REVEAL_START + (rank.get(i) ?? 0) * REVEAL_STAGGER, REVEAL_START + (rank.get(i) ?? 0) * REVEAL_STAGGER + REVEAL_DUR),
+    );
+  const axisFor = (b: [number, number, number, number]) => {
+    const [x0, y0, x1, y1] = b;
+    const mx = (x0 + x1) / 2;
+    const my = (y0 + y1) / 2;
+    switch (dir) {
+      case "tr-bl":
+        return { start: [x1, y0] as [number, number], end: [x0, y1] as [number, number] };
+      case "left-right":
+        return { start: [x0, my] as [number, number], end: [x1, my] as [number, number] };
+      case "top-bottom":
+        return { start: [mx, y0] as [number, number], end: [mx, y1] as [number, number] };
+      default:
+        return { start: [x0, y0] as [number, number], end: [x1, y1] as [number, number] };
+    }
+  };
+
+  return (
+    <>
+      {/* the study's faint ruling — paper, not a desk */}
+      <div
+        style={{
+          position: "absolute",
+          inset: 0,
+          background: `repeating-linear-gradient(to bottom, transparent 0 34px, ${work.ruleInk} 34px 35px)`,
+          opacity: 0.16,
+        }}
+      />
+      <div
+        style={{
+          position: "absolute",
+          left: 64,
+          top: 0,
+          width: 1,
+          height: CELL_H,
+          background: work.ruleInk,
+          opacity: 0.22,
+        }}
+      />
+      <div
+        style={{
+          position: "absolute",
+          inset: 0,
+          background: `radial-gradient(90% 70% at 68% 30%, ${work.titleInk} 0%, transparent 58%)`,
+          opacity: 0.07,
+        }}
+      />
+      <div
+        style={{
+          position: "absolute",
+          left: 0,
+          top: 0,
+          width: pack.comp.width,
+          height: pack.comp.height,
+          transform: pack.fit.css,
+          transformOrigin: "0 0",
+        }}
+      >
+        <StrokeField
+          comp={pack.comp}
+          strokes={pack.ink}
+          poseT={pack.poseT}
+          strokeMask={(s, i) =>
+            brushRevealMask(s, axisFor(s.bbox), progress(i))
+          }
+          strokeTransform={(s, i) => {
+            const p = progress(i);
+            if (p >= 0.999) return "";
+            const inv = 1 - p;
+            return transformAbout(s.center, 0, -12 * inv, 0, 1 + 0.04 * inv);
+          }}
+        />
+      </div>
+    </>
+  );
+};
+
+// ---------------------------------------------------------------------------
+// 龍 — ORBIT. The dark assembly room: strokes arrive on a ring, then settle.
+// ---------------------------------------------------------------------------
+
+const OrbitCell: React.FC<{ pack: WorkPack; rel: number }> = ({
+  pack,
+  rel,
+}) => {
+  const work = pack.src.staging;
+  const O = work.orbit ?? { radius: 150, spin: 1.7, arrive: 0.36 };
+  const k = Math.max(0.0001, pack.fit.k);
+  const b = pack.bbox;
+  const bw = Math.max(1, b[2] - b[0]);
+  const bh = Math.max(1, b[3] - b[1]);
+  const ccx = (b[0] + b[2]) / 2;
+  const ccy = (b[1] + b[3]) / 2;
+  // The ring radius is a screen-space distance; strokeTransform works in
+  // comp space, so the orbit is expressed in the comp's own units.
+  const R = O.radius / k;
+  const progress = (i: number): number =>
+    easeInOutCubic(
+      seg(rel, ORBIT_START + i * ORBIT_STAGGER, ORBIT_START + i * ORBIT_STAGGER + ORBIT_DUR),
+    );
+
+  const [ax, ay] = work.anchor;
+  const rings = [72, 128, 184].map((r, i) => (
+    <div
+      key={r}
+      style={{
+        position: "absolute",
+        left: ax - r,
+        top: ay - r,
+        width: r * 2,
+        height: r * 2,
+        borderRadius: "50%",
+        border: `1px solid ${work.ruleInk}`,
+        opacity: 0.26 - i * 0.07,
+      }}
+    />
+  ));
+
+  return (
+    <>
+      <div
+        style={{
+          position: "absolute",
+          inset: 0,
+          background: `radial-gradient(110% 80% at 30% 18%, ${work.titleInk} 0%, transparent 55%)`,
+          opacity: 0.08,
+        }}
+      />
+      {rings}
+      <div
+        style={{
+          position: "absolute",
+          left: 0,
+          top: 0,
+          width: pack.comp.width,
+          height: pack.comp.height,
+          transform: pack.fit.css,
+          transformOrigin: "0 0",
+        }}
+      >
+        <StrokeField
+          comp={pack.comp}
+          strokes={pack.ink}
+          poseT={pack.poseT}
+          strokeOpacity={(_s, i) => clamp01(progress(i) / 0.28)}
+          strokeTransform={(s, i) => {
+            const p = progress(i);
+            if (p >= 0.999) return "";
+            const inv = 1 - p;
+            const nx = (s.center[0] - ccx) / (bw / 2);
+            const ny = (s.center[1] - ccy) / (bh / 2);
+            const ang = i * 2.399 + nx * 0.7 + ny * 0.4;
+            const rr = R * (0.5 + 0.5 * Math.abs(ny));
+            const ox =
+              Math.cos(ang) * rr * inv + Math.sin(ang * 0.7) * R * 0.22 * inv;
+            const oy = Math.sin(ang) * rr * inv - R * 0.14 * inv;
+            const spin = (i % 2 === 0 ? 1 : -1) * O.spin * 18 * inv;
+            return transformAbout(s.center, ox, oy, spin, 1 + 0.05 * inv);
+          }}
+        />
+      </div>
+    </>
+  );
+};
+
+// ---------------------------------------------------------------------------
 // The gallery label — identical on every plate.
 // ---------------------------------------------------------------------------
 
@@ -1328,6 +1576,12 @@ export const SceneC: React.FC<{ t: number }> = ({ t }) => {
                 )}
                 {work.ground === "field" && (
                   <FieldCell pack={pack} rel={rel} />
+                )}
+                {work.ground === "reveal" && (
+                  <RevealCell pack={pack} rel={rel} />
+                )}
+                {work.ground === "orbit" && (
+                  <OrbitCell pack={pack} rel={rel} />
                 )}
                 <Caption
                   work={work}

@@ -48,10 +48,13 @@
 import { COLOR } from "./tokens.ts";
 
 /** The kind of space a gallery work is staged in. */
-type SceneCGround = "sheet" | "stage" | "field";
+type SceneCGround = "sheet" | "stage" | "field" | "reveal" | "orbit";
 
 /** The law that drives a work's motion. */
-type SceneCMotion = "write" | "separate" | "drift";
+type SceneCMotion = "write" | "separate" | "drift" | "reveal" | "orbit";
+
+/** The direction a REVEAL work's brush mask travels. */
+type RevealDir = "tl-br" | "tr-bl" | "left-right" | "top-bottom";
 
 /**
  * The ribbon's cell: a landscape plate.
@@ -123,6 +126,10 @@ export interface SceneCWork {
   ruleInk: string;
   /** ink colour of the strokes (0..1 rgb) */
   ink: [number, number, number];
+  /** REVEAL only: the brush direction the reveal mask travels */
+  revealDir?: RevealDir;
+  /** ORBIT only: the assembly ring's radius and spin */
+  orbit?: { radius: number; spin: number; arrive: number };
 }
 
 /** 墨帖 — the copybook spread. */
@@ -171,6 +178,38 @@ export const FIELD_WORK: SceneCWork = {
   titleInk: "#3a342c",
   ruleInk: "#8f8369",
   ink: [0.07, 0.075, 0.085],
+};
+
+/** 夢 — the ink-study reveal. */
+export const REVEAL_WORK: SceneCWork = {
+  ground: "reveal",
+  motion: "reveal",
+  // The study sits high on the plate: the character's mass is right of
+  // centre and the faint ruling keeps the left third quiet, so the reveal
+  // reads as ink being laid on paper rather than as another copybook.
+  anchor: [370, 190],
+  fitW: 190,
+  base: "#e7dfcf",
+  titleInk: "#2f2a22",
+  ruleInk: "#a3977f",
+  ink: [0.075, 0.07, 0.06],
+  revealDir: "tl-br",
+};
+
+/** 龍 — the orbit assembly. */
+export const ORBIT_WORK: SceneCWork = {
+  ground: "orbit",
+  motion: "orbit",
+  // The complex glyph assembles low on the plate, left of centre, inside a
+  // dark room lit by one lamp; the orbit ring gives the strokes a place to
+  // come from before they become the character.
+  anchor: [255, 235],
+  fitW: 220,
+  base: "#131720",
+  titleInk: "#e8e4d8",
+  ruleInk: "#39414f",
+  ink: [0.9, 0.88, 0.84],
+  orbit: { radius: 150, spin: 1.7, arrive: 0.36 },
 };
 
 // ---------------------------------------------------------------------------
@@ -388,8 +427,8 @@ export const FIELD_FLIGHT: FieldFlight = {
   groupBeat: 0.17,
   // the flourish is timed against the scene, not against a page turn: the
   // character has to be complete and readable before a piece of it leaves.
-  flourishFrom: 3.45,
-  flourishTo: 3.68,
+  flourishFrom: 3.02,
+  flourishTo: 3.28,
   flourishDx: 200,
   flourishDy: -12,
 };
