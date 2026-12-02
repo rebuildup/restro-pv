@@ -1,0 +1,6 @@
+- **18.0–18.75:** The closing image reads as a static card: the large character, grid, and left-column branding show no evident lead-in, overlap, or settling. The BOOTH purchase line appears by **18.75**, but its reveal isn’t visible in these samples.
+- **18.75–19.75:** The CTA and layout remain essentially unchanged. The character is striking and the palette/type are consistent, but there’s no visible stroke restoration or plugin operation—just a finished-looking glyph.
+- **20.0–20.75:** The sampled frames are black, so the image drops abruptly to black at 20.0.
+
+**Overall:** Strong graphic identity, but this slice plays more like a held end card followed by black than a visibly animated product close.
+

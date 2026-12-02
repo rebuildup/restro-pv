@@ -1,0 +1,6 @@
+
+
+Changes    +0 -0
+AI Credits 0.28 (22s)
+Tokens     ↑ 26.5k (10.2k cached, 16.3k written) • ↓ 1.3k (1.1k reasoning)
+Resume     copilot --resume=d6a0b9ba-00b2-40df-87bb-ce0752532eb3

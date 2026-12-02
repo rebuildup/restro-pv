@@ -1,0 +1,5 @@
+- **9.0–11.5s:** The works ribbon scrolls continuously, but the proof reads mostly as designed cards: a large 「筆」, then floating character parts, then 「無」. There’s no clearly visible stroke-by-stroke restoration or plugin operation in this stretch.
+- **11.75s:** The After Effects view arrives very faint and low-contrast; its interface and operation are difficult to make out.
+
+Overall: The vertical scroll feels intentional, but the product proof is weak until the final, barely legible transition.
+

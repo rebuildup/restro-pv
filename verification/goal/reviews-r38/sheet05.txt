@@ -1,0 +1,6 @@
+- **12.00s:** The comp viewer is absent and the timeline looks washed out, like a partial UI rather than a deliberate product view.
+- **12.25–13.75s:** The character and plugin panel barely change; the layer list expands, but the sampled motion reads more like a reveal than intentional lead-lag or settling.
+- **14.00–14.75s:** Red AE handles appear over a character that still reads as whole. The layer names suggest decomposition, but there’s no clear stroke separation or visible plugin-button action.
+
+**Overall:** Strong, consistent monochrome branding, but this slice reads more like layered product screenshots than a dynamic, legible demonstration of Restro in use.
+

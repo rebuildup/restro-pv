@@ -1,0 +1,8 @@
+- **0.00–0.25s:** The title holds almost unchanged; the huge cropped character and left-side lockup establish a strong hierarchy, but there’s no visible entrance, anticipation, or settle.
+- **0.50–0.75s:** The character shifts abruptly into a different-looking arrangement. It reads more like a swap than a continuous camera pan or stroke interaction.
+- **1.75–2.25s:** The transition into the weirdness act is abrupt, and the pale whole-character ghost reads as a fade—not a dashed inference of the specific hidden stroke.
+- **2.50–2.75s:** The separation/restoration beat remains unclear: strokes overlap or shift, but the samples don’t show a legible hidden stroke being isolated and restored.
+- **Throughout:** Strong black/white/red/blue consistency and scale contrast, but the grid is uniformly prominent. The imagery suggests stroke decomposition; it doesn’t demonstrate actual plugin operation or a verifiable restoration result.
+
+**Overall:** Visually coherent title design, but this slice’s motion and product proof read more like changing graphic states than a purposeful, legible stroke-restoration sequence.
+

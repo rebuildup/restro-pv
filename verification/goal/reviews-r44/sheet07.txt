@@ -1,0 +1,6 @@
+- **18.75s:** “BOOTHで販売中” and the URL appear abruptly beneath the tagline; no lead-in or motion is evident in the sampled frames. The URL is very small.
+- **20.0–20.75s:** The image cuts to black and stays there, leaving the closing character and purchase path absent for the rest of the slice.
+- **18.0–19.75s:** The large character and grid look essentially static across samples. This gives the close little sense of a deliberate return or settling motion. The slice shows a designed graphic, not stroke restoration or plugin operation.
+
+**Overall:** Strong, consistent graphic layout, but the sampled close feels static before an abrupt black cutoff.
+

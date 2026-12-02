@@ -1,0 +1,7 @@
+- **3.00–3.50s:** The weirdness beat barely moves: the same cropped gray character and black/red cross sit in place across three frames. The cross reads as an unexplained graphic, not a deliberate build.
+- **3.75–4.00s:** The oversized character fragments jump into a chaotic, cropped arrangement, then quickly ghost away. The scale and placement change feels abrupt rather than an intentional transition.
+- **4.25–4.75s:** The reveal lands on a flat pink character card. A red line appears at 4.50s, but otherwise the character and framing hold nearly still; the four tiny step labels lack hierarchy and are hard to read.
+- **5.00–5.75s:** The green tracing and inferred-vertex marks advance, but the magnifier dominates and obscures the character. The final frames barely change, and there’s no visible separation into independent strokes despite that being the fourth step.
+
+**Overall:** Consistent branding, but the motion is mostly static layouts punctuated by abrupt swaps; the analysis reads as an infographic, not convincing evidence of the plugin working on a real brush character.
+

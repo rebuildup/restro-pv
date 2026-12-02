@@ -1,0 +1,7 @@
+- **15.5s:** The application view disappears in a hard jump to the enlarged character; the artwork doesn’t visibly travel out of the viewer.
+- **16.0–16.75s:** The character mostly holds while the red stroke pivots. The repeated near-static poses make the motion feel like a wobble, not a clear transition into disassembly.
+- **17.0–17.25s:** Several strokes turn translucent and separate almost together, weakening the sense of deliberate writing order.
+- **17.5–17.75s:** The returning character enters abruptly, oversized and cropped at the right edge, with little visual connection to the departing strokes.
+
+Overall: Strong black-red contrast, but the closing motion reads more as pose changes and fades than a continuous, intentional transformation.
+
