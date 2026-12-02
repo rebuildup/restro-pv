@@ -74,19 +74,19 @@ export const TIME = {
  *           application's own viewer and grows into the film's framing
  *   16.50   the character comes apart in its own writing order — the
  *           strokes leave, one after another, in the order a hand makes
- *   17.45   the film's opening image comes back: the giant 解 returns to
+ *   18.10   the film's opening image comes back: the giant 解 returns to
  *           the confirmed thumbnail's own projection (SPEC §5 E:
  *           「最終的に samune-v1-master.png の配置・構図に戻る」)
- *   18.60   the purchase information is set, in the left column's own
+ *   19.20   the purchase information is set, in the left column's own
  *           empty band, in the confirmed type system
  *   19.62   the film fades out on the confirmed frame
  */
 export const ECUE = {
   t0: 371 / 24,
   artworkExit: 16.5,
-  kaiIn: 17.45,
-  kaiSettled: 18.45,
-  purchaseIn: 18.6,
+  kaiIn: 18.1,
+  kaiSettled: 19.1,
+  purchaseIn: 19.2,
   endFade: 19.62,
 } as const;
 

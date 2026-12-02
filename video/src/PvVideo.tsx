@@ -67,7 +67,13 @@ export const PvVideo: React.FC = () => {
         width: 1080,
         height: 1080,
         opacity: endFade.toFixed(4),
-        transform: endPushCss(t),
+        // No whole-frame push: the closing frame must BE the confirmed
+        // thumbnail's composition (SPEC §5 E), and a camera move away
+        // from it would break that. The ending's motion comes from the
+        // character arriving and the purchase information being set —
+        // and the last frame before the fade is the confirmed frame
+        // itself, pixel for pixel.
+        transform: "none",
         transformOrigin: "50% 50%",
       }}
     >
@@ -108,7 +114,13 @@ export const ChromeOnly: React.FC = () => {
         position: "relative",
         width: 1080,
         height: 1080,
-        transform: endPushCss(t),
+        // No whole-frame push: the closing frame must BE the confirmed
+        // thumbnail's composition (SPEC §5 E), and a camera move away
+        // from it would break that. The ending's motion comes from the
+        // character arriving and the purchase information being set —
+        // and the last frame before the fade is the confirmed frame
+        // itself, pixel for pixel.
+        transform: "none",
         transformOrigin: "50% 50%",
       }}
     >

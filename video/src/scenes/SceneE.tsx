@@ -269,8 +269,11 @@ const heroReturnCtx: RenderCtx = {
   footage: GENERATED_FOOTAGE,
   camera: AE_RENDER_CAMERA,
   matteMap: mattePairs(),
-  layerFilter: (c, layer, lt) =>
-    c.name === "master" && HERO_GROUP.has(layer.index) && lt >= ECUE.kaiIn,
+  // The context asks the master for ONE frame (t = 0, the frame the
+  // confirmed thumbnail is), so the time gate belongs to the scene, not
+  // to the filter.
+  layerFilter: (c, layer) =>
+    c.name === "master" && HERO_GROUP.has(layer.index),
 };
 
 export const SceneE: React.FC<{ t: number }> = ({ t }) => {
