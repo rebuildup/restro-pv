@@ -40,6 +40,8 @@ const grid = new GridRef(MASTER_GRID);
 
 /** The acts that carry an explanation, in seconds. */
 const B_START = 101 / 24; // 4.208 — the reveal
+/** the B act's copy arrives with the B act's own entrance (Scene B) */
+const B_ARRIVE = 3.9;
 const B_END = 191 / 24; // 7.958
 const C_START = 191 / 24; // 7.958 — the works
 const C_END = 281 / 24; // 11.708
@@ -131,11 +133,14 @@ export const DescriptionCopy: React.FC<{ t: number }> = ({ t }) => {
   const inC = t >= C_START && t < C_END;
   if (!inB && !inC) return null;
 
-  // The block arrives with the act it explains: it settles in rather
-  // than switching on.
-  const actStart = inB ? B_START : C_START;
+  // The block arrives WITH the act it explains — the B act's copy comes
+  // in on the B act's own entrance, not a beat later, so the two are
+  // never seen half-faded against each other (the independent review of
+  // r48: 「the explanatory copy is mid-fade and ghosted against its
+  // darker final text」).
+  const actStart = inB ? B_ARRIVE : C_START;
   const u = aepSettle(clamp01((t - actStart) / 0.5));
-  const opacity = clamp01((t - actStart) / 0.24);
+  const opacity = clamp01((t - actStart) / 0.16);
 
   const { nodes } = buildLeftChromeRig(grid, {
     openProgress: leftChromeOpenProgress(t),

@@ -290,7 +290,7 @@ export const SCENE_A2 = {
    * at 3.75s. The A3 bridge now rises through the same window
    * (3.80-4.00) and is gone before the 筆 arrives at 4.02.
    */
-  SCENE_FADE: [1.98, 2.18] as [number, number],
+  SCENE_FADE: [1.95, 2.2] as [number, number],
 } as const;
 
 export interface A2StrokeGeom {

@@ -834,7 +834,10 @@ export const SceneB: React.FC<{ t: number }> = ({ t }) => {
   // the A3 bridge's giant 解 was still fading up underneath it and the
   // two silhouettes merged (r6 review, 4.00s). The 筆 now arrives with
   // the bridge, not under it.
-  const appear = ramp(t, 4.02, 4.42);
+  // The reveal arrives WHILE scene A2 is still leaving: the stage is
+// never empty between the acts (the independent review of r45 and r47
+// both read the hand-off as a faint panel over an empty stage).
+const appear = ramp(t, 3.9, 4.3);
   const cur = stepIndex(t);
   // Accordion rig: fractional activeStep drives tab stacking AND the slot
   // position continuously (0.22s transitions), matching AEP P19..22.
@@ -1397,7 +1400,7 @@ export const SceneB: React.FC<{ t: number }> = ({ t }) => {
   // viewport face fades in as the A3 bridge exits (~f100); it is rendered
   // UNDER the clipped glyph so the glyph's own `appear` ramp is unaffected
   // while the grid inside the stage is masked.
-  const viewOp = ramp(t, 3.98, 4.22);
+  const viewOp = ramp(t, 3.88, 4.1);
   // r20: the step band retires before the B->C handoff so the finished
   // 筆 is the sole subject on the last frames. wu-b-v20: the fade is
   // stretched to 7.50->7.90 (was 7.36->7.66) — v19-r4 FAIL read the
