@@ -8,7 +8,7 @@ approval: never
 sandbox: read-only
 reasoning effort: high
 reasoning summaries: none
-session id: 01a2351e-9c2b-75b3-a430-07e1bfad1454
+session id: 01a2352c-50d1-7253-b2b5-78b826ff8e23
 --------
 user
 IMPORTANT: Do NOT use any tools, do NOT read files, do NOT run commands. The attached image is a contact sheet: 12 frames sampled 0.25s apart from a 20s promo video, left-to-right top-to-bottom. Answer directly and immediately from the image alone.
@@ -24,24 +24,25 @@ Judge harshly as a film:
 4. Product truth: real stroke-restoration results and real plugin operation, or mockup/decoration?
 5. Concrete defects ONLY, each with timestamp. Then one-line overall impression. If fine, say so briefly.
 
+warning: Codex could not update marketplace `rebuildup`: upgraded marketplace name `res` does not match configured marketplace `rebuildup`
 hook: SessionStart
 hook: SessionStart Completed
 codex
-- **3.00–3.50s** — The red guides sit left of the black vertical stroke, with one guide running through the stroke itself. The overlay reads as a sliding highlight, and the three sampled poses barely advance the explanation.
-- **3.75–4.25s** — Oversized gray strokes pile up behind the crossing, then give way to a faint process card. The highlighted crossing has no clear visual handoff to the full 「筆」, so the transition loses the point of interest.
-- **4.25–5.75s** — The left column crowds itself. At 4.25s the tagline overlaps the incoming explanation. Once the text settles, the English caption and tagline still nearly touch. The dark grid cuts through both blocks and competes with the fine diagram lines.
-- **4.50s** — The red scan line sticks out past the left edge of the process frame, making the scan look misaligned with its target.
-- **5.00–5.75s** — An empty white step bar crosses the stage as the magnifier arrives. The lens then covers much of 「筆」, with pale duplicate contours competing with the green extensions. The viewer has to work to map the enlarged lines back to the character.
-- **3.00–5.75s** — The slice shows a stylized explanation of contour analysis. It gives the viewer no visible plugin operation or separated stroke output to verify that Restro performed the work.
+- **3.00–3.50s** — Three samples hold nearly the same composition. The black stroke shifts slightly while the red guides hug its left edge, leaving it unclear which contour is being recovered.
+- **3.75–4.00s** — Oversized gray strokes crowd the crossing just before the stage resets to a full 「筆」 inside a box. No visible feature carries the eye from the crossing to the corresponding part of the glyph.
+- **4.00–4.75s** — The dense grid competes with the thin stage border and pale step labels. At **4.00s**, the glyph protrudes past the left border. At **4.50s**, the red scan line starts outside that same border.
+- **4.25–4.75s** — The explanation arrives while the opening tagline is still on screen. At **4.25s**, the tagline visibly overlaps the Japanese body copy and English subtitle. The two blocks remain cramped after they settle.
+- **5.00–5.75s** — At **5.00s**, a blank white bar cuts across the glyph as the magnifier appears, and the fill briefly passes through a muddy olive. Once the green lines extend, the large translucent lens still obscures much of the parent glyph, making it hard to trace the detail back to the small dashed target.
+- **4.00–5.75s** — The sequence illustrates the restoration method. The sampled frames provide no verifiable plugin operation or isolated restored stroke.
 
-**Overall** — It reads like an animated technical poster, with the handoff losing the very crossing the film needs viewers to follow.
+**Overall:** It reads as a crowded animated explainer, with a clearer sense of motion once the green contour lines begin to extend.
 tokens used
-28,380
-- **3.00–3.50s** — The red guides sit left of the black vertical stroke, with one guide running through the stroke itself. The overlay reads as a sliding highlight, and the three sampled poses barely advance the explanation.
-- **3.75–4.25s** — Oversized gray strokes pile up behind the crossing, then give way to a faint process card. The highlighted crossing has no clear visual handoff to the full 「筆」, so the transition loses the point of interest.
-- **4.25–5.75s** — The left column crowds itself. At 4.25s the tagline overlaps the incoming explanation. Once the text settles, the English caption and tagline still nearly touch. The dark grid cuts through both blocks and competes with the fine diagram lines.
-- **4.50s** — The red scan line sticks out past the left edge of the process frame, making the scan look misaligned with its target.
-- **5.00–5.75s** — An empty white step bar crosses the stage as the magnifier arrives. The lens then covers much of 「筆」, with pale duplicate contours competing with the green extensions. The viewer has to work to map the enlarged lines back to the character.
-- **3.00–5.75s** — The slice shows a stylized explanation of contour analysis. It gives the viewer no visible plugin operation or separated stroke output to verify that Restro performed the work.
+28,412
+- **3.00–3.50s** — Three samples hold nearly the same composition. The black stroke shifts slightly while the red guides hug its left edge, leaving it unclear which contour is being recovered.
+- **3.75–4.00s** — Oversized gray strokes crowd the crossing just before the stage resets to a full 「筆」 inside a box. No visible feature carries the eye from the crossing to the corresponding part of the glyph.
+- **4.00–4.75s** — The dense grid competes with the thin stage border and pale step labels. At **4.00s**, the glyph protrudes past the left border. At **4.50s**, the red scan line starts outside that same border.
+- **4.25–4.75s** — The explanation arrives while the opening tagline is still on screen. At **4.25s**, the tagline visibly overlaps the Japanese body copy and English subtitle. The two blocks remain cramped after they settle.
+- **5.00–5.75s** — At **5.00s**, a blank white bar cuts across the glyph as the magnifier appears, and the fill briefly passes through a muddy olive. Once the green lines extend, the large translucent lens still obscures much of the parent glyph, making it hard to trace the detail back to the small dashed target.
+- **4.00–5.75s** — The sequence illustrates the restoration method. The sampled frames provide no verifiable plugin operation or isolated restored stroke.
 
-**Overall** — It reads like an animated technical poster, with the handoff losing the very crossing the film needs viewers to follow.
+**Overall:** It reads as a crowded animated explainer, with a clearer sense of motion once the green contour lines begin to extend.

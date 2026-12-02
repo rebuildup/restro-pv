@@ -1,7 +1,0 @@
-- **3.75–4.00s:** The oversized grey character suddenly floods the stage, then snaps to a small, neatly framed glyph. The scale and layout reset feels abrupt rather than motivated.
-- **4.00–4.75s:** The salmon glyph is already fully drawn and stays nearly static while the status label changes; the promised outline-tracing step isn’t visibly happening.
-- **5.00–5.75s:** The glyph turns green and the magnifier appears, but the stage then barely changes. The lens reads as an overlay, not clearly as magnified contour work; contour extension and inferred vertices aren’t legible.
-- **Throughout:** The character and process graphics read as a designed schematic. These frames don’t establish that the result comes from a real Restro operation or actual stroke-restoration output.
-
-**Overall:** Strong graphic consistency, but the key process feels more like static state changes than a continuous, demonstrable restoration.
-

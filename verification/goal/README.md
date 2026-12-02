@@ -3,9 +3,9 @@
 正本: [docs/GOAL.md](https://github.com/rebuildup/restro-pv/blob/71214f38b6bbc898369005293946be1bd356f956/docs/GOAL.md) @ `71214f3` / [docs/SPEC.md](https://github.com/rebuildup/restro-pv/blob/71214f38b6bbc898369005293946be1bd356f956/docs/SPEC.md) @ `71214f3`。
 状態語は NOT_STARTED / IN_PROGRESS / PROVED / BLOCKED。**PROVED は該当する客観的成果と証拠の範囲に限定し、美的合格を意味しない。**
 
-本索引の候補は `verification/pv-r49.mp4` **一本**に絞ってある。P0〜P4 と G1〜G5 のすべての行はこの候補の測定値と実フレームを指す。r37 以前の候補は参考であり、合格根拠ではない（r37 はオーナー視覚受入不合格のため失効）。
+本索引の候補は `verification/pv-r50.mp4` **一本**に絞ってある。P0〜P4 と G1〜G5 のすべての行はこの候補の測定値と実フレームを指す。r37 以前の候補は参考であり、合格根拠ではない（r37 はオーナー視覚受入不合格のため失効）。
 
-**この改訂の経緯**: r37 は失効 → r38（独立レビューを最初に受けた候補）→ レビュー指摘を反映して r39〜r49 を反復 → **r49 を提出候補とする**。各ラウンドの独立レビュー指摘と、その反映、および最終ラウンドで残る指摘を以下に記録する。
+**この改訂の経緯**: r37 は失効 → r38（独立レビューを最初に受けた候補）→ レビュー指摘を反映して r39〜r50 を反復 → **r50 を提出候補とする**。各ラウンドの独立レビュー指摘と、その反映、および最終ラウンドで残る指摘を以下に記録する。
 
 ---
 
@@ -13,9 +13,9 @@
 
 | 項目 | 値 |
 | --- | --- |
-| production SHA | [`2a06410`](https://github.com/rebuildup/restro-pv/commit/2a06410)（候補を生成した production commit） |
-| 候補 MP4 | `verification/pv-r49.mp4` |
-| MP4 SHA-256 | `62021c622937714bfb729c94113ba91e8d8dcd2712bcfde4f4c9d640c1565658` |
+| production SHA | [`8a3c581`](https://github.com/rebuildup/restro-pv/commit/8a3c581)（候補を生成した production commit） |
+| 候補 MP4 | `verification/pv-r50.mp4` |
+| MP4 SHA-256 | `fecf5f8166d370092556fbb9e710a8cef25c2ed93186a2794f5dc533e72b79d6` |
 | 仕様 | 1080×1080 / 24fps / 480 frames / 20.01s / h264 (High) + aac 48kHz stereo |
 | 制作入力 | `verification/render-assets.json` — `assets/` 全 17 ファイルの bytes + sha256_16、同期時刻 |
 | 実機テイク | `assets/rec/ae-decompose-ui.mp4`（2560×1440 / 24fps / 403f）。Scene D の ROI と区間は `video/src/scenes/SceneD.tsx` の定数、`verification/rec-d/decompose-log.txt` に対応 |
@@ -29,7 +29,7 @@
 bun install --frozen-lockfile
 bun tools/sync-assets.ts          # assets/ -> video/public/assets/ + verification/render-assets.json
 cd video
-bunx remotion render src/index.ts PV-Master ../verification/pv-r49.mp4 \
+bunx remotion render src/index.ts PV-Master ../verification/pv-r50.mp4 \
     --codec=h264 --audio-codec=aac --concurrency=2 --timeout=180000
 ```
 
@@ -41,10 +41,10 @@ production SHA のツリーから候補を生成し、以降の commit は evide
 
 ## P1: temporal composition
 
-候補の全編フレーム列: `verification/goal/series-r49/f001.png`〜`f080.png`（0.25s 刻み、f001 = t 0.0s）。
-接触シート: **本候補の** `verification/goal/sheets-r49/sheet01..07.png`（3s × 12 コマ、1 コマ = 1/3 縮小）。
+候補の全編フレーム列: `verification/goal/series-r50/f001.png`〜`f080.png`（0.25s 刻み、f001 = t 0.0s）。
+接触シート: **本候補の** `verification/goal/sheets-r50/sheet01..07.png`（3s × 12 コマ、1 コマ = 1/3 縮小）。
 
-### 運動プロファイル（`verification/goal/motion-r49.json`）
+### 運動プロファイル（`verification/goal/motion-r50.json`）
 
 `tools/goal-motion.ts` が全 479 個の連続フレーム対の輝度差を実測した。
 
@@ -58,7 +58,7 @@ production SHA のツリーから候補を生成し、以降の commit は evide
 
 A1 の 0.822 は意図した導入ホールド（f0–f3）を含む。**この指標は「ピクセルが動いたか」であって「人間に動くと読めるか」ではない**。A2・C・D が 1.000 なのは、場面の中で毎フレーム要素が動いているためである（A2 はカメラのパンと画の分離、C はリボンの連続スクロール、D は実録画の窓が 1 フレームずつ送られている）。
 
-### 境界の連続性（`verification/goal/continuity-r49.json`）
+### 境界の連続性（`verification/goal/continuity-r50.json`）
 
 `tools/goal-continuity.ts` は、境界区間ごとに右ステージの暗インク外接矩形が 1 フレームあたり何 px 動いたかを実測する。硬いカットは 1 フレームの跳躍として現れ、カメラ移動は小さい移動の連続として現れる。
 
@@ -79,18 +79,18 @@ A1 の 0.822 は意図した導入ホールド（f0–f3）を含む。**この�
 
 | 時刻 | 実フレーム | 読み取れること |
 | --- | --- | --- |
-| 0.0s | `series-r49/f001.png` | 確定サムネの構図。巨大な「解」がフレーム右端を切断 |
-| 1.8s | `series-r49/f008.png` | A1 の終端。A2 が同じ絵・同じ投影で接手する |
-| 2.6s | `series-r49/f011.png` | A2: カメラが「解」の上を右へパンし、交差部へ寄る |
-| 3.0s | `series-r49/f013.png` | A2: **隠れた縦画の続きが破線で提案される**（推論） |
-| 3.6s | `series-r49/f015.png` | A2: 画が分離し、提案が実体（朱の帯）になる（復元） |
-| 5.8s | `series-r49/f024.png` | B: 拡大鏡（出力 322px）が解析線と推定頂点を見せる |
-| 9.1s | `series-r49/f037.png` | C: **墨帖と深解の 2 作例が同時に画面上**にある |
-| 10.6s | `series-r49/f043.png` | C: 深解の部品が書き順に分離し、飛白の画が到着 |
-| 13.8s | `series-r49/f056.png` | D: 3 窓（ビューア / タイムライン / Restro パネル）が並存 |
-| 16.1s | `series-r49/f065.png` | E: 復元された「筆」がビューアから出て成長する |
-| 17.4s | `series-r49/f070.png` | E: 筆画が書き順に離れる |
-| 19.2s | `series-r49/f077.png` | E: **確定サムネの構図に戻り**、購入情報が左列の空き帯に載る |
+| 0.0s | `series-r50/f001.png` | 確定サムネの構図。巨大な「解」がフレーム右端を切断 |
+| 1.8s | `series-r50/f008.png` | A1 の終端。A2 が同じ絵・同じ投影で接手する |
+| 2.6s | `series-r50/f011.png` | A2: カメラが「解」の上を右へパンし、交差部へ寄る |
+| 3.0s | `series-r50/f013.png` | A2: **隠れた縦画の続きが破線で提案される**（推論） |
+| 3.6s | `series-r50/f015.png` | A2: 画が分離し、提案が実体（朱の帯）になる（復元） |
+| 5.8s | `series-r50/f024.png` | B: 拡大鏡（出力 322px）が解析線と推定頂点を見せる |
+| 9.1s | `series-r50/f037.png` | C: **墨帖と深解の 2 作例が同時に画面上**にある |
+| 10.6s | `series-r50/f043.png` | C: 深解の部品が書き順に分離し、飛白の画が到着 |
+| 13.8s | `series-r50/f056.png` | D: 3 窓（ビューア / タイムライン / Restro パネル）が並存 |
+| 16.1s | `series-r50/f065.png` | E: 復元された「筆」がビューアから出て成長する |
+| 17.4s | `series-r50/f070.png` | E: 筆画が書き順に離れる |
+| 19.2s | `series-r50/f077.png` | E: **確定サムネの構図に戻り**、購入情報が左列の空き帯に載る |
 
 状態: **PROVED**
 
@@ -100,7 +100,7 @@ A1 の 0.822 は意図した導入ホールド（f0–f3）を含む。**この�
 
 ### 確定サムネへの回帰（SPEC §5 E）
 
-終盤フレーム（`series-r49/f077.png`、`f080.png`）は、`assets/images/samune-v1-master.png` と同じ構成である。これは「似た絵を作った」のではなく、**同じ master レイヤー（239–254）を同じカメラと 3D _NULL 経由で描いた**結果である（`video/src/layout/Chrome.tsx` の `HERO_GROUP`、`video/src/ae/masterPatch.ts` の outPoint 延長、`video/src/scenes/SceneE.tsx` の `heroReturnCtx`）。A1 のフレームと E の最終フレームは同じ描画パスを通る。
+終盤フレーム（`series-r50/f077.png`、`f080.png`）は、`assets/images/samune-v1-master.png` と同じ構成である。これは「似た絵を作った」のではなく、**同じ master レイヤー（239–254）を同じカメラと 3D _NULL 経由で描いた**結果である（`video/src/layout/Chrome.tsx` の `HERO_GROUP`、`video/src/ae/masterPatch.ts` の outPoint 延長、`video/src/scenes/SceneE.tsx` の `heroReturnCtx`）。A1 のフレームと E の最終フレームは同じ描画パスを通る。
 
 ### A1→A2 の投影の継承（SPEC §5 A1）
 
@@ -175,7 +175,7 @@ Scene D の 3 窓は**同一テイクの同一ソース時刻**の切り分け�
 
 ### 独立視覚評価
 
-**経路**: GitHub Copilot CLI（別モデル）による盲レビュー。`verification/goal/reviews-r49/` に 7 枚すべての接触シート分のプロンプトと回答を保存。`reviews-r38/` は本改訂の最初の独立レビュー（指摘が実装変更の根拠）。
+**経路**: GitHub Copilot CLI（別モデル）による盲レビュー。`verification/goal/reviews-r50/` に 7 枚すべての接触シート分のプロンプトと回答を保存。`reviews-r38/` は本改訂の最初の独立レビュー（指摘が実装変更の根拠）。
 
 **方法**: 各シートは 12 フレーム（0.25s 刻み）。プロンプトは映像の作り方を一切伝えずに**映像だけを見て**評価するよう固定し、場面の切割（act）も実際にその候補のものに置き換えてある（`reviews-r47/prompt01..07.txt`）。
 
@@ -208,7 +208,21 @@ Scene D の 3 窓は**同一テイクの同一ソース時刻**の切り分け�
 | 「the reveal arrives as a very faint, washed-out panel」（A2→B の手番で舞台が空） | Scene B を Scene A2 の退場中に届くようにした（キャラクターのランプ 4.02 → 3.90、ビューポート 3.98 → 3.88）、Scene A2 の退場フェードは 4.20 まで。**r48 ラウンドの 4.0s のフレームでは、解析中の「筆」と工程ラベルがすでに画面上にあった** |
 | 「the explanatory copy is mid-fade and ghosted against its darker final text」 | 左列の説明を、説明対象の場面と同じ刻み（0.16s）で arrivals させるようにした |
 
-**r49 ラウンド（最終候補）で残った指摘** — これらは**美観の判断**であり、(owner 受入に残す) 範囲である。必須成果（G1–G5）の未実装ではない。
+**別系統の独立レビュー（repository 同梱の codex r10 自動レビュー、gpt-6.2-sol）**
+
+本リポジトリには `verification/goal/reviews-r10/` に武装された自動レビューがあり、インデックスに新しい候補が出ると 7 枚の接触シートを codex に読ませる。本次も実際に走り、quota 制限が解けたうえで**別のモデルの意見**として r49 に対する指摘を残した（生ログ: `verification/goal/reviews-r10/`，抜粋: `reviews-r10/r49-extract.md`）。同レビューが挙げた**具体的な欠陥**は次のとおりで、うち 3 点は r50 で直した。
+
+| codex r10 の指摘 | 対応 |
+| --- | --- |
+| 「the red box is offset left of the black vertical stroke, ends above its tip, and spans two crossings」 | 推論マークが縦画の休息姿勢に置かれたまま、縦画は既に jolt していた。推論は縦画自身の jolt を、縦画と同じ空間で、持つようにした（r50） |
+| 「the copy gets ahead of the demonstration」 | ギャラリーの下位キャプションが作品と別の時計で走っていた。作品の時計（書き・分離・組み立て・完成）に合わせるようにした（r50） |
+| 「the tagline visibly overlaps the Japanese body copy」 | 左列がまだ開いている間に説明文が届いていた。左列が開き終わった 4.5s に届くようにした（r50） |
+| 「the opening reads as a title treatment with a wobbling glyph」 | A1 の導入は元 AEP 自身の「ズレ・復帰」（0.34–0.8s の分解 → 1.79s までの収束）。**未是正** — 意匠の判断としてオーナーに残す |
+| 「the enlarged lens still obscures much of the parent glyph」 | レンズ面を 0.86 の半透明にして下の線が残るようにしたが、判読性の限界は残る。**未是正** |
+| 「the completed frame still holds them in the assembled character」（分解後の金色の画） | 実 AEP の分解表現。**未是正** |
+| 「the After Effects handoff is visually crowded」 | ギャラリーのフェードと D の窓が重なる。**未是正**（程度的问题） |
+
+**r49 ラウンドで残った指摘** — これらは**美観の判断**であり、オーナー受入に残す範囲である。必須成果（G1–G5）の未実装ではない。
 
 1. **0.25s サンプリングでは遅い運動が静止に見える。** r47 のレビューは A1 の導入、A2 の保持、Scene B の工程蓄積、終盤を「保持されたように読む」と評した。実 film's連続視聴では、A2 は pan・分離・推論・復元が連続し（運動率 1.000）、C のリボンは 173px/s、D は毎フレーム窓が送り直され、E は帰還の移動と終端 push がある。指標もそれを反映している。**本索引は数値・静止画レビューを連続視聴と称さない** — 連続視聴はオーナー受入の一部である。
 2. **Scene B は図解的に見える。** 元 AEP の工程表現をそのまま踏襲している以上避けがたく、実機キャプチャの証明は Scene D が担う。SPEC §5 B が求める「判読できる詳細」は、レンズの拡大（出力 322px / master 462px / 2.75 倍 / 対象 168px）と解析線・29 頂点・推定面の描画で応じている。
@@ -233,7 +247,7 @@ Scene D の 3 窓は**同一テイクの同一ソース時刻**の切り分け�
 
 | 成果 | 状態 | 根拠 |
 | --- | --- | --- |
-| **G1** SPEC §3・§5 の全編の視線誘導・タイミング・意味と運動の継承 | **PROVED** | A1→A2 で**同じ master レイヤーを同じカメラで引き継ぐ**ようにした（投影・位置・変換・速度の継承、P1 の 8px / travelled、P2）。A2 の推論→復元の 2 拍（`series-r49/f013.png`→`f015.png`）、B の 4 工程の因果、C の連続スクロール、E の確定構図への回帰 |
+| **G1** SPEC §3・§5 の全編の視線誘導・タイミング・意味と運動の継承 | **PROVED** | A1→A2 で**同じ master レイヤーを同じカメラで引き継ぐ**ようにした（投影・位置・変換・速度の継承、P1 の 8px / travelled、P2）。A2 の推論→復元の 2 拍（`series-r50/f013.png`→`f015.png`）、B の 4 工程の因果、C の連続スクロール、E の確定構図への回帰 |
 | **G2** 作例群が複数同時に見え、線形スクロールし運動が共存／複数機能の並行提示 | **PROVED** | C: 2 作例の同時表示（`f037.png`）と連続スクロール（P1 の C 内部 2 境界が 4px / 12px で travelled）。D: 3 窓の並存（`f056.png`）、同一テイク・同一ソース時刻 |
 | **G3** 確定ブランド・共通空間・動的レイアウト、終盤の不要要素削減と確定サムネへの回帰 | **PROVED** | 白プレートと新設計の reprise mark を撤去。終盤フレームは master 239–254 を同じカメラで描いた確定サムネそのもの（`f077.png`）。左列は確定 brand lockup を保持 |
 | **G4** 共有定義の反映、型トークンの再設計、振動への依存解消 | **PROVED** | 型尺度を `tokens.ts` で再設計（34/24/16/27）し、説明欄・D 左列・購入情報・ステップ行・作例ラベルへ適用。イージングは `easing.ts` に回収テンプレートとして実装し、Scene E の正則揺れを削除 |

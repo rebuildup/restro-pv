@@ -1,8 +1,0 @@
-- **0.00–0.50:** The giant character is cropped as intended, but the fine grid fills nearly every open area and competes with the brand lockup. The composition feels more like a technical overlay than purposeful negative space.
-- **0.50–1.75:** The stage changes position, but the sampled frames give the pan little visible lead-in or settle; it reads more as a shifting crop than a clearly motivated camera move.
-- **2.00:** The transition from the intact title character to the rearranged stroke view is abrupt; there’s no visible separation or overlap to connect the two states.
-- **2.50–2.75:** The red rectangular outline around a stroke reads like an editing/selection overlay, not the promised dashed inference. The hidden-stroke proposal and restoration aren’t legible here.
-- **0.00–2.75:** The plugin claim is presented as branding, but these frames show no identifiable plugin operation or clear restoration result.
-
-**Overall:** Strong scale contrast, but the grid and abrupt state changes make this slice feel more like a static product graphic than a continuous film.
-

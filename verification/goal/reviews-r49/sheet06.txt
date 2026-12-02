@@ -1,8 +1,0 @@
-- **15.0–15.25:** The After Effects view is effectively held as a still; the layer list and artwork show no visible operation or motion.
-- **15.5–15.75:** The viewer panel drops away in a near-step transition. The restored character appears more like a flat graphic swap than artwork emerging from the application.
-- **16.0–16.5:** The intact character holds almost unchanged; the red stroke barely shifts, so the pause lacks a clear anticipation or settle.
-- **16.75–17.25:** Disassembly jumps from the assembled character to separated bars with little visible lead-lag. The consistent grid and fixed left column make the sequence feel flat.
-- **17.5–17.75:** The returning character appears suddenly at oversized scale, cropped by the right edge, then holds nearly still.
-
-**Overall:** Strong graphic consistency, but this slice’s key transitions read as swaps and holds rather than continuous, spatially layered motion.
-

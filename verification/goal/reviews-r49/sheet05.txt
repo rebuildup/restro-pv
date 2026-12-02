@@ -1,6 +1,0 @@
-- **12.00–12.75s:** The AE view, plugin panel, and timeline hold almost perfectly still; no clear lead-in or purposeful motion.
-- **13.00–13.75s:** The interface changes from a single stroke layer to a full layer list, but the panels stay rigidly fixed in the same layout—no distinct window sizes, depth, or overlap to sell the three-view progression.
-- **13.50–14.75s:** Red handles cluster over the character’s upper strokes while most of the glyph remains intact. The UI suggests decomposition, but the resulting individual strokes aren’t clearly demonstrated.
-
-**Overall:** Credible AE interface and stroke-layer evidence, but the slice reads more like static screenshots with a layer-list reveal than a flowing, dimensional product demo.
-

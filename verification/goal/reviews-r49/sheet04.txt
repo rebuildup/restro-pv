@@ -1,7 +1,0 @@
-- **9.00–10.00s:** The “深解” characters read as whole, floating glyphs—not clearly as restored brush strokes. Their muted blur makes the motion feel more like decorative drifting than product proof.
-- **10.25–10.50s:** The handoff to “飛白” is visually awkward: the incoming artwork appears as a clipped fragment while the outgoing card is still cropped above it. The overlap reads more like a layout collision than a purposeful reveal.
-- **10.50–11.50s:** “無” stays nearly centered and static; the faint blur beneath it doesn’t make the stroke-by-stroke transformation legible.
-- **11.75s:** The After Effects view arrives as a translucent, low-contrast overlay. The plugin controls are visible, but the operation and its result aren’t clear enough to serve as evidence.
-
-**Overall:** The ribbon scroll provides structure, but the work examples feel more like moving character cards than convincing demonstrations of Restro’s stroke animation.
-
