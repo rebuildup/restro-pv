@@ -234,12 +234,13 @@ const crossingClusterInsideFrame = a2Sweep
 // hero's own screen placement, so the camera can push into it.
 const a1Inheritance = (() => {
   const f = a2.fieldAt(0);
-  // The hero group carries the +130px column-clearance shift, so A1
-  // draws the crossing at comp_x + 130, 1:1. Scene A2's first frame must
-  // draw the SAME crossing at the SAME place: same scale, same origin.
-  // That is the "real projection inherited across the cut" the Goal's P1
-  // asks to be demonstrated.
-  const heroShift = 130;
+  // The hero group is drawn in its own place — the production patches
+  // that used to shift it +130px away from the confirmed thumbnail are
+  // gone — so A1 draws the crossing at comp_x, 1:1. Scene A2's first
+  // frame must draw the SAME crossing at the SAME place: same scale, same
+  // origin. That is the "real projection inherited across the cut" the
+  // Goal's P1 asks to be demonstrated.
+  const heroShift = 0;
   const [cx] = a2.toScreen(SCENE_A2.crossings[0], f);
   const expected = SCENE_A2.crossings[0][0] + heroShift;
   return {
@@ -271,10 +272,16 @@ const unionAtHold = (() => {
 // while the CHARACTER stays bigger than the frame — the hero runs off the
 // stage's left edge and off the top/bottom of the frame, which is the
 // established kai-zoom "giant glyph" read.
+// The character must be BIGGER than the stage: the union of the strokes
+// has to reach past the stage's left edge and be wider than the stage
+// itself, so the stage crops it. (Which frame edge it also runs past is a
+// framing choice, not the property being checked.)
 const bleedHoldExpected =
   unionAtHold.minX < A2_HERO_CLIP_X &&
-  (unionAtHold.maxX > 1080 || unionAtHold.maxY > 1080 || unionAtHold.minY < 0) &&
-  unionAtHold.minY < 1080 && unionAtHold.maxY > 0;
+  unionAtHold.maxX > A2_HERO_CLIP_X &&
+  unionAtHold.maxX - unionAtHold.minX > 1080 - A2_HERO_CLIP_X &&
+  unionAtHold.minY < 1080 &&
+  unionAtHold.maxY > 0;
 
 // Left column: the hero is clipped at the STAGE's left edge, so the
 // confirmed left column (x<460) is structurally unreachable. The check
@@ -345,10 +352,10 @@ const fadeComplete =
 // The bleed hold is a true hold: field transform is constant across the
 // proof window (no drift/settle/fade until the exit envelopes engage).
 // the hold ends where the departure begins (the drift up engages at
-// 1.78s), so the hold window is the proof itself
-const bleedHoldStable = [1.5, 1.55, 1.6, 1.65, 1.7].every((r) => {
+// 1.68s), so the hold window is the proof itself
+const bleedHoldStable = [1.42, 1.47, 1.52, 1.57, 1.62].every((r) => {
   const f = a2.fieldAt(r);
-  const f0 = a2.fieldAt(1.5);
+  const f0 = a2.fieldAt(1.42);
   return (
     Math.abs(f.zoom - f0.zoom) < 1e-6 &&
     Math.abs(f.scx - f0.scx) < 1e-6 &&
