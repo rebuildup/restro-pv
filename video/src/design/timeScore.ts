@@ -105,8 +105,12 @@ export const ECUE = {
   t0: 371 / 24,
   artworkExit: 16.5,
   kaiIn: 17.35,
-  kaiSettled: 18.8,
-  purchaseIn: 17.55,
+  kaiSettled: 18.25,
+  // r70 review: the purchase callout was already fading in on the first
+  // frame showing 解 — there was no standalone payoff beat. The copy now
+  // starts as the assembled character finishes seating (~18.25), giving
+  // ~0.9s of clean artwork before the end card's type arrives.
+  purchaseIn: 18.45,
   endFade: 19.3,
 } as const;
 

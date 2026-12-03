@@ -116,10 +116,18 @@ const KAI_IN = ECUE.kaiIn;
 // departure and the return are one hand-off instead of the ~0.17s empty
 // plateau r58 measured at 17.58-17.71. r69 review read the still-moving
 // character under the purchase copy as "the end card layered onto the
-// animation": the travel now settles at ~18.35, before the copy's last
-// line lands, so the payoff holds as a finished artwork for a full
-// second before the fade.
-const KAI_TRAVEL = 1.0;
+// animation": the assembly now completes at ~18.25 and the copy does
+// not start until 18.45 (timeScore), so the payoff holds as a finished
+// artwork before the end card's type arrives.
+/** The return assembles in horizontal bands, not as one sliding
+    picture: band i seats during [KAI_IN + i*BAND_STAGGER,
+    KAI_IN + i*BAND_STAGGER + BAND_SEAT]. The last band lands at
+    ~18.25, so the whole character is formed before the purchase copy
+    starts (r70 review: "little sense that those strokes assemble into
+    it" — the bands make the formation itself the motion). */
+const KAI_BANDS = 6;
+const BAND_STAGGER = 0.08;
+const BAND_SEAT = 0.5;
 /** how far the return rises from below the frame, in screen px. r64
     review read the horizontal sweep as "a hard cut into a new visual
     world": the character crossed the whole stage and collided with the
@@ -365,10 +373,14 @@ export const SceneE: React.FC<{ t: number }> = ({ t }) => {
   // the opening framing, so the character travels instead of cutting.
   // Nothing fades.
   const kaiLive = t >= KAI_IN;
-  const kaiU = clamp01((t - KAI_IN) / KAI_TRAVEL);
-  const kaiTravel = kaiU <= 0 ? 0 : 1 - aepTravel(kaiU);
-  const kaiShift = KAI_OFFSET * kaiTravel;
-  const kaiScale = 1 + 0.015 * kaiTravel;
+  // Per-band seat progress: each band rises from below and slides in
+  // from alternating sides, easing to its place in the confirmed
+  // arrangement. Nothing fades — the character is assembled, not
+  // dissolved on.
+  const bandP = (i: number) =>
+    aepTravel(
+      clamp01(seg(t, KAI_IN + i * BAND_STAGGER, KAI_IN + i * BAND_STAGGER + BAND_SEAT)),
+    );
 
   if (!heroLive && !kaiLive) return null;
 
@@ -429,8 +441,6 @@ export const SceneE: React.FC<{ t: number }> = ({ t }) => {
             width: 1080,
             height: 1080,
             overflow: "hidden",
-            transform: `translate(0px, ${kaiShift.toFixed(2)}px) scale(${kaiScale.toFixed(4)})`,
-            transformOrigin: "540px 540px",
           }}
         >
           {/* The closing frame asks the master for ITS OWN frame 0 —
@@ -438,8 +448,42 @@ export const SceneE: React.FC<{ t: number }> = ({ t }) => {
               verification/goal/ shows that frame is pixel-identical to
               assets/images/samune-v1-master.png, so the ending does not
               merely resemble the confirmed composition: it IS it, down
-              to the character's pose and the background's projection. */}
-          <CompView comp={masterComp()} ctx={heroReturnCtx} t={0} />
+              to the character's pose and the background's projection.
+              Each band renders that same frame clipped to its strip and
+              seats independently, so the assembly reads as the image
+              being built, not as a picture sliding in. */}
+          {Array.from({ length: KAI_BANDS }, (_, i) => {
+            const bandH = 1080 / KAI_BANDS;
+            const p = bandP(i);
+            const dx = (i % 2 === 0 ? -1 : 1) * 52 * (1 - p);
+            const dy = (KAI_OFFSET + i * 10) * (1 - p);
+            return (
+              <div
+                key={i}
+                style={{
+                  position: "absolute",
+                  left: 0,
+                  top: i * bandH,
+                  width: 1080,
+                  height: bandH,
+                  overflow: "hidden",
+                }}
+              >
+                <div
+                  style={{
+                    position: "absolute",
+                    left: 0,
+                    top: -i * bandH,
+                    width: 1080,
+                    height: 1080,
+                    transform: `translate(${dx.toFixed(2)}px, ${dy.toFixed(2)}px)`,
+                  }}
+                >
+                  <CompView comp={masterComp()} ctx={heroReturnCtx} t={0} />
+                </div>
+              </div>
+            );
+          })}
         </div>
       )}
     </div>

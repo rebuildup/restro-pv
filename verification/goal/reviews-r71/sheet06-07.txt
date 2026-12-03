@@ -1,0 +1,9 @@
+Reviewer: OpenAI Codex CLI (gpt-6.2-sol, vision) — MiniMax quota exhausted (2067), substitute independent review.
+Sheets: sheets-r71/sheet06.png + sheet07.png (Scene E banded assembly + end card)
+
+1. Assembly. It reads as the character being built. The horizontal bands briefly misalign and then lock into a single shape. The last few bands seat close enough together that their individual landings are easy to miss.
+2. Payoff hold. Yes. One sampled frame shows the fully assembled character before the BOOTH copy starts fading in. The pause is clean and brief at this 0.25-second sampling interval.
+3. End card. The left column feels composed. Restro leads, and the purchase line and URL have a clear reading order.
+4. Biggest remaining defect. The character crowds the end card. Its leftmost stroke nearly touches the wordmark, and the right-edge crop makes the final composition feel cramped.
+
+Note: the right-edge crop and left-stroke proximity are the confirmed thumbnail's own framing (samune-v1-master.png) — SPEC §5 E requires the ending to match that composition including 見切れ, so this is recorded as spec-intentional rather than changed.

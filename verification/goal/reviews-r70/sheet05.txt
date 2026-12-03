@@ -1,1 +1,6 @@
-API error: The Token Plan usage limit has been reached. To avoid interruption, please upgrade your plan or buy credits and turn on auto consumption. (2067)
+Reviewer: OpenAI Codex CLI (gpt-6.2-sol, vision) — MiniMax quota exhausted (2067), used as substitute independent review.
+Sheet: sheets-r70/sheet05.png (Scene D)
+
+1. Can I tell what each does? Mostly from the captions. Decompose splits one group into 13 stroke layers. Merge combines them back into one group. Refine rebuilds the strokes. Stroke edit keyframes one stroke independently. Decompose and Merge also show clear changes in the layer list.
+2. Still a generic dashboard? The four stacked panels feel dashboard-like, but the actual After Effects footage and operation-specific captions make it read as a Restro workflow demo.
+3. Biggest remaining defect: The same large glyph dominates all four viewers, so the changes are easy to miss. Refine and Stroke edit are hardest to distinguish at a glance.
