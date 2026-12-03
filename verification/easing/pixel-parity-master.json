@@ -1,7 +1,28 @@
 {
+  "tolerances": {
+    "minFrames": 24,
+    "maxCentroidMedPx": 1,
+    "maxCentroidP90Px": 2.5,
+    "minIoUMedian": 0.85,
+    "maxVelMedPx": 0.5,
+    "maxVelP90Px": 1,
+    "minMotion": 0.005
+  },
+  "verdict": "FAIL",
+  "failures": [
+    "centroid median 27.531 > 1px",
+    "centroid p90 37.828 > 2.5px",
+    "maskIoU median 0.6648 < 0.85",
+    "velocity p90 3.555 > 1px"
+  ],
   "summary": {
     "framesCompared": 72,
     "framesRequested": 72,
+    "framesNotCompared": 0,
+    "blankAgreements": 0,
+    "inkMismatchFrames": 0,
+    "sizeMismatchFrames": 0,
+    "notComparedFrames": [],
     "aeOnly": [],
     "portOnly": [],
     "centroidErrPx": {
@@ -27,8 +48,14 @@
   "rows": [
     {
       "frame": 0,
+      "comparable": true,
+      "reason": null,
       "aeInk": 84025,
       "portInk": 82504,
+      "aeCentroid": [
+        318.89,
+        269.51
+      ],
       "areaRatio": 0.9818982445700685,
       "dCentroidPx": 3.23,
       "dThetaDeg": 0.06,
@@ -57,8 +84,14 @@
     },
     {
       "frame": 1,
+      "comparable": true,
+      "reason": null,
       "aeInk": 84021,
       "portInk": 82489,
+      "aeCentroid": [
+        318.89,
+        269.48
+      ],
       "areaRatio": 0.9817664631461183,
       "dCentroidPx": 3.212,
       "dThetaDeg": 0.09,
@@ -87,8 +120,14 @@
     },
     {
       "frame": 2,
+      "comparable": true,
+      "reason": null,
       "aeInk": 83957,
       "portInk": 82474,
+      "aeCentroid": [
+        318.85,
+        269.49
+      ],
       "areaRatio": 0.982336195909811,
       "dCentroidPx": 3.286,
       "dThetaDeg": 0.03,
@@ -117,8 +156,14 @@
     },
     {
       "frame": 3,
+      "comparable": true,
+      "reason": null,
       "aeInk": 83905,
       "portInk": 82378,
+      "aeCentroid": [
+        318.85,
+        269.36
+      ],
       "areaRatio": 0.9818008461951016,
       "dCentroidPx": 3.223,
       "dThetaDeg": 0.08,
@@ -147,8 +192,14 @@
     },
     {
       "frame": 4,
+      "comparable": true,
+      "reason": null,
       "aeInk": 83846,
       "portInk": 82278,
+      "aeCentroid": [
+        318.86,
+        269.15
+      ],
       "areaRatio": 0.9812990482551344,
       "dCentroidPx": 3.257,
       "dThetaDeg": 0.06,
@@ -177,8 +228,14 @@
     },
     {
       "frame": 5,
+      "comparable": true,
+      "reason": null,
       "aeInk": 83721,
       "portInk": 82252,
+      "aeCentroid": [
+        318.86,
+        268.85
+      ],
       "areaRatio": 0.9824536257330897,
       "dCentroidPx": 3.234,
       "dThetaDeg": 0.07,
@@ -207,8 +264,14 @@
     },
     {
       "frame": 6,
+      "comparable": true,
+      "reason": null,
       "aeInk": 83521,
       "portInk": 82186,
+      "aeCentroid": [
+        318.83,
+        268.39
+      ],
       "areaRatio": 0.9840159959770597,
       "dCentroidPx": 3.322,
       "dThetaDeg": 0.12,
@@ -237,8 +300,14 @@
     },
     {
       "frame": 7,
+      "comparable": true,
+      "reason": null,
       "aeInk": 81442,
       "portInk": 82118,
+      "aeCentroid": [
+        321.96,
+        265.46
+      ],
       "areaRatio": 1.008300385550453,
       "dCentroidPx": 3.394,
       "dThetaDeg": 2.96,
@@ -267,8 +336,14 @@
     },
     {
       "frame": 8,
+      "comparable": true,
+      "reason": null,
       "aeInk": 81538,
       "portInk": 81417,
+      "aeCentroid": [
+        322.48,
+        266.88
+      ],
       "areaRatio": 0.9985160293360151,
       "dCentroidPx": 2.591,
       "dThetaDeg": 2.4,
@@ -297,8 +372,14 @@
     },
     {
       "frame": 9,
+      "comparable": true,
+      "reason": null,
       "aeInk": 81747,
       "portInk": 81680,
+      "aeCentroid": [
+        322.59,
+        267.43
+      ],
       "areaRatio": 0.9991803980574211,
       "dCentroidPx": 2.623,
       "dThetaDeg": 2.34,
@@ -327,8 +408,14 @@
     },
     {
       "frame": 10,
+      "comparable": true,
+      "reason": null,
       "aeInk": 83135,
       "portInk": 81749,
+      "aeCentroid": [
+        319.11,
+        269.56
+      ],
       "areaRatio": 0.9833283214049438,
       "dCentroidPx": 2.93,
       "dThetaDeg": 0.21,
@@ -357,8 +444,14 @@
     },
     {
       "frame": 11,
+      "comparable": true,
+      "reason": null,
       "aeInk": 83232,
       "portInk": 81790,
+      "aeCentroid": [
+        319.11,
+        269.88
+      ],
       "areaRatio": 0.9826749327181853,
       "dCentroidPx": 2.973,
       "dThetaDeg": 0.23,
@@ -387,8 +480,14 @@
     },
     {
       "frame": 12,
+      "comparable": true,
+      "reason": null,
       "aeInk": 83154,
       "portInk": 81869,
+      "aeCentroid": [
+        319.07,
+        270.2
+      ],
       "areaRatio": 0.9845467445943671,
       "dCentroidPx": 2.95,
       "dThetaDeg": 0.33,
@@ -417,8 +516,14 @@
     },
     {
       "frame": 13,
+      "comparable": true,
+      "reason": null,
       "aeInk": 83307,
       "portInk": 82044,
+      "aeCentroid": [
+        319.1,
+        270.54
+      ],
       "areaRatio": 0.984839209190104,
       "dCentroidPx": 2.862,
       "dThetaDeg": 0.38,
@@ -447,8 +552,14 @@
     },
     {
       "frame": 14,
+      "comparable": true,
+      "reason": null,
       "aeInk": 83314,
       "portInk": 82246,
+      "aeCentroid": [
+        319,
+        270.77
+      ],
       "areaRatio": 0.9871810259980316,
       "dCentroidPx": 2.889,
       "dThetaDeg": 0.49,
@@ -477,8 +588,14 @@
     },
     {
       "frame": 15,
+      "comparable": true,
+      "reason": null,
       "aeInk": 83420,
       "portInk": 82209,
+      "aeCentroid": [
+        318.97,
+        270.96
+      ],
       "areaRatio": 0.9854830975785184,
       "dCentroidPx": 2.837,
       "dThetaDeg": 0.56,
@@ -507,8 +624,14 @@
     },
     {
       "frame": 16,
+      "comparable": true,
+      "reason": null,
       "aeInk": 83557,
       "portInk": 82273,
+      "aeCentroid": [
+        318.99,
+        270.99
+      ],
       "areaRatio": 0.9846332443721053,
       "dCentroidPx": 2.807,
       "dThetaDeg": 0.57,
@@ -537,8 +660,14 @@
     },
     {
       "frame": 17,
+      "comparable": true,
+      "reason": null,
       "aeInk": 83610,
       "portInk": 82218,
+      "aeCentroid": [
+        318.94,
+        271.07
+      ],
       "areaRatio": 0.98335127377108,
       "dCentroidPx": 2.828,
       "dThetaDeg": 0.62,
@@ -567,8 +696,14 @@
     },
     {
       "frame": 18,
+      "comparable": true,
+      "reason": null,
       "aeInk": 83678,
       "portInk": 82268,
+      "aeCentroid": [
+        318.93,
+        271.05
+      ],
       "areaRatio": 0.9831496928702885,
       "dCentroidPx": 2.876,
       "dThetaDeg": 0.66,
@@ -597,8 +732,14 @@
     },
     {
       "frame": 19,
+      "comparable": true,
+      "reason": null,
       "aeInk": 83642,
       "portInk": 82255,
+      "aeCentroid": [
+        318.91,
+        271.1
+      ],
       "areaRatio": 0.9834174218693957,
       "dCentroidPx": 2.897,
       "dThetaDeg": 0.68,
@@ -627,8 +768,14 @@
     },
     {
       "frame": 20,
+      "comparable": true,
+      "reason": null,
       "aeInk": 83680,
       "portInk": 82231,
+      "aeCentroid": [
+        318.86,
+        271.13
+      ],
       "areaRatio": 0.9826840344168261,
       "dCentroidPx": 2.931,
       "dThetaDeg": 0.77,
@@ -657,8 +804,14 @@
     },
     {
       "frame": 21,
+      "comparable": true,
+      "reason": null,
       "aeInk": 83698,
       "portInk": 82272,
+      "aeCentroid": [
+        318.85,
+        271.15
+      ],
       "areaRatio": 0.982962555855576,
       "dCentroidPx": 2.946,
       "dThetaDeg": 0.79,
@@ -687,8 +840,14 @@
     },
     {
       "frame": 22,
+      "comparable": true,
+      "reason": null,
       "aeInk": 83671,
       "portInk": 82307,
+      "aeCentroid": [
+        318.84,
+        271.26
+      ],
       "areaRatio": 0.9836980554791983,
       "dCentroidPx": 3.019,
       "dThetaDeg": 0.87,
@@ -717,8 +876,14 @@
     },
     {
       "frame": 23,
+      "comparable": true,
+      "reason": null,
       "aeInk": 83726,
       "portInk": 82334,
+      "aeCentroid": [
+        318.93,
+        271.27
+      ],
       "areaRatio": 0.9833743401094045,
       "dCentroidPx": 3.019,
       "dThetaDeg": 0.92,
@@ -747,8 +912,14 @@
     },
     {
       "frame": 24,
+      "comparable": true,
+      "reason": null,
       "aeInk": 83740,
       "portInk": 82406,
+      "aeCentroid": [
+        319,
+        271.23
+      ],
       "areaRatio": 0.9840697396704084,
       "dCentroidPx": 2.968,
       "dThetaDeg": 0.97,
@@ -777,8 +948,14 @@
     },
     {
       "frame": 25,
+      "comparable": true,
+      "reason": null,
       "aeInk": 83725,
       "portInk": 82462,
+      "aeCentroid": [
+        318.98,
+        271.22
+      ],
       "areaRatio": 0.9849148999701404,
       "dCentroidPx": 3.018,
       "dThetaDeg": 1.02,
@@ -807,8 +984,14 @@
     },
     {
       "frame": 26,
+      "comparable": true,
+      "reason": null,
       "aeInk": 83677,
       "portInk": 82459,
+      "aeCentroid": [
+        318.91,
+        271.17
+      ],
       "areaRatio": 0.9854440288251252,
       "dCentroidPx": 3.116,
       "dThetaDeg": 1.02,
@@ -837,8 +1020,14 @@
     },
     {
       "frame": 27,
+      "comparable": true,
+      "reason": null,
       "aeInk": 83725,
       "portInk": 82428,
+      "aeCentroid": [
+        318.92,
+        271.13
+      ],
       "areaRatio": 0.984508808599582,
       "dCentroidPx": 3.111,
       "dThetaDeg": 1.06,
@@ -867,8 +1056,14 @@
     },
     {
       "frame": 28,
+      "comparable": true,
+      "reason": null,
       "aeInk": 83726,
       "portInk": 82461,
+      "aeCentroid": [
+        318.94,
+        271.07
+      ],
       "areaRatio": 0.9848911926999976,
       "dCentroidPx": 3.135,
       "dThetaDeg": 1.09,
@@ -897,8 +1092,14 @@
     },
     {
       "frame": 29,
+      "comparable": true,
+      "reason": null,
       "aeInk": 83764,
       "portInk": 82394,
+      "aeCentroid": [
+        318.98,
+        271.01
+      ],
       "areaRatio": 0.9836445250943125,
       "dCentroidPx": 3.063,
       "dThetaDeg": 1.11,
@@ -927,8 +1128,14 @@
     },
     {
       "frame": 30,
+      "comparable": true,
+      "reason": null,
       "aeInk": 83762,
       "portInk": 82369,
+      "aeCentroid": [
+        318.98,
+        271.05
+      ],
       "areaRatio": 0.9833695470499749,
       "dCentroidPx": 3.092,
       "dThetaDeg": 1.16,
@@ -957,8 +1164,14 @@
     },
     {
       "frame": 31,
+      "comparable": true,
+      "reason": null,
       "aeInk": 83787,
       "portInk": 82432,
+      "aeCentroid": [
+        319.06,
+        270.89
+      ],
       "areaRatio": 0.9838280401494265,
       "dCentroidPx": 3.041,
       "dThetaDeg": 1.15,
@@ -987,8 +1200,14 @@
     },
     {
       "frame": 32,
+      "comparable": true,
+      "reason": null,
       "aeInk": 83791,
       "portInk": 82432,
+      "aeCentroid": [
+        319.07,
+        270.86
+      ],
       "areaRatio": 0.9837810743397262,
       "dCentroidPx": 3.027,
       "dThetaDeg": 1.1,
@@ -1017,8 +1236,14 @@
     },
     {
       "frame": 33,
+      "comparable": true,
+      "reason": null,
       "aeInk": 83812,
       "portInk": 82431,
+      "aeCentroid": [
+        319.09,
+        270.75
+      ],
       "areaRatio": 0.983522645921825,
       "dCentroidPx": 2.978,
       "dThetaDeg": 1.02,
@@ -1047,8 +1272,14 @@
     },
     {
       "frame": 34,
+      "comparable": true,
+      "reason": null,
       "aeInk": 83855,
       "portInk": 82431,
+      "aeCentroid": [
+        319.14,
+        270.74
+      ],
       "areaRatio": 0.983018305408145,
       "dCentroidPx": 2.926,
       "dThetaDeg": 0.97,
@@ -1077,8 +1308,14 @@
     },
     {
       "frame": 35,
+      "comparable": true,
+      "reason": null,
       "aeInk": 83898,
       "portInk": 82433,
+      "aeCentroid": [
+        319.16,
+        270.68
+      ],
       "areaRatio": 0.9825383203413669,
       "dCentroidPx": 2.896,
       "dThetaDeg": 0.91,
@@ -1107,8 +1344,14 @@
     },
     {
       "frame": 36,
+      "comparable": true,
+      "reason": null,
       "aeInk": 95430,
       "portInk": 128776,
+      "aeCentroid": [
+        327.86,
+        276.38
+      ],
       "areaRatio": 1.3494289007649587,
       "dCentroidPx": 47.758,
       "dThetaDeg": 32.17,
@@ -1137,8 +1380,14 @@
     },
     {
       "frame": 37,
+      "comparable": true,
+      "reason": null,
       "aeInk": 96783,
       "portInk": 126508,
+      "aeCentroid": [
+        329.04,
+        277.13
+      ],
       "areaRatio": 1.3071303844683466,
       "dCentroidPx": 45.661,
       "dThetaDeg": 30.86,
@@ -1167,8 +1416,14 @@
     },
     {
       "frame": 38,
+      "comparable": true,
+      "reason": null,
       "aeInk": 98248,
       "portInk": 124402,
+      "aeCentroid": [
+        330.47,
+        277.11
+      ],
       "areaRatio": 1.2662038921911896,
       "dCentroidPx": 44.069,
       "dThetaDeg": 29.39,
@@ -1197,8 +1452,14 @@
     },
     {
       "frame": 39,
+      "comparable": true,
+      "reason": null,
       "aeInk": 97968,
       "portInk": 122694,
+      "aeCentroid": [
+        331.18,
+        276.25
+      ],
       "areaRatio": 1.252388535031847,
       "dCentroidPx": 43.618,
       "dThetaDeg": 27.96,
@@ -1227,8 +1488,14 @@
     },
     {
       "frame": 40,
+      "comparable": true,
+      "reason": null,
       "aeInk": 97938,
       "portInk": 121177,
+      "aeCentroid": [
+        332.29,
+        276.89
+      ],
       "areaRatio": 1.2372827707325043,
       "dCentroidPx": 41.811,
       "dThetaDeg": 25.78,
@@ -1257,8 +1524,14 @@
     },
     {
       "frame": 41,
+      "comparable": true,
+      "reason": null,
       "aeInk": 98990,
       "portInk": 119243,
+      "aeCentroid": [
+        334.9,
+        278.54
+      ],
       "areaRatio": 1.2045964238812001,
       "dCentroidPx": 38.344,
       "dThetaDeg": 23.09,
@@ -1287,8 +1560,14 @@
     },
     {
       "frame": 42,
+      "comparable": true,
+      "reason": null,
       "aeInk": 98462,
       "portInk": 114263,
+      "aeCentroid": [
+        338.21,
+        282.23
+      ],
       "areaRatio": 1.160478154008653,
       "dCentroidPx": 35.233,
       "dThetaDeg": 20.56,
@@ -1317,8 +1596,14 @@
     },
     {
       "frame": 43,
+      "comparable": true,
+      "reason": null,
       "aeInk": 100880,
       "portInk": 114264,
+      "aeCentroid": [
+        341.53,
+        283.5
+      ],
       "areaRatio": 1.1326724821570182,
       "dCentroidPx": 32.386,
       "dThetaDeg": 19.8,
@@ -1347,8 +1632,14 @@
     },
     {
       "frame": 44,
+      "comparable": true,
+      "reason": null,
       "aeInk": 106033,
       "portInk": 119253,
+      "aeCentroid": [
+        344.15,
+        283.52
+      ],
       "areaRatio": 1.1246781662312677,
       "dCentroidPx": 28.872,
       "dThetaDeg": 19.5,
@@ -1377,8 +1668,14 @@
     },
     {
       "frame": 45,
+      "comparable": true,
+      "reason": null,
       "aeInk": 107672,
       "portInk": 82434,
+      "aeCentroid": [
+        346.93,
+        285.83
+      ],
       "areaRatio": 0.7656029422691136,
       "dCentroidPx": 29.473,
       "dThetaDeg": 7.47,
@@ -1407,8 +1704,14 @@
     },
     {
       "frame": 46,
+      "comparable": true,
+      "reason": null,
       "aeInk": 102992,
       "portInk": 82434,
+      "aeCentroid": [
+        345.79,
+        287.78
+      ],
       "areaRatio": 0.800392263476775,
       "dCentroidPx": 29.638,
       "dThetaDeg": 8.07,
@@ -1437,8 +1740,14 @@
     },
     {
       "frame": 47,
+      "comparable": true,
+      "reason": null,
       "aeInk": 106557,
       "portInk": 82434,
+      "aeCentroid": [
+        345.74,
+        286.57
+      ],
       "areaRatio": 0.773614122019201,
       "dCentroidPx": 28.886,
       "dThetaDeg": 7.92,
@@ -1467,8 +1776,14 @@
     },
     {
       "frame": 48,
+      "comparable": true,
+      "reason": null,
       "aeInk": 107393,
       "portInk": 82434,
+      "aeCentroid": [
+        346.48,
+        285.88
+      ],
       "areaRatio": 0.7675919287104374,
       "dCentroidPx": 29.123,
       "dThetaDeg": 7.54,
@@ -1497,8 +1812,14 @@
     },
     {
       "frame": 49,
+      "comparable": true,
+      "reason": null,
       "aeInk": 105884,
       "portInk": 82434,
+      "aeCentroid": [
+        344.57,
+        286.38
+      ],
       "areaRatio": 0.7785312228476446,
       "dCentroidPx": 27.828,
       "dThetaDeg": 8.12,
@@ -1527,8 +1848,14 @@
     },
     {
       "frame": 50,
+      "comparable": true,
+      "reason": null,
       "aeInk": 104693,
       "portInk": 82434,
+      "aeCentroid": [
+        343.32,
+        287.53
+      ],
       "areaRatio": 0.7873878864871577,
       "dCentroidPx": 27.531,
       "dThetaDeg": 8.8,
@@ -1557,8 +1884,14 @@
     },
     {
       "frame": 51,
+      "comparable": true,
+      "reason": null,
       "aeInk": 106999,
       "portInk": 82435,
+      "aeCentroid": [
+        346.1,
+        286.38
+      ],
       "areaRatio": 0.7704277610071122,
       "dCentroidPx": 29.077,
       "dThetaDeg": 7.74,
@@ -1587,8 +1920,14 @@
     },
     {
       "frame": 52,
+      "comparable": true,
+      "reason": null,
       "aeInk": 106955,
       "portInk": 82434,
+      "aeCentroid": [
+        345.93,
+        286.45
+      ],
       "areaRatio": 0.7707353559908373,
       "dCentroidPx": 28.976,
       "dThetaDeg": 7.77,
@@ -1617,8 +1956,14 @@
     },
     {
       "frame": 53,
+      "comparable": true,
+      "reason": null,
       "aeInk": 105557,
       "portInk": 82435,
+      "aeCentroid": [
+        344.16,
+        286.94
+      ],
       "areaRatio": 0.7809524711767102,
       "dCentroidPx": 27.826,
       "dThetaDeg": 8.29,
@@ -1647,8 +1992,14 @@
     },
     {
       "frame": 54,
+      "comparable": true,
+      "reason": null,
       "aeInk": 106506,
       "portInk": 82434,
+      "aeCentroid": [
+        345.55,
+        286.78
+      ],
       "areaRatio": 0.7739845642499014,
       "dCentroidPx": 28.856,
       "dThetaDeg": 7.83,
@@ -1677,8 +2028,14 @@
     },
     {
       "frame": 55,
+      "comparable": true,
+      "reason": null,
       "aeInk": 106322,
       "portInk": 82434,
+      "aeCentroid": [
+        345.42,
+        286.86
+      ],
       "areaRatio": 0.775324015725814,
       "dCentroidPx": 28.793,
       "dThetaDeg": 7.88,
@@ -1707,8 +2064,14 @@
     },
     {
       "frame": 56,
+      "comparable": true,
+      "reason": null,
       "aeInk": 105977,
       "portInk": 82434,
+      "aeCentroid": [
+        345.27,
+        287.11
+      ],
       "areaRatio": 0.7778480236277683,
       "dCentroidPx": 28.82,
       "dThetaDeg": 7.96,
@@ -1737,8 +2100,14 @@
     },
     {
       "frame": 57,
+      "comparable": true,
+      "reason": null,
       "aeInk": 105791,
       "portInk": 82434,
+      "aeCentroid": [
+        345.13,
+        287.23
+      ],
       "areaRatio": 0.7792156232571769,
       "dCentroidPx": 28.78,
       "dThetaDeg": 8.01,
@@ -1767,8 +2136,14 @@
     },
     {
       "frame": 58,
+      "comparable": true,
+      "reason": null,
       "aeInk": 105465,
       "portInk": 82434,
+      "aeCentroid": [
+        345,
+        287.44
+      ],
       "areaRatio": 0.7816242355283743,
       "dCentroidPx": 28.805,
       "dThetaDeg": 8.03,
@@ -1797,8 +2172,14 @@
     },
     {
       "frame": 59,
+      "comparable": true,
+      "reason": null,
       "aeInk": 104468,
       "portInk": 82435,
+      "aeCentroid": [
+        344.73,
+        287.61
+      ],
       "areaRatio": 0.7890933108703143,
       "dCentroidPx": 28.684,
       "dThetaDeg": 8.05,
@@ -1827,8 +2208,14 @@
     },
     {
       "frame": 60,
+      "comparable": true,
+      "reason": null,
       "aeInk": 103492,
       "portInk": 82434,
+      "aeCentroid": [
+        344.49,
+        288.03
+      ],
       "areaRatio": 0.7965253352916167,
       "dCentroidPx": 28.76,
       "dThetaDeg": 8.15,
@@ -1857,8 +2244,14 @@
     },
     {
       "frame": 61,
+      "comparable": true,
+      "reason": null,
       "aeInk": 102786,
       "portInk": 82435,
+      "aeCentroid": [
+        344.27,
+        288.44
+      ],
       "areaRatio": 0.8020061097814878,
       "dCentroidPx": 28.841,
       "dThetaDeg": 8.23,
@@ -1887,8 +2280,14 @@
     },
     {
       "frame": 62,
+      "comparable": true,
+      "reason": null,
       "aeInk": 102166,
       "portInk": 82434,
+      "aeCentroid": [
+        344.18,
+        288.81
+      ],
       "areaRatio": 0.8068633400544213,
       "dCentroidPx": 29.016,
       "dThetaDeg": 8.27,
@@ -1917,8 +2316,14 @@
     },
     {
       "frame": 63,
+      "comparable": true,
+      "reason": null,
       "aeInk": 101475,
       "portInk": 82434,
+      "aeCentroid": [
+        344.11,
+        289.1
+      ],
       "areaRatio": 0.8123577235772358,
       "dCentroidPx": 29.143,
       "dThetaDeg": 8.32,
@@ -1947,8 +2352,14 @@
     },
     {
       "frame": 64,
+      "comparable": true,
+      "reason": null,
       "aeInk": 76808,
       "portInk": 82434,
+      "aeCentroid": [
+        337.83,
+        302.44
+      ],
       "areaRatio": 1.0732475783772524,
       "dCentroidPx": 35.996,
       "dThetaDeg": 9.09,
@@ -1977,8 +2388,14 @@
     },
     {
       "frame": 65,
+      "comparable": true,
+      "reason": null,
       "aeInk": 75260,
       "portInk": 82434,
+      "aeCentroid": [
+        337.16,
+        303.11
+      ],
       "areaRatio": 1.0953228806803084,
       "dCentroidPx": 36.319,
       "dThetaDeg": 9.08,
@@ -2007,8 +2424,14 @@
     },
     {
       "frame": 66,
+      "comparable": true,
+      "reason": null,
       "aeInk": 73871,
       "portInk": 82434,
+      "aeCentroid": [
+        336.49,
+        304.03
+      ],
       "areaRatio": 1.115918289992013,
       "dCentroidPx": 36.884,
       "dThetaDeg": 9.15,
@@ -2037,8 +2460,14 @@
     },
     {
       "frame": 67,
+      "comparable": true,
+      "reason": null,
       "aeInk": 72707,
       "portInk": 82435,
+      "aeCentroid": [
+        336.2,
+        304.77
+      ],
       "areaRatio": 1.133797295996259,
       "dCentroidPx": 37.451,
       "dThetaDeg": 9.1,
@@ -2067,8 +2496,14 @@
     },
     {
       "frame": 68,
+      "comparable": true,
+      "reason": null,
       "aeInk": 71961,
       "portInk": 82434,
+      "aeCentroid": [
+        336.12,
+        305.41
+      ],
       "areaRatio": 1.1455371659648976,
       "dCentroidPx": 38.02,
       "dThetaDeg": 9.07,
@@ -2097,8 +2532,14 @@
     },
     {
       "frame": 69,
+      "comparable": true,
+      "reason": null,
       "aeInk": 71533,
       "portInk": 82435,
+      "aeCentroid": [
+        335.44,
+        305.44
+      ],
       "areaRatio": 1.1524051836215452,
       "dCentroidPx": 37.794,
       "dThetaDeg": 9.13,
@@ -2127,8 +2568,14 @@
     },
     {
       "frame": 70,
+      "comparable": true,
+      "reason": null,
       "aeInk": 71479,
       "portInk": 82434,
+      "aeCentroid": [
+        335.4,
+        305.48
+      ],
       "areaRatio": 1.1532617971711971,
       "dCentroidPx": 37.821,
       "dThetaDeg": 9.13,
@@ -2157,8 +2604,14 @@
     },
     {
       "frame": 71,
+      "comparable": true,
+      "reason": null,
       "aeInk": 71444,
       "portInk": 82434,
+      "aeCentroid": [
+        335.37,
+        305.49
+      ],
       "areaRatio": 1.1538267734169418,
       "dCentroidPx": 37.828,
       "dThetaDeg": 9.14,

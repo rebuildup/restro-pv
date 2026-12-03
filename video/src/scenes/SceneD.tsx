@@ -104,31 +104,33 @@ interface WinSpec {
   list: Feed;
   arrive: { from: number; to: number; kind: "travel" | "settle"; dx: number; dy: number };
   lift: "back" | "mid" | "front";
+  /** viewer share of the content box; lower values give the layer list more room */
+  viewShare?: number;
 }
 
 const DECOMPOSE: Feed = {
   src: "assets/rec/ae-decompose-take2.mp4",
-  from: 58, // t≈2.4s — just before the command lands
-  frames: 92, // t≈2.4..6.2s — rows land and hold
-  screenFrames: 96,
+  from: 70, // t≈2.9s — the command is landing, rows already arriving
+  frames: 88, // t≈2.9..6.1s — rows land and hold
+  screenFrames: 92,
 };
 const MERGE: Feed = {
   src: "assets/rec/ae-merge-ui.mp4",
-  from: 66, // t≈2.75s
-  frames: 90, // t≈2.75..6.5s — selection, collapse, settle
-  screenFrames: 92,
+  from: 80, // t≈3.3s — selection already made, collapse about to run
+  frames: 84, // t≈3.3..6.8s — collapse, settle
+  screenFrames: 88,
 };
 const REFINE: Feed = {
   src: "assets/rec/ae-refine-ui.mp4",
-  from: 102, // t≈4.25s
-  frames: 92, // t≈4.25..8.1s — rebuild and redraw
-  screenFrames: 94,
+  from: 114, // t≈4.75s — rebuild already started
+  frames: 86, // t≈4.75..8.4s — rebuild and redraw
+  screenFrames: 90,
 };
 const STROKE: Feed = {
   src: "assets/rec/ae-stroke-edit-ui.mp4",
-  from: 232, // t≈9.7s
-  frames: 94, // t≈9.7..13.6s — keyframe move, separation, hold
-  screenFrames: 96,
+  from: 248, // t≈10.3s — keyframe already moved, separation underway
+  frames: 90, // t≈10.3..14.0s — separation, hold
+  screenFrames: 92,
 };
 
 /**
@@ -137,64 +139,72 @@ const STROKE: Feed = {
  * bleed into the confirmed left information column (which ends at
  * x460).
  */
+// The bench is not a four-equal dashboard. Decompose is the entry
+// operation and takes the large left window; Merge and Refine are its
+// two consequences and stack at a readable secondary size on the right;
+// Stroke edit is the independence proof and runs as a wide lower band,
+// aligned to the rig's baseline instead of floating as a detached card.
 const RIG_X = STAGE_MIN_X + 10;
+const RIGHT_X = RIG_X + 352;
+const RIGHT_W = 228;
 
 const W_DECOMPOSE: WinSpec = {
   id: "W_DECOMPOSE",
   label: "Decompose",
   x: RIG_X,
-  y: 64,
-  w: 186,
-  h: 660,
+  y: 46,
+  w: 344,
+  h: 706,
   view: DECOMPOSE,
   list: DECOMPOSE,
-  arrive: { from: -2, to: 6, kind: "travel", dx: -120, dy: 0 },
+  arrive: { from: -2, to: 14, kind: "travel", dx: -120, dy: 0 },
   lift: "back",
 };
 
 const W_MERGE: WinSpec = {
   id: "W_MERGE",
   label: "Merge",
-  x: RIG_X + 198,
-  y: 84,
-  w: 186,
-  h: 640,
+  x: RIGHT_X,
+  y: 56,
+  w: RIGHT_W,
+  h: 330,
   view: MERGE,
   list: MERGE,
-  arrive: { from: 2, to: 10, kind: "settle", dx: -30, dy: 26 },
+  arrive: { from: 4, to: 22, kind: "settle", dx: -30, dy: 26 },
   lift: "mid",
+  viewShare: 0.5,
 };
 
 const W_REFINE: WinSpec = {
   id: "W_REFINE",
   label: "Refine",
-  x: RIG_X + 396,
-  y: 64,
-  w: 186,
-  h: 660,
+  x: RIGHT_X,
+  y: 406,
+  w: RIGHT_W,
+  h: 330,
   view: REFINE,
   list: REFINE,
-  arrive: { from: 6, to: 14, kind: "settle", dx: 30, dy: -20 },
+  arrive: { from: 10, to: 30, kind: "settle", dx: 30, dy: -20 },
   lift: "mid",
+  viewShare: 0.5,
 };
 
 // The stroke-edit take proves stroke independence rather than hosting a
-// plugin command, so it sits lower than the three function windows — but
-// r55 review read the small detached card as a dashboard afterthought
-// ("much smaller and detached", "label hard to read"). It is widened and
-// centred under the row so it reads as the row's fourth member, and it
-// arrives earlier so it is not the last thing to appear.
+// plugin command, so it reads as the bench's evidence strip: wide,
+// lower, and aligned with the other windows' baseline instead of a
+// fourth equal card. It arrives with the row, not after it.
 const W_STROKE: WinSpec = {
   id: "W_STROKE",
   label: "Stroke edit",
-  x: RIG_X + 160,
-  y: 742,
-  w: 300,
-  h: 280,
+  x: RIG_X,
+  y: 812,
+  w: 556,
+  h: 224,
   view: STROKE,
   list: STROKE,
-  arrive: { from: 8, to: 16, kind: "travel", dx: 90, dy: 40 },
+  arrive: { from: 16, to: 38, kind: "travel", dx: 90, dy: 40 },
   lift: "front",
+  viewShare: 0.6,
 };
 
 const WINDOWS: WinSpec[] = [W_DECOMPOSE, W_MERGE, W_REFINE, W_STROKE];
@@ -209,6 +219,7 @@ const WINDOWS: WinSpec[] = [W_DECOMPOSE, W_MERGE, W_REFINE, W_STROKE];
 
 const FRAME_W = LINE.card;
 const FRAME_COLOR = COLOR.chrome;
+const LABEL_H = 30;
 
 const SHADOW: Record<WinSpec["lift"], string> = {
   back: "0 6px 16px rgba(16, 20, 24, 0.20)",
@@ -274,10 +285,12 @@ const CropFeed: React.FC<{ feed: Feed; roi: Roi; w: number; h: number }> = ({
  */
 const WindowFootage: React.FC<{ win: WinSpec }> = ({ win }) => {
   const innerW = win.w - FRAME_W * 2;
-  const innerH = win.h - FRAME_W * 2 - 26; // room for the label tab
-  // Split: the viewer keeps ~58% (it carries the result), the layer
-  // list gets the rest (it carries the operation's evidence).
-  const viewH = Math.round(innerH * 0.58);
+  const innerH = win.h - FRAME_W * 2 - LABEL_H; // room for the label tab
+  // Split: the viewer keeps most of the box (it carries the result), the
+  // layer list gets the rest (it carries the operation's evidence). The
+  // wide stroke strip gives the viewer still more room because its proof
+  // is the separated stroke, not the row count.
+  const viewH = Math.round(innerH * (win.viewShare ?? 0.58));
   const listH = innerH - viewH;
   return (
     <>
@@ -314,14 +327,14 @@ const WindowFootage: React.FC<{ win: WinSpec }> = ({ win }) => {
           left: 0,
           top: viewH + listH,
           width: innerW,
-          height: 26,
+          height: LABEL_H,
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
           background: AE_UI.panel,
           color: AE_UI.text,
           fontFamily: TYPE.uiFont,
-          fontSize: TYPE.scale.meta,
+          fontSize: TYPE.scale.body,
           letterSpacing: "0.08em",
         }}
       >

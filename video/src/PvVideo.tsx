@@ -4,6 +4,7 @@ import { GENERATED_COMPS, GENERATED_FOOTAGE, mattePairs } from "./ae/project.ts"
 import { AE_RENDER_CAMERA } from "./design/rig.ts";
 import { chromeCtx, PvChrome, PvChromeBase, PvChromeOverlay, PvLeftGuard } from "./layout/Chrome.tsx";
 import { PvStage } from "./layout/Stage.tsx";
+import { ECUE } from "./design/timeScore.ts";
 import { clamp01, easeInOutCubic, seg } from "./scenes/glyph.tsx";
 import { useCurrentFrame, useVideoConfig } from "remotion";
 
@@ -60,7 +61,7 @@ export const PvVideo: React.FC = () => {
   // was still fully lit in the last frame (blind review of r28, 20.00s:
   // "the film hard-cuts to black while the CTA card is still fully
   // lit, so the purchase URL gets no fade-out or hold").
-  const endFade = 1 - easeInOutCubic(clamp01(seg(t, 19.62, 19.98)));
+  const endFade = 1 - easeInOutCubic(clamp01(seg(t, ECUE.endFade, ECUE.endFade + 0.15)));
   return (
     <div
       style={{

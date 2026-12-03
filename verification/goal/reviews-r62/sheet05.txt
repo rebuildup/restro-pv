@@ -1,0 +1,11 @@
+- **12.00–12.50s:** The Decompose, Merge, and Refine panels are already fully assembled, giving the feature reveal no clear beginning or staged entrance.
+- **12.50–13.50s:** The hero Decompose window remains visually dominant, but Merge and Refine are still nearly equal-sized stacked cards; the hierarchy is only moderately differentiated.
+- **13.00–13.75s:** The stroke-edit band appears in a separate lower layout, creating a noticeable discontinuity from the preceding three-panel arrangement.
+- **13.75–15.00s:** The edit cycles back to the three-window layout and then to the stroke-edit-only layout. These abrupt layout swaps feel like editorial cuts rather than one continuous, intentional motion system.
+- **13.75s:** The lower band exposes the character’s lower stroke as a thick, cropped black mass, which is visually awkward and weakens the evidence quality of the stroke-edit operation.
+- **12.25s onward:** The Merge viewer is largely a black empty rectangle in several frames; it does not clearly demonstrate a merge operation.
+- **12.25s onward:** The Refine panel’s character overlay is small and partially crowded by controls, so the refinement action is difficult to read at this scale.
+- **12.00–15.00s:** The small UI text and operation labels are largely illegible at contact-sheet scale, despite the strong headings.
+- **12.00–15.00s:** Motion reads as mostly static interface states with simultaneous or near-simultaneous substitutions; there is little visible easing, choreography, or progressive refinement across the panels.
+
+**Overall:** The real After Effects captures give product credibility and the Decompose panel has some focal priority, but the hierarchy remains dashboard-like, the lower band feels disconnected, and the repeated hard layout changes make the sequence read as a static UI montage rather than polished motion design.

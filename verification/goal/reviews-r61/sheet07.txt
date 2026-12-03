@@ -1,0 +1,6 @@
+- **18.00–18.50s:** The end-card composition is present, but the oversized brush character is extremely dark against the grid, reducing the signature decomposition effect and making the frame feel visually heavy rather than crisp.
+- **18.75–19.50s:** Purchase information appears and remains visible, but “361do.booth.pm/items/9029239” is small and low-contrast; it is not comfortably readable at normal viewing distance.
+- **18.00–19.50s:** Aside from the purchase text appearing, the composition is essentially static, so the ending feels abruptly held rather than resolved through a final motion beat.
+- **19.50–20.00s:** The image is already black in the sampled frames, indicating that the readable end card disappears too early rather than holding until the expected ~19.6–20.0s fade window.
+
+**Overall:** Structurally correct end card, but the URL is undersized and the ending cuts to black too soon, weakening both legibility and finish.

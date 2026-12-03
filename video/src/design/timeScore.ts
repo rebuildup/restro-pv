@@ -74,25 +74,34 @@ export const TIME = {
  *           application's own viewer and grows into the film's framing
  *   16.50   the character comes apart in its own writing order — the
  *           strokes leave, one after another, in the order a hand makes
- *   17.72   the film's opening image comes back: the giant 解 returns to
+ *   17.35   the film's opening image comes back: the giant 解 returns to
  *           the confirmed thumbnail's own projection (SPEC §5 E:
  *           「最終的に samune-v1-master.png の配置・構図に戻る」). It
- *           starts as the last stroke's exit completes (17.65), so the
- *           departure and the return are one continuous hand-off
- *           instead of a ~0.5s empty stage (r53 dead beat f423-433).
- *   19.07   the return has settled (1.35s travel from 17.72, so the
- *           move is still alive when the purchase copy starts at 19.20)
- *   19.20   the purchase information is set, in the left column's own
- *           empty band, in the confirmed type system
- *   19.62   the film fades out on the confirmed frame
+ *           starts while the last strokes are still leaving (17.65), so
+ *           the departure and the return overlap instead of leaving the
+ *           ~0.17s empty-stage plateau r58 measured at 17.58-17.71. The
+ *           approach offset is short enough that part of the character
+ *           is already visible on the stage edge by ~17.7 (r60 review:
+ *           the 340px shift left the right stage empty until ~17.8).
+ *   18.80   the return has settled (1.45s travel from 17.35) and the
+ *           purchase information is being set, in the left column's own
+ *           empty band, in the confirmed type system. r60 review still
+ *           read the purchase block as arriving too late and too small,
+ *           so the copy starts at 18.60 — inside the return's final
+ *           settle — and the URL is set at the step scale. The copy
+ *           must be fully set BEFORE the 19.85 fade: at 19.2 the copy
+ *           was still arriving when the film started fading out,
+ *           leaving the URL readable for ~0.5s (r57 review), and at
+ *           19.62 only ~0.75s of end card was fully lit (r60 review).
+ *   19.85   the film fades out on the confirmed frame
  */
 export const ECUE = {
   t0: 371 / 24,
   artworkExit: 16.5,
-  kaiIn: 17.72,
-  kaiSettled: 19.07,
-  purchaseIn: 19.2,
-  endFade: 19.62,
+  kaiIn: 17.35,
+  kaiSettled: 18.8,
+  purchaseIn: 18.6,
+  endFade: 19.85,
 } as const;
 
 /**

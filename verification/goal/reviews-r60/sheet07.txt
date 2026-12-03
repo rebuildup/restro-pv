@@ -1,0 +1,6 @@
+- **18.00–18.75s:** The end card is established, but the purchase area is still faint/absent; the lower-left column looks unfinished.
+- **19.00s:** “BOOTH で販売中” and the URL appear, but the URL is small and low-contrast against the grid, making it difficult to read confidently.
+- **19.25–19.50s:** Full end-card information is present and the oversized cropped 解 dominates the right side as intended. The URL remains too small for comfortable practical reading.
+- **19.75s:** The image has faded to black, leaving only about 0.75s of fully readable purchase information—too brief for a confident, legible CTA.
+
+**Overall:** The thumbnail framing is strong and the finish reads as resolved, but the purchase URL is undersized and the usable end-card hold is too short.

@@ -179,7 +179,9 @@ if (!frames.length) {
 
 const rows: any[] = [];
 const velErr: any[] = [];
-let prevA: FrameStat | null = null, prevP: FrameStat | null = null, prevFrame = -2;
+const consecIoU: number[] = [];
+let prevAeData: Float64Array | null = null;
+let prevA: FrameStat | null = null, prevP: FrameStat | null = null, prevFrame = -2, prevComparable = false;
 
 for (const fr of frames) {
   const ae = loadGray(aeByFrame.get(fr)!);
@@ -187,31 +189,43 @@ for (const fr of frames) {
   const f = ae.w / portRaw.w;
   const port = f === 1 ? portRaw : downscale(portRaw.data, portRaw.w, portRaw.h, Math.round(1 / f));
   if (port.w !== ae.w || port.h !== ae.h) {
-    rows.push({ frame: fr, error: `size mismatch ae ${ae.w}x${ae.h} port ${port.w}x${port.h}` });
+    rows.push({ frame: fr, comparable: false, reason: "sizeMismatch", error: `size mismatch ae ${ae.w}x${ae.h} port ${port.w}x${port.h}` });
+    prevA = prevP = null; prevFrame = fr; prevComparable = false;
     continue;
   }
   const sa = inkStats(ae.data, ae.w, ae.h, fr);
   const sp = inkStats(port.data, port.w, port.h, fr);
-  const dCent = Math.hypot(sa.cx - sp.cx, sa.cy - sp.cy);
+  // A frame is comparable only when BOTH sides produced an ink mask.
+  // aeInk=0/portInk>0 (or the reverse) is a real rendering mismatch and
+  // must not be counted as a position/contour/velocity comparison; two
+  // blank frames agree on emptiness but carry no motion to compare.
+  const comparable = sa.ink > 0 && sp.ink > 0;
+  const reason = comparable ? null : sa.ink === 0 && sp.ink === 0 ? "bothBlank" : "inkMismatch";
+  const dCent = comparable ? Math.hypot(sa.cx - sp.cx, sa.cy - sp.cy) : null;
   const iou = maskIoU(ae.data, port.data, ae.w, ae.h);
-  const iouAligned = maskIoU(ae.data, port.data, ae.w, ae.h, sp.cx - sa.cx, sp.cy - sa.cy);
-  const dTheta = Math.abs(((sa.theta - sp.theta + 90) % 180) - 90);
+  const iouAligned = comparable ? maskIoU(ae.data, port.data, ae.w, ae.h, sp.cx - sa.cx, sp.cy - sa.cy) : null;
+  const dTheta = comparable ? Math.abs(((sa.theta - sp.theta + 90) % 180) - 90) : null;
   rows.push({
     frame: fr,
+    comparable,
+    reason,
     aeInk: sa.ink, portInk: sp.ink,
+    aeCentroid: comparable ? [+sa.cx.toFixed(2), +sa.cy.toFixed(2)] : null,
     areaRatio: sa.ink ? sp.ink / sa.ink : null,
-    dCentroidPx: +dCent.toFixed(3),
-    dThetaDeg: +dTheta.toFixed(2),
+    dCentroidPx: dCent === null ? null : +dCent.toFixed(3),
+    dThetaDeg: dTheta === null ? null : +dTheta.toFixed(2),
     bbox: {
       ae: [sa.minX, sa.minY, sa.maxX, sa.maxY],
       port: [sp.minX, sp.minY, sp.maxX, sp.maxY],
-      edgeErr: [+ (sp.minX - sa.minX).toFixed(1), +(sp.minY - sa.minY).toFixed(1), +(sp.maxX - sa.maxX).toFixed(1), +(sp.maxY - sa.maxY).toFixed(1)],
+      edgeErr: comparable
+        ? [+ (sp.minX - sa.minX).toFixed(1), +(sp.minY - sa.minY).toFixed(1), +(sp.maxX - sa.maxX).toFixed(1), +(sp.maxY - sa.maxY).toFixed(1)]
+        : null,
     },
     iou: +iou.toFixed(4),
-    iouCentroidAligned: +iouAligned.toFixed(4),
+    iouCentroidAligned: iouAligned === null ? null : +iouAligned.toFixed(4),
   });
   // velocity: consecutive-frame centroid delta comparison
-  if (prevA && prevFrame === fr - 1 && prevP) {
+  if (comparable && prevComparable && prevA && prevP && prevFrame === fr - 1) {
     const va = { x: sa.cx - prevA.cx, y: sa.cy - prevA.cy };
     const vp = { x: sp.cx - prevP.cx, y: sp.cy - prevP.cy };
     const dv = Math.hypot(va.x - vp.x, va.y - vp.y);
@@ -224,10 +238,21 @@ for (const fr of frames) {
       vecErrPx: +dv.toFixed(3),
     });
   }
-  prevA = sa; prevP = sp; prevFrame = fr;
+  if (comparable && prevComparable && prevFrame === fr - 1 && prevAeData) {
+    consecIoU.push(maskIoU(prevAeData, ae.data, ae.w, ae.h));
+  }
+  prevAeData = comparable ? ae.data : null;
+  prevA = comparable ? sa : null;
+  prevP = comparable ? sp : null;
+  prevFrame = fr;
+  prevComparable = comparable;
 }
 
-const finite = rows.filter((r) => typeof r.dCentroidPx === "number");
+const finite = rows.filter((r) => r.comparable === true && Number.isFinite(r.dCentroidPx));
+const notCompared = rows.filter((r) => r.comparable !== true);
+const blankAgreements = rows.filter((r) => r.reason === "bothBlank").length;
+const inkMismatches = rows.filter((r) => r.reason === "inkMismatch").length;
+const sizeMismatches = rows.filter((r) => r.reason === "sizeMismatch").length;
 const quant = (xs: number[], q: number) => {
   if (!xs.length) return null;
   const s = [...xs].sort((a, b) => a - b);
@@ -236,10 +261,15 @@ const quant = (xs: number[], q: number) => {
 const dCents = finite.map((r) => r.dCentroidPx);
 const ious = finite.map((r) => r.iou);
 const iousA = finite.map((r) => r.iouCentroidAligned);
-const vecErrs = velErr.map((v) => v.vecErrPx);
+const vecErrs = velErr.map((v) => v.vecErrPx).filter(Number.isFinite);
 const summary = {
   framesCompared: finite.length,
   framesRequested: frames.length,
+  framesNotCompared: notCompared.length,
+  blankAgreements,
+  inkMismatchFrames: inkMismatches,
+  sizeMismatchFrames: sizeMismatches,
+  notComparedFrames: notCompared.map((r) => ({ frame: r.frame, reason: r.reason ?? r.error ?? null, aeInk: r.aeInk ?? null, portInk: r.portInk ?? null })),
   aeOnly: [...aeByFrame.keys()].filter((n) => !portByFrame.has(n)),
   portOnly: [...portByFrame.keys()].filter((n) => !aeByFrame.has(n)),
   centroidErrPx: {
@@ -253,7 +283,59 @@ const summary = {
   },
 };
 
+// Pass/fail verdict. The owner's rule: missing values and zero compared
+// frames are failures, never passes. A set PASSES only when every
+// requested frame pair was comparable (no ink/size mismatches, no
+// one-sided frames), enough frames were compared, and the measured
+// errors stay inside the pixel tolerances below (chosen against the
+// AE-50% vs port-100% resolution gap; see verification/easing/README
+// notes in verification/goal/README.md §6-E).
+const TOL = {
+  minFrames: Number(opt("--min-frames", "24")),
+  maxCentroidMedPx: Number(opt("--max-centroid-med", "1.0")),
+  maxCentroidP90Px: Number(opt("--max-centroid-p90", "2.5")),
+  minIoUMedian: Number(opt("--min-iou-med", "0.85")),
+  maxVelMedPx: Number(opt("--max-vel-med", "0.5")),
+  maxVelP90Px: Number(opt("--max-vel-p90", "1.0")),
+  // A set where the AE side never moves is not easing evidence (e.g. a
+  // comp whose stroke groups all end outside the comp's time range).
+  // Motion is measured as 1 - median consecutive-frame mask IoU on the
+  // AE side: rotation/scale/deform motion barely moves the ink centroid
+  // but still changes the mask every frame; a static set stays at 1.0.
+  minMotion: Number(opt("--min-motion", "0.005")),
+};
+const failures: string[] = [];
+if (frames.length === 0) failures.push("no frame pairs found");
+if (summary.framesCompared < TOL.minFrames)
+  failures.push(`framesCompared ${summary.framesCompared} < minFrames ${TOL.minFrames}`);
+if (inkMismatches > 0) failures.push(`${inkMismatches} inkMismatch frames`);
+if (sizeMismatches > 0) failures.push(`${sizeMismatches} sizeMismatch frames`);
+if (summary.aeOnly.length || summary.portOnly.length)
+  failures.push(`one-sided frames aeOnly=${summary.aeOnly.length} portOnly=${summary.portOnly.length}`);
+const cMed = summary.centroidErrPx.median, cP90 = summary.centroidErrPx.p90;
+const vMed = summary.velocityVecErrPx.median, vP90 = summary.velocityVecErrPx.p90;
+if (cMed === null || cMed > TOL.maxCentroidMedPx)
+  failures.push(`centroid median ${cMed} > ${TOL.maxCentroidMedPx}px`);
+if (cP90 === null || cP90 > TOL.maxCentroidP90Px)
+  failures.push(`centroid p90 ${cP90} > ${TOL.maxCentroidP90Px}px`);
+if (summary.maskIoU.median === null || summary.maskIoU.median < TOL.minIoUMedian)
+  failures.push(`maskIoU median ${summary.maskIoU.median} < ${TOL.minIoUMedian}`);
+if (vMed !== null && vMed > TOL.maxVelMedPx)
+  failures.push(`velocity median ${vMed} > ${TOL.maxVelMedPx}px`);
+if (vP90 !== null && vP90 > TOL.maxVelP90Px)
+  failures.push(`velocity p90 ${vP90} > ${TOL.maxVelP90Px}px`);
+const motion = consecIoU.length
+  ? 1 - (quant(consecIoU, 0.5) ?? 1)
+  : 0;
+if (motion < TOL.minMotion)
+  failures.push(`ae frame-to-frame motion ${motion.toFixed(4)} < minMotion ${TOL.minMotion} (static set is not easing evidence)`);
+const verdict = failures.length ? "FAIL" : "PASS";
+
 mkdirSync(dirname(outPath), { recursive: true });
-writeFileSync(outPath, JSON.stringify({ summary, rows, velocity: velErr }, null, 2));
-console.log(JSON.stringify(summary, null, 2));
+writeFileSync(outPath, JSON.stringify({ tolerances: TOL, verdict, failures, summary, rows, velocity: velErr }, null, 2));
+console.log(JSON.stringify({ ...summary, tolerances: TOL, verdict, failures }, null, 2));
 console.log("wrote", outPath);
+if (verdict === "FAIL") {
+  console.log("NOT a reproduction: " + failures.join("; "));
+  process.exitCode = 1;
+}

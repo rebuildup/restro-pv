@@ -1,0 +1,13 @@
+- **12.00–12.50s:** The “Refine” operation shows only a small, localized red brush-stroke change; the overall feature layout reads as a dashboard of similarly weighted windows rather than a deliberate Decompose-led hierarchy.
+- **12.25–13.00s:** Motion is minimal and somewhat ambiguous because the large Decompose panel remains a dense, mostly static list while the visible change is isolated inside the much smaller Refine window.
+- **12.75–13.25s:** Refine’s red stroke becomes clearer, but it is too small to function as strong supporting evidence at this scale.
+- **13.25–13.50s:** The wide lower “Stroke edit” band appears abruptly relative to the surrounding layout, creating a hard structural reveal rather than a smoothly motivated transition.
+- **13.50–14.00s:** The wide band is visually subordinate to the large character/decompose imagery and does not clearly read as evidence of stroke editing; its controls are too small and dense to parse.
+- **14.00–14.75s:** The composition remains largely static, with repeated or near-identical UI frames and only subtle panel changes. This makes the three-second slice feel like held screenshots rather than continuous, intentional motion.
+- **14.75–15.00s:** The lower band persists while the upper panels are absent from this sampled framing, weakening the promised three-group hierarchy and creating a temporarily unbalanced layout.
+
+**Color/type/line consistency:** The monochrome grid, black characters, red accents, white panels, and compact white-on-black UI labels are visually consistent, but label typography is too small for comfortable reading.
+
+**Product truth:** The After Effects-style viewer chrome and dense control panels read as real plugin/UI captures rather than generic mockups; however, the sampled frames show too little observable interaction to make the operations immediately convincing.
+
+**Overall impression:** Clean and coherent, but visually overbuilt and under-animated—the feature windows read as an equal-box dashboard, with weak hierarchy and insufficiently legible evidence of the plugin’s actual stroke-decomposition workflow.

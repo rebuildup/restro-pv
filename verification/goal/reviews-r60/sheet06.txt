@@ -1,0 +1,11 @@
+The ending is only partially connected: the stroke separation is clear and continuous, but the return of the opening artwork feels more like a graphic replacement than the resolution of the same stroke system. The visual language is strong—black brush forms, red active stroke, grey interface panels, and a consistent grid—but the scale and framing shifts feel abrupt, and the final return image is cropped heavily rather than clearly “traveling” into place.
+
+Concrete defects:
+- **~15.5–16.0s:** The large 筆 artwork appears to expand from the viewer, but the transition is hard to read because the black character and surrounding UI panels visually merge into a dense, layered block.
+- **~16.0–16.5s:** The right-side image becomes extremely cropped; the character is cut off at the top and right edges, weakening the sense of a complete restored artwork.
+- **~16.5–17.5s:** Stroke separation is legible, but the red vertical stroke remains unusually dominant and nearly straight, so the sequence reads more as a highlighted overlay than a naturally authored writing-order separation.
+- **~17.5–17.8s:** The departing 筆 leaves the stage with a large amount of empty grid space on the right; the handoff to the returning 解 is not visually bridged.
+- **~17.8–18.0s:** The giant 解 enters from the right, but its scale and crop are so extreme that only a partial character is visible; the intended return to the confirmed opening composition is not fully readable.
+- **Throughout:** The left column remains rigidly fixed while the right stage changes dramatically, creating good product framing but limited compositional continuity.
+
+Overall: a stylish, legible brush-stroke breakdown, but the final return feels visually disconnected and insufficiently resolved.

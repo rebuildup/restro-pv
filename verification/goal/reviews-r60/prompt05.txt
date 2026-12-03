@@ -1,0 +1,12 @@
+IMPORTANT: Do NOT use any tools, do NOT read files, do NOT run commands. The attached image is a contact sheet: 12 frames sampled 0.25s apart from a 20s promo video, left-to-right top-to-bottom. Answer directly and immediately from the image alone.
+
+You are an expert motion-graphics art director. This slice covers seconds 12 to 15; cell k (row-major, 0..11) is at t = 12 + k*0.25s.
+
+Video context: 1080x1080 promo for "Restro", an After Effects plugin that decomposes Japanese characters into individual brush strokes. Fixed left column (brand/description); right stage carries content. This slice is entirely the 'features' act (11.7-15.5s): THREE window groups in a deliberate hierarchy — a LARGE Decompose window on the left, Merge and Refine stacked on the right, and a WIDE stroke-edit band across the lower area — each showing a REAL screen recording of a different plugin operation inside After Effects viewer chrome, with step labels.
+
+Judge harshly as a film:
+1. Does motion read as continuous and intentional? Or simultaneous fades / static images / empty frames?
+2. Spatial quality — THIS IS THE KEY QUESTION FOR THIS SLICE: is the visual hierarchy clear (does the large Decompose window read as the hero, the stacked pair as supporting, the wide band as evidence)? Does the layout still feel like a dashboard/grid of equal boxes, or does it have a focal point? Are labels legible?
+3. Color/type/line consistency.
+4. Product truth: do the windows look like real plugin operations or mockups?
+5. Concrete defects ONLY, each with timestamp. Then one-line overall impression. If fine, say so briefly.

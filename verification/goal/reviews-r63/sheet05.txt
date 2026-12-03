@@ -1,0 +1,34 @@
+**Verdict on this slice (12.00–15.00s): the hierarchy exists but does not survive contact with the edit — and roughly two-thirds of the slice is static.**
+
+**1. Motion / continuity**
+- The slice reads as an alternating hard cut between two completely different layouts: the three-window cluster (k0, k1, k2, k3, k4, k5, k8–k11) and the isolated wide "Stroke edit" band (k6, k7, k10). There is no visible transition, no shared anchor, no parallax, no motion blur — every change is a cut to an unrelated arrangement. Frames k0→k1 are near-identical (the layout barely changes for ~0.25s), then k1→k2 and k2→k3 introduce new boxes with no build.
+- Several boxes are empty for long stretches: the "Restro: Merge" panel (upper right) is a flat dark rectangle with no AE UI at k0, k1, k3, k4, k5, k8, k9, k10, k11 — it only acquires a layer list at k2. The "Restro: Refine" panel is a blank white sheet carrying only the character until k2. **Defect: empty/frozen panels for ~1s+, t≈12.0–12.75 and again 13.5–15.0.**
+- The big "筆" glyph in the Decompose window does not visibly decompose; it sits as a solid black shape at essentially the same size in every cluster frame. The one meaningful content change — the character appearing with stroke-order numerals in the Refine window (k2 onward) — is the only evidence of the actual product behaviour, and it is tiny.
+
+**2. Spatial hierarchy (the key question)** — **Fails.**
+- The intended hero/supported/evidence hierarchy is not readable. The "Decompose" window is not larger than its siblings: the white glyph sheets for Decompose, Merge and Refine are all roughly the same footprint, and the Decompose label sits on a panel that is the same size as the Merge/Refine panels. There is no scale contrast, no weight contrast, no centering on the hero.
+- The result is exactly the failure mode to avoid: a **dashboard of equal boxes**. Three white character cards of equal size in a row plus two more of equal size below reads as a grid of five interchangeable tiles; the eye has no entry point. The "Restro: Merge" tile is repeatedly the *most* visually prominent element (a large dark rectangle that reads heavier than the hero) because it is the only dark block in the top-right and it sits at the highest point of the right side.
+- The wide "Stroke edit" band (k6, k7, k10) is supposed to be evidence/supporting detail, but when it appears alone it occupies roughly the same visual mass as the entire cluster and the composition collapses to "one wide box floating in a big empty field." At k6 and k7 the band is the only content on screen, so it reads as the hero for those frames — a hierarchy inversion. **Defect: focal point inverts at t≈13.25 and 13.50.**
+- Labels are legible in principle (white text on dark strips, consistent "Restro: X" naming) but they are **too small and low-contrast at 1080×1080 delivery scale** — the "Restro: Decompose" / "Restro: Refine" / "Restro: Stroke edit" captions are borderline unreadable when the layout is viewed as a whole frame, and they sit at inconsistent baselines (Decompose label at the bottom of a tall panel, Merge/Refine labels at different heights, Stroke edit label under a short band).
+- The AE-layer lists inside the panels are decorative scale-texture: rows of "Normal" and checkbox glyphs are readable as fake UI but the text is sub-pixel, so it reads as a texture fill rather than a real screen recording. **Defect: mockup-like, not product-truth.**
+
+**3. Color / type / line consistency**
+- Type is consistent (heavy geometric sans for the brand, CJK headline 筆画復元, monospace-ish captions). Line weights are consistent. The palette is disciplined (white / near-black / one red accent in the "R" of Restro and in the AE logo) — but the red accent is **almost entirely confined to the left column**, so the stage carries zero brand color while the stage is supposed to be selling the plugin.
+- The left column is fully static across all 12 frames (brand block, AE WORKFLOW, two body paragraphs) and is duplicated verbatim in all four frames of every row — no emphasis, no read-on progression, no change to signal the act.
+
+**4. Product truth**
+- The windows read as **mockups, not screen recordings.** No After Effects viewer chrome, no timeline, no composition panel, no red keyframe/anchor evidence. They are white character sheets with pasted-on dark rectangles containing generic "Normal" checkbox columns. Nothing on screen demonstrates "decompose into individual brush strokes" in the stage; the character stays solid. The only genuine-looking detail is the stroke-order numerals appearing over the character at k2 (13.0s) and k3–k11, which is the best moment in the slice and should be the hero rather than a small inset.
+
+**5. Concrete defects with timestamps**
+- 12.00–12.25: Merge panel is an empty black rectangle; Refine panel absent/blank — stage looks unfinished.
+- 12.25–12.75: Refine panel appears as a bare white card with the character, no UI, no label animation; new panels pop in instantly.
+- 12.75 (k2): Merge panel suddenly fills with a layer list — a hard swap, no build.
+- 12.75–13.00: Decomp/Merge/Refine tiles are all the same size; no hero emphasis.
+- 13.00–13.25 (k3): stroke-order numerals first appear, but at ~1/6 of the hero's area; the payoff is buried.
+- 13.25 and 13.50 (k6, k7): entire cluster cuts away, leaving only the wide Stroke edit band — hierarchy inverted, ~70% of the frame is empty grid.
+- 13.50–13.75: cut back to the full cluster with no transition; layout states alternate rather than progress.
+- 13.75–15.00 (k8–k11): the layout simply repeats; Merge panel again a blank dark rectangle in most frames, Decompose glyph unchanged, no visible decomposition at any point.
+- Throughout 12.0–15.0: zero visible motion (no stroke separation, no panel movement, no camera push); only appears/disappears of static panels.
+- Throughout: right stage lacks any red brand accent; left column is inert.
+
+**Overall impression:** a static, evenly-weighted dashboard of five interchangeable mockup tiles that hard-cuts to an equally weighty single band, with the actual product payoff (stroke-order numerals) relegated to a small inset and no real decomposition ever shown.

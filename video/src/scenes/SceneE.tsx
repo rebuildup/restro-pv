@@ -51,11 +51,11 @@ import { AE_RENDER_CAMERA } from "../design/rig.ts";
 //       character and settles back — and everything else moves as one
 //       body. There is no per-stroke sine drift: r37's wobble is gone.
 //
-//   E2  THE STROKES LEAVE (17.02 -> 17.72). The character comes apart in
+//   E2  THE STROKES LEAVE (17.02 -> 17.65). The character comes apart in
 //       its own writing order. This is the film's last idea about what
 //       the product does, and it is a separation, not a fade.
 //
-//   E3  THE RETURN (17.72 -> 19.07). The giant 解 — the film's opening
+//   E3  THE RETURN (17.35 -> 18.80). The giant 解 — the film's opening
 //       image, the confirmed thumbnail's own arrangement — comes back at
 //       the projection it had at the cut into scene A2 (world.ts
 //       TITLE_PLACEMENT). It arrives as a body of strokes that travel
@@ -112,12 +112,20 @@ const ACCENT_EXIT_DUR = 0.22;
 // its own place in the character, so the image builds from the frame
 // edge inward instead of appearing.
 const KAI_IN = ECUE.kaiIn;
-// The return travels slowly enough that it is still moving when the
-// purchase information starts being set (~19.2s): settling at 18.72
-// left a ~0.5s static hold before the copy (r54 dead beat f449-461).
-const KAI_TRAVEL = 1.35;
-/** how far the strokes travel in from the right, in screen px */
-const KAI_OFFSET = 220;
+// The return starts while the last strokes are still leaving, so the
+// departure and the return are one hand-off instead of the ~0.17s empty
+// plateau r58 measured at 17.58-17.71. It travels slowly enough that it
+// is still moving while the purchase information is being set from
+// 18.60: settling at 18.80 keeps the copy's arrival inside the same
+// closing gesture instead of after a hold.
+const KAI_TRAVEL = 1.45;
+/** how far the strokes travel in from the right, in screen px. r55
+    review read the 220px shift as an abrupt pop; r60 review then read
+    the 340px shift as an empty stage until ~17.8 and a partial,
+    unreadable character at ~18.0. 160px keeps part of the character on
+    the stage edge through the approach while still reading as a
+    travel, not a cut. */
+const KAI_OFFSET = 160;
 const INK: [number, number, number] = COLOR.inkRGB;
 // vermilion — the same accent as the seal of scene C's work 01
 const ACCENT: [number, number, number] = COLOR.brandRGB;

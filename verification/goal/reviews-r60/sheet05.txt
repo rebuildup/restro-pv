@@ -1,0 +1,12 @@
+- **12.00–12.25:** The three-window composition arrives already populated, but the wide “Stroke edit” band is initially a pale, ghosted overlay. This looks like a crossfade or unfinished render rather than a deliberate reveal.
+- **12.25–12.75:** The stroke-edit band resolves into a clear, wide evidence strip. However, its white character preview is much larger than the supporting windows and competes with the Decompose hero.
+- **12.00–14.75:** The layout reads as a dashboard of similarly styled white cards, not a strong hierarchy. “Decompose” is only marginally larger than the stacked Merge/Refine cards, while the oversized character previews and wide lower band pull attention away from the intended hero.
+- **12.00–12.50:** Several panes contain near-empty dark fields or sparse controls, weakening the impression that three distinct operations are actively demonstrated.
+- **12.00–14.75:** Labels are visible and consistently styled, but the tiny UI text inside the screenshots is effectively unreadable at 1080×1080.
+- **12.00–14.75:** The viewer chrome and plugin panels look like real After Effects captures rather than generic mockups; the changing stroke layers and highlighted controls support product truth.
+- **12.75–14.75:** Motion is mostly incremental UI/stroke updates rather than a strong visible transformation. The Decompose preview remains largely static while the Refine example eventually shows red selection/highlight marks, making the final state feel more demonstrative than the earlier frames.
+- **12.00–14.75:** Color and typography are coherent—black/white panels, red accents, grid background, and consistent label treatment—but the repeated boxed framing makes the composition visually flat.
+- **12.00–12.25:** The pale stroke-edit overlay has weak contrast and reads as an empty or partially faded frame.
+- **12.75–14.75:** The top Merge preview and lower Refine preview are cramped and visually similar, so their distinct roles are not immediately legible.
+
+**Overall:** Real, credible plugin footage with consistent styling, but the promised hero/supporting hierarchy is too weak; it reads as a neat dashboard of equal boxes rather than a sharply directed feature sequence.

@@ -1,0 +1,18 @@
+**Verdict: mostly resolved, with a few real but minor issues.**
+
+Frame-by-frame (t = 18 + k·0.25s, cells 0–7 are the 8 readable frames; cells 8–11 are black):
+
+- **18.00–18.75 (k0–k3)** — Lockup + brush 解 present, but the purchase block ("BOOTH で販売中" / URL) is *not yet on screen*. The end card is still incomplete.
+- **18.75 (k3)** — BOOTH line + red URL appear, already fully readable. URL legible at this size but small: it is red-on-white at roughly 5–6 px cap height in a 1080 frame; borderline for a purchase CTA, and the red-on-white is the weakest contrast element in the composition.
+- **19.00–19.75 (k4–k7)** — Full end card holds: Ae badge, "AFTER EFFECTS PLUGIN", Restro wordmark, 筆画復元, tagline, BOOTH line, URL, and "Stroke Reconstruction for After Effects" footnote. Framing matches the thumbnail: giant 解 cropped by the right/top frame edge, info column left. Composition is symmetric with the opening.
+- **~19.6–20.0 (k8–k11)** — Fade to black, ~1.2 s. Clean.
+
+Concrete defects:
+
+1. **18.00–18.75 (k0–k2)** — Missing CTA: the three lowest left-column elements (BOOTH line, URL, footnote) are absent for the first ~0.75 s of the slice. The final composition is not yet the thumbnail's confirmed end card; the frame at 18.00 reads as an earlier lockup state, so the URL gets only ~1.85 s of screen time before the fade. Adequate but thin for a purchase beat — no callout, no hold-and-emphasize.
+2. **18.75 (k3)** — The URL/BOOTH block pops in as a hard cut with no easing, no slide/fade, no color or scale accent. It lands at full opacity in one frame, which feels like a paste rather than a designed beat; it is the least "motion-graphics" moment in the film.
+3. **18.75 (k4–k7)** — URL legibility: `361do.booth.pm/items/9029239` in red small text, roughly 6–7% of frame width. It survives a still frame, but at typical mobile playback the digits are hard to scan. No emphasis (no underline, no box, no scale-up, no QR) to guarantee the URL is read in the ~1.2 s before black.
+4. **19.00–19.75 (k4–k7)** — The end card is completely static for ~1.0 s. Acceptable for an end card, but there is zero "resolved" motion — no brush-stroke settle, no final character lock, no gentle drift. It reads as a frozen frame rather than a landed one. Also, the giant 解 is cropped so aggressively by the top and right edges that the right-hand 刀/牛 radicals are barely readable as a character; as a brand end card it is graphically strong but semantically partial.
+5. **~19.6 (k8)** — Fade begins slightly earlier than stated (~19.6 confirmed black at k8 ≈ 20.0? — black from k8, i.e. ~20.0 s or earlier depending on cell offset; the first all-black cell is k8 = 20.0 s, and k7 = 19.75 s is still fully lit) — black arrives with no audio-visual punctuation (no logo sting, no final stroke accent), and the cut leaves the last lit frame as a still image with no visual "close."
+
+Overall: a credible, on-brand end card with correct thumbnail framing and a readable-if-small purchase URL, held for ~1.2 s and faded cleanly — but the CTA block is pasted in abruptly, under-emphasized, and on screen for barely two seconds.
