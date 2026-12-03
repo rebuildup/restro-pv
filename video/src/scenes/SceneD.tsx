@@ -106,25 +106,32 @@ interface WinSpec {
   lift: "back" | "mid" | "front";
   /** viewer share of the content box; lower values give the layer list more room */
   viewShare?: number;
+  /** hero windows get a brand-red edge so the focal point survives the contact-sheet scale */
+  accent?: boolean;
 }
 
+// Each feed opens BEFORE its operation cluster so the window shows the
+// populated "before" state (viewer glyph + full layer list) and the
+// operation lands as a visible change instead of the panel sitting
+// empty or half-drawn. r63 review: Merge/Refine read as blank panels
+// because the takes started mid-operation.
 const DECOMPOSE: Feed = {
   src: "assets/rec/ae-decompose-take2.mp4",
-  from: 70, // t≈2.9s — the command is landing, rows already arriving
-  frames: 88, // t≈2.9..6.1s — rows land and hold
-  screenFrames: 92,
+  from: 36, // t≈1.5s — pre-op state, then the command lands ~2.9s
+  frames: 104, // t≈1.5..5.8s — rows land and hold
+  screenFrames: 106,
 };
 const MERGE: Feed = {
   src: "assets/rec/ae-merge-ui.mp4",
-  from: 80, // t≈3.3s — selection already made, collapse about to run
-  frames: 84, // t≈3.3..6.8s — collapse, settle
-  screenFrames: 88,
+  from: 30, // t≈1.25s — selection made, rows still expanded
+  frames: 100, // t≈1.25..5.4s — collapse runs ~3.3..5.3s, then holds
+  screenFrames: 104,
 };
 const REFINE: Feed = {
   src: "assets/rec/ae-refine-ui.mp4",
-  from: 114, // t≈4.75s — rebuild already started
-  frames: 86, // t≈4.75..8.4s — rebuild and redraw
-  screenFrames: 90,
+  from: 58, // t≈2.4s — pre-rebuild state
+  frames: 112, // t≈2.4..7.1s — rebuild ~4.7..7.1s, redraw, hold
+  screenFrames: 114,
 };
 const STROKE: Feed = {
   src: "assets/rec/ae-stroke-edit-ui.mp4",
@@ -159,6 +166,10 @@ const W_DECOMPOSE: WinSpec = {
   list: DECOMPOSE,
   arrive: { from: -2, to: 14, kind: "travel", dx: -120, dy: 0 },
   lift: "back",
+  // The hero carries the film's one red accent so the focal point is
+  // readable at delivery scale (r60-r63 reviews: no brand colour on
+  // the stage, hierarchy unreadable).
+  accent: true,
 };
 
 const W_MERGE: WinSpec = {
@@ -410,6 +421,18 @@ const DWindow: React.FC<{ win: WinSpec; f: number }> = ({ win, f }) => {
         >
           <WindowFootage win={win} />
         </div>
+        {win.accent ? (
+          <div
+            style={{
+              position: "absolute",
+              left: FRAME_W,
+              top: FRAME_W,
+              bottom: FRAME_W,
+              width: 6,
+              background: COLOR.brand,
+            }}
+          />
+        ) : null}
       </div>
     </div>
   );
@@ -455,8 +478,8 @@ export const SceneD: React.FC<{ t: number }> = ({ t }) => {
         style={{
           position: "absolute",
           inset: 0,
-          transform: `translate(${-6 * push}px, ${-9 * push}px) scale(${
-            1 + 0.035 * push
+          transform: `translate(${-9 * push}px, ${-13 * push}px) scale(${
+            1 + 0.05 * push
           })`,
           transformOrigin: PIVOT,
         }}
