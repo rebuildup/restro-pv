@@ -1,0 +1,23 @@
+**Verdict: the ending reads as two separate films, with a dead gap between them.**
+
+**1. Semantics** — The 筆 rebuild, the spine-stroke lift-and-settle, and the stroke-by-stroke disassembly are one coherent idea (cells 0–8). But at ~17.4s the giant 解 arrives from the right as a *different character* at a *different scale* — it reads as a new, unrelated shot dropped in, not as the return of "the film's opening image." There's no visual rhyme carried across the cut: the 筆 is a compact black glyph on a grid, the 解 is a dense, tall, cropped calligraphic form. The connective tissue (red spine stroke, grid, framing) is absent from the 解 frames. Also, no purchase info appears in the left column in any of the 12 cells — the left column still shows the old "文字の輪郭から、筆画とのシェイプへ。" caption at 17.25–17.75s, i.e., the promised purchase setup never lands in this slice.
+
+**2. Motion continuity** — Cells 0–2 are near-static (the collage holds, no perceptible change), then cells 3–8 are a clean, legible decomposition sequence: the red spine stroke rotates and tilts as it lifts, strokes peel off progressively, the character reduces to three horizontal bars, then to two. Cells 9–11 jump-cut to the 解 entering from the right at frame 10 and settling at 11 — fine as a move, but it's a hard cut into a new visual world. Cells 0–2 have essentially no motion: three consecutive frames of a static screenshot collage with identical content.
+
+**3. Spatial quality** — Strong during the 筆 act: the red stroke sits in a different plane than the black glyph (clear layering), scale contrast between the UI thumbnails and the oversized character is good, hierarchy is clear. But the 解 frames lose this: it's a flat, semi-transparent-looking silhouette, cropped hard at the right edge with no depth cue, no grid alignment, and it partially collides with the "Restro" logotype's territory at frame 11 (the right stroke runs into/behind the logo's zone). The character is also visibly low-contrast/dark-on-light with muddy overlapping strokes, unlike the crisp black 筆.
+
+**4. Color/type/line consistency** — Palette is disciplined (black/white/grid-grey with a single red accent) through cell 9. The 解 inherits the palette but at lower opacity and with a different line quality (thinner, more calligraphic, translucent), which reads as a different asset. Type in the left column is consistent throughout.
+
+**Concrete defects (timestamped)**
+
+- **15.00–15.50** — Dead air: three consecutive frames show an identical static screenshot collage; no movement, no emphasis, no build. Reads as a held frame with no reason to hold.
+- **15.50–16.25** — The restored 筆 artwork is presented at small scale inside the mock viewer; the "returns out of the viewer and grows" is not legible — the viewer box and the artwork occupy nearly the same footprint in cells 0–2.
+- **16.25** — Frame 3 shows a visible hard cut: the giant 筆 appears at a different position/scale than the viewer artwork, with an abrupt jump rather than a continuous grow.
+- **16.75–17.25** — Decomposition is legible and well-paced; no defect. (Noted for contrast.)
+- **17.25** — Frame 9: the character has reduced to three horizontal bars and the grid behind is empty; the stage reads as underfilled, with no anchor element.
+- **17.50–17.75** — Hard cut to 解: no transition, no shared grid, no carried red accent; the two ideas don't touch.
+- **17.75** — Frame 11: 解 is cropped by the right frame edge and its right-hand strokes overlap the "Restro / 筆画復元" logotype column — collision between hero content and fixed brand furniture.
+- **17.50–18.00** — Purchase info never appears in the left column; the caption still reads the mid-film line "文字の輪郭から、筆画とのシェイプへ。" — the closing beat's copy is missing.
+- **Throughout** — 筆 and 解 are inconsistent in weight/opacity: 筆 is solid black, 解 is a lighter, semi-transparent, thin-stroke rendering, so the "return of the opening image" does not look like the same artwork.
+
+**Overall impression:** A clean, well-crafted 筆 decomposition sequence that ends on a hard cut to an unrelated, differently-rendered character with no transition, no purchase copy, and no shared visual grammar — the ending does not close.

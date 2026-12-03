@@ -1,0 +1,8 @@
+- **18.00s:** The end-card composition is already established and matches the intended thumbnail framing: oversized cropped 解 on the right, Restro branding on the left.
+- **18.75s:** Purchase information (“BOOTH で販売中” and the red URL `361do.booth.pm/items/9029239`) appears, but the URL is very small and low-contrast against the grid, making it difficult to read quickly.
+- **19.00s:** The completed card holds with no disruptive movement; the logo, product name, and purchase block remain visible.
+- **19.25s:** The tiny footer/legal line at the bottom left is essentially illegible and adds visual noise without useful readability.
+- **19.50s–20.00s:** The frame fades fully to black. The final readable end card therefore lasts roughly **1.5–1.75 seconds**, but the actionable URL is too small for comfortable viewing during that brief window.
+- **19.75s onward:** Full black holds until the end; this is an abrupt, empty finish rather than a clearly resolved closing beat.
+
+**Overall:** The intended end-card composition is strong and confidently matches the thumbnail, but the purchase URL is undersized and the final black hold feels long and unresolved.

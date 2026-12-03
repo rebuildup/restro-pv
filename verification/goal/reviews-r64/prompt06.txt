@@ -1,0 +1,12 @@
+IMPORTANT: Do NOT use any tools, do NOT read files, do NOT run commands. The attached image is a contact sheet: 12 frames sampled 0.25s apart from a 20s promo video, left-to-right top-to-bottom. Answer directly and immediately from the image alone.
+
+You are an expert motion-graphics art director. This slice covers seconds 15 to 18; cell k (row-major, 0..11) is at t = 15 + k*0.25s.
+
+Video context: 1080x1080 promo for "Restro", an After Effects plugin that decomposes Japanese characters into individual brush strokes. Fixed left column (brand/description); right stage carries content. Acts in this slice: the closing act opens ~15.5s — the restored 筆 artwork returns out of the application's own viewer and grows into the film's framing (one spine stroke lifts free and settles back), then at ~16.5s the character comes apart stroke by stroke in writing order, and at ~17.4s the film's opening image — a giant brush character 解 at the confirmed thumbnail's composition — travels back in from the right while purchase info is set in the left column.
+
+Judge harshly as a film:
+1. Does the ending connect semantically — does the departure of the strokes and the return of the confirmed image read as one continuous idea, or as unrelated events with a gap?
+2. Does motion read as continuous and intentional? Or static images / empty frames?
+3. Spatial quality: depth, layering, scale contrast, clear hierarchy.
+4. Color/type/line consistency.
+5. Concrete defects ONLY, each with timestamp. Then one-line overall impression. If fine, say so briefly.
