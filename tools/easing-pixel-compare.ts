@@ -295,8 +295,8 @@ const summary = {
   inkMismatchFrames: inkMismatches,
   sizeMismatchFrames: sizeMismatches,
   notComparedFrames: notCompared.map((r) => ({ frame: r.frame, reason: r.reason ?? r.error ?? null, aeInk: r.aeInk ?? null, portInk: r.portInk ?? null })),
-  aeOnly: [...aeByFrame.keys()].filter((n) => !portByFrame.has(n)),
-  portOnly: [...portByFrame.keys()].filter((n) => !aeByFrame.has(n)),
+  aeOnly: [...aeByFrame.keys()].filter((n) => !portByFrame.has(n) && n >= fMin && n <= fMax),
+  portOnly: [...portByFrame.keys()].filter((n) => !aeByFrame.has(n) && n >= fMin && n <= fMax),
   centroidErrPx: {
     median: quant(dCents, 0.5), p90: quant(dCents, 0.9), max: dCents.length ? Math.max(...dCents) : null,
   },

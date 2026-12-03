@@ -83,21 +83,22 @@ type Roi = { x: number; y: number; w: number; h: number };
 //   ROI_VIEW  the comp viewer's glyph area — the #f7f7f7 canvas is
 //             ~(370,0,986,748); the crop keeps the whole 筆 glyph plus
 //             the corridor a separated stroke travels through.
-//   ROI_LIST  the timeline's layer rows — names first, rows y~752..950.
+//   ROI_LIST  the timeline's layer rows — the band y≈780..1140 where
+//             the takes' frame diffs actually concentrate.
 // ---------------------------------------------------------------------------
 
 const ROI_VIEW: Roi = { x: 430, y: 150, w: 900, h: 680 };
-// The layer rows live at source y≈752..950 (measured on the takes: the
-// bright band ends ~y745, rows run to ~y915, empty timeline canvas
-// below). The old y884..1136 window caught mostly empty canvas — the
-// r65/r66 reviews read the list strips as "static black fields".
-//
-// The ROI now extends through the empty timeline lanes (to y1392) and
-// is TOP-LEFT anchored: every strip shows the same source band — all
-// the rows plus the lanes beneath them — regardless of the strip's
-// height, so the rows never crop differently per channel. The lanes
-// below the rows are real take pixels (empty timeline), not backing.
-const ROI_LIST: Roi = { x: 56, y: 752, w: 660, h: 640 };
+// The layer rows live across the take's lower band: measured on
+// ae-decompose-take2.mp4 (frame diff t=2.5 vs t=6.0) the operation's
+// rows land and change in y≈860..1100, x≈40..2160 — the earlier
+// y752..950 window sat ABOVE the action and read as a static field.
+// This ROI covers the whole band and stops at the names column's right
+// edge: at the strip's ~380px width a wider ROI would shrink the row
+// text below legibility (r68 review: "row changes not clearly
+// perceptible"). The strips are top-left anchored so every channel
+// shows the same source region — names column first, rows below —
+// regardless of strip size.
+const ROI_LIST: Roi = { x: 40, y: 780, w: 620, h: 360 };
 
 // ---------------------------------------------------------------------------
 // One feed = one take's operation window. trimBefore is in SOURCE frames
@@ -118,6 +119,10 @@ interface Feed {
 interface RegionSpec {
   id: string;
   label: string;
+  /** one-line plain-language outcome, so the four channels are
+      distinguishable by WHAT THEY DO, not only by title (r69 review:
+      "distinguishable by title only; demonstrated behavior is not") */
+  desc: string;
   /** position inside the bench frame, bench-local px */
   x: number;
   y: number;
@@ -126,13 +131,6 @@ interface RegionSpec {
   view: Feed;
   list: Feed;
   arrive: { from: number; to: number; kind: "travel" | "settle"; dx: number; dy: number };
-  /**
-   * Height of the layer-list strip inside the channel; the viewer takes
-   * the rest. The list is the operation's evidence — measured frame
-   * diffs on the takes show ~10-20x more change in the row band than
-   * anywhere in the comp viewer — so it gets the dominant share.
-   */
-  listH: number;
   /**
    * Scene-local frame range (f0 = the scene's first frame) during which
    * this feed's operation cluster is actually on screen. The tag's red
@@ -181,17 +179,19 @@ const STROKE: Feed = {
  * panel with a header, four internal channels and a progress rule.
  * Four horizontal tracks stacked inside the one bench — the instrument
  * reads as a single timeline of operations, not four pasted windows.
- * Every track is full bench width so the layer rows show ALL their
- * columns (names, toggles, keyframe area) at a legible scale; Decompose
- * is the entry operation and takes the tallest track. Measured on the
- * takes: the row band carries ~10-20x the temporal change of the comp
- * viewer, so the list strip is the dominant share of each track and
- * the viewer strip is context, not evidence.
+ * Each track pairs the two regions that carry the causality SIDE BY
+ * SIDE: the comp viewer on the left (the result the viewer sees,
+ * ~190px so the glyph is actually readable — the r67 review read the
+ * 62px strips as "white canvas with black blocks") and the timeline's
+ * layer list on the right (the operation's evidence, showing the full
+ * measured row band y≈780..1140). Decompose is the entry operation and
+ * takes the tallest track.
  */
 const REGIONS: RegionSpec[] = [
   {
     id: "DECOMPOSE",
     label: "Decompose",
+    desc: "1つの筆画グループ → 13のストロークレイヤー",
     x: 10,
     y: 92,
     w: 574,
@@ -199,12 +199,12 @@ const REGIONS: RegionSpec[] = [
     view: DECOMPOSE,
     list: DECOMPOSE,
     arrive: { from: -2, to: 14, kind: "travel", dx: -140, dy: 0 },
-    listH: 158,
     op: [33, 99],
   },
   {
     id: "MERGE",
     label: "Merge",
+    desc: "13のストロークレイヤー → 1つのグループ",
     x: 10,
     y: 350,
     w: 574,
@@ -212,12 +212,12 @@ const REGIONS: RegionSpec[] = [
     view: MERGE,
     list: MERGE,
     arrive: { from: 2, to: 20, kind: "settle", dx: -40, dy: 24 },
-    listH: 128,
     op: [46, 96],
   },
   {
     id: "REFINE",
     label: "Refine",
+    desc: "ストロークを再構成して描き直す",
     x: 10,
     y: 578,
     w: 574,
@@ -225,12 +225,12 @@ const REGIONS: RegionSpec[] = [
     view: REFINE,
     list: REFINE,
     arrive: { from: 6, to: 24, kind: "settle", dx: 40, dy: -20 },
-    listH: 128,
     op: [54, 100],
   },
   {
     id: "STROKE",
     label: "Stroke edit",
+    desc: "1本のストロークをキーで独立して動かす",
     x: 10,
     y: 806,
     w: 574,
@@ -238,7 +238,6 @@ const REGIONS: RegionSpec[] = [
     view: STROKE,
     list: STROKE,
     arrive: { from: 10, to: 28, kind: "travel", dx: 110, dy: 26 },
-    listH: 128,
     op: [35, 66],
   },
 ];
@@ -331,12 +330,13 @@ const CropFeed: React.FC<{ feed: Feed; roi: Roi; w: number; h: number; anchor?: 
  * synchronised. The function tag floats over the footage's top-left —
  * it is chrome of the bench, not a bar of the window.
  */
-const VIEWER_H = 62;
+const VIEW_W = 300;
+const GAP_W = 8;
 const TAG_H = 24;
 
 const RegionFootage: React.FC<{ reg: RegionSpec; f: number }> = ({ reg, f }) => {
-  const listH = Math.min(reg.listH, reg.h - VIEWER_H - TAG_H);
-  const viewH = reg.h - listH - TAG_H;
+  const contentH = reg.h - TAG_H;
+  const listW = reg.w - VIEW_W - GAP_W;
   const active = f >= reg.op[0] && f <= reg.op[1];
   return (
     <>
@@ -345,25 +345,25 @@ const RegionFootage: React.FC<{ reg: RegionSpec; f: number }> = ({ reg, f }) => 
           position: "absolute",
           left: 0,
           top: TAG_H,
-          width: reg.w,
-          height: viewH,
+          width: VIEW_W,
+          height: contentH,
           overflow: "hidden",
         }}
       >
-        <CropFeed feed={reg.view} roi={ROI_VIEW} w={reg.w} h={viewH} />
+        <CropFeed feed={reg.view} roi={ROI_VIEW} w={VIEW_W} h={contentH} />
       </div>
       <div
         style={{
           position: "absolute",
-          left: 0,
-          top: TAG_H + viewH,
-          width: reg.w,
-          height: listH,
+          left: VIEW_W + GAP_W,
+          top: TAG_H,
+          width: listW,
+          height: contentH,
           overflow: "hidden",
-          borderTop: `1px solid ${AE_UI.panelAlt}`,
+          borderLeft: `1px solid ${AE_UI.panelAlt}`,
         }}
       >
-        <CropFeed feed={reg.list} roi={ROI_LIST} w={reg.w} h={listH} anchor="topleft" />
+        <CropFeed feed={reg.list} roi={ROI_LIST} w={listW} h={contentH} anchor="topleft" />
       </div>
       {/* The function tag: lit with the brand tick only while this
           channel's operation is actually running on screen. */}
@@ -397,6 +397,31 @@ const RegionFootage: React.FC<{ reg: RegionSpec; f: number }> = ({ reg, f }) => 
           }}
         />
         {reg.label}
+      </div>
+      {/* The outcome line: what this operation actually did, in plain
+          words. r69 review: the four rows were "distinguishable by
+          title only" — the captions make each channel's result readable
+          without decoding the screen capture. */}
+      <div
+        style={{
+          position: "absolute",
+          left: 10,
+          right: 10,
+          bottom: 6,
+          zIndex: 2,
+          padding: "4px 10px",
+          background: "rgba(10, 10, 12, 0.78)",
+          fontFamily: TYPE.uiFont,
+          fontSize: TYPE.scale.meta,
+          fontWeight: TYPE.uiBold,
+          letterSpacing: "0.04em",
+          color: "#d8d8de",
+          whiteSpace: "nowrap",
+          overflow: "hidden",
+          textOverflow: "ellipsis",
+        }}
+      >
+        {reg.desc}
       </div>
     </>
   );

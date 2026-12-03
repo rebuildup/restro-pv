@@ -114,18 +114,19 @@ const ACCENT_EXIT_DUR = 0.22;
 const KAI_IN = ECUE.kaiIn;
 // The return starts while the last strokes are still leaving, so the
 // departure and the return are one hand-off instead of the ~0.17s empty
-// plateau r58 measured at 17.58-17.71. It travels slowly enough that it
-// is still moving while the purchase information is being set from
-// 17.55: settling at 18.80 keeps the copy's arrival inside the same
-// closing gesture instead of after a hold.
-const KAI_TRAVEL = 1.45;
+// plateau r58 measured at 17.58-17.71. r69 review read the still-moving
+// character under the purchase copy as "the end card layered onto the
+// animation": the travel now settles at ~18.35, before the copy's last
+// line lands, so the payoff holds as a finished artwork for a full
+// second before the fade.
+const KAI_TRAVEL = 1.0;
 /** how far the return rises from below the frame, in screen px. r64
     review read the horizontal sweep as "a hard cut into a new visual
     world": the character crossed the whole stage and collided with the
     Restro logotype's territory mid-travel. A vertical rise keeps the
     confirmed horizontal arrangement fixed — nothing crosses the logo —
     while still reading as a travel, not a cut. */
-const KAI_OFFSET = 140;
+const KAI_OFFSET = 120;
 const INK: [number, number, number] = COLOR.inkRGB;
 // vermilion — the same accent as the seal of scene C's work 01
 const ACCENT: [number, number, number] = COLOR.brandRGB;
@@ -198,7 +199,7 @@ function buildData() {
     return {
       rank: r,
       dir,
-      bloom: 16 + (r % 4) * 7,
+      bloom: 20 + (r % 4) * 8,
       near: Math.exp(
         -Math.hypot(s.center[0] - accentC[0], s.center[1] - accentC[1]) / 240,
       ),
@@ -295,7 +296,7 @@ export const SceneE: React.FC<{ t: number }> = ({ t }) => {
   // The bloom: the strokes ease out of the core before they leave. It
   // starts well before the exit, so the separation is the film's last
   // idea rather than a cut to the card.
-  const bloom = easeOutCubic(clamp01(seg(t, 15.6, 17.02)));
+  const bloom = easeOutCubic(clamp01(seg(t, 15.5, 17.0)));
   // The arrival gather: the strokes come out of the viewer slightly
   // apart and close into the character.
   const gather = 1 - easeOutCubic(clamp01(seg(t, HERO_FROM, HERO_FROM + 0.62)));
@@ -304,9 +305,9 @@ export const SceneE: React.FC<{ t: number }> = ({ t }) => {
   // It is the ONLY stroke that acts alone; everything else travels with
   // the camera as one body.
   const accentLift = (tt: number) => {
-    const crouch = -6 * Math.sin(Math.PI * clamp01(seg(tt, 15.62, 15.85)));
-    const up = 46 * easeOutCubic(seg(tt, 15.9, 16.4));
-    const back = -46 * easeOutCubic(seg(tt, 16.55, 16.65));
+    const crouch = -8 * Math.sin(Math.PI * clamp01(seg(tt, 15.62, 15.9)));
+    const up = 60 * easeOutCubic(seg(tt, 15.95, 16.45));
+    const back = -60 * easeOutCubic(seg(tt, 16.6, 16.8));
     return crouch + up + back;
   };
   const lift = accentLift(t);
@@ -327,7 +328,7 @@ export const SceneE: React.FC<{ t: number }> = ({ t }) => {
     // the spine lifts and its neighbours answer it
     const isAccent = i === accentIndex;
     const own = isAccent ? lift : -0.22 * lift * m.near;
-    const tiltA = isAccent ? (lift / 46) * 4 : 0;
+    const tiltA = isAccent ? (lift / 60) * 4 : 0;
     // the exit: each stroke leaves in its own direction and time — far
     // enough that the departure reads as the strokes parting, not as a
     // dissolve
@@ -367,7 +368,7 @@ export const SceneE: React.FC<{ t: number }> = ({ t }) => {
   const kaiU = clamp01((t - KAI_IN) / KAI_TRAVEL);
   const kaiTravel = kaiU <= 0 ? 0 : 1 - aepTravel(kaiU);
   const kaiShift = KAI_OFFSET * kaiTravel;
-  const kaiScale = 1 + 0.025 * kaiTravel;
+  const kaiScale = 1 + 0.015 * kaiTravel;
 
   if (!heroLive && !kaiLive) return null;
 

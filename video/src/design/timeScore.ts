@@ -92,13 +92,14 @@ export const TIME = {
  *           unmet; r65 moved it to 17.95 and the slice still ended
  *           before the first line was readable, so it now starts at
  *           17.55 — every line is fully set by ~18.2, giving the URL
- *           ~1.85s of clean reading time before the 19.75 fade — the
+ *           ~1.1s of clean reading time before the 19.3 fade — the
  *           r57/r60 failures were the copy arriving DURING the fade,
  *           which an earlier start fixes without shortening the hold.
- *           r66 review sampled the tail and saw NO fade at all: the
- *           0.15s fade lived entirely inside the last four frames, so
- *           it now starts at 19.75 over 0.25s — visible, still a fade.
- *   19.75   the film fades out on the confirmed frame
+ *           r66/r67 reviews sampled the tail and saw NO fade at all:
+ *           a sub-0.3s fade lives inside the last few sampled frames,
+ *           so it now starts at 19.3 over 0.7s — dimming is visible at
+ *           0.25s sampling and the dead hold shrinks to ~0.5s.
+ *   19.3    the film fades out on the confirmed frame
  */
 export const ECUE = {
   t0: 371 / 24,
@@ -106,7 +107,7 @@ export const ECUE = {
   kaiIn: 17.35,
   kaiSettled: 18.8,
   purchaseIn: 17.55,
-  endFade: 19.75,
+  endFade: 19.3,
 } as const;
 
 /**

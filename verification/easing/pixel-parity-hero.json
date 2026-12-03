@@ -6,10 +6,21 @@
     "minIoUMedian": 0.85,
     "maxVelMedPx": 0.5,
     "maxVelP90Px": 1,
-    "minMotion": 0.005
+    "maxFrameCentroidPx": 2.5,
+    "minFrameIoU": 0.65,
+    "minAreaRatio": 0.9,
+    "maxAreaRatio": 1.1,
+    "maxFrameThetaDeg": 10,
+    "maxFrameVelPx": 2.5,
+    "maxFrameEdgePx": 25,
+    "minMotion": 0.005,
+    "allowStatic": false
   },
   "verdict": "PASS",
   "failures": [],
+  "frameFailures": [],
+  "frameFailureCount": 0,
+  "aeMotion": 0.014922131910405145,
   "summary": {
     "framesCompared": 36,
     "framesRequested": 36,

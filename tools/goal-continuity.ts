@@ -67,39 +67,62 @@ function inkBoxes(from: number, count: number): { frame: number; t: number; minX
     "ffmpeg",
     [
       "-hide_banner",
+      "-v",
+      "error",
       "-i",
       mp4,
+      // passthrough: without it the rawvideo muxer vsync-duplicates
+      // frames and `select`'s n no longer lines up with the mp4's frame
+      // indices (observed: eq(n,192) emitted 193 frames).
+      "-vsync",
+      "0",
       "-vf",
-      `select='between(n\\,${from}\\,${from + count - 1})',crop=${STAGE.w}:${STAGE.h}:${STAGE.x}:${STAGE.y},` +
-        `format=gray,lut=y='if(lt(val\\,110)\\,255\\,0)',bbox`,
+      `select='between(n\\,${from}\\,${from + count - 1})',crop=${STAGE.w}:${STAGE.h}:${STAGE.x}:${STAGE.y},format=gray`,
       "-f",
-      "null",
+      "rawvideo",
       "-",
     ],
-    { encoding: "utf8", maxBuffer: 128 * 1024 * 1024 },
+    { encoding: "buffer", maxBuffer: 256 * 1024 * 1024 },
   );
-  const text = String(r.stderr ?? "");
+  const buf = r.stdout as Buffer;
+  const frameBytes = STAGE.w * STAGE.h;
   const out: ReturnType<typeof inkBoxes> = [];
-  let frame = from;
-  for (const m of text.matchAll(
-    /n:\s*(\d+)\s+pts:\S+\s+pts_time:(\S+)\s+x1:(\d+)\s+x2:(\d+)\s+y1:(\d+)\s+y2:(\d+)/g,
-  )) {
-    const idx = Number(m[1]);
-    const x1 = STAGE.x + Number(m[3]);
-    const x2 = STAGE.x + Number(m[4]);
-    const y1 = STAGE.y + Number(m[5]);
-    const y2 = STAGE.y + Number(m[6]);
+  for (let i = 0; i + frameBytes <= buf.length; i += frameBytes) {
+    const frameIdx = from + i / frameBytes;
+    const px = buf.subarray(i, i + frameBytes);
+    // Dark-ink mask with a despeckle pass: an isolated single dark pixel
+    // (h264 noise near the threshold — observed flipping the bbox by
+    // >100px at f192 between two encodes of identical content) is not
+    // ink. A pixel survives only if at least 3 of its 8 neighbours are
+    // also dark, which keeps every real stroke (several px wide) and
+    // drops lone codec specks.
+    const dark = new Uint8Array(frameBytes);
+    for (let p = 0; p < frameBytes; p++) dark[p] = px[p] < 110 ? 1 : 0;
+    let minX = STAGE.w, minY = STAGE.h, maxX = -1, maxY = -1;
+    for (let y = 1; y < STAGE.h - 1; y++) {
+      for (let x = 1; x < STAGE.w - 1; x++) {
+        const idx = y * STAGE.w + x;
+        if (!dark[idx]) continue;
+        let n = 0;
+        for (let dy = -1; dy <= 1; dy++)
+          for (let dx = -1; dx <= 1; dx++)
+            if (dx || dy) n += dark[idx + dy * STAGE.w + dx];
+        if (n < 3) continue;
+        if (x < minX) minX = x;
+        if (x > maxX) maxX = x;
+        if (y < minY) minY = y;
+        if (y > maxY) maxY = y;
+      }
+    }
+    if (maxX < 0) continue;
+    const x1 = STAGE.x + minX, x2 = STAGE.x + maxX;
+    const y1 = STAGE.y + minY, y2 = STAGE.y + maxY;
     out.push({
-      frame: from + idx,
-      t: Number(Number(m[2]).toFixed(3)),
-      minX: x1,
-      minY: y1,
-      maxX: x2,
-      maxY: y2,
-      cx: (x1 + x2) / 2,
-      cy: (y1 + y2) / 2,
+      frame: frameIdx,
+      t: Number((frameIdx / fps).toFixed(3)),
+      minX: x1, minY: y1, maxX: x2, maxY: y2,
+      cx: (x1 + x2) / 2, cy: (y1 + y2) / 2,
     });
-    frame = from + idx;
   }
   return out;
 }

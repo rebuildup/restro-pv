@@ -62,7 +62,7 @@ export const PvVideo: React.FC = () => {
   // was still fully lit in the last frame (blind review of r28, 20.00s:
   // "the film hard-cuts to black while the CTA card is still fully
   // lit, so the purchase URL gets no fade-out or hold").
-  const endFade = 1 - easeInOutCubic(clamp01(seg(t, ECUE.endFade, ECUE.endFade + 0.25)));
+  const endFade = 1 - easeInOutCubic(clamp01(seg(t, ECUE.endFade, ECUE.endFade + 0.7)));
   return (
     <div
       style={{

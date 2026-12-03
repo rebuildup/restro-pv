@@ -1,5 +1,5 @@
 import React from "react";
-import { CTA, COLOR, TYPE } from "../design/tokens.ts";
+import { CTA, TYPE } from "../design/tokens.ts";
 import { aepSettle } from "../design/easing.ts";
 import { ECUE } from "../design/timeScore.ts";
 
@@ -87,7 +87,7 @@ export const EndCopy: React.FC<{ t: number }> = ({ t }) => {
         style={{
           fontSize: TYPE.scale.step,
           fontWeight: 700,
-          color: COLOR.brand,
+          color: CTA.actionable,
           letterSpacing: TYPE.tracking.body,
           lineHeight: TYPE.leading.body,
           ...lineStyle(url, clamp(ramp(t, ECUE.purchaseIn + 0.1, ECUE.purchaseIn + 0.3))),

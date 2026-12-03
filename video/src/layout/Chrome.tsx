@@ -126,7 +126,12 @@ const HIDE_WINDOWS: [Set<number>, [number, number]][] = [
   // draws it ALONE (at its AEP rest pose) as the closing return — the
   // same layers, the same camera, the same perspective, so the ending
   // is the opening frame coming back rather than a look-alike.
-  [HERO_GROUP, [45 / 24, 20]],
+  // three frames of tail: scene A2's own opacity ramp starts at 0 on
+  // its first frame, so hiding the hero exactly at the boundary left
+  // f45-46 with neither picture on the stage (r68 continuity measured
+  // a 2-frame near-blank flash at 1.875s). The hero holds through the
+  // ramp's dark head while A2 fades in over it.
+  [HERO_GROUP, [48 / 24, 20]],
 ];
 
 const windowFilter = sceneWindowFilter(HIDE_WINDOWS);
