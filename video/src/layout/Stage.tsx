@@ -1,4 +1,5 @@
 import React from "react";
+import { clamp01, easeInOutCubic, seg } from "../design/easing.ts";
 import { SceneA2 } from "../scenes/SceneA2.tsx";
 import { SceneB } from "../scenes/SceneB.tsx";
 import { SceneC } from "../scenes/SceneC.tsx";
@@ -19,7 +20,23 @@ export interface StageScene {
   id: string;
   /** comp-time window [from, to) in seconds; the scene mounts only inside it */
   window: readonly [number, number];
-  Component: React.FC<{ t: number }>;
+  /**
+   * Optional comp-time opacity ramps, applied as a wrapper so two
+   * overlapping scenes can cross-dissolve instead of hard-cutting.
+   * fadeIn/fadeOut are [start, end] second ranges; opacity is 0 before
+   * fadeIn.start, 1 between the ramps, 0 after fadeOut.end.
+   */
+  fadeIn?: readonly [number, number];
+  fadeOut?: readonly [number, number];
+  /**
+   * Optional seconds added to the scene's internal rel clock at mount.
+   * Used when the incoming scene's own opening has a sparse pre-roll
+   * (an empty wash before the subject forms): leading the clock in
+   * lets the subject materialize DURING the outgoing scene's tail
+   * instead of after the stage has already gone quiet.
+   */
+  leadIn?: number;
+  Component: React.FC<{ t: number; leadIn?: number }>;
 }
 
 export const STAGE_SCENES: readonly StageScene[] = [
@@ -30,11 +47,25 @@ export const STAGE_SCENES: readonly StageScene[] = [
   // entrance ramp is already under way when A2's fade tail ends —
   // stage-luma measurement on pv-r17 showed a ~0.15s empty-stage beat
   // at 3.85-4.0s without it.
+  // B->C hand-off (r52 continuity measurement: the gallery card popped
+  // in fully formed on the first C frame — a 163px ink-box jump, the
+  // only remaining CUT boundary): Scene B's own content self-clears at
+  // its nominal end, so it cannot cover the hand-off — measured: any
+  // B-side fade leaves a near-empty stage at f192-193 because B's
+  // picture is already gone. The fix is on the C side: the formed
+  // gallery card fades in over its first ~4 frames instead of popping.
   { id: "B", window: [3.85, 7.96], Component: SceneB },
   // C works strip (SPEC §5 C): [7.958, 11.708)
   // Scene C reaches a fifth of a second past its own boundary so it can
   // dissolve into scene D's opening instead of leaving the stage empty.
-  { id: "C", window: [191 / 24, 281 / 24 + 0.22], Component: SceneC },
+  // Its pre-roll state (t < 191/24) is a different picture — an empty
+  // wash — so it must NOT mount early. The ramp therefore starts BEFORE
+  // the mount: at the first visible frame the card is already ~36%
+  // opaque and it reaches full strength by 8.15s — a soft arrival that
+  // never leaves the stage empty (measured: a ramp starting at the
+  // mount leaves f192-193 washed out because Scene B self-clears at
+  // 7.96s and cannot cover).
+  { id: "C", window: [191 / 24, 281 / 24 + 0.22], fadeIn: [7.9, 8.15], leadIn: 0.3, Component: SceneC },
   // D real-AE-operation proof (SPEC §5 D): [11.708, 15.458)
   // Scene D starts four frames before its nominal boundary so its windows
   // can cross-dissolve with the outgoing gallery strip instead of the
@@ -54,9 +85,18 @@ export const STAGE_SCENES: readonly StageScene[] = [
 export const PvStage: React.FC<{ t: number }> = ({ t }) => {
   return (
     <>
-      {STAGE_SCENES.map(({ id, window: [from, to], Component }) =>
-        t >= from && t < to ? <Component key={id} t={t} /> : null,
-      )}
+      {STAGE_SCENES.map(({ id, window: [from, to], fadeIn, fadeOut, leadIn, Component }) => {
+        if (t < from || t >= to) return null;
+        let opacity = 1;
+        if (fadeIn) opacity *= easeInOutCubic(seg(t, fadeIn[0], fadeIn[1]));
+        if (fadeOut) opacity *= 1 - easeInOutCubic(seg(t, fadeOut[0], fadeOut[1]));
+        opacity = clamp01(opacity);
+        return (
+          <div key={id} style={{ position: "absolute", inset: 0, opacity }}>
+            <Component t={t} leadIn={leadIn} />
+          </div>
+        );
+      })}
     </>
   );
 };

@@ -204,7 +204,13 @@ export function CompView({ comp, ctx, t, isRoot = false }: { comp: CompSpec; ctx
     const tm = layer.trackMatteType;
     if (tm && tm !== 5012) {
       const matteIndex = ctx.matteMap?.get(comp)?.get(layer.index) ?? layers[i - 1]?.index;
-      const ml = matteIndex !== undefined ? layers.find((l) => l.index === matteIndex) : undefined;
+      let ml = matteIndex !== undefined ? layers.find((l) => l.index === matteIndex) : undefined;
+      // AE semantics: a track matte whose source layer is not visible
+      // (disabled / out of its in-out range / shy / guide) is inert — the
+      // matted layer renders un-matted. The dump records e.g. master's
+      // "Shape Layer 1" (index 233) as enabled=false while still listed as
+      // layer 235's matte source; honouring it would cut ink AE shows.
+      if (ml && !layerVisible(ml, comp, t)) ml = undefined;
       if (ml) {
         const svg = matteSvg(comp, layers, ml, t, tm === 5014 || tm === 5016);
         if (svg) {

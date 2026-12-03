@@ -1,0 +1,259 @@
+#!/usr/bin/env bun
+// Pixel-level consecutive-frame comparison between After Effects' own
+// render and the port's CompView render of the SAME dumped comp.
+//
+//   bun tools/easing-pixel-compare.ts \
+//     --ae-dir verification/easing/ae-frames --ae-glob "master-f*.png" \
+//     --port-dir verification/easing/port-raw-master --port-glob "f*.png" \
+//     --out verification/easing/pixel-parity-master.json
+//
+// Why pixels. AE 2027's property-evaluation API is broken in this
+// environment (valueAtTime arity / divide-by-zero; comp.time+.value
+// takes ~30 min per frame set — see verification/easing/probe*.txt),
+// but comp RENDERING works. The owner's instruction for this proof:
+// compare the rendered output frame by frame — position, contour,
+// pose and velocity trajectories under the same conditions — and do
+// NOT treat missing evaluated values or zero comparisons as a pass.
+//
+// Same conditions = same source AEP dump (pv/generated/* was dumped
+// from legacy/pv-2dc99e1.aep, the same file AE rendered), same comp
+// time per frame index, no layer filters on either side (the port
+// side uses CompOnly raw=true; the AE side is the untouched comp).
+// Resolution differs (AE saveFrameToPng at 50%, port at 100%), so the
+// port frames are box-downscaled to the AE frame size before compare.
+//
+// Per frame we measure the ink mask (luma < 128) and compare:
+//   * centroid position error (px at AE resolution)
+//   * bounding-box edge errors (contour extent)
+//   * ink area ratio
+//   * raw mask IoU, and IoU after centroid alignment (shape-only)
+//   * second-moment orientation (pose)
+// Across the sequence we compare per-frame centroid DELTAS (velocity):
+// speed error and direction error between consecutive frames.
+// Every frame pair is reported; misses are listed, never hidden.
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { dirname, join, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+import { PNG } from "pngjs";
+
+const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+const args = process.argv.slice(2);
+const opt = (flag: string, dflt: string) => {
+  const i = args.indexOf(flag);
+  return i >= 0 ? args[i + 1] : dflt;
+};
+const aeDir = resolve(ROOT, opt("--ae-dir", "verification/easing/ae-frames"));
+const aeGlob = opt("--ae-glob", "master-f*.png");
+const portDir = resolve(ROOT, opt("--port-dir", "verification/easing/port-raw-master"));
+const portGlob = opt("--port-glob", "f*.png");
+const outPath = resolve(ROOT, opt("--out", "verification/easing/pixel-parity.json"));
+const INK_LUMA = 128;
+
+interface FrameStat {
+  frame: number;
+  w: number;
+  h: number;
+  ink: number;
+  cx: number;
+  cy: number;
+  minX: number;
+  minY: number;
+  maxX: number;
+  maxY: number;
+  theta: number; // orientation deg, second moments
+  aniso: number;
+}
+
+function loadGray(path: string): { data: Float64Array; w: number; h: number } {
+  const png = PNG.sync.read(readFileSync(path));
+  const { width: w, height: h, data } = png;
+  const g = new Float64Array(w * h);
+  for (let i = 0; i < w * h; i++) {
+    const o = i * 4;
+    g[i] = 0.299 * data[o] + 0.587 * data[o + 1] + 0.114 * data[o + 2];
+  }
+  return { data: g, w, h };
+}
+
+// Box-downscale by integer factor (port 1080 -> AE 540 => factor 2).
+function downscale(src: Float64Array, w: number, h: number, f: number) {
+  const W = Math.floor(w / f);
+  const H = Math.floor(h / f);
+  const out = new Float64Array(W * H);
+  for (let y = 0; y < H; y++) {
+    for (let x = 0; x < W; x++) {
+      let s = 0;
+      for (let dy = 0; dy < f; dy++)
+        for (let dx = 0; dx < f; dx++) s += src[(y * f + dy) * w + x * f + dx];
+      out[y * W + x] = s / (f * f);
+    }
+  }
+  return { data: out, w: W, h: H };
+}
+
+function inkStats(g: Float64Array, w: number, h: number, frame: number): FrameStat {
+  let n = 0, sx = 0, sy = 0, minX = w, minY = h, maxX = -1, maxY = -1;
+  // first pass: centroid + bbox
+  for (let y = 0; y < h; y++) {
+    for (let x = 0; x < w; x++) {
+      if (g[y * w + x] < INK_LUMA) {
+        n++;
+        sx += x + 0.5;
+        sy += y + 0.5;
+        if (x < minX) minX = x;
+        if (x > maxX) maxX = x;
+        if (y < minY) minY = y;
+        if (y > maxY) maxY = y;
+      }
+    }
+  }
+  const st: FrameStat = {
+    frame, w, h, ink: n,
+    cx: n ? sx / n : NaN, cy: n ? sy / n : NaN,
+    minX: maxX < 0 ? NaN : minX, minY: maxY < 0 ? NaN : minY,
+    maxX: maxX < 0 ? NaN : maxX, maxY: maxY < 0 ? NaN : maxY,
+    theta: NaN, aniso: NaN,
+  };
+  if (!n) return st;
+  // second pass: central moments -> orientation + anisotropy
+  const cx = st.cx, cy = st.cy;
+  let m20 = 0, m02 = 0, m11 = 0;
+  for (let y = 0; y < h; y++) {
+    for (let x = 0; x < w; x++) {
+      if (g[y * w + x] < INK_LUMA) {
+        const dx = x + 0.5 - cx, dy = y + 0.5 - cy;
+        m20 += dx * dx; m02 += dy * dy; m11 += dx * dy;
+      }
+    }
+  }
+  st.theta = (0.5 * Math.atan2(2 * m11, m20 - m02) * 180) / Math.PI;
+  const tr = m20 + m02, det = Math.sqrt((m20 - m02) ** 2 + 4 * m11 * m11);
+  const l1 = (tr + det) / 2, l2 = Math.max(1e-9, (tr - det) / 2);
+  st.aniso = l2 / l1; // 0 = line-like, 1 = isotropic
+  return st;
+}
+
+function maskIoU(a: Float64Array, b: Float64Array, w: number, h: number, dx = 0, dy = 0): number {
+  // shift b's mask by (dx,dy) px (rounded) before compare
+  let inter = 0, union = 0;
+  for (let y = 0; y < h; y++) {
+    for (let x = 0; x < w; x++) {
+      const av = a[y * w + x] < INK_LUMA;
+      const bx = x - Math.round(dx), by = y - Math.round(dy);
+      const bv = bx >= 0 && by >= 0 && bx < w && by < h && b[by * w + bx] < INK_LUMA;
+      if (av && bv) inter++;
+      if (av || bv) union++;
+    }
+  }
+  return union ? inter / union : 1;
+}
+
+const frameNum = (name: string, re: RegExp) => {
+  const m = name.match(re);
+  return m ? parseInt(m[1], 10) : NaN;
+};
+
+// pair files by frame number
+const globRe = (g: string) => new RegExp("^" + g.replace(/[.+?^${}()|[\]\\]/g, "\\$&").replace(/\*/g, ".*") + "$");
+const aeFiles = readdirSync(aeDir).filter((f) => globRe(aeGlob).test(f));
+const portFiles = readdirSync(portDir).filter((f) => globRe(portGlob).test(f));
+const aeRe = /f(\d+)/;
+const portRe = /f(\d+)/;
+
+const aeByFrame = new Map<number, string>();
+for (const f of aeFiles) {
+  const n = frameNum(f, aeRe);
+  if (!Number.isNaN(n)) aeByFrame.set(n, join(aeDir, f));
+}
+const portByFrame = new Map<number, string>();
+for (const f of portFiles) {
+  const n = frameNum(f, portRe);
+  if (!Number.isNaN(n)) portByFrame.set(n, join(portDir, f));
+}
+
+const frames = [...aeByFrame.keys()].filter((n) => portByFrame.has(n)).sort((a, b) => a - b);
+if (!frames.length) {
+  console.error("no overlapping frame numbers between AE and port sets");
+  process.exit(1);
+}
+
+const rows: any[] = [];
+const velErr: any[] = [];
+let prevA: FrameStat | null = null, prevP: FrameStat | null = null, prevFrame = -2;
+
+for (const fr of frames) {
+  const ae = loadGray(aeByFrame.get(fr)!);
+  const portRaw = loadGray(portByFrame.get(fr)!);
+  const f = ae.w / portRaw.w;
+  const port = f === 1 ? portRaw : downscale(portRaw.data, portRaw.w, portRaw.h, Math.round(1 / f));
+  if (port.w !== ae.w || port.h !== ae.h) {
+    rows.push({ frame: fr, error: `size mismatch ae ${ae.w}x${ae.h} port ${port.w}x${port.h}` });
+    continue;
+  }
+  const sa = inkStats(ae.data, ae.w, ae.h, fr);
+  const sp = inkStats(port.data, port.w, port.h, fr);
+  const dCent = Math.hypot(sa.cx - sp.cx, sa.cy - sp.cy);
+  const iou = maskIoU(ae.data, port.data, ae.w, ae.h);
+  const iouAligned = maskIoU(ae.data, port.data, ae.w, ae.h, sp.cx - sa.cx, sp.cy - sa.cy);
+  const dTheta = Math.abs(((sa.theta - sp.theta + 90) % 180) - 90);
+  rows.push({
+    frame: fr,
+    aeInk: sa.ink, portInk: sp.ink,
+    areaRatio: sa.ink ? sp.ink / sa.ink : null,
+    dCentroidPx: +dCent.toFixed(3),
+    dThetaDeg: +dTheta.toFixed(2),
+    bbox: {
+      ae: [sa.minX, sa.minY, sa.maxX, sa.maxY],
+      port: [sp.minX, sp.minY, sp.maxX, sp.maxY],
+      edgeErr: [+ (sp.minX - sa.minX).toFixed(1), +(sp.minY - sa.minY).toFixed(1), +(sp.maxX - sa.maxX).toFixed(1), +(sp.maxY - sa.maxY).toFixed(1)],
+    },
+    iou: +iou.toFixed(4),
+    iouCentroidAligned: +iouAligned.toFixed(4),
+  });
+  // velocity: consecutive-frame centroid delta comparison
+  if (prevA && prevFrame === fr - 1 && prevP) {
+    const va = { x: sa.cx - prevA.cx, y: sa.cy - prevA.cy };
+    const vp = { x: sp.cx - prevP.cx, y: sp.cy - prevP.cy };
+    const dv = Math.hypot(va.x - vp.x, va.y - vp.y);
+    const sa_ = Math.hypot(va.x, va.y), sp_ = Math.hypot(vp.x, vp.y);
+    velErr.push({
+      frame: fr,
+      aeVel: [+va.x.toFixed(2), +va.y.toFixed(2)],
+      portVel: [+vp.x.toFixed(2), +vp.y.toFixed(2)],
+      speedErr: +(sp_ - sa_).toFixed(3),
+      vecErrPx: +dv.toFixed(3),
+    });
+  }
+  prevA = sa; prevP = sp; prevFrame = fr;
+}
+
+const finite = rows.filter((r) => typeof r.dCentroidPx === "number");
+const quant = (xs: number[], q: number) => {
+  if (!xs.length) return null;
+  const s = [...xs].sort((a, b) => a - b);
+  return s[Math.min(s.length - 1, Math.floor(q * s.length))];
+};
+const dCents = finite.map((r) => r.dCentroidPx);
+const ious = finite.map((r) => r.iou);
+const iousA = finite.map((r) => r.iouCentroidAligned);
+const vecErrs = velErr.map((v) => v.vecErrPx);
+const summary = {
+  framesCompared: finite.length,
+  framesRequested: frames.length,
+  aeOnly: [...aeByFrame.keys()].filter((n) => !portByFrame.has(n)),
+  portOnly: [...portByFrame.keys()].filter((n) => !aeByFrame.has(n)),
+  centroidErrPx: {
+    median: quant(dCents, 0.5), p90: quant(dCents, 0.9), max: dCents.length ? Math.max(...dCents) : null,
+  },
+  maskIoU: { median: quant(ious, 0.5), min: ious.length ? Math.min(...ious) : null },
+  maskIoUAligned: { median: quant(iousA, 0.5), min: iousA.length ? Math.min(...iousA) : null },
+  velocityVecErrPx: {
+    pairs: velErr.length,
+    median: quant(vecErrs, 0.5), p90: quant(vecErrs, 0.9), max: vecErrs.length ? Math.max(...vecErrs) : null,
+  },
+};
+
+mkdirSync(dirname(outPath), { recursive: true });
+writeFileSync(outPath, JSON.stringify({ summary, rows, velocity: velErr }, null, 2));
+console.log(JSON.stringify(summary, null, 2));
+console.log("wrote", outPath);

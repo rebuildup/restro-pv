@@ -1,6 +1,7 @@
 import React from "react";
-import { CompView } from "./ae/layer.tsx";
-import { GENERATED_COMPS } from "./ae/project.ts";
+import { CompView, type RenderCtx } from "./ae/layer.tsx";
+import { GENERATED_COMPS, GENERATED_FOOTAGE, mattePairs } from "./ae/project.ts";
+import { AE_RENDER_CAMERA } from "./design/rig.ts";
 import { chromeCtx, PvChrome, PvChromeBase, PvChromeOverlay, PvLeftGuard } from "./layout/Chrome.tsx";
 import { PvStage } from "./layout/Stage.tsx";
 import { clamp01, easeInOutCubic, seg } from "./scenes/glyph.tsx";
@@ -86,15 +87,40 @@ export const PvVideo: React.FC = () => {
 };
 
 // Debug composition: renders a single dumped comp full-frame.
-export const CompOnly: React.FC<{ compName?: string }> = ({ compName }) => {
+// `raw` bypasses the chrome layerFilter/windowFilter so the render is a
+// faithful reproduction of the dumped comp — used by the AE-vs-port
+// pixel comparison (verification/easing), where the production chrome
+// filters would hide layers AE still draws.
+const rawCtx: RenderCtx = {
+  comps: GENERATED_COMPS,
+  footage: GENERATED_FOOTAGE,
+  camera: AE_RENDER_CAMERA,
+  matteMap: mattePairs(),
+};
+
+export const CompOnly: React.FC<{ compName?: string; raw?: boolean; onlyLayers?: number[]; excludeLayers?: number[]; bg?: string }> = ({ compName, raw, onlyLayers, excludeLayers, bg }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const t = frame / fps;
   const comp = GENERATED_COMPS.find((c) => c.name === (compName ?? "description"));
   if (!comp) return null;
+  // onlyLayers/excludeLayers apply to the ROOT comp only: nested comps
+  // render their full layer set (their indices collide with the root's).
+  const ctx: RenderCtx =
+    raw && (onlyLayers || excludeLayers)
+      ? {
+          ...rawCtx,
+          layerFilter: (c, layer) =>
+            c !== comp ||
+            ((onlyLayers ? onlyLayers.includes(layer.index) : true) &&
+              !(excludeLayers && excludeLayers.includes(layer.index))),
+        }
+      : raw
+        ? rawCtx
+        : chromeCtx;
   return (
-    <div style={{ position: "relative", width: comp.width, height: comp.height }}>
-      <CompView comp={comp} ctx={chromeCtx} t={t} isRoot />
+    <div style={{ position: "relative", width: comp.width, height: comp.height, background: bg }}>
+      <CompView comp={comp} ctx={ctx} t={t} isRoot />
     </div>
   );
 };

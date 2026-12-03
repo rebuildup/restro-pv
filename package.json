@@ -41,10 +41,12 @@
     "@ido-bata/ae-test": "1.1.0",
     "@resvg/resvg-js": "^2.6.2",
     "@types/bun": "1.4.4",
+    "@types/pngjs": "^6.0.5",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "acorn": "8.19.0",
     "knip": "6.43.0",
+    "pngjs": "7.0.0",
     "types-for-adobe": "7.2.6",
     "typescript": "5.9.3"
   },

@@ -1469,7 +1469,7 @@ const Caption: React.FC<{
   );
 };
 
-export const SceneC: React.FC<{ t: number }> = ({ t }) => {
+export const SceneC: React.FC<{ t: number; leadIn?: number }> = ({ t, leadIn }) => {
   // The gallery holds THROUGH its own boundary and fades out over the
   // fifth of a second in which scene D's windows arrive (SPEC §16.2 ②).
   // The internal guard used to cut the scene exactly at its boundary, so
@@ -1479,7 +1479,7 @@ export const SceneC: React.FC<{ t: number }> = ({ t }) => {
   // already reaches this far.
   if (t < T0 || t >= T1 + 0.24) return null;
   const works = buildData();
-  const rel = t - T0;
+  const rel = t - T0 + (leadIn ?? 0);
   const sy = sceneCScroll(rel);
 
   // The label belongs to its work, and it is legible while the work is
@@ -1509,7 +1509,11 @@ export const SceneC: React.FC<{ t: number }> = ({ t }) => {
   // are already rising, so the incoming footage establishes first and the
   // outgoing gallery recedes underneath it, which is what a hand-off
   // should look like.
-  const sceneOpacity = 1 - seg(rel, 3.8, 3.96);
+  // The fade range is shifted by the same lead-in the rel clock got, so
+  // the ABSOLUTE dissolve window is unchanged: the scene opens early but
+  // still hands off on the authored boundary.
+  const lead = leadIn ?? 0;
+  const sceneOpacity = 1 - seg(rel, 3.8 + lead, 3.96 + lead);
 
   return (
     <div
