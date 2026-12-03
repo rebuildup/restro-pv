@@ -2,7 +2,7 @@ IMPORTANT: Do NOT use any tools, do NOT read files, do NOT run commands. The att
 
 You are an expert motion-graphics art director. This slice covers seconds 9 to 12; cell k (row-major, 0..11) is at t = 9 + k*0.25s.
 
-Video context: 1080x1080 promo for "Restro", an After Effects plugin that decomposes Japanese characters into individual brush strokes. Fixed left column (brand/description); right stage carries content. Acts in this slice: the gallery ribbon act (9.0-11.7s — 5 real decomposed artworks scroll continuously on a horizontal ribbon, several on screen at once), then the 'features' act opens ~11.7s (FOUR small windows in parallel, each showing a REAL screen recording of a different plugin operation — Decompose / Merge / Refine / stroke editing — inside After Effects viewer chrome).
+Video context: 1080x1080 promo for "Restro", an After Effects plugin that decomposes Japanese characters into individual brush strokes. Fixed left column (brand/description); right stage carries content. Acts in this slice: the gallery ribbon act (9.0-11.7s — 5 real decomposed artworks scroll continuously on a vertical ribbon, several on screen at once), then the 'features' act opens ~11.7s (FOUR small windows in parallel, each showing a REAL screen recording of a different plugin operation — Decompose / Merge / Refine / stroke editing — inside After Effects viewer chrome).
 
 Judge harshly as a film:
 1. Does motion read as continuous and intentional (lead-lag, anticipation, settle, overlap)? Or simultaneous fades / static images / empty frames?
