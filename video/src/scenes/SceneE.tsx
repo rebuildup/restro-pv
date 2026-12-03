@@ -116,16 +116,16 @@ const KAI_IN = ECUE.kaiIn;
 // departure and the return are one hand-off instead of the ~0.17s empty
 // plateau r58 measured at 17.58-17.71. It travels slowly enough that it
 // is still moving while the purchase information is being set from
-// 18.60: settling at 18.80 keeps the copy's arrival inside the same
+// 17.55: settling at 18.80 keeps the copy's arrival inside the same
 // closing gesture instead of after a hold.
 const KAI_TRAVEL = 1.45;
-/** how far the strokes travel in from the right, in screen px. r55
-    review read the 220px shift as an abrupt pop; r60 review then read
-    the 340px shift as an empty stage until ~17.8 and a partial,
-    unreadable character at ~18.0. 160px keeps part of the character on
-    the stage edge through the approach while still reading as a
-    travel, not a cut. */
-const KAI_OFFSET = 160;
+/** how far the return rises from below the frame, in screen px. r64
+    review read the horizontal sweep as "a hard cut into a new visual
+    world": the character crossed the whole stage and collided with the
+    Restro logotype's territory mid-travel. A vertical rise keeps the
+    confirmed horizontal arrangement fixed — nothing crosses the logo —
+    while still reading as a travel, not a cut. */
+const KAI_OFFSET = 140;
 const INK: [number, number, number] = COLOR.inkRGB;
 // vermilion — the same accent as the seal of scene C's work 01
 const ACCENT: [number, number, number] = COLOR.brandRGB;
@@ -257,7 +257,7 @@ const heroTransform = (t: number): string => {
   // not a freeze between two events. The push is anchored at the stage
   // centre (inner-div coords 300,540) so the character grows out of the
   // frame's middle instead of sliding.
-  const push = 1 + 0.11 * easeOutCubic(clamp01(seg(t, 15.7, 17.02)));
+  const push = 1 + 0.16 * easeOutCubic(clamp01(seg(t, 15.7, 17.02)));
   const k = p.scale * push;
   const ox = p.origin[0] - STAGE_MIN_X;
   const oy = p.origin[1] - rise;
@@ -295,7 +295,7 @@ export const SceneE: React.FC<{ t: number }> = ({ t }) => {
   // The bloom: the strokes ease out of the core before they leave. It
   // starts well before the exit, so the separation is the film's last
   // idea rather than a cut to the card.
-  const bloom = easeOutCubic(clamp01(seg(t, 16.15, 17.02)));
+  const bloom = easeOutCubic(clamp01(seg(t, 15.6, 17.02)));
   // The arrival gather: the strokes come out of the viewer slightly
   // apart and close into the character.
   const gather = 1 - easeOutCubic(clamp01(seg(t, HERO_FROM, HERO_FROM + 0.62)));
@@ -304,9 +304,9 @@ export const SceneE: React.FC<{ t: number }> = ({ t }) => {
   // It is the ONLY stroke that acts alone; everything else travels with
   // the camera as one body.
   const accentLift = (tt: number) => {
-    const crouch = -6 * Math.sin(Math.PI * clamp01(seg(tt, 16.18, 16.44)));
-    const up = 46 * easeOutCubic(seg(tt, 16.44, 16.88));
-    const back = -46 * easeOutCubic(seg(tt, 16.96, 17.02));
+    const crouch = -6 * Math.sin(Math.PI * clamp01(seg(tt, 15.62, 15.85)));
+    const up = 46 * easeOutCubic(seg(tt, 15.9, 16.4));
+    const back = -46 * easeOutCubic(seg(tt, 16.55, 16.65));
     return crouch + up + back;
   };
   const lift = accentLift(t);
@@ -332,8 +332,8 @@ export const SceneE: React.FC<{ t: number }> = ({ t }) => {
     // enough that the departure reads as the strokes parting, not as a
     // dissolve
     const p = exitProg(i);
-    const ex = m.dir[0] * (34 + m.rank * 4.5) * p;
-    const ey = m.dir[1] * (34 + m.rank * 4.5) * p - (52 + m.rank * 5) * p;
+    const ex = m.dir[0] * (46 + m.rank * 6) * p;
+    const ey = m.dir[1] * (46 + m.rank * 6) * p - (70 + m.rank * 7) * p;
     const erot = (3.4 + m.rank * 0.7) * p;
     const [cx, cy] = s.center;
     return (
@@ -360,14 +360,14 @@ export const SceneE: React.FC<{ t: number }> = ({ t }) => {
   // asks for a return, not for a reproduction
   // (「共通要素の状態が元の構造へ回帰すること」).
   //
-  // It arrives by MOVEMENT: the camera travels back to the opening
-  // framing, so the character slides in from the frame's right edge and
-  // settles. Nothing fades.
+  // It arrives by MOVEMENT: the return rises from below the frame into
+  // the opening framing, so the character travels instead of cutting.
+  // Nothing fades.
   const kaiLive = t >= KAI_IN;
   const kaiU = clamp01((t - KAI_IN) / KAI_TRAVEL);
   const kaiTravel = kaiU <= 0 ? 0 : 1 - aepTravel(kaiU);
   const kaiShift = KAI_OFFSET * kaiTravel;
-  const kaiScale = 1 + 0.045 * kaiTravel;
+  const kaiScale = 1 + 0.025 * kaiTravel;
 
   if (!heroLive && !kaiLive) return null;
 
@@ -428,7 +428,7 @@ export const SceneE: React.FC<{ t: number }> = ({ t }) => {
             width: 1080,
             height: 1080,
             overflow: "hidden",
-            transform: `translate(${kaiShift.toFixed(2)}px, 0px) scale(${kaiScale.toFixed(4)})`,
+            transform: `translate(0px, ${kaiShift.toFixed(2)}px) scale(${kaiScale.toFixed(4)})`,
             transformOrigin: "540px 540px",
           }}
         >

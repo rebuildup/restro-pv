@@ -12,29 +12,39 @@ import { aepSettle, aepTravel, seg } from "../design/easing.ts";
 // as a single operation. This scene is a bench of FOUR takes, one per
 // capability, all rolling at the same time:
 //
-//   W_decompose  assets/rec/ae-decompose-take2.mp4 — "Restro: Decompose"
-//                runs on the selected SOURCE 筆: the layer list gains
-//                thirteen STROKE_*_runs4 rows while the glyph itself is
-//                untouched (decomposition changes the document, not the
-//                picture).
-//   W_merge      assets/rec/ae-merge-ui.mp4 — "Restro: Merge" runs on
-//                the selected strokes: the thirteen rows collapse back
-//                into one layer (the reply: items=1 created=1
-//                removed=13).
-//   W_refine     assets/rec/ae-refine-ui.mp4 — "Restro: Refine" runs on
-//                the selected strokes: the stroke set is rebuilt
-//                (items=8 created=8 removed=4) and the strokes redraw.
-//   W_stroke     assets/rec/ae-stroke-edit-ui.mp4 — a Position keyframe
-//                on one stroke is moved, so the glyph separates on
-//                camera: proof that the strokes are independent objects,
-//                not a flat image.
+//   Decompose  assets/rec/ae-decompose-take2.mp4 — "Restro: Decompose"
+//              runs on the selected SOURCE 筆: the layer list gains
+//              thirteen STROKE_*_runs4 rows while the glyph itself is
+//              untouched (decomposition changes the document, not the
+//              picture).
+//   Merge      assets/rec/ae-merge-ui.mp4 — "Restro: Merge" runs on
+//              the selected strokes: the thirteen rows collapse back
+//              into one layer (the reply: items=1 created=1
+//              removed=13).
+//   Refine     assets/rec/ae-refine-ui.mp4 — "Restro: Refine" runs on
+//              the selected strokes: the stroke set is rebuilt
+//              (items=8 created=8 removed=4) and the strokes redraw.
+//   Stroke edit assets/rec/ae-stroke-edit-ui.mp4 — a Position keyframe
+//              on one stroke is moved, so the glyph separates on
+//              camera: proof that the strokes are independent objects,
+//              not a flat image.
 //
 // Every window is a DIFFERENT take of the same REC-FUNC comp (筆, the
 // real plugin's own output), so no two windows are the same operation
-// relabelled. Each window stacks the two regions that carry the
+// relabelled. Each region stacks the two regions that carry the
 // causality: the comp viewer on top (the result the viewer sees) and
-// the timeline's layer list below (the operation's evidence). The
-// windows share one camera push and arrive on the scene's beats.
+// the timeline's layer list below (the operation's evidence).
+//
+// r64 review still read the four framed windows as "separate pasted
+// screenshots" on a "technical dashboard": equal chrome, equal labels,
+// a grid competing behind them, and no single instrument they belong
+// to. This revision rebuilds the stage as ONE bench — a single framed
+// instrument with a header, internal channels and a progress rule —
+// so the four takes read as four functions of one product, not four
+// applications. The grid is dimmed by a stage scrim while the bench is
+// up, the function tags light their red tick while their operation is
+// actually on screen, and the takes are trimmed so each operation
+// lands inside the scene instead of before it.
 //
 // Recording notes: the takes are WGC captures of the live AE workspace
 // (2576x1456, 24fps). The plugin commands were executed through
@@ -50,11 +60,14 @@ import { aepSettle, aepTravel, seg } from "../design/easing.ts";
 //
 // The Restro panel itself is not in these takes (AE 2027 keeps it
 // docked and the toggle state was not stable across runs); the
-// function names on the window tabs are the scene's own labels, and the
+// function names on the tags are the scene's own labels, and the
 // command names match the plugin's real menu items.
 
 const T0 = 281 / 24;
-const T1 = 371 / 24 + 0.42;
+// The bench stays mounted past the nominal cut so its recede can
+// complete UNDER the returning artwork instead of being switched off
+// mid-fade (r65 review: the D->E hand-off still read as a gap).
+const T1 = 371 / 24 + 1.25;
 const FPS = 24;
 /** The scene's own first frame (f281). */
 const F_IN = 281;
@@ -70,12 +83,21 @@ type Roi = { x: number; y: number; w: number; h: number };
 //   ROI_VIEW  the comp viewer's glyph area — the #f7f7f7 canvas is
 //             ~(370,0,986,748); the crop keeps the whole 筆 glyph plus
 //             the corridor a separated stroke travels through.
-//   ROI_LIST  the timeline's layer rows — names and switches, rows
-//             y~890..1130, the name column plus the columns beside it.
+//   ROI_LIST  the timeline's layer rows — names first, rows y~752..950.
 // ---------------------------------------------------------------------------
 
 const ROI_VIEW: Roi = { x: 430, y: 150, w: 900, h: 680 };
-const ROI_LIST: Roi = { x: 56, y: 884, w: 660, h: 252 };
+// The layer rows live at source y≈752..950 (measured on the takes: the
+// bright band ends ~y745, rows run to ~y915, empty timeline canvas
+// below). The old y884..1136 window caught mostly empty canvas — the
+// r65/r66 reviews read the list strips as "static black fields".
+//
+// The ROI now extends through the empty timeline lanes (to y1392) and
+// is TOP-LEFT anchored: every strip shows the same source band — all
+// the rows plus the lanes beneath them — regardless of the strip's
+// height, so the rows never crop differently per channel. The lanes
+// below the rows are real take pixels (empty timeline), not backing.
+const ROI_LIST: Roi = { x: 56, y: 752, w: 660, h: 640 };
 
 // ---------------------------------------------------------------------------
 // One feed = one take's operation window. trimBefore is in SOURCE frames
@@ -93,9 +115,10 @@ interface Feed {
   screenFrames: number;
 }
 
-interface WinSpec {
+interface RegionSpec {
   id: string;
   label: string;
+  /** position inside the bench frame, bench-local px */
   x: number;
   y: number;
   w: number;
@@ -103,18 +126,31 @@ interface WinSpec {
   view: Feed;
   list: Feed;
   arrive: { from: number; to: number; kind: "travel" | "settle"; dx: number; dy: number };
-  lift: "back" | "mid" | "front";
-  /** viewer share of the content box; lower values give the layer list more room */
-  viewShare?: number;
-  /** hero windows get a brand-red edge so the focal point survives the contact-sheet scale */
-  accent?: boolean;
+  /**
+   * Height of the layer-list strip inside the channel; the viewer takes
+   * the rest. The list is the operation's evidence — measured frame
+   * diffs on the takes show ~10-20x more change in the row band than
+   * anywhere in the comp viewer — so it gets the dominant share.
+   */
+  listH: number;
+  /**
+   * Scene-local frame range (f0 = the scene's first frame) during which
+   * this feed's operation cluster is actually on screen. The tag's red
+   * tick is lit only inside this range, so the bench marks WHICH
+   * function is working at each moment instead of labelling four
+   * identical always-on windows.
+   */
+  op: readonly [number, number];
 }
 
-// Each feed opens BEFORE its operation cluster so the window shows the
+// Each feed opens BEFORE its operation cluster so the region shows the
 // populated "before" state (viewer glyph + full layer list) and the
-// operation lands as a visible change instead of the panel sitting
-// empty or half-drawn. r63 review: Merge/Refine read as blank panels
-// because the takes started mid-operation.
+// operation lands as a visible change inside the scene. The trims are
+// chosen so the four operation clusters land staggered across the
+// scene's ~100 frames — Decompose's row-build runs most of the scene,
+// Stroke edit separates first, Merge collapses next, Refine rebuilds
+// last — instead of all four piles landing in the same second (r64
+// review: "little visible internal operation").
 const DECOMPOSE: Feed = {
   src: "assets/rec/ae-decompose-take2.mp4",
   from: 36, // t≈1.5s — pre-op state, then the command lands ~2.9s
@@ -123,9 +159,9 @@ const DECOMPOSE: Feed = {
 };
 const MERGE: Feed = {
   src: "assets/rec/ae-merge-ui.mp4",
-  from: 30, // t≈1.25s — selection made, rows still expanded
-  frames: 100, // t≈1.25..5.4s — collapse runs ~3.3..5.3s, then holds
-  screenFrames: 104,
+  from: 33, // t≈1.4s — selection made, rows still expanded
+  frames: 110, // t≈1.4..6.0s — collapse runs ~3.3..5.3s, then holds
+  screenFrames: 112,
 };
 const REFINE: Feed = {
   src: "assets/rec/ae-refine-ui.mp4",
@@ -135,132 +171,132 @@ const REFINE: Feed = {
 };
 const STROKE: Feed = {
   src: "assets/rec/ae-stroke-edit-ui.mp4",
-  from: 248, // t≈10.3s — keyframe already moved, separation underway
-  frames: 90, // t≈10.3..14.0s — separation, hold
-  screenFrames: 92,
+  from: 225, // t≈9.4s — pre-separation state, keyframe about to move
+  frames: 105, // t≈9.4..13.8s — separation ~10.8..12.0s, then holds
+  screenFrames: 109,
 };
 
 /**
- * The rig starts just inside the stage's left edge: the windows carry a
- * drop shadow and the camera push widens the rig, and neither may
- * bleed into the confirmed left information column (which ends at
- * x460).
+ * The bench is ONE instrument, not four applications: a single framed
+ * panel with a header, four internal channels and a progress rule.
+ * Four horizontal tracks stacked inside the one bench — the instrument
+ * reads as a single timeline of operations, not four pasted windows.
+ * Every track is full bench width so the layer rows show ALL their
+ * columns (names, toggles, keyframe area) at a legible scale; Decompose
+ * is the entry operation and takes the tallest track. Measured on the
+ * takes: the row band carries ~10-20x the temporal change of the comp
+ * viewer, so the list strip is the dominant share of each track and
+ * the viewer strip is context, not evidence.
  */
-// The bench is not a four-equal dashboard. Decompose is the entry
-// operation and takes the large left window; Merge and Refine are its
-// two consequences and stack at a readable secondary size on the right;
-// Stroke edit is the independence proof and runs as a wide lower band,
-// aligned to the rig's baseline instead of floating as a detached card.
-const RIG_X = STAGE_MIN_X + 10;
-const RIGHT_X = RIG_X + 352;
-const RIGHT_W = 228;
+const REGIONS: RegionSpec[] = [
+  {
+    id: "DECOMPOSE",
+    label: "Decompose",
+    x: 10,
+    y: 92,
+    w: 574,
+    h: 250,
+    view: DECOMPOSE,
+    list: DECOMPOSE,
+    arrive: { from: -2, to: 14, kind: "travel", dx: -140, dy: 0 },
+    listH: 158,
+    op: [33, 99],
+  },
+  {
+    id: "MERGE",
+    label: "Merge",
+    x: 10,
+    y: 350,
+    w: 574,
+    h: 220,
+    view: MERGE,
+    list: MERGE,
+    arrive: { from: 2, to: 20, kind: "settle", dx: -40, dy: 24 },
+    listH: 128,
+    op: [46, 96],
+  },
+  {
+    id: "REFINE",
+    label: "Refine",
+    x: 10,
+    y: 578,
+    w: 574,
+    h: 220,
+    view: REFINE,
+    list: REFINE,
+    arrive: { from: 6, to: 24, kind: "settle", dx: 40, dy: -20 },
+    listH: 128,
+    op: [54, 100],
+  },
+  {
+    id: "STROKE",
+    label: "Stroke edit",
+    x: 10,
+    y: 806,
+    w: 574,
+    h: 220,
+    view: STROKE,
+    list: STROKE,
+    arrive: { from: 10, to: 28, kind: "travel", dx: 110, dy: 26 },
+    listH: 128,
+    op: [35, 66],
+  },
+];
 
-const W_DECOMPOSE: WinSpec = {
-  id: "W_DECOMPOSE",
-  label: "Decompose",
-  x: RIG_X,
-  y: 46,
-  w: 344,
-  h: 706,
-  view: DECOMPOSE,
-  list: DECOMPOSE,
-  arrive: { from: -2, to: 14, kind: "travel", dx: -120, dy: 0 },
-  lift: "back",
-  // The hero carries the film's one red accent so the focal point is
-  // readable at delivery scale (r60-r63 reviews: no brand colour on
-  // the stage, hierarchy unreadable).
-  accent: true,
-};
-
-const W_MERGE: WinSpec = {
-  id: "W_MERGE",
-  label: "Merge",
-  x: RIGHT_X,
-  y: 56,
-  w: RIGHT_W,
-  h: 330,
-  view: MERGE,
-  list: MERGE,
-  arrive: { from: 4, to: 22, kind: "settle", dx: -30, dy: 26 },
-  lift: "mid",
-  viewShare: 0.5,
-};
-
-const W_REFINE: WinSpec = {
-  id: "W_REFINE",
-  label: "Refine",
-  x: RIGHT_X,
-  y: 406,
-  w: RIGHT_W,
-  h: 330,
-  view: REFINE,
-  list: REFINE,
-  arrive: { from: 10, to: 30, kind: "settle", dx: 30, dy: -20 },
-  lift: "mid",
-  viewShare: 0.5,
-};
-
-// The stroke-edit take proves stroke independence rather than hosting a
-// plugin command, so it reads as the bench's evidence strip: wide,
-// lower, and aligned with the other windows' baseline instead of a
-// fourth equal card. It arrives with the row, not after it.
-const W_STROKE: WinSpec = {
-  id: "W_STROKE",
-  label: "Stroke edit",
-  x: RIG_X,
-  y: 812,
-  w: 556,
-  h: 224,
-  view: STROKE,
-  list: STROKE,
-  arrive: { from: 16, to: 38, kind: "travel", dx: 90, dy: 40 },
-  lift: "front",
-  viewShare: 0.6,
-};
-
-const WINDOWS: WinSpec[] = [W_DECOMPOSE, W_MERGE, W_REFINE, W_STROKE];
+/**
+ * The bench frame: one panel holding all four channels. It starts just
+ * inside the stage's left edge — the confirmed left information column
+ * ends at x460 and the stage begins at x480.
+ */
+const BENCH = { x: STAGE_MIN_X + 4, y: 34, w: 594, h: 1040 };
+const HEADER_H = 46;
+/** Scene-local frames over which the header's progress rule travels. */
+const PROGRESS_SPAN = 96;
 
 // ---------------------------------------------------------------------------
-// Chrome. The frame weight and the frame colour are shared tokens; the
-// drop shadow is a LOCAL exception (tokens.ts has no elevation token
-// and must not be edited here). Its tint is COLOR.halo at a low alpha,
-// and it is kept small enough that the shadow of the leftmost window
-// never reaches x460.
+// Chrome. One frame, one shadow — the channels inside have none, so the
+// bench reads as a single object. The shadow tint is COLOR.halo at a low
+// alpha; it is kept small enough that it never reaches x460.
 // ---------------------------------------------------------------------------
 
 const FRAME_W = LINE.card;
 const FRAME_COLOR = COLOR.chrome;
-const LABEL_H = 30;
 
-const SHADOW: Record<WinSpec["lift"], string> = {
-  back: "0 6px 16px rgba(16, 20, 24, 0.20)",
-  mid: "0 8px 18px rgba(16, 20, 24, 0.22)",
-  front: "0 10px 20px rgba(16, 20, 24, 0.24)",
-};
+const SHADOW = "0 14px 30px rgba(16, 20, 24, 0.34)";
 
-/** Uniform cover of `roi` inside a w x h box, then centre the roi. */
-function coverBox(roi: Roi, w: number, h: number) {
+/**
+ * Uniform cover of `roi` inside a w x h box. `anchor` picks which part of
+ * the roi survives the crop when the box is narrower than the scaled roi:
+ * "center" (default) keeps the roi's middle, "left" keeps its left edge —
+ * the layer list's name column must never be centre-cropped away.
+ */
+function coverBox(roi: Roi, w: number, h: number, anchor: "center" | "left" | "topleft" = "center") {
   const s = Math.max(w / roi.w, h / roi.h);
+  const left =
+    anchor === "center" ? w / 2 - (roi.x + roi.w / 2) * s : -roi.x * s;
+  const top =
+    anchor === "topleft" ? -roi.y * s : h / 2 - (roi.y + roi.h / 2) * s;
   return {
     scale: s,
     width: SRC_W * s,
     height: SRC_H * s,
-    left: w / 2 - (roi.x + roi.w / 2) * s,
-    top: h / 2 - (roi.y + roi.h / 2) * s,
+    left,
+    top,
   };
 }
 
 /**
  * One cropped feed of a take: the whole operation segment, laid into
- * the window's content box.
+ * the channel's content box.
  */
-const CropFeed: React.FC<{ feed: Feed; roi: Roi; w: number; h: number }> = ({
+const CropFeed: React.FC<{ feed: Feed; roi: Roi; w: number; h: number; anchor?: "center" | "left" | "topleft" }> = ({
   feed,
   roi,
   w,
   h,
+  anchor,
 }) => {
-  const vb = coverBox(roi, w, h);
+  const vb = coverBox(roi, w, h, anchor);
   const rate = feed.frames / feed.screenFrames;
   return (
     <div
@@ -290,78 +326,90 @@ const CropFeed: React.FC<{ feed: Feed; roi: Roi; w: number; h: number }> = ({
 };
 
 /**
- * One window's footage: the viewer crop over the layer-list crop, both
+ * One channel's footage: the viewer crop over the layer-list crop, both
  * from the SAME take at the SAME source times, so the two regions stay
- * synchronised.
+ * synchronised. The function tag floats over the footage's top-left —
+ * it is chrome of the bench, not a bar of the window.
  */
-const WindowFootage: React.FC<{ win: WinSpec }> = ({ win }) => {
-  const innerW = win.w - FRAME_W * 2;
-  const innerH = win.h - FRAME_W * 2 - LABEL_H; // room for the label tab
-  // Split: the viewer keeps most of the box (it carries the result), the
-  // layer list gets the rest (it carries the operation's evidence). The
-  // wide stroke strip gives the viewer still more room because its proof
-  // is the separated stroke, not the row count.
-  const viewH = Math.round(innerH * (win.viewShare ?? 0.58));
-  const listH = innerH - viewH;
+const VIEWER_H = 62;
+const TAG_H = 24;
+
+const RegionFootage: React.FC<{ reg: RegionSpec; f: number }> = ({ reg, f }) => {
+  const listH = Math.min(reg.listH, reg.h - VIEWER_H - TAG_H);
+  const viewH = reg.h - listH - TAG_H;
+  const active = f >= reg.op[0] && f <= reg.op[1];
   return (
     <>
       <div
         style={{
           position: "absolute",
           left: 0,
-          top: 0,
-          width: innerW,
+          top: TAG_H,
+          width: reg.w,
           height: viewH,
           overflow: "hidden",
         }}
       >
-        <CropFeed feed={win.view} roi={ROI_VIEW} w={innerW} h={viewH} />
+        <CropFeed feed={reg.view} roi={ROI_VIEW} w={reg.w} h={viewH} />
       </div>
       <div
         style={{
           position: "absolute",
           left: 0,
-          top: viewH,
-          width: innerW,
+          top: TAG_H + viewH,
+          width: reg.w,
           height: listH,
           overflow: "hidden",
           borderTop: `1px solid ${AE_UI.panelAlt}`,
         }}
       >
-        <CropFeed feed={win.list} roi={ROI_LIST} w={innerW} h={listH} />
+        <CropFeed feed={reg.list} roi={ROI_LIST} w={reg.w} h={listH} anchor="topleft" />
       </div>
-      {/* The function label: the scene's own caption naming the real
-          command this take executed. */}
+      {/* The function tag: lit with the brand tick only while this
+          channel's operation is actually running on screen. */}
       <div
         style={{
           position: "absolute",
-          left: 0,
-          top: viewH + listH,
-          width: innerW,
-          height: LABEL_H,
+          left: 10,
+          top: 10,
+          zIndex: 2,
           display: "flex",
           alignItems: "center",
-          justifyContent: "center",
-          background: AE_UI.panel,
-          color: AE_UI.text,
+          gap: 9,
+          padding: "7px 13px",
+          background: "rgba(12, 12, 14, 0.88)",
+          borderLeft: `3px solid ${active ? COLOR.brand : "rgba(255,255,255,0.16)"}`,
           fontFamily: TYPE.uiFont,
           fontSize: TYPE.scale.body,
-          letterSpacing: "0.08em",
+          fontWeight: TYPE.uiBold,
+          letterSpacing: "0.05em",
+          color: active ? "#f4f4f4" : "#b9b9c0",
+          whiteSpace: "nowrap",
         }}
       >
-        Restro: {win.label}
+        <span
+          style={{
+            width: 8,
+            height: 8,
+            borderRadius: "50%",
+            background: active ? COLOR.brand : "#4a4a52",
+            flex: "0 0 auto",
+          }}
+        />
+        {reg.label}
       </div>
     </>
   );
 };
 
 /**
- * The arrival of one window: the movement carries it, and a four-frame
- * opacity ramp rides along at the head of the arrival so the window is
- * not simply switched on.
+ * The arrival of one channel: the movement carries it, and a four-frame
+ * opacity ramp rides along at the head of the arrival so the channel is
+ * not simply switched on. The bench's overflow clips the travel, so a
+ * channel slides in from behind the bench's own edge.
  */
-function arrivalOf(win: WinSpec, f: number) {
-  const { from, to, kind, dx, dy } = win.arrive;
+function arrivalOf(reg: RegionSpec, f: number) {
+  const { from, to, kind, dx, dy } = reg.arrive;
   const u = seg(f, from, to);
   const opacity = seg(f, from, from + 2);
   if (kind === "travel") {
@@ -384,56 +432,30 @@ function arrivalOf(win: WinSpec, f: number) {
   };
 }
 
-const DWindow: React.FC<{ win: WinSpec; f: number }> = ({ win, f }) => {
-  const a = arrivalOf(win, f);
+const DRegion: React.FC<{ reg: RegionSpec; f: number }> = ({ reg, f }) => {
+  const a = arrivalOf(reg, f);
+  // While this channel's operation is on screen, a red keyline marks it
+  // as the working channel — the tag tick alone was too subtle to read
+  // as "this is what is happening now" (r65 review).
+  const opRamp =
+    seg(f, reg.op[0], reg.op[0] + 4) * (1 - seg(f, reg.op[1] - 4, reg.op[1]));
   return (
     <div
       style={{
         position: "absolute",
-        left: win.x,
-        top: win.y,
-        width: win.w,
-        height: win.h,
+        left: reg.x,
+        top: reg.y,
+        width: reg.w,
+        height: reg.h,
         opacity: a.opacity,
         transform: a.transform,
         transformOrigin: "50% 50%",
-        boxShadow: SHADOW[win.lift],
+        overflow: "hidden",
+        background: AE_UI.backing,
+        boxShadow: `inset 0 0 0 1px rgba(255,255,255,0.07), inset 0 0 0 2px rgba(229,21,21,${(0.6 * opRamp).toFixed(3)})`,
       }}
     >
-      <div
-        style={{
-          position: "absolute",
-          inset: 0,
-          border: `${FRAME_W}px solid ${FRAME_COLOR}`,
-          boxSizing: "border-box",
-        }}
-      >
-        <div
-          style={{
-            position: "absolute",
-            left: FRAME_W,
-            top: FRAME_W,
-            width: win.w - FRAME_W * 2,
-            height: win.h - FRAME_W * 2,
-            overflow: "hidden",
-            background: AE_UI.backing,
-          }}
-        >
-          <WindowFootage win={win} />
-        </div>
-        {win.accent ? (
-          <div
-            style={{
-              position: "absolute",
-              left: FRAME_W,
-              top: FRAME_W,
-              bottom: FRAME_W,
-              width: 6,
-              background: COLOR.brand,
-            }}
-          />
-        ) : null}
-      </div>
+      <RegionFootage reg={reg} f={f} />
     </div>
   );
 };
@@ -446,24 +468,24 @@ export const SceneD: React.FC<{ t: number }> = ({ t }) => {
 
   const f = Math.round(t * FPS) - F_IN;
 
-  // ONE camera move for the whole rig: a slow shared push, so the
-  // windows travel together and the stage never reads as a set of
-  // stills. The push is the only global motion; it is monotonic
-  // (aepTravel), never a drift or a wobble.
+  // ONE camera move for the bench: a slow shared push, so the channels
+  // travel together and the stage never reads as a set of stills. The
+  // push is the only global motion; it is monotonic (aepTravel), never
+  // a drift or a wobble.
   const push = aepTravel(seg(t, T0 + 0.25, T1 - 0.15));
 
   // The rig's own centre, used as the camera's pivot.
   const PIVOT = "768px 560px";
 
-  // Left-column copy is chrome-owned (video/src/layout/LeftCopy.tsx,
-  // Issue #30) — scenes never paint the left information column, and
-  // nothing here is placed left of the stage.
-
   // The rig recedes as the closing act takes over: the scene stays
-  // mounted for ten frames past the cut so the restored artwork can be
-  // seen travelling OUT of the viewer it came from, instead of the
-  // interface being switched off under it.
-  const recede = 1 - seg(f, 90, 100);
+  // mounted well past the cut so the bench can fade out UNDER the
+  // returning artwork — the hand-off is one space, not a switch.
+  const recede = 1 - seg(f, 96, 110);
+
+  // The header's progress rule: the bench is an instrument, so it shows
+  // its own elapsed time. Continuous motion for the whole scene, in
+  // the brand colour — the film's one red accent on the stage.
+  const progress = Math.min(1, Math.max(0, f / PROGRESS_SPAN));
 
   return (
     <div
@@ -474,6 +496,21 @@ export const SceneD: React.FC<{ t: number }> = ({ t }) => {
         opacity: recede,
       }}
     >
+      {/* The stage scrim: dims the drafting grid behind the bench so the
+          instrument reads as the subject, not as one more panel on the
+          grid (r64 review: "the persistent grid background competes").
+          It covers the stage only — the confirmed left column is
+          chrome-owned and untouched. */}
+      <div
+        style={{
+          position: "absolute",
+          left: STAGE_MIN_X,
+          top: 0,
+          width: 1080 - STAGE_MIN_X,
+          height: 1080,
+          background: "rgba(10, 12, 14, 0.5)",
+        }}
+      />
       <div
         style={{
           position: "absolute",
@@ -484,9 +521,64 @@ export const SceneD: React.FC<{ t: number }> = ({ t }) => {
           transformOrigin: PIVOT,
         }}
       >
-        {WINDOWS.map((win) => (
-          <DWindow key={win.id} win={win} f={f} />
-        ))}
+        <div
+          style={{
+            position: "absolute",
+            left: BENCH.x,
+            top: BENCH.y,
+            width: BENCH.w,
+            height: BENCH.h,
+            boxSizing: "border-box",
+            border: `${FRAME_W}px solid ${FRAME_COLOR}`,
+            background: AE_UI.panel,
+            boxShadow: SHADOW,
+            overflow: "hidden",
+          }}
+        >
+          {/* Header: the instrument's own title plate. */}
+          <div
+            style={{
+              position: "absolute",
+              left: FRAME_W,
+              top: FRAME_W,
+              right: FRAME_W,
+              height: HEADER_H - FRAME_W,
+              background: AE_UI.panelAlt,
+              display: "flex",
+              alignItems: "center",
+              padding: "0 18px",
+              fontFamily: TYPE.uiFont,
+              fontSize: TYPE.scale.step,
+              fontWeight: TYPE.uiBold,
+              letterSpacing: "0.08em",
+              color: "#ececf0",
+            }}
+          >
+            Restro — 機能
+          </div>
+          {/* Progress rule: the bench's own clock, in brand red. */}
+          <div
+            style={{
+              position: "absolute",
+              left: FRAME_W + 18,
+              right: FRAME_W + 18,
+              top: FRAME_W + HEADER_H - 9,
+              height: 3,
+              background: "rgba(255, 255, 255, 0.10)",
+            }}
+          >
+            <div
+              style={{
+                width: `${(progress * 100).toFixed(2)}%`,
+                height: "100%",
+                background: COLOR.brand,
+              }}
+            />
+          </div>
+          {REGIONS.map((reg) => (
+            <DRegion key={reg.id} reg={reg} f={f} />
+          ))}
+        </div>
       </div>
     </div>
   );

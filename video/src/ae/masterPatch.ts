@@ -38,10 +38,22 @@ function cloneTabLayer(layer: LayerSpec, tabName: string, index: number): LayerS
 
 let applied = false;
 
+// Pristine copy of the master CompSpec taken BEFORE any production patch
+// mutates it. The AE-vs-port pixel comparison (verification/easing) must
+// render the port under the SAME conditions as the untouched AEP, so it
+// renders this clone instead of the patched spec. Production code paths
+// never read it.
+let pristineMaster: CompSpec | null = null;
+
+export function unpatchedMasterComp(): CompSpec | null {
+  return pristineMaster;
+}
+
 export function applyMasterPatches(): void {
   if (applied) return;
   applied = true;
   const m = masterComp();
+  pristineMaster = structuredClone(m);
   const pos = m.layers.findIndex((l) => l.index === TAB_LAYER_INDEX);
   if (pos < 0) return;
   const src = m.layers[pos];

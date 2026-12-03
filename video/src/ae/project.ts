@@ -63,11 +63,8 @@ export function masterComp(): CompSpec {
 // PV ops needs no entries: its W* matte layers are already the adjacent
 // i-1 rule. Confirm against tools/analysis/dump-mattes.jsx output when an AE
 // session is available.
-export function mattePairs(): Map<CompSpec, Map<number, number>> {
-  const out = new Map<CompSpec, Map<number, number>>();
-  const m = compByName("master");
-  if (!m) return out;
-  const pairs: Array<[number, number]> = [
+export function mattePairsFor(comp: CompSpec): Map<number, number> {
+  return new Map<number, number>([
     [3, 2],
     [10, 8],
     [23, 263],
@@ -77,7 +74,13 @@ export function mattePairs(): Map<CompSpec, Map<number, number>> {
     [178, 264],
     [235, 233],
     [236, 235],
-  ];
-  out.set(m, new Map(pairs));
+  ]);
+}
+
+export function mattePairs(): Map<CompSpec, Map<number, number>> {
+  const out = new Map<CompSpec, Map<number, number>>();
+  const m = compByName("master");
+  if (!m) return out;
+  out.set(m, mattePairsFor(m));
   return out;
 }

@@ -77,7 +77,7 @@ export const STAGE_SCENES: readonly StageScene[] = [
   // Scene D stays mounted ten frames past the cut: the closing act's
   // restored artwork travels OUT of the comp-viewer window, and the
   // interface has to still be there for that to read.
-  { id: "D", window: [281 / 24, 371 / 24 + 0.42], Component: SceneD },
+  { id: "D", window: [281 / 24, 371 / 24 + 1.25], Component: SceneD },
   // E closing + product card (SPEC §5 E): [15.458, 20)
   { id: "E", window: [371 / 24, 20], Component: SceneE },
 ];

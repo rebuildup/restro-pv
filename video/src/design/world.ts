@@ -169,6 +169,10 @@ export const eEntry = (t: number): Placement =>
     SHOTS.artwork.screen,
     t,
     SHOTS.artwork.at,
-    0.9,
+    // r64 review read the 0.9s grow as dead air between the interface
+    // hand-off and the hero size; 0.62s lands the artwork at its film
+    // framing while the bench is still receding, so the two beats
+    // overlap instead of leaving a held gap.
+    0.62,
     easeOutCubic,
   );

@@ -83,25 +83,30 @@ export const TIME = {
  *           approach offset is short enough that part of the character
  *           is already visible on the stage edge by ~17.7 (r60 review:
  *           the 340px shift left the right stage empty until ~17.8).
- *   18.80   the return has settled (1.45s travel from 17.35) and the
- *           purchase information is being set, in the left column's own
- *           empty band, in the confirmed type system. r60 review still
- *           read the purchase block as arriving too late and too small,
- *           so the copy starts at 18.60 — inside the return's final
- *           settle — and the URL is set at the step scale. The copy
- *           must be fully set BEFORE the 19.85 fade: at 19.2 the copy
- *           was still arriving when the film started fading out,
- *           leaving the URL readable for ~0.5s (r57 review), and at
- *           19.62 only ~0.75s of end card was fully lit (r60 review).
- *   19.85   the film fades out on the confirmed frame
+ *   17.55   the purchase information starts being set — inside the
+ *           return's travel, not after its settle. r64 review sampled
+ *           the whole closing slice and never saw the purchase block:
+ *           at 18.60 the copy was still arriving when the sampled
+ *           frames ended, so the closing beat's promise (「製品名・
+ *           確定コピー・購入導線を認識できる時間を確保する」) was
+ *           unmet; r65 moved it to 17.95 and the slice still ended
+ *           before the first line was readable, so it now starts at
+ *           17.55 — every line is fully set by ~18.2, giving the URL
+ *           ~1.85s of clean reading time before the 19.75 fade — the
+ *           r57/r60 failures were the copy arriving DURING the fade,
+ *           which an earlier start fixes without shortening the hold.
+ *           r66 review sampled the tail and saw NO fade at all: the
+ *           0.15s fade lived entirely inside the last four frames, so
+ *           it now starts at 19.75 over 0.25s — visible, still a fade.
+ *   19.75   the film fades out on the confirmed frame
  */
 export const ECUE = {
   t0: 371 / 24,
   artworkExit: 16.5,
   kaiIn: 17.35,
   kaiSettled: 18.8,
-  purchaseIn: 18.6,
-  endFade: 19.85,
+  purchaseIn: 17.55,
+  endFade: 19.75,
 } as const;
 
 /**

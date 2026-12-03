@@ -68,9 +68,27 @@ function loadGray(path: string): { data: Float64Array; w: number; h: number } {
   const png = PNG.sync.read(readFileSync(path));
   const { width: w, height: h, data } = png;
   const g = new Float64Array(w * h);
+  // Alpha-aware: AE saveFrameToPng writes RGBA where untouched pixels are
+  // transparent with RGB=0 — reading RGB alone counts the whole
+  // transparent field as ink (the bunkai false-PASS). pngjs always
+  // expands to RGBA, so detect real alpha by content: any alpha < 255
+  // means the file carries transparency. Composite every pixel over
+  // white, the same backing the AE isolates keep (White Solid 1), so
+  // both sides measure the same effective picture.
+  let hasAlpha = false;
+  for (let i = 3; i < w * h * 4; i += 4) {
+    if (data[i] !== 255) { hasAlpha = true; break; }
+  }
   for (let i = 0; i < w * h; i++) {
     const o = i * 4;
-    g[i] = 0.299 * data[o] + 0.587 * data[o + 1] + 0.114 * data[o + 2];
+    let r = data[o], gg = data[o + 1], b = data[o + 2];
+    if (hasAlpha) {
+      const a = data[o + 3] / 255;
+      r = r * a + 255 * (1 - a);
+      gg = gg * a + 255 * (1 - a);
+      b = b * a + 255 * (1 - a);
+    }
+    g[i] = 0.299 * r + 0.587 * gg + 0.114 * b;
   }
   return { data: g, w, h };
 }
@@ -171,7 +189,14 @@ for (const f of portFiles) {
   if (!Number.isNaN(n)) portByFrame.set(n, join(portDir, f));
 }
 
-const frames = [...aeByFrame.keys()].filter((n) => portByFrame.has(n)).sort((a, b) => a - b);
+let frames = [...aeByFrame.keys()].filter((n) => portByFrame.has(n)).sort((a, b) => a - b);
+// Optional frame-window restriction: used when part of the AE reference
+// set is known non-comparable (e.g. master frames 36+ contain layer 11,
+// whose comp expressions the port cannot evaluate and whose AE-side
+// isolate render is blocked — those frames are reported, not compared).
+const fMin = Number(opt("--frame-min", "-1"));
+const fMax = Number(opt("--frame-max", "999999"));
+if (fMin >= 0 || fMax < 999999) frames = frames.filter((n) => n >= fMin && n <= fMax);
 if (!frames.length) {
   console.error("no overlapping frame numbers between AE and port sets");
   process.exit(1);
@@ -292,17 +317,34 @@ const summary = {
 // notes in verification/goal/README.md §6-E).
 const TOL = {
   minFrames: Number(opt("--min-frames", "24")),
+  // Aggregate gates (reported for context; the verdict is per-frame).
   maxCentroidMedPx: Number(opt("--max-centroid-med", "1.0")),
   maxCentroidP90Px: Number(opt("--max-centroid-p90", "2.5")),
   minIoUMedian: Number(opt("--min-iou-med", "0.85")),
   maxVelMedPx: Number(opt("--max-vel-med", "0.5")),
   maxVelP90Px: Number(opt("--max-vel-p90", "1.0")),
+  // PER-FRAME gates — the owner's rule is a consecutive all-frame match,
+  // not a median pass. EVERY comparable frame must satisfy these, and
+  // every violation is listed. The values sit just above the measured
+  // rasterizer noise floor of the AE-50% vs port-100% comparison
+  // (hero isolate worst frame: centroid 1.71px, IoU 0.712, vel 1.42px,
+  // areaRatio 0.995..1.005 — see verification/easing/pixel-parity-*.json).
+  maxFrameCentroidPx: Number(opt("--max-frame-centroid", "2.5")),
+  minFrameIoU: Number(opt("--min-frame-iou", "0.65")),
+  minAreaRatio: Number(opt("--min-area-ratio", "0.9")),
+  maxAreaRatio: Number(opt("--max-area-ratio", "1.1")),
+  maxFrameThetaDeg: Number(opt("--max-frame-theta", "10")),
+  maxFrameVelPx: Number(opt("--max-frame-vel", "2.5")),
+  maxFrameEdgePx: Number(opt("--max-frame-edge", "25")),
   // A set where the AE side never moves is not easing evidence (e.g. a
   // comp whose stroke groups all end outside the comp's time range).
   // Motion is measured as 1 - median consecutive-frame mask IoU on the
   // AE side: rotation/scale/deform motion barely moves the ink centroid
   // but still changes the mask every frame; a static set stays at 1.0.
+  // Pass --allow-static for comps that are legitimately static (the
+  // parity claim is then "identical", not "easing reproduced").
   minMotion: Number(opt("--min-motion", "0.005")),
+  allowStatic: args.includes("--allow-static"),
 };
 const failures: string[] = [];
 if (frames.length === 0) failures.push("no frame pairs found");
@@ -327,12 +369,38 @@ if (vP90 !== null && vP90 > TOL.maxVelP90Px)
 const motion = consecIoU.length
   ? 1 - (quant(consecIoU, 0.5) ?? 1)
   : 0;
-if (motion < TOL.minMotion)
+if (motion < TOL.minMotion && !TOL.allowStatic)
   failures.push(`ae frame-to-frame motion ${motion.toFixed(4)} < minMotion ${TOL.minMotion} (static set is not easing evidence)`);
+
+// ---- per-frame verdict: EVERY frame must match, never averaged --------
+const frameFailures: any[] = [];
+for (const r of finite) {
+  const bad: string[] = [];
+  if (r.dCentroidPx > TOL.maxFrameCentroidPx) bad.push(`centroid ${r.dCentroidPx}px`);
+  if (r.iou < TOL.minFrameIoU) bad.push(`iou ${r.iou}`);
+  if (r.areaRatio !== null && (r.areaRatio < TOL.minAreaRatio || r.areaRatio > TOL.maxAreaRatio))
+    bad.push(`areaRatio ${r.areaRatio}`);
+  if (r.dThetaDeg !== null && Math.abs(r.dThetaDeg) > TOL.maxFrameThetaDeg)
+    bad.push(`theta ${r.dThetaDeg}deg`);
+  if (r.bbox?.edgeErr) {
+    const e = Math.max(...r.bbox.edgeErr.map(Math.abs));
+    if (e > TOL.maxFrameEdgePx) bad.push(`bboxEdge ${e}px`);
+  }
+  if (bad.length) frameFailures.push({ frame: r.frame, reasons: bad });
+}
+for (const v of velErr) {
+  if (Number.isFinite(v.vecErrPx) && v.vecErrPx > TOL.maxFrameVelPx)
+    frameFailures.push({ frame: v.frame, reasons: [`velocity ${v.vecErrPx}px`] });
+}
+frameFailures.sort((a, b) => a.frame - b.frame);
+const frameFailureCount = frameFailures.length;
+if (frameFailureCount > 0)
+  failures.push(`${frameFailureCount} frames exceed per-frame tolerances (first: f${frameFailures[0].frame} ${frameFailures[0].reasons.join(",")})`);
+
 const verdict = failures.length ? "FAIL" : "PASS";
 
 mkdirSync(dirname(outPath), { recursive: true });
-writeFileSync(outPath, JSON.stringify({ tolerances: TOL, verdict, failures, summary, rows, velocity: velErr }, null, 2));
+writeFileSync(outPath, JSON.stringify({ tolerances: TOL, verdict, failures, frameFailures: frameFailures.slice(0, 200), frameFailureCount, aeMotion: motion, summary, rows, velocity: velErr }, null, 2));
 console.log(JSON.stringify({ ...summary, tolerances: TOL, verdict, failures }, null, 2));
 console.log("wrote", outPath);
 if (verdict === "FAIL") {

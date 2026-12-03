@@ -1,6 +1,7 @@
 import React from "react";
 import { CompView, type RenderCtx } from "./ae/layer.tsx";
-import { GENERATED_COMPS, GENERATED_FOOTAGE, mattePairs } from "./ae/project.ts";
+import { GENERATED_COMPS, GENERATED_FOOTAGE, mattePairs, mattePairsFor } from "./ae/project.ts";
+import { unpatchedMasterComp } from "./ae/masterPatch.ts";
 import { AE_RENDER_CAMERA } from "./design/rig.ts";
 import { chromeCtx, PvChrome, PvChromeBase, PvChromeOverlay, PvLeftGuard } from "./layout/Chrome.tsx";
 import { PvStage } from "./layout/Stage.tsx";
@@ -61,7 +62,7 @@ export const PvVideo: React.FC = () => {
   // was still fully lit in the last frame (blind review of r28, 20.00s:
   // "the film hard-cuts to black while the CTA card is still fully
   // lit, so the purchase URL gets no fade-out or hold").
-  const endFade = 1 - easeInOutCubic(clamp01(seg(t, ECUE.endFade, ECUE.endFade + 0.15)));
+  const endFade = 1 - easeInOutCubic(clamp01(seg(t, ECUE.endFade, ECUE.endFade + 0.25)));
   return (
     <div
       style={{
@@ -99,26 +100,44 @@ const rawCtx: RenderCtx = {
   matteMap: mattePairs(),
 };
 
-export const CompOnly: React.FC<{ compName?: string; raw?: boolean; onlyLayers?: number[]; excludeLayers?: number[]; bg?: string }> = ({ compName, raw, onlyLayers, excludeLayers, bg }) => {
+export const CompOnly: React.FC<{ compName?: string; raw?: boolean; unpatched?: boolean; onlyLayers?: number[]; excludeLayers?: number[]; bg?: string }> = ({ compName, raw, unpatched, onlyLayers, excludeLayers, bg }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const t = frame / fps;
-  const comp = GENERATED_COMPS.find((c) => c.name === (compName ?? "description"));
+  // `unpatched` renders the master comp's PRE-patch dump state — the same
+  // conditions the untouched AEP renders under (verification/easing).
+  // applyMasterPatches() has already run at module load (Chrome.tsx), so
+  // the pristine clone captured inside it is the only faithful source.
+  const found = GENERATED_COMPS.find((c) => c.name === (compName ?? "description"));
+  const comp =
+    raw && unpatched && compName === "master"
+      ? (unpatchedMasterComp() ?? found)
+      : found;
   if (!comp) return null;
   // onlyLayers/excludeLayers apply to the ROOT comp only: nested comps
   // render their full layer set (their indices collide with the root's).
   const ctx: RenderCtx =
-    raw && (onlyLayers || excludeLayers)
+    raw && unpatched && compName === "master"
       ? {
           ...rawCtx,
+          comps: GENERATED_COMPS,
+          matteMap: new Map([[comp, mattePairsFor(comp)]]),
           layerFilter: (c, layer) =>
             c !== comp ||
             ((onlyLayers ? onlyLayers.includes(layer.index) : true) &&
               !(excludeLayers && excludeLayers.includes(layer.index))),
         }
-      : raw
-        ? rawCtx
-        : chromeCtx;
+      : raw && (onlyLayers || excludeLayers)
+        ? {
+            ...rawCtx,
+            layerFilter: (c, layer) =>
+              c !== comp ||
+              ((onlyLayers ? onlyLayers.includes(layer.index) : true) &&
+                !(excludeLayers && excludeLayers.includes(layer.index))),
+          }
+        : raw
+          ? rawCtx
+          : chromeCtx;
   return (
     <div style={{ position: "relative", width: comp.width, height: comp.height, background: bg }}>
       <CompView comp={comp} ctx={ctx} t={t} isRoot />
