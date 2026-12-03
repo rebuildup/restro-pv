@@ -2,9 +2,11 @@
 
 正本: [docs/GOAL.md](https://github.com/rebuildup/restro-pv/blob/8e2e11667cd6aa32ff5e56a28631bd025641532a/docs/GOAL.md) / [docs/SPEC.md](https://github.com/rebuildup/restro-pv/blob/8e2e11667cd6aa32ff5e56a28631bd025641532a/docs/SPEC.md) @ `8e2e116`。
 
-**状態: IN_PROGRESS。** r37・r50・r51 系の候補はオーナー視覚受入不合格または未達項目を残す。r52 は A2 題材を東の隠れ筆画へ置き換えた作業中候補であり、**READY_FOR_OWNER_REVIEW の宣言ではない**。r53 は r52 に B→C の crossfade 補正・matte 不活性化修正・フレーム連続比較ツールを加えた現行候補であり、同じく**宣言ではない**。
+**状態: IN_PROGRESS。** r37・r50・r51 系の候補はオーナー視覚受入不合格または未達項目を残す。r52 は A2 題材を東の隠れ筆画へ置き換えた作業中候補であり、**READY_FOR_OWNER_REVIEW の宣言ではない**。r53 は r52 に B→C の crossfade 補正・matte 不活性化修正・フレーム連続比較ツールを加えた候補。r55 は r53 に A2 比較ホールドの運動追加と終盤の帰還前倒しを加えた現行候補であり、同じく**宣言ではない**。
 
-r53（現行・作業中）: `verification/pv-remotion.mp4` を matte 不活性化修正後に再生成（sha256 `1dc6b5b4…`）。Scene 遷移の Stage fade 基盤（`Stage.tsx` fadeIn/fadeOut/leadIn、Scene C の `leadIn`）を導入。AE 実機の連番フレーム（`verification/easing/ae-frames/`）と Remotion 側の同条件フレームを `tools/easing-pixel-compare.ts` で比較し、`verification/easing/pixel-parity-master{,-fixed}.json` に記録。master comp 全体比較では f36–44 / f45–63 / f64–71 に発散領域が残るが、原因は **`PV glyph A2` comp の 6 種の式が `expr.ts` の評価 subset で全て失敗し静的フォールバックへ落ちる**こと（`comp("master")` 参照・`thisProperty.propertyGroup`・`createPath` 等を含む）であり、キーフレーム駆動の筆画モーション自体は eval レベルで正しくアニメーションすることを確認済み。当該 comp は production では A2_HIDDEN で非表示・SceneA2 が自前で再描画するため、製品候補への影響は限定的。孤立レンダー比較も完了（hero isolate 合格・strokes runs4 一致・bunkai は双方静止で一致 — §6-E）。
+r55（現行・作業中）: `verification/pv-remotion.mp4` を再生成（sha256 `ade659a2…`）。**A2 のデッドビートを解消**: `sep` のホールド項が `attack` 飽和後に `(1-attack)` 因子で完全に凍結していたバグを修正し、加算的な継続分離（+0.35*creep）・遮蔽筆画の継続上昇・ホールド中の緩やかなプッシュイン（holdPush 4%）を追加。運動率 A2 が 0.643→0.893、frozen f78–89 と quiet f76–90 が消失。**終盤の意味的接続を改善**: `ECUE.kaiIn` を 18.10→17.72（最後の筆画退場完了 17.65 の直後）へ前倒しし、`KAI_TRAVEL` を 1.0→1.35s に伸長。筆画の分離と解の帰還の間にあった ~0.5s の空ステージ（frozen f423–433）を解消し、帰還の移動が購入情報の組版開始（19.2s）まで続くようにした。運動率 E が 0.861→0.944。証拠: `motion-r55.json` / `continuity-r55.json` / `evidence-r55.json` / `series-r55/` / `sheets-r55/`。残る frozen は A1 末尾 f34–43（master dump と実機 AEP の層集合差に起因 — §6-E）と散発的な 1–2f のみ。
+
+r53: matte 不活性化修正・Stage fade 基盤・`tools/easing-pixel-compare.ts` による AE 実機連番フレーム比較を導入。孤立レンダー比較は完了（hero isolate IoU 中央値 0.949 で合格、strokes runs4 一致、bunkai は双方静止で一致 — §6-E）。master comp f36–71 の発散は `PV glyph A2` comp の未対応式（静的フォールバック）と generated dump の層集合差が原因で、production 候補への影響は限定的。
 
 r52（履歴）: Scene A2 を解の交差題材から **東（NEWMAT 東 gothic）の隠れ筆画題材**へ再構成 — `STROKE_002_runs6`/`STROKE_003_runs2` が `STROKE_001_runs4` の下に完全に隠れる実測構造（`verification/a2-subject/`）を使い、「推定→分離→インク化→アクセント」の順で SPEC §5 A2 の主張を演じる。旧題材の choreo を計測していた `probe-a2-*` / `verify-local-motion.ts` は退役。
 
@@ -182,7 +184,7 @@ Scene A2 の画は重心まわりの回転＋平行移動（`choreography.ts` �
 
 | 成果 | 状態 | 根拠・残存 |
 | --- | --- | --- |
-| **G1** 視線誘導・タイミング・意味と運動の継承。違和感で優位性が伝わり、種明かしで詳細が理解できる | **IN_PROGRESS** | A1→A2 の受け渡しは同じ master レイヤー・同じカメラ（r53 で 17px/frame travelled ✓）、A2 は東の隠れ筆画題材で推論→復元を演じる（r52 ✓）。ただし A2 の運動率が 0.643 まで低下しており訴求力の改善が残る（§1・§6） |
+| **G1** 視線誘導・タイミング・意味と運動の継承。違和感で優位性が伝わり、種明かしで詳細が理解できる | **IN_PROGRESS** | A1→A2 の受け渡しは同じ master レイヤー・同じカメラ（r55 で 17px/frame travelled ✓）、A2 は東の隠れ筆画題材で推論→復元を演じる（r52 ✓）。r55 で A2 の比較ホールドに運動を戻し運動率 0.643→0.893、終盤は筆画分離→解の帰還が空白なく接続（運動率 E 0.944）。A1 末尾 f34–43 の frozen は master dump と実機 AEP の層集合差に起因（§6-E） |
 | **G2** 作品群の増加と複数同時表示・連続線形スクロール／複数機能の並行提示 | **IN_PROGRESS** | C: 連続スクロール ✓、5 作例の同時表示 ✓（r51）。D: 4 機能の並行提示を実装 ✓（r51、独立レビュー待ち） |
 | **G3** 確定ブランド・共通空間・動的レイアウト。終盤の不要要素削減と確定サムネの実際の構図へ回帰 | **PROVED** | 白プレートと新設計の reprise mark を撤去。終盤フレームのインク箱は確定サムネと**完全一致**（460..1079 / 195..667 ✓）。左列は確定 brand lockup を保持 |
 | **G4** 共有定義の反映、型トークンの再設計、イージングの回収と検証、揺れ・フェードへの依存解消 | **IN_PROGRESS** | 型尺度と説明欄の再設定 ✓、イージングの回収と接続修復 ✓（端点・接続は検証済み ✓）。**実機 AE との連続フレーム比較を r53 で開始**（画素比較・発散原因の特定まで — §6-E）。A1 の元 AEP 収束による静止区間（§1） |

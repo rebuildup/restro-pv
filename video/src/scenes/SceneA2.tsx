@@ -132,6 +132,10 @@ export const SceneA2: React.FC<{ t: number }> = ({ t }) => {
   // Establish settle: the field arrives almost still — the motion belongs
   // to the strokes, not the camera.
   const settle = 1 + 0.012 * easeInOutCubic(seg(rel, 0, 0.55));
+  // The comparison hold is a camera move, not a freeze: a slow push-in
+  // carries the whole field while the revealed strokes carry the proof
+  // (r53/r54 dead beat f76-90 — the hold read as ~0.5s of stillness).
+  const holdPush = 1 + 0.04 * easeInOutCubic(seg(rel, 1.15, 1.95));
   const drift = -DRIFT_UP * easeInOutCubic(seg(rel, EXIT_T[0], EXIT_T[1]));
   const sceneOpacity =
     easeInOutCubic(seg(rel, 0, 0.12)) *
@@ -145,9 +149,11 @@ export const SceneA2: React.FC<{ t: number }> = ({ t }) => {
   // Attack: the occluder lifts, the hidden strokes separate.
   const attack = easeInOutCubic(seg(rel, ATTACK[0], ATTACK[1]));
   // The separation keeps resolving slowly through the hold (same rule
-  // the crossing trio followed: a flat hold reads as a dead beat).
+  // the crossing trio followed: a flat hold reads as a dead beat). The
+  // hold term is additive — once `attack` saturates at 1 the (1-attack)
+  // factor would freeze `sep` entirely, leaving rel ~1.4-1.9 motionless.
   const creep = easeInOutCubic(seg(rel, ATTACK[1], 2.0));
-  const sep = attack + 0.35 * creep * (1 - attack);
+  const sep = attack + 0.35 * creep * (1 - attack) + 0.35 * creep;
 
   // Recession: once the reveal lands, the strokes that are not part of
   // the proof step back so the two restored strokes carry the frame.
@@ -157,7 +163,7 @@ export const SceneA2: React.FC<{ t: number }> = ({ t }) => {
 
   const strokeMatrix = (item: StrokeItem): Mat4 | undefined => {
     if (item.name === OCCLUDER) {
-      return mTranslation(LIFT[0] * attack, LIFT[1] * attack);
+      return mTranslation(LIFT[0] * attack, LIFT[1] * (attack + 0.18 * creep));
     }
     const d = SEPARATE[item.name];
     if (!d) return undefined;
@@ -202,7 +208,7 @@ export const SceneA2: React.FC<{ t: number }> = ({ t }) => {
           width: comp.width,
           height: comp.height,
           transformOrigin: "0 0",
-          transform: `${fitCss} translate(0px,${drift.toFixed(2)}px) scale(${settle.toFixed(5)})`,
+          transform: `${fitCss} translate(0px,${drift.toFixed(2)}px) scale(${(settle * holdPush).toFixed(5)})`,
         }}
       >
         {/* ink pass — natural layer order keeps the box over the

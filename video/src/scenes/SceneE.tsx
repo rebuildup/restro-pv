@@ -55,7 +55,7 @@ import { AE_RENDER_CAMERA } from "../design/rig.ts";
 //       its own writing order. This is the film's last idea about what
 //       the product does, and it is a separation, not a fade.
 //
-//   E3  THE RETURN (17.62 -> 18.52). The giant 解 — the film's opening
+//   E3  THE RETURN (17.72 -> 19.07). The giant 解 — the film's opening
 //       image, the confirmed thumbnail's own arrangement — comes back at
 //       the projection it had at the cut into scene A2 (world.ts
 //       TITLE_PLACEMENT). It arrives as a body of strokes that travel
@@ -112,7 +112,10 @@ const ACCENT_EXIT_DUR = 0.22;
 // its own place in the character, so the image builds from the frame
 // edge inward instead of appearing.
 const KAI_IN = ECUE.kaiIn;
-const KAI_TRAVEL = 1.0;
+// The return travels slowly enough that it is still moving when the
+// purchase information starts being set (~19.2s): settling at 18.72
+// left a ~0.5s static hold before the copy (r54 dead beat f449-461).
+const KAI_TRAVEL = 1.35;
 /** how far the strokes travel in from the right, in screen px */
 const KAI_OFFSET = 220;
 const INK: [number, number, number] = COLOR.inkRGB;

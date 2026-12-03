@@ -74,9 +74,14 @@ export const TIME = {
  *           application's own viewer and grows into the film's framing
  *   16.50   the character comes apart in its own writing order — the
  *           strokes leave, one after another, in the order a hand makes
- *   18.10   the film's opening image comes back: the giant 解 returns to
+ *   17.72   the film's opening image comes back: the giant 解 returns to
  *           the confirmed thumbnail's own projection (SPEC §5 E:
- *           「最終的に samune-v1-master.png の配置・構図に戻る」)
+ *           「最終的に samune-v1-master.png の配置・構図に戻る」). It
+ *           starts as the last stroke's exit completes (17.65), so the
+ *           departure and the return are one continuous hand-off
+ *           instead of a ~0.5s empty stage (r53 dead beat f423-433).
+ *   19.07   the return has settled (1.35s travel from 17.72, so the
+ *           move is still alive when the purchase copy starts at 19.20)
  *   19.20   the purchase information is set, in the left column's own
  *           empty band, in the confirmed type system
  *   19.62   the film fades out on the confirmed frame
@@ -84,8 +89,8 @@ export const TIME = {
 export const ECUE = {
   t0: 371 / 24,
   artworkExit: 16.5,
-  kaiIn: 18.1,
-  kaiSettled: 19.1,
+  kaiIn: 17.72,
+  kaiSettled: 19.07,
   purchaseIn: 19.2,
   endFade: 19.62,
 } as const;
