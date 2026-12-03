@@ -1,0 +1,5 @@
+- **9.0–11.5s:** The gallery reads as a narrow **vertical stack** of artwork panels, not a horizontal ribbon. The sequence advances through the pieces, but there’s little visible lead-lag or separation to make the scroll feel intentional; the artwork fills are mostly static, tightly cropped cards rather than several distinct pieces moving across the stage.
+- **11.75s:** The features act opens with only **two** very small, overlapping AE captures at the far right. They’re clipped and too tiny to read, with no balanced four-window layout or clear Decompose / Merge / Refine / stroke-editing distinctions. This doesn’t yet communicate real plugin operations.
+
+Overall: polished, consistent graphic language, but the gallery motion is unclear and the feature reveal is incomplete and unreadable.
+

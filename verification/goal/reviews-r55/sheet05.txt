@@ -1,0 +1,6 @@
+- **12.00s:** Merge and Refine are blank black panels while Decompose is already visible; the feature sequence opens looking incomplete.
+- **12.25–15.00s:** The four views barely change across the samples, so the parallel operations read as static cards rather than screen recordings with intentional progression.
+- **12.25–15.00s:** The three tall windows carry equal weight, but Stroke edit is much smaller and detached below them. The hierarchy feels like a dashboard grid, and its label is hard to read.
+
+**Overall:** Consistent branding, but the feature act lacks motion and a clear visual focal point.
+

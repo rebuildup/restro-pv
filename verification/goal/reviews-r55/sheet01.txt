@@ -1,0 +1,7 @@
+- **0.00–1.75s:** The opening composition appears unchanged across all sampled frames. The oversized character and left lockup establish a strong layout, but there’s no visible motion, anticipation, or settle to carry the opening.
+- **2.00s:** The oversized cropped character gives way abruptly to a smaller, centered 「東」. The scale and framing shift reads as a cut, not a motivated transition.
+- **2.50–2.75s:** The dashed proposals and gray separated strokes are difficult to parse against the finished glyph; the enclosing box does not clearly read as lifting before those strokes separate.
+- **Throughout:** The stroke-restoration moment reads as graphic illustration; this slice doesn’t show enough evidence to tell whether it depicts actual Restro output or operation.
+
+**Overall:** Strong black-and-white graphic identity, but the sampled slice feels mostly static, and the key hidden-stroke reveal isn’t yet legible as a sequence.
+

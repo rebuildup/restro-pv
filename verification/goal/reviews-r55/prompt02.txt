@@ -1,0 +1,12 @@
+IMPORTANT: Do NOT use any tools, do NOT read files, do NOT run commands. The attached image is a contact sheet: 12 frames sampled 0.25s apart from a 20s promo video, left-to-right top-to-bottom. Answer directly and immediately from the image alone.
+
+You are an expert motion-graphics art director. This slice covers seconds 3 to 6; cell k (row-major, 0..11) is at t = 3 + k*0.25s.
+
+Video context: 1080x1080 promo for "Restro", an After Effects plugin that decomposes Japanese characters into individual brush strokes. Fixed left column (brand/description); right stage carries content. Acts in this slice: tail of the 'hidden stroke' act (3.0-4.2s — the revealed 東's two restored strokes carry a comparison hold, then the group drifts up and fades), then the 'analysis' act 4.2-8.0s (a step-by-step breakdown: four numbered steps 輪郭を解析/輪郭線を延長/隠れた頂点を推定/一画ずつに分割, each drawing real intermediate geometry — extended contours, inferred vertices, then the character split into 13 individual stroke pieces — inside a magnifier lens disc).
+
+Judge harshly as a film:
+1. Does motion read as continuous and intentional (lead-lag, anticipation, settle, overlap)? Or simultaneous fades / static images / empty frames?
+2. Spatial quality: depth, layering, scale contrast, purposeful negative space, clear hierarchy — or flat centered cards?
+3. Color/type/line consistency; fades used as a crutch?
+4. Product truth: real stroke-restoration results and real plugin operation, or mockup/decoration?
+5. Concrete defects ONLY, each with timestamp. Then one-line overall impression. If fine, say so briefly.

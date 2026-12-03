@@ -1,0 +1,7 @@
+- **15.0–15.5s:** The opening holds on nearly identical layouts; the shift from app viewer to enlarged 筆 feels more like a swap than a continuous emergence.
+- **16.0–17.5s:** The restored character barely moves for several frames, then its strokes depart in a few separated steps. The long horizontal stroke hangs alone at **17.25–17.5s**, creating a pause rather than a clear handoff.
+- **17.75s:** 解 enters abruptly, oversized and cropped at the right edge. Its arrival doesn’t visibly connect to the departing strokes or yet read as the confirmed opening composition.
+- **15.0–17.75s:** The left column stays unchanged; no purchase information appears.
+
+**Overall:** Strong graphic consistency, but the ending’s stroke breakup and 解 return don’t yet land as one continuous closing idea.
+

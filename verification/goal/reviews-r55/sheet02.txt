@@ -1,0 +1,7 @@
+- **3.00–3.50:** The comparison hold is hard to read: a red plus inside a black bar dominates while the oversized gray 東 is cropped by the stage. The restored strokes aren’t clearly identifiable, and the sampled frames show almost no purposeful motion.
+- **3.75–4.25:** The handoff to analysis looks like overlapping fades: the outgoing character ghosts behind the incoming panel, and the step labels briefly appear washed out.
+- **4.00–5.75:** Analysis reads more like a static infographic than a step-by-step operation. Step 1 shows a filled character rather than intermediate contour geometry; step 2 adds a few green lines, but contour extension is not clear. The inferred vertices and 13-stroke split have not appeared by the end of this slice.
+- **Throughout:** The dense grid and small explanatory copy compete with the demonstration; the magnifier’s thin geometry is difficult to parse against the full character behind it.
+
+**Overall:** Consistent visual system, but the motion and product proof are too schematic to make the restoration process convincing.
+

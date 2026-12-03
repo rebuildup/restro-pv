@@ -1,0 +1,7 @@
+- **6.0–6.5s:** The analysis graphic barely changes across these samples; the magnifier and blue character hold almost still.
+- **6.75s:** The artwork abruptly shifts from blue to muted olive while the analysis circle remains, reading more like a color swap than a purposeful handoff.
+- **7.0–7.75s:** The split stays trapped inside the same large circular overlay, with the full character still visible behind it. The individual pieces don’t read as 13 distinct strokes, and the sampled frames show little follow-through or settling.
+- **8.0–8.75s:** The gallery opens as a tall, vertically stacked panel, not the promised horizontal ribbon. Only a few artworks appear, with the last sample heavily cropped; no continuous left-to-right scroll is evident. The calligraphy is presented as finished artwork, so these frames don’t establish the plugin’s stroke-restoration operation.
+
+**Overall:** Strong, consistent graphic styling, but the analysis feels held and diagrammatic, and the gallery fails to deliver the specified ribbon motion.
+

@@ -206,6 +206,11 @@ Scene A2 の画は重心まわりの回転＋平行移動（`choreography.ts` �
 | r44 | 「the copy gets ahead of the demonstration」 | ギャラリーの下位キャプションを作品の時計に合わせた |
 | r44 | 「the tagline visibly overlaps the Japanese body copy」 | 左列がまだ開いている間に説明が届いていた。開きた 4.5s に届くようにした |
 | r48 | 「the reveal arrives as a very faint, washed-out panel」 | Scene B を Scene A2 の退場中に届くようにした（舞台が空の瞬間をなくした） |
+| r55 | 「the feature act lacks motion and a clear visual focal point」「Stroke edit is much smaller and detached」「Merge and Refine are blank black panels」(sheet05) | **未対応** — D の視覚的バランスと判読性は依然未達（§6-D）。stroke-edit 窓の従属配置・ラベル判読性・序盤の空パネルを次ラウンドで修正する |
+| r55 | 「the gallery fails to deliver the specified ribbon motion」「reads as a vertical stack」(sheet03/04) | **要検証** — C の連続リボンは実装済みで運動率 0.933。0.25s 接触シートでは高速スクロールが段差に見える可能性があるが、独立レビューが 2 シート連続で同じ読みをしたため、実際のリボン運動の見え方をフレーム列で再確認する |
+| r55 | 「the sampled slice feels mostly static」「analysis reads more like a static infographic」(sheet01/02) | **部分対応済み** — A2 ホールドの凍結バグは r55 で修正（運動率 0.643→0.893）。B の解析 act は draw-on 末尾が mean-diff 閾値を下回る quiet 区間が残る（f130–140）。0.25s サンプリングでは細いストロークの描画途中が静止に見える面もある |
+| r55 | 「解 enters abruptly, oversized and cropped」「stroke breakup and 解 return don't land as one continuous closing idea」(sheet06) | **部分対応済み** — r55 で帰還を 17.72s に前倒し空ステージを解消したが、レビューは依然「接続が弱い」と評価。kai の進入が 220px の平行移動のみで「組み立て」に見えない可能性。要再検討 |
+| r55 | 「購入情報をもう少し早く出すと締めがより機能します」(sheet07) | **未対応** — purchaseIn 19.2s は確定コピーの組版開始。endFade 19.62 までの読み時間との兼ね合いで要検討 |
 
 ---
 
@@ -216,7 +221,7 @@ Scene A2 の画は重心まわりの回転＋平行移動（`choreography.ts` �
 | **A** | ~~Scene A2 の題材が「単純な交差の復元」のまま~~ → **r52 で解消**（`eb14e72`） | 題材は「東」に決定・実装済み（`verification/a2-subject/`）: gothic で STROKE_002_runs6 / STROKE_003_runs2 の 2 画が STROKE_001_runs4 の内側に 100% 隠蔽。完成字形からは存在が読めない筆画を実プラグインが復元した、という因果がそのまま画面の問いになる |
 | **B** | ~~Scene A2 の実装が master の「解」前提~~ → **r52 で解消**（`eb14e72`） | A2 を NEWMAT 東 gothic comp へ差し替え。隠蔽関係は `a2-subject-higash-east-gothic.json` の実測（`fullyHiddenUnder`）から取り、推定→分離→インク化→アクセントの順で SPEC §5 A2 を演じる。旧題材 choreo を計測していた `probe-a2-*` / `verify-local-motion.ts` は退役（東題材の再計測が今後必要） |
 | **C** | ~~作品群の増加~~ → **r51 で解消**（`aabb21d`） | Scene C は 5 作例（墨帖・夢・深解・飛白・龍）を連続リボン上に同時表示。夢（NEWMAT2 idx81）と龍（NEWMAT2 idx104）は新規取得の実機分解素材を採用。対応は `verification/asset-ledger.md` |
-| **D** | ~~Scene D が複数機能の並行提示になっていない~~ → **r51 で実装**（`ccaeb5f` + `ed839f8`） | `verification/rec-func/` で Decompose / Merge / Refine / stroke 編集の **4 つの異なる実プラグイン操作**を別テイクとして実機収録し（`assets/rec/ae-{decompose-take2,merge-ui,refine-ui,stroke-edit-ui}.mp4`）、Scene D は 4 窓並行表示に再構成。各テイクの reply（items/created/removed）で操作の因果を確認済み。`ae-panel-ui.mp4` はパネルが画面に安定して写らず未採用（`verification/asset-ledger.md`） |
+| **D** | Scene D の視覚的バランスと判読性 — **r55 独立レビューで未達が再確認** | `verification/rec-func/` の 4 テイク並行提示は実装済みだが、r55 レビュー（sheet05）が「feature act lacks motion and a clear visual focal point」「Stroke edit is much smaller and detached below」「Merge and Refine are blank black panels at 12.0s」「label hard to read」と指摘。必要なこと: stroke-edit 窓の階層・配置の再設計（現行は 3 窓+小窓の非対称で「ダッシュボード的」と読まれた）、序盤の空パネル解消、ラベル判読性の向上 |
 | **E** | **元 AEP のイージング再現の実機比較**（移植側の自己評価のみ） | `valueAtTime` は AE 2027 で使用不能のまま。**r53 で代替経路を確立**: `saveFrameToPng` の連番フレームを正解として `tools/easing-pixel-compare.ts` で画素比較（位置・輪郭・姿勢・速度）。master comp 72f 比較で発散領域を特定し、原因が `PV glyph A2` の未対応式（静的フォールバック）であることを切り分け済み — キーフレーム駆動の筆画モーションは eval で正しくアニメーションし、当該 comp は production 非表示のため候補への影響なし。**孤立セット比較も完了**: hero isolate 36f で IoU 中央値 0.949 / 重心誤差 0.62px / 速度誤差 0.146px と合格（`pixel-parity-hero.json`）、strokes runs4 窓 f0–35 で IoU ~0.93–0.97。runs5/6 群は実機 AEP 側で `enabled=false` のため AE 側が描画しない（比較不能・production にも非表示）。bunkai comp は AE・port 双方で同一の静止画を描画し、比較は一致するが動的証拠にはならない。master comp f45+ の port 側静止は generated dump（267 層）と実機 AEP master（251 層・別状態）の層集合差が原因で、イージング評価の問題ではない。残課題: `verify-easing-parity.ts` の許容差判定への統合 |
 | **F** | **音楽との関係**（G5） | **設計済み・記録済み**（下 §P5）。映像の場面切换は拍格子に置かず（SPEC §3）、音の実際のPhraseの解決点の実測（`verification/music-r44.json`: 129.2 BPM / 区切り 0・7・14.5s / 分解 65 onset）と映像の場面切换（7.958s と 15.458s）が、Phrase終端の **0.958s後** に一致する配置になっている。|
 
