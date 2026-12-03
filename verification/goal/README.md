@@ -2,9 +2,11 @@
 
 正本: [docs/GOAL.md](https://github.com/rebuildup/restro-pv/blob/8e2e11667cd6aa32ff5e56a28631bd025641532a/docs/GOAL.md) / [docs/SPEC.md](https://github.com/rebuildup/restro-pv/blob/8e2e11667cd6aa32ff5e56a28631bd025641532a/docs/SPEC.md) @ `8e2e116`。
 
-**状態: IN_PROGRESS。** r37・r50・r51 系の候補はオーナー視覚受入不合格または未達項目を残す。r52 は A2 題材を東の隠れ筆画へ置き換えた作業中候補であり、**READY_FOR_OWNER_REVIEW の宣言ではない**。
+**状態: IN_PROGRESS。** r37・r50・r51 系の候補はオーナー視覚受入不合格または未達項目を残す。r52 は A2 題材を東の隠れ筆画へ置き換えた作業中候補であり、**READY_FOR_OWNER_REVIEW の宣言ではない**。r53 は r52 に B→C の crossfade 補正・matte 不活性化修正・フレーム連続比較ツールを加えた現行候補であり、同じく**宣言ではない**。
 
-r52（作業中）: Scene A2 を解の交差題材から **東（NEWMAT 東 gothic）の隠れ筆画題材**へ再構成 — `STROKE_002_runs6`/`STROKE_003_runs2` が `STROKE_001_runs4` の下に完全に隠れる実測構造（`verification/a2-subject/`）を使い、「推定→分離→インク化→アクセント」の順で SPEC §5 A2 の主張を演じる。旧題材の choreo を計測していた `probe-a2-*` / `verify-local-motion.ts` は退役。候補 `verification/pv-remotion.mp4` を再生成中。E の実機比較・P0–P4 証拠の再生成は未了。
+r53（現行・作業中）: `verification/pv-remotion.mp4` を matte 不活性化修正後に再生成（sha256 `1dc6b5b4…`）。Scene 遷移の Stage fade 基盤（`Stage.tsx` fadeIn/fadeOut/leadIn、Scene C の `leadIn`）を導入。AE 実機の連番フレーム（`verification/easing/ae-frames/`）と Remotion 側の同条件フレームを `tools/easing-pixel-compare.ts` で比較し、`verification/easing/pixel-parity-master{,-fixed}.json` に記録。master comp 全体比較では f36–44 / f45–63 / f64–71 に発散領域が残るが、原因は **`PV glyph A2` comp の 6 種の式が `expr.ts` の評価 subset で全て失敗し静的フォールバックへ落ちる**こと（`comp("master")` 参照・`thisProperty.propertyGroup`・`createPath` 等を含む）であり、キーフレーム駆動の筆画モーション自体は eval レベルで正しくアニメーションすることを確認済み。当該 comp は production では A2_HIDDEN で非表示・SceneA2 が自前で再描画するため、製品候補への影響は限定的。runs4/5/6 の孤立レンダー比較は AE 側の連番取得を継続中。
+
+r52（履歴）: Scene A2 を解の交差題材から **東（NEWMAT 東 gothic）の隠れ筆画題材**へ再構成 — `STROKE_002_runs6`/`STROKE_003_runs2` が `STROKE_001_runs4` の下に完全に隠れる実測構造（`verification/a2-subject/`）を使い、「推定→分離→インク化→アクセント」の順で SPEC §5 A2 の主張を演じる。旧題材の choreo を計測していた `probe-a2-*` / `verify-local-motion.ts` は退役。
 
 r51: Scene C を 5 作例の連続リボンへ拡張（`aabb21d`）、Scene D を 4 機能並行の 4 窓へ再構成（`ed839f8`、実テイクは `ccaeb5f`）、A2 題材の実測調査を `verification/a2-subject/` に固定（`05a14db`）。
 
@@ -18,9 +20,9 @@ r38（独立レビューを最初に受けた候補）から r45 までの反復
 
 | 項目 | 値 |
 | --- | --- |
-| production SHA | `eb14e72`（r52 候補を生成した production commit。`dd19687` は evidence-only） |
-| 候補 MP4 | `verification/pv-remotion.mp4`（r52。旧 `pv-r45.mp4` は履歴） |
-| MP4 SHA-256 | `ac6221225a90f6ede4fe90c59c489309687814250f856038c0d04a13886c4520` |
+| production SHA | `011e76c`（r53 候補を生成した production commit。`d9a6528` は evidence-only） |
+| 候補 MP4 | `verification/pv-remotion.mp4`（r53。旧 `pv-r45.mp4` は履歴） |
+| MP4 SHA-256 | `1dc6b5b4420ac3116561f2b87df2c33e4f7bca568ab828aee48f0340a21be05f` |
 | 仕様 | 1080×1080 / 24fps / 480 frames / 20.01s / h264 (High) + aac 48kHz stereo |
 | 制作入力 | `verification/render-assets.json` — `assets/` 全 17 ファイルの bytes + sha256_16、同期時刻 |
 | 実機テイク | `assets/rec/ae-{decompose-take2,merge-ui,refine-ui,stroke-edit-ui}.mp4`（REC-FUNC で 4 機能を別テイク収録）。Scene D は 4 窓並行表示（r51 実装） |
@@ -35,7 +37,7 @@ r38（独立レビューを最初に受けた候補）から r45 までの反復
 bun install --frozen-lockfile
 bun tools/sync-assets.ts          # assets/ -> video/public/assets/ + verification/render-assets.json
 cd video
-bunx remotion render src/index.ts PV-Master ../verification/pv-r45.mp4 \
+bunx remotion render src/index.ts PV-Master ../verification/pv-remotion.mp4 \
     --codec=h264 --audio-codec=aac --concurrency=2 --timeout=180000
 ```
 
@@ -45,37 +47,37 @@ bunx remotion render src/index.ts PV-Master ../verification/pv-r45.mp4 \
 
 ## P1: temporal composition
 
-フレーム列: `verification/goal/series-r45/f001.png`〜`f080.png`（0.25s 刻み）。
-接触シート: `verification/goal/sheets-r45/sheet01..07.png`（本候補のもの）。
+フレーム列: `verification/goal/series-r53/f001.png`〜`f080.png`（0.25s 刻み）。
+接触シート: `verification/goal/sheets-r53/sheet01..07.png`（本候補のもの）。
 
-### 運動プロファイル（`verification/goal/motion-r45.json`）
+### 運動プロファイル（`verification/goal/motion-r53.json`）
 
 | 指標 | 値 |
 | --- | --- |
 | フレーム対 | 479 |
-| カット（差 ≥ 1.5） | 278 |
-| 完全静止のフレーム対（差 < 0.005） | 23 対 / 6 区間。f31–f41（1.29–1.71s、元 AEP の「ズレ・復帰」**収束の尾**）、f423–f433（17.6–17.7s、終盤の保持）、ほか 4 箇所は各 1 対 |
-| 実質静止のフレーム対（差 < 0.12） | 52 対 / 9 区間。最長 f31–f43（13 対）、f130–f140（11 対） |
-| 場面ごとの運動率 | A1 0.711 / **A2 1.000** / B 0.733 / **C 1.000** / **D 1.000** / E 0.861 |
+| カット（差 ≥ 1.5） | 287 |
+| 完全静止のフレーム対（差 < 0.005） | 40 対 / 7 区間。最長 f34–f43（10 対、A2 立ち上がり）、f423–f433（11 対、終盤の保持）、f78–f89（12 対） |
+| 実質静止のフレーム対（差 < 0.12） | 78 対 / 13 区間。最長 f76–f90（15 対）、f31–f43（13 対）、f130–f140（11 対） |
+| 場面ごとの運動率 | A1 0.711 / A2 0.643 / B 0.733 / C 0.933 / D 1.000 / E 0.861 |
 
-A1 の 0.711 と f31–f41 の静止区間は、**元 AEP 自身の収束**であり、本改訂で AEP の運動をそのまま使うようになった結果である（r50 は patched 運動で A1 の運動率は 0.822 だったが、AEP の絵ではなくなっていた ✗）。この 0.5 秒は確定サムネの絵そのものの性質であり、意匠の判断としてオーナー受入に残す。
+A1 の 0.711 と f31–f43 の静止区間は、**元 AEP 自身の収束**であり、本改訂で AEP の運動をそのまま使うようになった結果である（r50 は patched 運動で A1 の運動率は 0.822 だったが、AEP の絵ではなくなっていた ✗）。この約 0.5 秒は確定サムネの絵そのものの性質であり、意匠の判断としてオーナー受入に残す。**r53 では A2 の運動率が 0.643 まで低下**しており、f34–f43 の静止と f76–f90 の実質静止が A2 の訴求力（§6 未達）と直結するため、次の改善対象である。
 
-### 境界の連続性（`verification/goal/continuity-r45.json`）
+### 境界の連続性（`verification/goal/continuity-r53.json`）
 
 | 境界 | 測定区間 | 最大 1 フレーム移動 | 判定 |
 | --- | --- | --- | --- |
-| A1→A2 | f36–f62 | 14px @ f56 | travelled |
-| A2→B | f86–f106 | 20px @ f92 | travelled |
-| B→C | f182–f198 | 53px @ f191 | travelled |
-| C 内部 1（作例 01→02） | f222–f240 | 4px @ f223 | travelled |
-| C 内部 2（作例 02→03） | f256–f272 | 12px @ f263 | travelled |
-| **C→D** | f276–f292 | **140px @ f282** | **CUT** — Scene D の窓が crossfade する間にギャラリーがまだ残っているため。**D の作り直しで解消する対象**（§6） |
-| D→E | f362–f380 | 12px @ f371 | travelled |
+| A1→A2 | f36–f62 | 17px @ f47 | travelled |
+| A2→B | f86–f106 | 14px @ f97 | travelled |
+| B→C | f182–f198 | 87px @ f192 | travelled |
+| C 内部 1（作例 01→02） | f222–f240 | 74px @ f240 | travelled |
+| C 内部 2（作例 02→03） | f256–f272 | 25px @ f262 | travelled |
+| C→D | f276–f292 | 106px @ f286 | travelled |
+| D→E | f362–f380 | 5px @ f379 | travelled |
 | E 内部（終盤の復帰） | f414–f436 | 20px @ f435 | travelled |
 
-C 内部の 2 境界（4px / 12px）は、作品の入れ替わりがページ送りではなく連続スクロールであることの測定である。
+r45 の C→D CUT（140px）は Stage crossfade 導入で **travelled に改善**した。C 内部 1 の 74px は連続リボンの線形スクロール速度の実測であり、ページ送りでないことの表れ。
 
-状態: **IN_PROGRESS**（C→D が CUT のまま）
+状態: **IN_PROGRESS**（全境界 travelled ✓。A2 の静止区間と終盤保持 f423–f433 は意匠判断として残存）
 
 ---
 
@@ -146,7 +148,9 @@ Scene B の工程色（赤→緑→青→黄）は AEP の実値のまま B 場�
 
 **移植側の補間そのものを直した。** 旧実装は ease の `speed` を捨てて `influence` だけで形を組み立てていたが、AE の時間イージングは (時間, 値) 平面の 3 次 Bezier であり、接線は influence と**そのキーの speed** の両方で決まる。この結果、元 AEP の全イージング区間が誤った速度プロファイルで描かれていた。比較条件と許容差は docs/design/01-theme-tokens.md §3.2 に固定した（評価値 0.01px / 0.01°、輪郭位置 0.5px、区間境界の傾き 0.01）。
 
-**未達**: 実機 AE の評価値との連続フレーム比較（`tools/eval-ae-reference.ts` は用意済み ✓）が未実施。AE セッションが別作業（新規収録）と直列化で競合しているため。**移植側の自己評価を AE 正解とはしない**（契約 §3.1）。
+**r53 で実機 AE の連番フレーム比較を開始した。** `valueAtTime` 評価 API は AE 2027 で依然として使用不能なため、`saveFrameToPng` の描画結果を正解として、master comp 72f（`verification/easing/ae-frames/master-f0000..0071.png`）と Remotion 側の同条件フレーム（`verification/easing/port-raw-master/`）を `tools/easing-pixel-compare.ts` で比較した（`pixel-parity-master-fixed.json`: 72 ペア、centroid 誤差中央値 27.6px、mask IoU 中央値 0.66）。
+
+発散領域 f36–44 / f45–63 / f64–71 の原因を特定した: **`PV glyph A2` comp（master レイヤー 11 経由で t≈1.5–3.8 に出る）が持つ 6 種の式が全て `expr.ts` の subset で評価失敗**し、`evalProp` が静的ダンプ値へフォールバックするため、ポート側では完全に静止する（ink 署名が f50–71 で不変であることを実測）。式の内容は `comp("master").layer("Linked Quad N")` 参照・`thisProperty.propertyGroup`・`createPath` マスク生成など subset 外の機能を含む。一方、同 comp の**キーフレーム駆動プロパティ（各 FUDE stroke の Opacity 等）は eval レベルで正しく 0→100 にアニメーションする**ことを確認済みであり、筆画イージングの再現性そのものは壊れていない。当該 comp は production では A1 末尾・A2 の両 window で A1_TAIL/A2_HIDDEN により非表示で、SceneA2 が同じ題材を自前で再描画するため、**製品候補 mp4 への影響はない**。残る作業は runs4/5/6 筆画群の孤立レンダー比較（`hero-isolate.jsx` / `stroke-isolate.jsx` / `render-series-bunkai.jsx`）で、AE 実機の連番取得を継続中。**移植側の自己評価を AE 正解とはしない**（契約 §3.1）。
 
 **端点と区間接続は検証済み**（`tests/easing.test.ts`、10 pass）: 各テンプレートの端点、区間接続に速度の段差がないこと、aepSettle が実際に予想と行き過ぎを持つこと、aepTravel と aepDraw が単調であること、回収した impulse が AEP 自身のキー位置と一致すること、aepRelease が AEP の beat 上で ease-out であること。
 
@@ -154,7 +158,7 @@ Scene B の工程色（赤→緑→青→黄）は AEP の実値のまま B 場�
 
 Scene A2 の画は重心まわりの回転＋平行移動（`choreography.ts` の `createA2Choreo`）。振幅は camera × motion × world の**自分の空間**で決まるため、投影倍率に追随しない。Scene E の復帰は master の 3D _NULL をそのまま通すので、投影・親子変換が A1 と同一である。
 
-状態: **PROVED**（回収・実装・接続の検証）／**IN_PROGRESS**（実機 AE との連続フレーム比較が未実施）
+状態: **PROVED**（回収・実装・接続の検証）／**IN_PROGRESS**（実機 AE との連続フレーム比較を r53 で開始。master comp 72f の比較と発散原因の特定まで完了、筆画孤立セットの比較が残る — §6-E）
 
 ---
 
@@ -178,10 +182,10 @@ Scene A2 の画は重心まわりの回転＋平行移動（`choreography.ts` �
 
 | 成果 | 状態 | 根拠・残存 |
 | --- | --- | --- |
-| **G1** 視線誘導・タイミング・意味と運動の継承。違和感で優位性が伝わり、種明かしで詳細が理解できる | **IN_PROGRESS** | A1→A2 の受け渡しは同じ master レイヤー・同じカメラ（14px/frame ✓）、A2 は推論→復元の 2 拍を持つ。**ただし A2 の題材が「単純な交差の復元」のままである**（§6-A） |
+| **G1** 視線誘導・タイミング・意味と運動の継承。違和感で優位性が伝わり、種明かしで詳細が理解できる | **IN_PROGRESS** | A1→A2 の受け渡しは同じ master レイヤー・同じカメラ（r53 で 17px/frame travelled ✓）、A2 は東の隠れ筆画題材で推論→復元を演じる（r52 ✓）。ただし A2 の運動率が 0.643 まで低下しており訴求力の改善が残る（§1・§6） |
 | **G2** 作品群の増加と複数同時表示・連続線形スクロール／複数機能の並行提示 | **IN_PROGRESS** | C: 連続スクロール ✓、5 作例の同時表示 ✓（r51）。D: 4 機能の並行提示を実装 ✓（r51、独立レビュー待ち） |
 | **G3** 確定ブランド・共通空間・動的レイアウト。終盤の不要要素削減と確定サムネの実際の構図へ回帰 | **PROVED** | 白プレートと新設計の reprise mark を撤去。終盤フレームのインク箱は確定サムネと**完全一致**（460..1079 / 195..667 ✓）。左列は確定 brand lockup を保持 |
-| **G4** 共有定義の反映、型トークンの再設計、イージングの回収と検証、揺れ・フェードへの依存解消 | **IN_PROGRESS** | 型尺度と説明欄の再設定 ✓、イージングの回収と接続修復 ✓（端点・接続は検証済み ✓）。**実機 AE との連続フレーム比較が未実施**（§6-E）。A1 の元 AEP 収束による静止区間 13 対（§1） |
+| **G4** 共有定義の反映、型トークンの再設計、イージングの回収と検証、揺れ・フェードへの依存解消 | **IN_PROGRESS** | 型尺度と説明欄の再設定 ✓、イージングの回収と接続修復 ✓（端点・接続は検証済み ✓）。**実機 AE との連続フレーム比較を r53 で開始**（画素比較・発散原因の特定まで — §6-E）。A1 の元 AEP 収束による静止区間（§1） |
 | **G5** 実素材・実機機能の事実性 | **IN_PROGRESS** | 5 作例と Scene D の 4 機能実テイクは実素材 ✓（対応は `verification/asset-ledger.md`）。音楽との関係は §P5 に記録済み |
 
 ---
@@ -211,7 +215,7 @@ Scene A2 の画は重心まわりの回転＋平行移動（`choreography.ts` �
 | **B** | ~~Scene A2 の実装が master の「解」前提~~ → **r52 で解消**（`eb14e72`） | A2 を NEWMAT 東 gothic comp へ差し替え。隠蔽関係は `a2-subject-higash-east-gothic.json` の実測（`fullyHiddenUnder`）から取り、推定→分離→インク化→アクセントの順で SPEC §5 A2 を演じる。旧題材 choreo を計測していた `probe-a2-*` / `verify-local-motion.ts` は退役（東題材の再計測が今後必要） |
 | **C** | ~~作品群の増加~~ → **r51 で解消**（`aabb21d`） | Scene C は 5 作例（墨帖・夢・深解・飛白・龍）を連続リボン上に同時表示。夢（NEWMAT2 idx81）と龍（NEWMAT2 idx104）は新規取得の実機分解素材を採用。対応は `verification/asset-ledger.md` |
 | **D** | ~~Scene D が複数機能の並行提示になっていない~~ → **r51 で実装**（`ccaeb5f` + `ed839f8`） | `verification/rec-func/` で Decompose / Merge / Refine / stroke 編集の **4 つの異なる実プラグイン操作**を別テイクとして実機収録し（`assets/rec/ae-{decompose-take2,merge-ui,refine-ui,stroke-edit-ui}.mp4`）、Scene D は 4 窓並行表示に再構成。各テイクの reply（items/created/removed）で操作の因果を確認済み。`ae-panel-ui.mp4` はパネルが画面に安定して写らず未採用（`verification/asset-ledger.md`） |
-| **E** | **元 AEP のイージング再現の実機比較**（移植側の自己評価のみ） | `tools/eval-ae-reference.ts` で実機 AE の評価値を取得し、docs/design/01-theme-tokens.md §3.2 の許容差で連続フレーム比較する。**r52 で原因を特定**: (1) `eval-ae-reference.jsx` の FUDE 出力にカンマ欠落の構文バグは修正済み。(2) **全評価値が `null` の直接原因を特定** — `valueAtTime(t)` の1引数呼び出しは AE 2027 で `requires 2 parameters` エラーとなり、`safe()` が握り潰していた（probe7 で実測）。ただし2引数形 `valueAtTime(t, preExpression)` は master の hero Position で `invalid numeric result (divide by zero?)` を返し、代替経路（`comp.time` 設定 + `.value`）は巨大 comp で低速。`saveFrameToPng` は正常動作（`verification/easing/ae-frames/` に master 72f / baseline 26f の実フレームあり）— 描画経路は生きており、スクリプト評価 API のみが壊れている。環境要因（クラッシュ修復ダイアログの連鎖・session 0/1 二重インスタンス）と実装不具合（API 仕様差異）を切り分け済み。残課題: 動作する評価経路の確立と `verify-easing-parity.ts` の実行 |
+| **E** | **元 AEP のイージング再現の実機比較**（移植側の自己評価のみ） | `valueAtTime` は AE 2027 で使用不能のまま。**r53 で代替経路を確立**: `saveFrameToPng` の連番フレームを正解として `tools/easing-pixel-compare.ts` で画素比較（位置・輪郭・姿勢・速度）。master comp 72f 比較で発散領域を特定し、原因が `PV glyph A2` の未対応式（静的フォールバック）であることを切り分け済み — キーフレーム駆動の筆画モーションは eval で正しくアニメーションし、当該 comp は production 非表示のため候補への影響なし。残課題: runs4/5/6 孤立セットの AE 連番完了と比較、`verify-easing-parity.ts` の許容差判定 |
 | **F** | **音楽との関係**（G5） | **設計済み・記録済み**（下 §P5）。映像の場面切换は拍格子に置かず（SPEC §3）、音の実際のPhraseの解決点の実測（`verification/music-r44.json`: 129.2 BPM / 区切り 0・7・14.5s / 分解 65 onset）と映像の場面切换（7.958s と 15.458s）が、Phrase終端の **0.958s後** に一致する配置になっている。|
 
 ---
