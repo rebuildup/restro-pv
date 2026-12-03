@@ -1,0 +1,11 @@
+**12.00–12.50:** The four-track stack is not yet fully present; only DECOMPOSE, MERGE, and REFINE are visible, leaving the instrument incomplete.
+
+**12.75–13.25:** The viewer strips remain readable, but the timeline evidence is too small and dense to read; row changes are not clearly perceptible. The fourth track, STROKE EDIT, appears late, so the reveal feels staggered rather than like one complete system arriving coherently.
+
+**13.50–14.25:** All four tracks are present, but the red header rule and red track outlines read more like dashboard status highlighting than operation state. The repeated glyphs across all four viewers make the tracks visually interchangeable; only the small labels distinguish their functions.
+
+**14.50–14.75:** MERGE and STROKE EDIT show sparse or partly empty timeline panels, weakening the impression of a live, demonstrable layer-row operation. The function tags remain too small to support quick scanning.
+
+**15.00:** The stack is complete and orderly, but the operation evidence is still primarily miniature interface texture rather than clearly readable changing rows.
+
+**Overall:** Structurally coherent and visually consistent, but too dashboard-like and underscaled—the viewer and timeline changes do not read clearly enough as four live, distinguishable plugin operations.

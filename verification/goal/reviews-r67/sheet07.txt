@@ -1,0 +1,17 @@
+**Verdict**
+
+1. **Composition/legibility — acceptable but weak.** The hierarchy reads: giant kanji (解) dominating the right, "Restro 筆画復元" brand lockup mid-left, AE badge + "AFTER EFFECTS PLUGIN" top-left, Japanese copy, "BOOTH で販売中" and the red URL below. The URL (361do.booth.pm/items/909239) is legible but small and set in a light red on white, so it is the weakest element on the card. The tiny legal line ("Stroke Reconstruction for After Effects") at bottom-left is nearly unreadable — acceptable as legal fine print, though.
+
+2. **Fade-out — not visible.** Across all 12 sampled frames (18.00s → 20.75s) the layout is pixel-identical: same crop, same grid position, same opacity, no dimming of the white background or the black glyphs. Nothing fades; the card simply stops at the end of the sampled range.
+
+3. **Concrete defects**
+
+- **18.00s–20.75s (all 12 frames):** End card is completely static — zero motion, zero opacity change. A 3-second dead hold with no life in it.
+- **18.00s–20.75s:** No fade-out is present or beginning; the brief says a fade should start near the end and none does. As it stands the video ends on an abrupt hard cut from a static frame, not a deliberate ending.
+- **18.00s–20.75s:** The red URL `361do.booth.pm/items/909239` is the single most important CTA but is the smallest, palest text on the card — low emphasis for the one thing the viewer must be able to read and type.
+- **18.00s–20.75s:** The bottom legal line ("Stroke Reconstruction for After Effects") is set at ~6px grey and is effectively illegible at 1080×1080 — reads as visual noise/dirt rather than a credit.
+- **18.00s–20.75s:** Composition is unbalanced — the kanji 解 bleeds off the right edge and overlaps the "Restro" wordmark's optical space, so the brand and the product glyphs compete instead of separating; the left column carries five stacked elements (badge, logo, JP subhead, copy, URL, legal) in a narrow band while the right two-thirds is a single massive shape.
+- **18.00s–20.75s:** The background grid runs full-bleed and stays perfectly sharp to the frame edge, so nothing in the frame reads as "the end" — no vignette, no margin, no darkening to signal closure.
+- **All frames:** If the intended effect is that the strokes were "reconstructed," the finished character shows only flat black fills with no brush texture — the payoff of the plugin is invisible in the end card.
+
+**Overall impression:** A legible but static, unbalanced end card with a hard cut instead of the promised fade — functional, but it dies rather than ends.

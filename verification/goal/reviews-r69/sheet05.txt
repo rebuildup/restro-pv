@@ -1,0 +1,68 @@
+### 1. Visual hierarchy and readability at this scale
+
+- The **Restro identity column is much clearer than the feature panels**. The large logo, “After Effects Plugin,” and Japanese product name establish the subject immediately.
+- The right-hand feature column has a clear **top-to-bottom stack**, but the hierarchy inside each row is weak:
+  - The operation label is small.
+  - The large kanji thumbnail is readable but visually dominant.
+  - The screen recording beside it is too dense to understand at this scale; it reads mostly as a gray interface texture.
+- The four operation labels—**Decompose, Merge, Refine, Stroke edit**—are legible in the contact sheet, but the body copy on the left is close to unreadable because of low contrast and small type.
+- The Japanese hierarchy is cluttered: logo, product name, “AE WORKFLOW,” body text, and a lower claim compete without a strong typographic distinction.
+- The red outlines and red title rules help separate active rows, but red is used so broadly that it begins to feel like UI chrome rather than a meaningful progression indicator.
+- The first frame has a large dead area at the bottom of the right column, while later frames fill all four slots. This creates an uneven reveal rather than a visually purposeful build.
+
+### 2. Distinguishability of the four operations
+
+- **The four operations are distinguishable by title only; their demonstrated behavior is not.**
+- “Decompose,” “Merge,” “Refine,” and “Stroke edit” sit in separate rows, but every row uses essentially the same layout: black-and-white kanji on the left and a dark After Effects interface on the right.
+- The same kanji appears in all four panels. That reinforces the source artwork, but it does not communicate what each operation does.
+- The supporting screen recordings appear to be different states of the same application, yet the differences are invisible at this scale.
+- There are no clear before/after pairs, isolated stroke examples, arrows, layer stacks, or highlighted controls. A viewer cannot infer:
+  - that Decompose separates strokes,
+  - Merge combines them,
+  - Refine changes or cleans them,
+  - Stroke edit modifies an individual stroke.
+- The first three titles use nouns while “Stroke edit” uses a noun-plus-action phrasing, making the set feel less like a designed taxonomy.
+- The active red outline moves through the rows over time, which helps indicate selection, but it does not compensate for the lack of visible outcome differences.
+
+### 3. Overall composition balance
+
+- The left/right split is **roughly balanced in width**, but not in visual weight. The left is bright, spacious, and typographically bold; the right is dark, dense, and much heavier.
+- The oversized “Restro” wordmark dominates the entire scene and repeatedly pulls attention away from the four operations, which are supposedly the subject.
+- The right column is crowded:
+  - Four repeated horizontal bands,
+  - repeated black frames,
+  - repeated kanji crops,
+  - repeated interface captures,
+  - repeated red borders.
+- The lower-left Japanese copy sits isolated in a large empty field. It is readable only when the frame is viewed full-size and feels detached from the product demonstration.
+- There is no meaningful visual relationship between the explanatory copy and the corresponding operation. The viewer has to map left-side prose to right-side rows manually.
+- The vertical alignment is too rigid for a promo. Everything is constrained to two columns and stacked bands, so the scene lacks motion-driven focal points and spatial variety.
+- The first-frame empty black region at the bottom right is an obvious compositional defect. It makes the layout appear incomplete rather than intentionally staged.
+- The grid background contributes texture but no hierarchy; it slightly increases visual noise without helping explain the workflow.
+
+### 4. Does it still look like a generic dashboard?
+
+**Yes—strongly.**
+
+- The defining visual is a dark rectangular interface divided into four rows with headers, thumbnails, tables, and thin borders. That reads as a **monitoring dashboard or control panel**, not as a demonstration of a line-art brush-stroke plugin.
+- The dense After Effects captures are mostly illegible at playback scale, so they contribute dashboard-like noise without providing useful evidence.
+- The operation rows resemble navigation cards or analytics widgets rather than before/after feature panels.
+- The repeated kanji tiles look like static assets placed inside cards. They do not show the brush-stroke transformation that is Restro’s main value proposition.
+- The persistent application frame makes the scene feel like a screen capture embedded in another screen capture.
+- The left-side branding remains visually separate from the right-side “dashboard,” so the composition reads as **poster on the left plus software UI on the right**, rather than one coherent promo scene.
+- The red progress-like outlines imply a UI selection state, reinforcing the generic-dashboard impression.
+
+### Concrete defects to fix
+
+1. Replace the single kanji thumbnail in every row with an **operation-specific before/after visual**.
+2. Zoom into the relevant control or stroke transformation rather than showing the whole dense After Effects interface.
+3. Make the four operations visually unique through different input/output artwork, diagrams, or highlighted layers.
+4. Remove the persistent full app window; show only cropped controls plus the artwork result.
+5. Standardize the naming pattern, such as **Decompose / Merge / Refine / Edit Stroke**.
+6. Break the rigid four-row dashboard structure with a staged sequence or spatial arrangement.
+7. Reduce the Restro wordmark so the feature demonstration becomes the focal point.
+8. Increase the contrast and size of the explanatory copy, and align it with the operation currently being demonstrated.
+9. Avoid the initial empty lower-right area, or give it a deliberate purpose.
+10. Use red only to identify the currently active transformation or meaningful change, not as a permanent border around every panel.
+11. Increase the size of operation labels and add a one-line plain-language description.
+12. Remove or simplify the grid background so it does not compete with the UI textures.

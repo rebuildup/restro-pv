@@ -1,0 +1,6 @@
+- **18.00s:** The purchase URL begins very faint, so it is not immediately readable.
+- **18.25s:** URL is now legible, but the thin red underline is still drawing across the lower area.
+- **18.50s–19.50s:** The final thumbnail composition holds cleanly: giant cropped 解, Restro lockup, left-column copy, and red URL all remain visible with no further disruptive motion.
+- **19.50s–20.00s:** Fade to black is complete; the end card holds for roughly **1.5 seconds** before disappearing.
+
+Overall: the confident end-card framing is achieved and the purchase information has ample final reading time, though the URL is introduced too faintly at 18.00s and the underline animation adds unnecessary delay.

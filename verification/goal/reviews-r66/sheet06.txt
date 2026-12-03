@@ -1,0 +1,10 @@
+- **15.00–15.50s:** The composition is effectively static for roughly half a second: the application interface, brand lockup, and Japanese copy remain unchanged. This creates a noticeable pause before the closing action.
+- **15.50–16.25s:** The red spine stroke lifting out is a clear, legible animation beat, but the transition from the interface to the enlarged character feels abrupt rather than fully continuous.
+- **16.25–17.00s:** The character’s black strokes remain largely locked together while the red stroke dominates the action; the promised stroke-by-stroke decomposition is not yet clearly readable at this sampling interval.
+- **17.00–17.75s:** The giant 解 rises vertically as required, with convincing scale contrast and a strong foreground/background hierarchy. However, its right side is cropped by the frame, making the final image feel truncated rather than fully presented.
+- **17.50–18.00s:** Purchase information appears in the lower-left column, including the red URL and an “800円販売中” line. The red accent carries through the handoff effectively, but the new copy is small and partly crowded by the oversized 解.
+- **Continuity:** The return to the opening 解 is semantically connected to the earlier decomposition, but the sampled sequence still contains a brief dead-air hold around 15.00–15.25s and a slightly abrupt interface-to-artwork handoff.
+- **Spatial quality:** The rising 解 has strong scale and depth, but it encroaches heavily on the right stage and crowds the purchase information; it does not visibly collide with the main brand lockup, though the overall balance becomes cramped.
+- **Color/type consistency:** The red accent is carried successfully through the highlighted stroke, Restro mark, and purchase URL. Black, white, and grid-gray typography remain consistent.
+
+**Overall impression:** A strong conceptual and graphic payoff, undermined mainly by an early static hold, an abrupt transition, and the final oversized character feeling too tightly cropped.

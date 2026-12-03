@@ -1,0 +1,8 @@
+- **12.00s:** The four-track bench is introduced by sliding in from the right; the timing and playhead movement are visible, but the tracks are still partially cropped and the lower **STROKE EDIT** section is not yet fully readable.
+- **12.25s–13.00s:** The bench settles into one column. The operation labels are distinguishable, but the viewers are essentially white canvas strips with black blocks, so the “real running operation” claim is weak; only the timeline/list changes clearly signal activity.
+- **13.25s–13.75s:** The red focus outline moves from **DECOMPOSE** to **MERGE**. The red tracking rule and outlined rows provide good hierarchy, but the repeated outlines make the stack feel more like a dashboard of panels than one cohesive instrument.
+- **14.00s:** The **MERGE** operation shows a visible layer/state change and playhead movement, giving this section the strongest evidence of genuine plugin operation.
+- **14.25s–14.75s:** The active emphasis shifts to **REFINE** and **STROKE EDIT**, but the viewer strips remain abstract black-and-white silhouettes rather than legible brushwork or character decomposition. This weakens product truth and makes the four operations difficult to distinguish beyond their labels.
+- **15.00s:** The bench remains vertically consistent, with red accents, white viewers, and dark timelines aligned cleanly; however, the narrow scale leaves function tags and timeline controls barely legible.
+
+**Overall impression:** Structurally polished and clearly animated, but the tiny abstract viewers make the feature demo feel like repeated UI mockups rather than four visibly running, product-specific operations.

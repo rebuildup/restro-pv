@@ -1,0 +1,13 @@
+- **12.00–12.25s:** The wide “Stroke edit” channel is introduced, but its label and screen content enter abruptly from the lower edge instead of being revealed with the rest of the bench.
+- **12.50–13.00s:** The Decompose character remains essentially unchanged while the feature state changes; the action is communicated mainly by the red tag/header rule rather than visible decomposition.
+- **12.50–13.25s:** The red progress rule grows in discrete-looking steps, creating a stepped rather than convincingly continuous wipe.
+- **13.25–13.75s:** The lower channel slides upward abruptly and settles into place, reading as a layout transition rather than an intentional camera or panel movement.
+- **13.75–14.00s:** “Stroke edit” is active in red, but the visible character is still a largely static black silhouette; no clear stroke selection, separation, or redraw is legible.
+- **14.00–14.25s:** The Decompose timeline begins populating with multiple stroke layers, but the large character itself does not visibly transform, weakening the causal connection between the UI and the plugin result.
+- **14.25–14.50s:** Merge becomes active and its timeline content changes to a merged/precomposed layer, but the Merge viewer still shows essentially the same static glyph.
+- **14.50–15.00s:** Refine is active and its tick appears, yet the hero glyph and supporting viewers remain nearly identical; the function tags imply motion that the imagery does not visibly demonstrate.
+- **12.00–15.00s:** Hierarchy is broadly readable—large Decompose, stacked Merge/Refine, wide Stroke edit—but the hard dividers and repeated identical glyphs make the bench feel closer to four equal UI modules than one coherent instrument.
+- **12.00–15.00s:** Header and channel labels are legible, though the small After Effects timeline details are too fine to contribute meaningful product evidence at this scale.
+- **12.00–15.00s:** Palette, typography, and line treatment are consistent, and the screenshots retain convincing AE chrome; however, the near-identical character previews make the operations feel mocked-up or pasted rather than demonstrably running.
+
+**Overall impression:** Visually disciplined and structurally legible, but the sequence communicates feature activation more convincingly than actual stroke decomposition, merging, refinement, or editing.

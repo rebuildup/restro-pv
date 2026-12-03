@@ -1,0 +1,5 @@
+- **18.00–20.25s:** The end-card composition is clear and legible: the large Japanese character, Restro branding, and BOOTH purchase URL are all readable, with a strong grid-based layout.
+- **18.00–19.75s:** The card holds nearly unchanged for roughly two seconds, so the ending feels overly static rather than actively resolved.
+- **19.75–20.25s:** A fade-out is visible, but it is very gradual and still incomplete in the sampled final frame; there is no fully faded-out endpoint, though the sequence does not read as an abrupt cut.
+
+**Overall impression:** A clean, readable end card with a restrained fade, but the long dead hold makes the ending feel slightly unresolved.

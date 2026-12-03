@@ -1,0 +1,9 @@
+- **15.00–15.50s:** The oversized black character strokes expand over the operation bench, but the transition reads more like a zoom/crop than four strokes visibly reassembling; the semantic link is initially unclear.
+- **15.50–17.25s:** The finished character and red accent remain dominant and legible, but the payoff is visually repetitive: there is no distinct bloom/accent lift, only sustained scale and placement.
+- **15.00–17.25s:** The right stage is crowded by the character, often clipped by the frame edge; the lower-right area remains comparatively empty, so the composition feels unbalanced.
+- **17.25s:** Purchase information appears while a large character overlaps the right-side area, reducing separation and clarity.
+- **17.50s:** The CTA becomes readable (“BOOTH で販売中” and the red URL), but the finished character is severely cropped, weakening the final hold as a product-resolution image.
+- **15.00–17.50s:** Typography and the red/black/white palette remain consistent; no obvious line or color inconsistency.
+- **17.25–17.50s:** The CTA text is small relative to the frame and crowded by the foreground character.
+
+**Overall:** The character payoff is clear, but the four-operation reassembly is not convincingly staged, the bloom is weak, and the CTA arrives before the right stage has settled into a clean final composition.

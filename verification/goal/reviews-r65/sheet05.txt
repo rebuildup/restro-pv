@@ -1,0 +1,12 @@
+- **12.00–12.50s:** The four-channel bench has not fully assembled: the wide “Stroke edit” band is absent/empty, making the composition read as three unrelated cards rather than one instrument panel.
+- **12.75–13.25s:** The “Stroke edit” band enters as a disconnected overlay at the bottom; its white character strip and timeline feel pasted onto the panel rather than integrated.
+- **12.75–13.75s:** The supporting Merge and Refine recordings are largely static black/gray UI fields, so their claimed operations are not visibly demonstrated.
+- **13.50–15.00s:** The header progress rule advances continuously, but the red function ticks do not clearly correspond to visible work in the channels.
+- **13.50–14.25s:** The large Decompose channel still shows an intact character; adding timeline layers below it implies decomposition, but no strokes visibly separate or redraw.
+- **14.50–15.00s:** The Decompose timeline rows populate, yet the hero artwork remains unchanged, weakening both the action and the product demonstration.
+- **13.75–15.00s:** The white Merge, Refine, and Stroke-edit cards are much brighter than the surrounding dark UI, producing a collage of pasted screenshots instead of one bench.
+- **14.50–15.00s:** The active-state ticks multiply across several labels, weakening the cue of one operation running at a time.
+- **12.00–15.00s:** Tiny timeline labels, layer controls, and track text are unreadably dense at promo scale; the tags are clearer than the actual software operation.
+- **12.00–15.00s:** The large Decompose area dominates, but Merge, Refine, and Stroke edit are visually detached rather than clearly subordinate components of a single instrument.
+
+**Overall:** Strong graphic hierarchy and coherent black/white/red styling, but the sequence still reads as a static dashboard assembled from screen grabs rather than a continuously animated, credible demonstration of Restro’s brush-stroke operations.

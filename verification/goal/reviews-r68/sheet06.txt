@@ -1,0 +1,8 @@
+- **15.00–15.50s:** The oversized character abruptly overlays the four-track interface, making the causal link to “four operations” unclear; it reads more like a wipe/crossfade than a stroke-by-stroke reassembly. The pale gray interface behind it also looks like an unintended ghost layer.
+- **15.50–16.25s:** The oversized character grows and drifts rightward, but the right side becomes severely cropped; the intended payoff glyph is not fully readable, and much of the right stage is occupied by an over-scaled, clipped form rather than a composed layout.
+- **16.25–17.25s:** The glyph breaks into extremely large, separated fragments. The transition is visually dramatic, but the scale is so extreme that the character cannot be identified and the lower/right edges are clipped; this reads as fragmentation rather than a legible “resolution.”
+- **17.25–17.50s:** The fragments remain oversized and only partially assembled, with no clear visual indication that the four tracks are producing the result.
+- **17.75–18.00s:** The finished character appears, but it is still heavily cropped by the right and bottom frame edges. The purchase information arrives only in the final sampled frame, is small, and competes with the huge glyph; there is no breathing room for the CTA.
+- **Color/type/line consistency:** Palette and grid treatment are consistent, but the display hierarchy breaks down: the payoff character dominates to the point of clipping, while the CTA is comparatively tiny and underweighted.
+
+**Overall:** A forceful but over-scaled transformation with a late, cramped CTA; the “four operations produce this character” payoff is not legible or elegantly composed.

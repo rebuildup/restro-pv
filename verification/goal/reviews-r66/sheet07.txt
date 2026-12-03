@@ -1,0 +1,5 @@
+- **19.00–20.75s:** The end card remains on screen with the oversized cropped 解, Restro/筆画復元 lockup, and purchase URL, but the only visible motion is a thin red horizontal line near the lower right. It reads as an unresolved graphic artifact rather than a purposeful, polished end-card animation.
+- **19.00–20.75s:** The composition itself matches the confirmed thumbnail framing and is legible; the purchase URL and “BOOTH で販売中” have ample hold time. However, the repeated/static ending feels more like a paused layout than a confident final reveal, and the red line is visually distracting without communicating anything.
+- **19.85–20.00s:** The expected fade to black is not present in the sampled frames; the end card remains fully visible through the last shown image.
+
+**Overall:** Strong, readable final framing and sufficient purchase-information hold, but the unresolved red-line motion and missing fade make the ending feel mechanically paused rather than fully finished.
