@@ -178,19 +178,22 @@ const W_REFINE: WinSpec = {
   lift: "mid",
 };
 
-// The stroke-edit take is the smallest window: it proves stroke
-// independence rather than hosting a plugin command, so it sits lower
-// and quieter under the three function windows.
+// The stroke-edit take proves stroke independence rather than hosting a
+// plugin command, so it sits lower than the three function windows — but
+// r55 review read the small detached card as a dashboard afterthought
+// ("much smaller and detached", "label hard to read"). It is widened and
+// centred under the row so it reads as the row's fourth member, and it
+// arrives earlier so it is not the last thing to appear.
 const W_STROKE: WinSpec = {
   id: "W_STROKE",
   label: "Stroke edit",
-  x: RIG_X + 120,
+  x: RIG_X + 160,
   y: 742,
-  w: 220,
-  h: 252,
+  w: 300,
+  h: 280,
   view: STROKE,
   list: STROKE,
-  arrive: { from: 10, to: 18, kind: "travel", dx: 90, dy: 40 },
+  arrive: { from: 8, to: 16, kind: "travel", dx: 90, dy: 40 },
   lift: "front",
 };
 

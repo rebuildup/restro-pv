@@ -2,7 +2,7 @@
 
 正本: [docs/GOAL.md](https://github.com/rebuildup/restro-pv/blob/8e2e11667cd6aa32ff5e56a28631bd025641532a/docs/GOAL.md) / [docs/SPEC.md](https://github.com/rebuildup/restro-pv/blob/8e2e11667cd6aa32ff5e56a28631bd025641532a/docs/SPEC.md) @ `8e2e116`。
 
-**状態: IN_PROGRESS。** r37・r50・r51 系の候補はオーナー視覚受入不合格または未達項目を残す。r52 は A2 題材を東の隠れ筆画へ置き換えた作業中候補であり、**READY_FOR_OWNER_REVIEW の宣言ではない**。r53 は r52 に B→C の crossfade 補正・matte 不活性化修正・フレーム連続比較ツールを加えた候補。r55 は r53 に A2 比較ホールドの運動追加と終盤の帰還前倒しを加えた現行候補であり、同じく**宣言ではない**。
+**状態: IN_PROGRESS。** r37・r50・r51 系の候補はオーナー視覚受入不合格または未達項目を残す。r52 は A2 題材を東の隠れ筆画へ置き換えた作業中候補であり、**READY_FOR_OWNER_REVIEW の宣言ではない**。r53 は r52 に B→C の crossfade 補正・matte 不活性化修正・フレーム連続比較ツールを加えた候補。r55 は r53 に A2 比較ホールドの運動追加と終盤の帰還前倒しを加えた候補。r56 は r55 に Scene D の stroke-edit 窓の拡大・再配置を加えた現行候補（sha256 `2a773c6b…`）であり、同じく**宣言ではない**。r55 の独立レビュー（Copilot CLI 7 シート、`reviews-r55/`）と r56 の D 部分再レビュー（`reviews-r56/`）を §5 に記録した。
 
 r55（現行・作業中）: `verification/pv-remotion.mp4` を再生成（sha256 `ade659a2…`）。**A2 のデッドビートを解消**: `sep` のホールド項が `attack` 飽和後に `(1-attack)` 因子で完全に凍結していたバグを修正し、加算的な継続分離（+0.35*creep）・遮蔽筆画の継続上昇・ホールド中の緩やかなプッシュイン（holdPush 4%）を追加。運動率 A2 が 0.643→0.893、frozen f78–89 と quiet f76–90 が消失。**終盤の意味的接続を改善**: `ECUE.kaiIn` を 18.10→17.72（最後の筆画退場完了 17.65 の直後）へ前倒しし、`KAI_TRAVEL` を 1.0→1.35s に伸長。筆画の分離と解の帰還の間にあった ~0.5s の空ステージ（frozen f423–433）を解消し、帰還の移動が購入情報の組版開始（19.2s）まで続くようにした。運動率 E が 0.861→0.944。証拠: `motion-r55.json` / `continuity-r55.json` / `evidence-r55.json` / `series-r55/` / `sheets-r55/`。残る frozen は A1 末尾 f34–43（master dump と実機 AEP の層集合差に起因 — §6-E）と散発的な 1–2f のみ。
 
@@ -206,7 +206,7 @@ Scene A2 の画は重心まわりの回転＋平行移動（`choreography.ts` �
 | r44 | 「the copy gets ahead of the demonstration」 | ギャラリーの下位キャプションを作品の時計に合わせた |
 | r44 | 「the tagline visibly overlaps the Japanese body copy」 | 左列がまだ開いている間に説明が届いていた。開きた 4.5s に届くようにした |
 | r48 | 「the reveal arrives as a very faint, washed-out panel」 | Scene B を Scene A2 の退場中に届くようにした（舞台が空の瞬間をなくした） |
-| r55 | 「the feature act lacks motion and a clear visual focal point」「Stroke edit is much smaller and detached」「Merge and Refine are blank black panels」(sheet05) | **未対応** — D の視覚的バランスと判読性は依然未達（§6-D）。stroke-edit 窓の従属配置・ラベル判読性・序盤の空パネルを次ラウンドで修正する |
+| r55 | 「the feature act lacks motion and a clear visual focal point」「Stroke edit is much smaller and detached」「Merge and Refine are blank black panels」(sheet05) | **r56 で部分対応・未達残存** — stroke-edit 窓を 220×252→300×280 に拡大・行中央へ再配置・到着を前倒し（`261ee1b`→r56）。しかし r56 再レビュー（sheet05）は「依然 dashboard 的・焦点なし・4 つの別ボックスに見える」と評価。**D の視覚的バランスと判読性はレイアウト概念の再設計が必要**（§6-D） |
 | r55 | 「the gallery fails to deliver the specified ribbon motion」「reads as a vertical stack」(sheet03/04) | **要検証** — C の連続リボンは実装済みで運動率 0.933。0.25s 接触シートでは高速スクロールが段差に見える可能性があるが、独立レビューが 2 シート連続で同じ読みをしたため、実際のリボン運動の見え方をフレーム列で再確認する |
 | r55 | 「the sampled slice feels mostly static」「analysis reads more like a static infographic」(sheet01/02) | **部分対応済み** — A2 ホールドの凍結バグは r55 で修正（運動率 0.643→0.893）。B の解析 act は draw-on 末尾が mean-diff 閾値を下回る quiet 区間が残る（f130–140）。0.25s サンプリングでは細いストロークの描画途中が静止に見える面もある |
 | r55 | 「解 enters abruptly, oversized and cropped」「stroke breakup and 解 return don't land as one continuous closing idea」(sheet06) | **部分対応済み** — r55 で帰還を 17.72s に前倒し空ステージを解消したが、レビューは依然「接続が弱い」と評価。kai の進入が 220px の平行移動のみで「組み立て」に見えない可能性。要再検討 |

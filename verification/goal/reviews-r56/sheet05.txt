@@ -1,0 +1,6 @@
+- **12.0–12.75s:** The fourth, “Stroke edit” window fades in and shifts position beneath the three tall windows. It reads as a detached pop-up, not a deliberately staged fourth beat.
+- **12.0–15.0s:** The three tall windows stay near-equal in size and prominence; there’s no clear focal window or readable sequence of operations. The tiny bottom labels don’t establish hierarchy.
+- **12.0–15.0s:** The layout feels like a dashboard: four separate boxes, tight spacing, and little purposeful negative space. AE chrome is visible, but the tiny layer panels and similar character views make the operations hard to distinguish.
+
+**Overall:** The AE-screen look supports product truth, but the composition is static and box-driven rather than a clear, intentional four-step sequence.
+
