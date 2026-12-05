@@ -226,10 +226,32 @@
     var isLeaf =
       (type === PROP_TYPE.PROPERTY || type === PROP_TYPE.INDEXED_PROPERTY) && npEarly === 0;
     if (isLeaf) {
+      // For an expression-bearing property, AE's p.value is the EVALUATED
+      // result at the comp's current playhead, not the static value the
+      // expression adds its time-dependent term to. The port re-evaluates
+      // the expression itself, so the dump must carry the static base.
+      // Inside an expression, `value` refers to that static value, so
+      // evaluating the one-word expression "value" returns it.
+      var ex = safe(() => p.expression);
+      var staticValue = null;
+      if (ex) {
+        var orig = ex;
+        try {
+          p.expression = "value";
+          staticValue = safe(() => p.value);
+        } catch (e) {
+          staticValue = null;
+        }
+        try {
+          p.expression = orig;
+        } catch (e) {}
+      }
+      var value = ex && staticValue !== null ? staticValue : safe(() => p.value);
       node +=
-        ',"numKeys":' + num(safe(() => p.numKeys)) + ',"value":' + valueJson(safe(() => p.value));
+        ',"numKeys":' + num(safe(() => p.numKeys)) + ',"value":' + valueJson(value);
       var keys = keysJson(p);
       if (keys) node += ',"keys":' + keys;
+      if (ex) node += ',"expression":' + q(ex);
       node += "}";
       return node;
     }

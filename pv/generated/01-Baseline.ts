@@ -7480,7 +7480,7 @@ export const comp_01: CompSpec = {
             matchName: "ADBE Position",
             type: 6212,
             numKeys: 0,
-            value: [979.495531403704, 728.248069986073, 0],
+            value: [950.3851914037041, 725.337035986073, 0],
             expression:
               "var m={'S01':[-26,10],'S02':[8,20],'S03':[10,-18],'S04':[16,-20],'S05':[20,18],'S06':[28,-8],'S07':[-30,-12],'S08':[40,-6],'S09':[-30,-5],'S10':[-30,2],'S11':[-30,8],'S12':[-30,14],'S13':[40,4]};\nvar k=thisLayer.name.substr(5,3);var d=m[k]?m[k]:[0,0];\nvar p=easeOut(time,7.142,7.611,0,1);\nvalue+[d[0]*p,d[1]*p,0].slice(0,value.length);",
           },
@@ -8055,7 +8055,7 @@ export const comp_01: CompSpec = {
             matchName: "ADBE Position",
             type: 6212,
             numKeys: 0,
-            value: [1016.26590054976, 371.762060958304, 0],
+            value: [1004.62176454976, 386.317230958304, 0],
             expression:
               "var m={'S01':[-26,10],'S02':[8,20],'S03':[10,-18],'S04':[16,-20],'S05':[20,18],'S06':[28,-8],'S07':[-30,-12],'S08':[40,-6],'S09':[-30,-5],'S10':[-30,2],'S11':[-30,8],'S12':[-30,14],'S13':[40,4]};\nvar k=thisLayer.name.substr(5,3);var d=m[k]?m[k]:[0,0];\nvar p=easeOut(time,7.142,7.611,0,1);\nvalue+[d[0]*p,d[1]*p,0].slice(0,value.length);",
           },
@@ -8429,7 +8429,7 @@ export const comp_01: CompSpec = {
             matchName: "ADBE Position",
             type: 6212,
             numKeys: 0,
-            value: [936.244516608355, 702.575267903193, 0],
+            value: [958.077271608355, 701.119750903193, 0],
             expression:
               "var m={'S01':[-26,10],'S02':[8,20],'S03':[10,-18],'S04':[16,-20],'S05':[20,18],'S06':[28,-8],'S07':[-30,-12],'S08':[40,-6],'S09':[-30,-5],'S10':[-30,2],'S11':[-30,8],'S12':[-30,14],'S13':[40,4]};\nvar k=thisLayer.name.substr(5,3);var d=m[k]?m[k]:[0,0];\nvar p=easeOut(time,7.142,7.611,0,1);\nvalue+[d[0]*p,d[1]*p,0].slice(0,value.length);",
           },
@@ -8788,7 +8788,7 @@ export const comp_01: CompSpec = {
             matchName: "ADBE Position",
             type: 6212,
             numKeys: 0,
-            value: [936.948496100543, 517.489249514436, 0],
+            value: [958.781251100543, 526.222351514436, 0],
             expression:
               "var m={'S01':[-26,10],'S02':[8,20],'S03':[10,-18],'S04':[16,-20],'S05':[20,18],'S06':[28,-8],'S07':[-30,-12],'S08':[40,-6],'S09':[-30,-5],'S10':[-30,2],'S11':[-30,8],'S12':[-30,14],'S13':[40,4]};\nvar k=thisLayer.name.substr(5,3);var d=m[k]?m[k]:[0,0];\nvar p=easeOut(time,7.142,7.611,0,1);\nvalue+[d[0]*p,d[1]*p,0].slice(0,value.length);",
           },
@@ -9147,7 +9147,7 @@ export const comp_01: CompSpec = {
             matchName: "ADBE Position",
             type: 6212,
             numKeys: 0,
-            value: [823.891781410496, 373.721270511888, 0],
+            value: [816.614196410496, 386.820923511888, 0],
             expression:
               "var m={'S01':[-26,10],'S02':[8,20],'S03':[10,-18],'S04':[16,-20],'S05':[20,18],'S06':[28,-8],'S07':[-30,-12],'S08':[40,-6],'S09':[-30,-5],'S10':[-30,2],'S11':[-30,8],'S12':[-30,14],'S13':[40,4]};\nvar k=thisLayer.name.substr(5,3);var d=m[k]?m[k]:[0,0];\nvar p=easeOut(time,7.142,7.611,0,1);\nvalue+[d[0]*p,d[1]*p,0].slice(0,value.length);",
           },
@@ -9473,7 +9473,7 @@ export const comp_01: CompSpec = {
             matchName: "ADBE Position",
             type: 6212,
             numKeys: 0,
-            value: [1199.77537759511, 609.129481934952, 0],
+            value: [1170.66503759511, 613.4960329349519, 0],
             expression:
               "var m={'S01':[-26,10],'S02':[8,20],'S03':[10,-18],'S04':[16,-20],'S05':[20,18],'S06':[28,-8],'S07':[-30,-12],'S08':[40,-6],'S09':[-30,-5],'S10':[-30,2],'S11':[-30,8],'S12':[-30,14],'S13':[40,4]};\nvar k=thisLayer.name.substr(5,3);var d=m[k]?m[k]:[0,0];\nvar p=easeOut(time,7.142,7.611,0,1);\nvalue+[d[0]*p,d[1]*p,0].slice(0,value.length);",
           },
@@ -9814,7 +9814,7 @@ export const comp_01: CompSpec = {
             matchName: "ADBE Position",
             type: 6212,
             numKeys: 0,
-            value: [1156.57096255876, 380.639968426291, 0],
+            value: [1136.1937245587599, 386.462036426291, 0],
             expression:
               "var m={'S01':[-26,10],'S02':[8,20],'S03':[10,-18],'S04':[16,-20],'S05':[20,18],'S06':[28,-8],'S07':[-30,-12],'S08':[40,-6],'S09':[-30,-5],'S10':[-30,2],'S11':[-30,8],'S12':[-30,14],'S13':[40,4]};\nvar k=thisLayer.name.substr(5,3);var d=m[k]?m[k]:[0,0];\nvar p=easeOut(time,7.142,7.611,0,1);\nvalue+[d[0]*p,d[1]*p,0].slice(0,value.length);",
           },
@@ -10176,7 +10176,7 @@ export const comp_01: CompSpec = {
             matchName: "ADBE Position",
             type: 6212,
             numKeys: 0,
-            value: [931.978403327105, 888.923359697351, 0],
+            value: [953.811158327105, 878.734740697351, 0],
             expression:
               "var m={'S01':[-26,10],'S02':[8,20],'S03':[10,-18],'S04':[16,-20],'S05':[20,18],'S06':[28,-8],'S07':[-30,-12],'S08':[40,-6],'S09':[-30,-5],'S10':[-30,2],'S11':[-30,8],'S12':[-30,14],'S13':[40,4]};\nvar k=thisLayer.name.substr(5,3);var d=m[k]?m[k]:[0,0];\nvar p=easeOut(time,7.142,7.611,0,1);\nvalue+[d[0]*p,d[1]*p,0].slice(0,value.length);",
           },
@@ -10571,7 +10571,7 @@ export const comp_01: CompSpec = {
             matchName: "ADBE Position",
             type: 6212,
             numKeys: 0,
-            value: [932.728464362261, 794.699020831522, 0],
+            value: [954.561219362261, 788.8769528315221, 0],
             expression:
               "var m={'S01':[-26,10],'S02':[8,20],'S03':[10,-18],'S04':[16,-20],'S05':[20,18],'S06':[28,-8],'S07':[-30,-12],'S08':[40,-6],'S09':[-30,-5],'S10':[-30,2],'S11':[-30,8],'S12':[-30,14],'S13':[40,4]};\nvar k=thisLayer.name.substr(5,3);var d=m[k]?m[k]:[0,0];\nvar p=easeOut(time,7.142,7.611,0,1);\nvalue+[d[0]*p,d[1]*p,0].slice(0,value.length);",
           },
@@ -10963,7 +10963,7 @@ export const comp_01: CompSpec = {
             matchName: "ADBE Position",
             type: 6212,
             numKeys: 0,
-            value: [931.421274420855, 610.406495769361, 0],
+            value: [953.254029420855, 614.045288269361, 0],
             expression:
               "var m={'S01':[-26,10],'S02':[8,20],'S03':[10,-18],'S04':[16,-20],'S05':[20,18],'S06':[28,-8],'S07':[-30,-12],'S08':[40,-6],'S09':[-30,-5],'S10':[-30,2],'S11':[-30,8],'S12':[-30,14],'S13':[40,4]};\nvar k=thisLayer.name.substr(5,3);var d=m[k]?m[k]:[0,0];\nvar p=easeOut(time,7.142,7.611,0,1);\nvalue+[d[0]*p,d[1]*p,0].slice(0,value.length);",
           },
@@ -11358,7 +11358,7 @@ export const comp_01: CompSpec = {
             matchName: "ADBE Position",
             type: 6212,
             numKeys: 0,
-            value: [1134.74193684443, 431.155652095534, 0],
+            value: [1120.18676684443, 418.055999095534, 0],
             expression:
               "var m={'S01':[-26,10],'S02':[8,20],'S03':[10,-18],'S04':[16,-20],'S05':[20,18],'S06':[28,-8],'S07':[-30,-12],'S08':[40,-6],'S09':[-30,-5],'S10':[-30,2],'S11':[-30,8],'S12':[-30,14],'S13':[40,4]};\nvar k=thisLayer.name.substr(5,3);var d=m[k]?m[k]:[0,0];\nvar p=easeOut(time,7.142,7.611,0,1);\nvalue+[d[0]*p,d[1]*p,0].slice(0,value.length);",
           },
@@ -11699,7 +11699,7 @@ export const comp_01: CompSpec = {
             matchName: "ADBE Position",
             type: 6212,
             numKeys: 0,
-            value: [825.329513995585, 431.637475174508, 0],
+            value: [819.507445995585, 417.082305174508, 0],
             expression:
               "var m={'S01':[-26,10],'S02':[8,20],'S03':[10,-18],'S04':[16,-20],'S05':[20,18],'S06':[28,-8],'S07':[-30,-12],'S08':[40,-6],'S09':[-30,-5],'S10':[-30,2],'S11':[-30,8],'S12':[-30,14],'S13':[40,4]};\nvar k=thisLayer.name.substr(5,3);var d=m[k]?m[k]:[0,0];\nvar p=easeOut(time,7.142,7.611,0,1);\nvalue+[d[0]*p,d[1]*p,0].slice(0,value.length);",
           },
@@ -12043,7 +12043,7 @@ export const comp_01: CompSpec = {
             matchName: "ADBE Position",
             type: 6212,
             numKeys: 0,
-            value: [680.320894699897, 410.564816078465, 0],
+            value: [699.2426156998971, 403.287231078465, 0],
             expression:
               "var m={'S01':[-26,10],'S02':[8,20],'S03':[10,-18],'S04':[16,-20],'S05':[20,18],'S06':[28,-8],'S07':[-30,-12],'S08':[40,-6],'S09':[-30,-5],'S10':[-30,2],'S11':[-30,8],'S12':[-30,14],'S13':[40,4]};\nvar k=thisLayer.name.substr(5,3);var d=m[k]?m[k]:[0,0];\nvar p=easeOut(time,7.142,7.611,0,1);\nvalue+[d[0]*p,d[1]*p,0].slice(0,value.length);",
           },
