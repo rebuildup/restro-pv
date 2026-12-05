@@ -38,7 +38,7 @@ const opt = (flag: string, dflt: string) => {
   const i = args.indexOf(flag);
   return i >= 0 ? args[i + 1] : dflt;
 };
-const referencePath = resolve(ROOT, opt("--reference", "verification/easing/ae-reference.json"));
+const referencePath = resolve(ROOT, opt("--reference", "verification/easing/ae-reference-v2.json"));
 const outPath = resolve(ROOT, opt("--out", "verification/easing/parity.json"));
 
 /** docs/design/01-theme-tokens.md §3.2 */
@@ -71,6 +71,11 @@ interface Ref {
     t: number;
     layers?: Record<string, RefLayer>;
   }>;
+  releaseFrames?: Array<{
+    f: number;
+    t: number;
+    layers?: Record<string, RefLayer>;
+  }>;
 }
 
 if (!existsSync(referencePath)) {
@@ -87,22 +92,23 @@ applyMasterPatches();
 const comp = masterComp();
 
 /** The port's own evaluation of one master layer at a comp time. */
-function portLayer(index: number, t: number) {
-  const layer = comp.layers.find((l) => l.index === index);
+function portLayer(name: string, t: number) {
+  const layer = comp.layers.find((l) => l.name === name);
   if (!layer) return null;
   const tr = layer.transform;
-  const pos = evalVec(child(tr, "ADBE Position"), t, 3);
+  const ectx = { layerName: name };
+  const pos = evalVec(child(tr, "ADBE Position"), t, 3, ectx);
   const sep0 = child(tr, "ADBE Position_0");
   const sep1 = child(tr, "ADBE Position_1");
-  const scale = evalVec(child(tr, "ADBE Scale"), t, 3);
-  const rotZ = evalNum(child(tr, "ADBE Rotate Z"), t, 0);
+  const scale = evalVec(child(tr, "ADBE Scale"), t, 3, ectx);
+  const rotZ = evalNum(child(tr, "ADBE Rotate Z"), t, 0, ectx);
   return {
     pos: sep0 && sep1 ? null : pos,
-    pos0: sep0 ? evalNum(sep0, t, 0) : null,
-    pos1: sep1 ? evalNum(sep1, t, 0) : null,
+    pos0: sep0 ? evalNum(sep0, t, 0, ectx) : null,
+    pos1: sep1 ? evalNum(sep1, t, 0, ectx) : null,
     scale,
     rotZ,
-    op: evalNum(child(tr, "ADBE Opacity"), t, 100),
+    op: evalNum(child(tr, "ADBE Opacity"), t, 100, ectx),
   };
 }
 
@@ -164,11 +170,14 @@ function record(
 // ---- the runs4 hero group ---------------------------------------------------
 for (const f of ref.frames ?? []) {
   for (const [name, want] of Object.entries(f.layers ?? {})) {
-    const m = /^STROKE_(\d+)_runs[456]$/.exec(name);
-    if (!m) continue;
-    const index = 239 + Number(m[1]);
-    const got = portLayer(index, f.t);
+    if (!/^STROKE_\d+_runs[456]$/.test(name)) continue;
+    const got = portLayer(name, f.t);
     if (!got) continue;
+    if (want.pos && got.pos) {
+      for (let i = 0; i < Math.min(want.pos.length, got.pos.length); i++) {
+        record(f.f, f.t, name, `pos[${i}]`, want.pos[i], got.pos[i], TOL.positionPx);
+      }
+    }
     if (want.pos0 !== undefined && want.pos0 !== null && got.pos0 !== null) {
       record(f.f, f.t, name, "pos0", want.pos0, got.pos0, TOL.positionPx);
     }
@@ -185,32 +194,78 @@ for (const f of ref.frames ?? []) {
   if (f.null) {
     const got = portNull("Null 3 (runs4)", f.t);
     if (got) {
-      record(f.f, f.t, "Null 3 (runs4)", "rotY", f.null.rotY as number, got.rotY, TOL.rotationDeg);
-      record(f.f, f.t, "Null 3 (runs4)", "rotX", f.null.rotX as number, got.rotX, TOL.rotationDeg);
+      for (const [field, tol] of [
+        ["pos", TOL.positionPx],
+        ["scale", TOL.scale],
+      ] as const) {
+        const a = f.null[field] as number[] | undefined;
+        const p = got[field as "pos" | "scale"];
+        if (Array.isArray(a) && p) {
+          for (let i = 0; i < Math.min(a.length, p.length); i++) {
+            record(f.f, f.t, "Null 3 (runs4)", `${field}[${i}]`, a[i], p[i], tol);
+          }
+        }
+      }
+      for (const field of ["rotX", "rotY", "rotZ"] as const) {
+        const a = f.null[field] as number | undefined;
+        if (typeof a === "number") {
+          record(f.f, f.t, "Null 3 (runs4)", field, a, got[field], TOL.rotationDeg);
+        }
+      }
     }
   }
 }
 
 // ---- the Baseline release --------------------------------------------------
-for (const f of ref.baselineFrames ?? []) {
-  for (const [name, want] of Object.entries(f.layers ?? {})) {
-    const m = /^FUDE S(\d+)$/.exec(name);
-    if (!m) continue;
-    // The Baseline comp is a separate comp in the dump; its layers are
-    // reached through the comp map.
-    const baseline = GENERATED_COMPS.find((c) => c.name === "Baseline");
-    if (!baseline) continue;
-    const layer = baseline.layers.find((l) => l.name === name);
-    if (!layer) continue;
-    const tr = layer.transform;
-    const pos = evalVec(child(tr, "ADBE Position"), f.t, 3);
-    if (want.pos && pos) {
-      for (let i = 0; i < Math.min(want.pos.length, pos.length); i++) {
-        record(f.f, f.t, name, `pos[${i}]`, want.pos[i], pos[i], TOL.positionPx);
+// The contract's named target is the "Baseline" comp's FUDE layers driven
+// by easeOut(time,7.142,7.611,0,1). In the real AEP that comp is only
+// 3.667s long, so the window never fires there — AE's own evaluation
+// (ae-reference-v2.json) records the values as static, and the port must
+// reproduce exactly that. The LIVE instance of the same expression is
+// the "BG decomposed strokes" comp (20s), compared in the next section.
+function compareFudeFrames(
+  frames: NonNullable<Ref["baselineFrames"]>,
+  compName: string,
+  tag: string,
+) {
+  const target = GENERATED_COMPS.find((c) => c.name === compName);
+  if (!target) {
+    console.log(`${tag}: comp "${compName}" not in dump — skipped`);
+    return;
+  }
+  for (const f of frames) {
+    for (const [name, want] of Object.entries(f.layers ?? {})) {
+      if (!/^FUDE S\d+/.test(name)) continue;
+      const layer = target.layers.find((l) => l.name === name);
+      if (!layer) continue;
+      const tr = layer.transform;
+      const ectx = { layerName: name };
+      const pos = evalVec(child(tr, "ADBE Position"), f.t, 3, ectx);
+      if (want.pos && pos) {
+        for (let i = 0; i < Math.min(want.pos.length, pos.length); i++) {
+          record(f.f, f.t, `${tag}:${name}`, `pos[${i}]`, want.pos[i], pos[i], TOL.positionPx);
+        }
+      }
+      if (want.scale) {
+        const scale = evalVec(child(tr, "ADBE Scale"), f.t, 3, ectx);
+        if (scale) {
+          for (let i = 0; i < Math.min(want.scale.length, scale.length); i++) {
+            record(f.f, f.t, `${tag}:${name}`, `scale[${i}]`, want.scale[i], scale[i], TOL.scale);
+          }
+        }
+      }
+      if (want.op !== undefined && want.op !== null) {
+        const op = evalNum(child(tr, "ADBE Opacity"), f.t, 100, ectx);
+        if (op !== null) {
+          record(f.f, f.t, `${tag}:${name}`, "opacity", want.op, op, TOL.positionPx);
+        }
       }
     }
   }
 }
+
+compareFudeFrames(ref.baselineFrames ?? [], "Baseline", "baseline");
+compareFudeFrames(ref.releaseFrames ?? [], "BG decomposed strokes", "release");
 
 // ---- the report ------------------------------------------------------------
 const over = series.filter((s) => s.over);

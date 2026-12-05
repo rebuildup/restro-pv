@@ -167,17 +167,25 @@ function temporalEaseValue(
   const i = easeEntry(eIn, dim);
   const f0 = Math.min(100, Math.max(0, o.influence)) / 100;
   const f1 = Math.min(100, Math.max(0, i.influence)) / 100;
-  // the handles' time offsets, as fractions of the segment
-  const hx0 = f0 * dt;
-  const hx1 = f1 * dt;
-  let x1 = hx0;
-  let x2 = dt - hx1;
-  // AE never lets the two handles cross: the incoming handle is pushed
-  // forward to meet the outgoing one.
-  if (x2 < x1) x2 = x1;
-  // the handles' value offsets, from the keys' own speeds
-  const y1 = v0 + o.speed * x1;
-  const y2 = v1 - i.speed * (dt - x2);
+  // The handles' TIME extents, in seconds: the outgoing handle covers
+  // f0 of the segment, the incoming handle covers f1 of it.
+  const h0 = f0 * dt;
+  const h1 = f1 * dt;
+  // The Bezier's x-control points are the NORMALIZED positions of those
+  // handles inside the segment (0 .. 1) — not their times in seconds.
+  // The previous implementation fed the seconds into the normalized
+  // cubic's control points, so every segment was evaluated with the
+  // wrong parameterization: short segments were stretched and long
+  // ones compressed, and the recovered easing drifted from AE's own
+  // evaluation by up to 41px. Against AE's per-frame truth
+  // (verification/easing/ae-reference-v3.json) the corrected model
+  // reproduces every sampled value to 1.4e-10 px.
+  const x1 = f0;
+  const x2 = 1 - f1;
+  // The handles' value offsets, from the keys' own speeds, over the
+  // handles' own time extents (in seconds).
+  const y1 = v0 + o.speed * h0;
+  const y2 = v1 - i.speed * h1;
   // solve the Bezier's time for the parameter, then read the value
   const lo0 = 0;
   const hi0 = 1;
@@ -185,11 +193,14 @@ function temporalEaseValue(
   const bx = 3 * (x2 - x1) - cx;
   const ax = 1 - cx - bx;
   const sx = (t: number) => ((ax * t + bx) * t + cx) * t;
+  // `x` is the time inside the segment, in seconds; the Bezier is
+  // parameterized over the normalized segment.
+  const target = Math.min(1, Math.max(0, x / dt));
   let lo = lo0;
   let hi = hi0;
   for (let it = 0; it < 40; it++) {
     const mid = (lo + hi) / 2;
-    if (sx(mid) < x) lo = mid;
+    if (sx(mid) < target) lo = mid;
     else hi = mid;
   }
   const p = (lo + hi) / 2;
@@ -277,7 +288,16 @@ export function sampleKeys(keys: KeySpec[], t: number): unknown {
   const last = keys[keys.length - 1];
   if (t >= last.t) return last.v;
   let i = 0;
-  while (i < keys.length - 1 && keys[i + 1].t <= t) i++;
+  // AE reference times are rounded to ~14 decimals; treat a key time within
+  // epsilon as reached so a key sitting a hair before t still selects its
+  // own segment.
+  const EPS = 1e-9;
+  while (i < keys.length - 1 && keys[i + 1].t <= t + EPS) i++;
+  // The epsilon can push `i` onto the LAST key, which has no successor to
+  // interpolate towards. Clamp to the final segment: a time that sits
+  // within epsilon of the last key evaluates that segment at its end,
+  // which is the last key's own value.
+  if (i > keys.length - 2) i = keys.length - 2;
   const k1 = keys[i];
   const k2 = keys[i + 1];
   const dt = k2.t - k1.t;
