@@ -104,7 +104,7 @@ if (!skipDump) {
   try {
     execFileSync(
       process.execPath,
-      ["tools/dump-aep-tree.ts", aep, genDump, "--timeout", "7200000"],
+      ["tools/analysis/dump-tree.ts", aep, genDump, "--timeout", "7200000"],
       {
         cwd: ROOT,
         stdio: "inherit",
@@ -124,7 +124,7 @@ check("gen.dump", true, "generated dump manifest present");
 // --- 3. structural diff ---------------------------------------------------------
 // compare-aep exits 0 on STRUCTURE MATCH, 1 on any difference.
 try {
-  const out = execFileSync(process.execPath, ["tools/compare-aep.ts", sourceDump, genDump], {
+  const out = execFileSync(process.execPath, ["tools/analysis/compare-aep.ts", sourceDump, genDump], {
     cwd: ROOT,
     encoding: "utf8",
   });

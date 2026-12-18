@@ -8,11 +8,11 @@ const ROOT = join(import.meta.dirname, "..");
 test("migration payload is present", () => {
   for (const path of [
     "legacy/pv-2dc99e1.aep",
-    "legacy/pv-worktree-20261120.aep",
+    "legacy/pv-worktree.aep",
     "docs/SPEC.md",
     "docs/migration/PROVENANCE.md",
     "verification/beats/manifest.json",
-    "assets/audio/drums-and-somps-background-music-458414.mp3",
+    "assets/bgm-458414.mp3",
   ]) {
     assert.ok(existsSync(join(ROOT, path)), "missing " + path);
   }

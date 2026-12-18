@@ -1,0 +1,5 @@
+{
+  "artifact": "docs/migration/",
+  "status": "applied",
+  "note": "Migration from promotion/ is complete; PROVENANCE.md and promotion-README.md are permanent historical records, not pending patches."
+}

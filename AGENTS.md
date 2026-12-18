@@ -32,6 +32,7 @@ ticket PR は依存順に自律統合してよい。
 ## Bootstrap / validation
 
 ```sh
+bash bootstrap.sh   # toolchain + 依存 + agent skill links
 bun install --frozen-lockfile
 bun run typecheck   # 型検査
 bun test            # ユニットテスト（fake AE 含む）
@@ -80,9 +81,25 @@ bun run test:ae     # ae-test（fake ホスト）
 | promo-video-design | `promotional-video` | PV の hook / brand / message / proof / CTA / audio / safe zone |
 | product-proof | `product-promo-video` | product claim を実 Restro 出力などの evidence へ対応付ける |
 | scene-transition | `transition-design` | シーン境界の連続性・断絶の設計 |
+| estimation | `agent-delivery-estimation` | 中長期の release / roadmap 計画、capacity、agent 並列度の見積もり |
+| orchestration | `parallel-orchestration` | 複数 agent への task 分解・委譲・並列統合 |
+| supervisor | `herdr-runtime` | Herdr を使う Supervisor / session 運用 |
+| supervisor-boundary | `supervisor-boundary` | Supervisor と実装 Worker の権限分離 |
+| sandbox | `sandbox-runtime` | 実装 worker 用の独立 sandbox 作成・検証 |
+| worktree | `worktree-workflow` | Worktrunk worktree lifecycle（WSL/Linux 前提） |
+| secrets | `secrets-management` | Infisical 中心の secret 設計・検証 |
+| security-audit | `security-audit` | 未知の security defect の能動探索 |
+| debug-route | `debug-execution` | GUI を伴うデバッグ・動作確認の実行経路選択 |
+| resource | `resource-efficiency` | disk / CPU / 時間の浪費削減判断 |
+| policy-eval | `policy-evaluation` | policy 自体の評価・context budget 検証 |
+| idea | `idea-discovery` | 既存の延長ではない発想を求められた時 |
 
-Skill の実体は `.agents/skills/<name>/SKILL.md`（Claude Code は `.claude/skills/`）。
-外部導入分は `skills-lock.json` で source / commit / hash を固定する。
+Skill の正本は commit 済みの `.agents/skills/<name>/`。`.claude/skills/`・
+`.hermes/skills/`・`skills/` は `bootstrap.sh` が
+`bunx skills experimental_install` と project-local link で再生成する生成物
+であり、編集も commit もしない。外部導入分は `skills-lock.json` で
+source / ref / commit / hash を固定する（aude-skills 由来は
+`rebuildup/aude-skills` の tag `v0.17.1`）。
 `host-editing` はこの repository の自作 Skill で、lock 対象外。
 Web UI 向けの motion Skill（例: `motion-system`）はこの repository の対象外とした。
 

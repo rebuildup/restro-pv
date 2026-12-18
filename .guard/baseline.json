@@ -1,0 +1,1115 @@
+{
+  "version": 1,
+  "findings": [
+    {
+      "rule": "rules/code/identifier-case-ts",
+      "path": "pv/generated/index.ts",
+      "code": "typescript-snake-case-import-shorthand-name",
+      "message": "comp_01"
+    },
+    {
+      "rule": "rules/code/identifier-case-ts",
+      "path": "pv/generated/index.ts",
+      "code": "typescript-snake-case-import-shorthand-name",
+      "message": "comp_02"
+    },
+    {
+      "rule": "rules/code/identifier-case-ts",
+      "path": "pv/generated/index.ts",
+      "code": "typescript-snake-case-import-shorthand-name",
+      "message": "comp_03"
+    },
+    {
+      "rule": "rules/code/identifier-case-ts",
+      "path": "pv/generated/index.ts",
+      "code": "typescript-snake-case-import-shorthand-name",
+      "message": "comp_04"
+    },
+    {
+      "rule": "rules/code/identifier-case-ts",
+      "path": "pv/generated/index.ts",
+      "code": "typescript-snake-case-import-shorthand-name",
+      "message": "comp_05"
+    },
+    {
+      "rule": "rules/code/identifier-case-ts",
+      "path": "pv/generated/index.ts",
+      "code": "typescript-snake-case-import-shorthand-name",
+      "message": "comp_06"
+    },
+    {
+      "rule": "rules/code/identifier-case-ts",
+      "path": "pv/generated/index.ts",
+      "code": "typescript-snake-case-import-shorthand-name",
+      "message": "comp_07"
+    },
+    {
+      "rule": "rules/code/identifier-case-ts",
+      "path": "pv/generated/index.ts",
+      "code": "typescript-snake-case-import-shorthand-name",
+      "message": "comp_08"
+    },
+    {
+      "rule": "rules/code/identifier-case-ts",
+      "path": "pv/generated/index.ts",
+      "code": "typescript-snake-case-import-shorthand-name",
+      "message": "comp_09"
+    },
+    {
+      "rule": "rules/code/identifier-case-ts",
+      "path": "pv/generated/index.ts",
+      "code": "typescript-snake-case-import-shorthand-name",
+      "message": "comp_10"
+    },
+    {
+      "rule": "rules/code/identifier-case-ts",
+      "path": "pv/generated/index.ts",
+      "code": "typescript-snake-case-import-shorthand-name",
+      "message": "comp_11"
+    },
+    {
+      "rule": "rules/code/identifier-case-ts",
+      "path": "pv/generated/index.ts",
+      "code": "typescript-snake-case-import-shorthand-name",
+      "message": "comp_12"
+    },
+    {
+      "rule": "rules/code/identifier-case-ts",
+      "path": "pv/generated/index.ts",
+      "code": "typescript-snake-case-import-shorthand-name",
+      "message": "comp_13"
+    },
+    {
+      "rule": "rules/code/identifier-case-ts",
+      "path": "pv/generated/index.ts",
+      "code": "typescript-snake-case-import-shorthand-name",
+      "message": "comp_14"
+    },
+    {
+      "rule": "rules/code/identifier-case-ts",
+      "path": "pv/generated/index.ts",
+      "code": "typescript-snake-case-import-shorthand-name",
+      "message": "comp_15"
+    },
+    {
+      "rule": "rules/code/identifier-case-ts",
+      "path": "pv/generated/index.ts",
+      "code": "typescript-snake-case-import-shorthand-name",
+      "message": "comp_16"
+    },
+    {
+      "rule": "rules/code/identifier-case-ts",
+      "path": "pv/generated/index.ts",
+      "code": "typescript-snake-case-import-shorthand-name",
+      "message": "comp_17"
+    },
+    {
+      "rule": "rules/code/identifier-case-ts",
+      "path": "pv/generated/index.ts",
+      "code": "typescript-snake-case-import-shorthand-name",
+      "message": "comp_18"
+    },
+    {
+      "rule": "rules/code/identifier-case-ts",
+      "path": "pv/generated/index.ts",
+      "code": "typescript-snake-case-import-shorthand-name",
+      "message": "comp_19"
+    },
+    {
+      "rule": "rules/code/identifier-case-ts",
+      "path": "pv/generated/index.ts",
+      "code": "typescript-snake-case-import-shorthand-name",
+      "message": "comp_20"
+    },
+    {
+      "rule": "rules/code/identifier-case-ts",
+      "path": "pv/generated/index.ts",
+      "code": "typescript-snake-case-import-shorthand-name",
+      "message": "comp_21"
+    },
+    {
+      "rule": "rules/code/identifier-case-ts",
+      "path": "pv/generated/index.ts",
+      "code": "typescript-snake-case-import-shorthand-name",
+      "message": "comp_22"
+    },
+    {
+      "rule": "rules/code/identifier-case-ts",
+      "path": "pv/generated/index.ts",
+      "code": "typescript-snake-case-import-shorthand-name",
+      "message": "comp_23"
+    },
+    {
+      "rule": "rules/code/identifier-case-ts",
+      "path": "pv/generated/index.ts",
+      "code": "typescript-snake-case-import-shorthand-name",
+      "message": "comp_24"
+    },
+    {
+      "rule": "rules/code/identifier-case-ts",
+      "path": "pv/generated/index.ts",
+      "code": "typescript-snake-case-import-shorthand-name",
+      "message": "comp_25"
+    },
+    {
+      "rule": "rules/code/identifier-case-ts",
+      "path": "pv/generated/index.ts",
+      "code": "typescript-snake-case-import-shorthand-name",
+      "message": "comp_26"
+    },
+    {
+      "rule": "rules/code/identifier-case-ts",
+      "path": "pv/generated/index.ts",
+      "code": "typescript-snake-case-import-shorthand-name",
+      "message": "comp_27"
+    },
+    {
+      "rule": "rules/code/identifier-case-ts",
+      "path": "pv/generated/index.ts",
+      "code": "typescript-snake-case-import-shorthand-name",
+      "message": "comp_28"
+    },
+    {
+      "rule": "rules/code/identifier-case-ts",
+      "path": "pv/generated/index.ts",
+      "code": "typescript-snake-case-import-shorthand-name",
+      "message": "comp_29"
+    },
+    {
+      "rule": "rules/code/identifier-case-ts",
+      "path": "pv/generated/index.ts",
+      "code": "typescript-snake-case-import-shorthand-name",
+      "message": "comp_30"
+    },
+    {
+      "rule": "rules/code/identifier-case-ts",
+      "path": "pv/generated/index.ts",
+      "code": "typescript-snake-case-import-shorthand-name",
+      "message": "comp_31"
+    },
+    {
+      "rule": "rules/code/identifier-case-ts",
+      "path": "pv/generated/index.ts",
+      "code": "typescript-snake-case-import-shorthand-name",
+      "message": "comp_32"
+    },
+    {
+      "rule": "rules/code/identifier-case-ts",
+      "path": "pv/generated/index.ts",
+      "code": "typescript-snake-case-import-shorthand-name",
+      "message": "comp_33"
+    },
+    {
+      "rule": "rules/code/identifier-case-ts",
+      "path": "pv/generated/index.ts",
+      "code": "typescript-snake-case-import-shorthand-name",
+      "message": "comp_34"
+    },
+    {
+      "rule": "rules/code/identifier-case-ts",
+      "path": "pv/generated/index.ts",
+      "code": "typescript-snake-case-import-shorthand-name",
+      "message": "comp_35"
+    },
+    {
+      "rule": "rules/code/identifier-case-ts",
+      "path": "pv/generated/index.ts",
+      "code": "typescript-snake-case-import-shorthand-name",
+      "message": "comp_36"
+    },
+    {
+      "rule": "rules/code/identifier-case-ts",
+      "path": "pv/generated/index.ts",
+      "code": "typescript-snake-case-import-shorthand-name",
+      "message": "comp_37"
+    },
+    {
+      "rule": "rules/code/identifier-case-ts",
+      "path": "pv/generated/index.ts",
+      "code": "typescript-snake-case-import-shorthand-name",
+      "message": "comp_38"
+    },
+    {
+      "rule": "rules/code/identifier-case-ts",
+      "path": "pv/generated/index.ts",
+      "code": "typescript-snake-case-import-shorthand-name",
+      "message": "comp_39"
+    },
+    {
+      "rule": "rules/code/identifier-case-ts",
+      "path": "pv/generated/index.ts",
+      "code": "typescript-snake-case-import-shorthand-name",
+      "message": "comp_40"
+    },
+    {
+      "rule": "rules/code/identifier-case-ts",
+      "path": "pv/generated/index.ts",
+      "code": "typescript-snake-case-import-shorthand-name",
+      "message": "comp_41"
+    },
+    {
+      "rule": "rules/code/identifier-case-ts",
+      "path": "pv/generated/index.ts",
+      "code": "typescript-snake-case-import-shorthand-name",
+      "message": "comp_42"
+    },
+    {
+      "rule": "rules/code/identifier-case-ts",
+      "path": "pv/generated/index.ts",
+      "code": "typescript-snake-case-import-shorthand-name",
+      "message": "comp_43"
+    },
+    {
+      "rule": "rules/code/identifier-case-ts",
+      "path": "pv/generated/index.ts",
+      "code": "typescript-snake-case-import-shorthand-name",
+      "message": "comp_44"
+    },
+    {
+      "rule": "rules/code/identifier-case-ts",
+      "path": "pv/generated/index.ts",
+      "code": "typescript-snake-case-import-shorthand-name",
+      "message": "comp_45"
+    },
+    {
+      "rule": "rules/code/identifier-case-ts",
+      "path": "pv/generated/index.ts",
+      "code": "typescript-snake-case-import-shorthand-name",
+      "message": "comp_46"
+    },
+    {
+      "rule": "rules/code/identifier-case-ts",
+      "path": "pv/generated/index.ts",
+      "code": "typescript-snake-case-import-shorthand-name",
+      "message": "comp_47"
+    },
+    {
+      "rule": "rules/code/identifier-case-ts",
+      "path": "pv/generated/index.ts",
+      "code": "typescript-snake-case-import-shorthand-name",
+      "message": "comp_48"
+    },
+    {
+      "rule": "rules/code/identifier-case-ts",
+      "path": "pv/generated/index.ts",
+      "code": "typescript-snake-case-import-shorthand-name",
+      "message": "comp_49"
+    },
+    {
+      "rule": "rules/code/identifier-case-ts",
+      "path": "pv/generated/index.ts",
+      "code": "typescript-snake-case-import-shorthand-name",
+      "message": "comp_50"
+    },
+    {
+      "rule": "rules/code/identifier-case-ts",
+      "path": "pv/generated/index.ts",
+      "code": "typescript-snake-case-import-shorthand-name",
+      "message": "comp_51"
+    },
+    {
+      "rule": "rules/code/identifier-case-ts",
+      "path": "pv/generated/index.ts",
+      "code": "typescript-snake-case-import-shorthand-name",
+      "message": "comp_52"
+    },
+    {
+      "rule": "rules/code/identifier-case-ts",
+      "path": "pv/generated/index.ts",
+      "code": "typescript-snake-case-import-shorthand-name",
+      "message": "comp_53"
+    },
+    {
+      "rule": "rules/code/identifier-case-ts",
+      "path": "pv/generated/index.ts",
+      "code": "typescript-snake-case-import-shorthand-name",
+      "message": "comp_54"
+    },
+    {
+      "rule": "rules/code/identifier-case-ts",
+      "path": "pv/generated/index.ts",
+      "code": "typescript-snake-case-import-shorthand-name",
+      "message": "comp_55"
+    },
+    {
+      "rule": "rules/code/identifier-case-ts",
+      "path": "pv/generated/index.ts",
+      "code": "typescript-snake-case-import-shorthand-name",
+      "message": "comp_56"
+    },
+    {
+      "rule": "rules/code/identifier-case-ts",
+      "path": "pv/generated/index.ts",
+      "code": "typescript-snake-case-import-shorthand-name",
+      "message": "comp_57"
+    },
+    {
+      "rule": "rules/code/identifier-case-ts",
+      "path": "pv/generated/index.ts",
+      "code": "typescript-snake-case-import-shorthand-name",
+      "message": "comp_58"
+    },
+    {
+      "rule": "rules/code/identifier-case-ts",
+      "path": "pv/generated/index.ts",
+      "code": "typescript-snake-case-import-shorthand-name",
+      "message": "comp_59"
+    },
+    {
+      "rule": "rules/code/identifier-case-ts",
+      "path": "pv/generated/index.ts",
+      "code": "typescript-snake-case-import-shorthand-name",
+      "message": "comp_60"
+    },
+    {
+      "rule": "rules/code/identifier-case-ts",
+      "path": "pv/generated/index.ts",
+      "code": "typescript-snake-case-import-shorthand-name",
+      "message": "comp_61"
+    },
+    {
+      "rule": "rules/code/identifier-case-ts",
+      "path": "pv/generated/index.ts",
+      "code": "typescript-snake-case-import-shorthand-name",
+      "message": "comp_62"
+    },
+    {
+      "rule": "rules/code/identifier-case-ts",
+      "path": "pv/generated/index.ts",
+      "code": "typescript-snake-case-import-shorthand-name",
+      "message": "comp_63"
+    },
+    {
+      "rule": "rules/code/identifier-case-ts",
+      "path": "pv/generated/index.ts",
+      "code": "typescript-snake-case-import-shorthand-name",
+      "message": "comp_64"
+    },
+    {
+      "rule": "rules/code/identifier-case-ts",
+      "path": "pv/generated/index.ts",
+      "code": "typescript-snake-case-import-shorthand-name",
+      "message": "comp_65"
+    },
+    {
+      "rule": "rules/code/identifier-case-ts",
+      "path": "pv/generated/index.ts",
+      "code": "typescript-snake-case-import-shorthand-name",
+      "message": "comp_66"
+    },
+    {
+      "rule": "rules/code/identifier-case-ts",
+      "path": "pv/generated/index.ts",
+      "code": "typescript-snake-case-import-shorthand-name",
+      "message": "comp_67"
+    },
+    {
+      "rule": "rules/code/identifier-case-ts",
+      "path": "pv/generated/index.ts",
+      "code": "typescript-snake-case-import-shorthand-name",
+      "message": "comp_68"
+    },
+    {
+      "rule": "rules/code/identifier-case-ts",
+      "path": "pv/generated/index.ts",
+      "code": "typescript-snake-case-import-shorthand-name",
+      "message": "comp_69"
+    },
+    {
+      "rule": "rules/code/identifier-case-ts",
+      "path": "pv/generated/index.ts",
+      "code": "typescript-snake-case-import-shorthand-name",
+      "message": "comp_70"
+    },
+    {
+      "rule": "rules/code/identifier-case-ts",
+      "path": "pv/generated/index.ts",
+      "code": "typescript-snake-case-import-shorthand-name",
+      "message": "comp_71"
+    },
+    {
+      "rule": "rules/code/identifier-case-ts",
+      "path": "pv/generated/index.ts",
+      "code": "typescript-snake-case-import-shorthand-name",
+      "message": "comp_72"
+    },
+    {
+      "rule": "rules/code/identifier-case-ts",
+      "path": "pv/generated/index.ts",
+      "code": "typescript-snake-case-import-shorthand-name",
+      "message": "comp_73"
+    },
+    {
+      "rule": "rules/code/identifier-case-ts",
+      "path": "pv/generated/set-alpha/01-Baseline.ts",
+      "code": "typescript-snake-case-binding-name",
+      "message": "comp_01"
+    },
+    {
+      "rule": "rules/code/identifier-case-ts",
+      "path": "pv/generated/set-alpha/02-bunkai.ts",
+      "code": "typescript-snake-case-binding-name",
+      "message": "comp_02"
+    },
+    {
+      "rule": "rules/code/identifier-case-ts",
+      "path": "pv/generated/set-alpha/03-description.ts",
+      "code": "typescript-snake-case-binding-name",
+      "message": "comp_03"
+    },
+    {
+      "rule": "rules/code/identifier-case-ts",
+      "path": "pv/generated/set-alpha/04-kaizoom.ts",
+      "code": "typescript-snake-case-binding-name",
+      "message": "comp_04"
+    },
+    {
+      "rule": "rules/code/identifier-case-ts",
+      "path": "pv/generated/set-alpha/05-master.ts",
+      "code": "typescript-snake-case-binding-name",
+      "message": "comp_05"
+    },
+    {
+      "rule": "rules/code/identifier-case-ts",
+      "path": "pv/generated/set-alpha/06-PV glyph.ts",
+      "code": "typescript-snake-case-binding-name",
+      "message": "comp_06"
+    },
+    {
+      "rule": "rules/code/identifier-case-ts",
+      "path": "pv/generated/set-alpha/07-PV glyph A.ts",
+      "code": "typescript-snake-case-binding-name",
+      "message": "comp_07"
+    },
+    {
+      "rule": "rules/code/identifier-case-ts",
+      "path": "pv/generated/set-alpha/08-PV glyph A2.ts",
+      "code": "typescript-snake-case-binding-name",
+      "message": "comp_08"
+    },
+    {
+      "rule": "rules/code/identifier-case-ts",
+      "path": "pv/generated/set-alpha/09-PV glyph B.ts",
+      "code": "typescript-snake-case-binding-name",
+      "message": "comp_09"
+    },
+    {
+      "rule": "rules/code/identifier-case-ts",
+      "path": "pv/generated/set-alpha/10-PV glyph C.ts",
+      "code": "typescript-snake-case-binding-name",
+      "message": "comp_10"
+    },
+    {
+      "rule": "rules/code/identifier-case-ts",
+      "path": "pv/generated/set-beta/11-PV glyph EE.ts",
+      "code": "typescript-snake-case-binding-name",
+      "message": "comp_11"
+    },
+    {
+      "rule": "rules/code/identifier-case-ts",
+      "path": "pv/generated/set-beta/12-PV glyph WA.ts",
+      "code": "typescript-snake-case-binding-name",
+      "message": "comp_12"
+    },
+    {
+      "rule": "rules/code/identifier-case-ts",
+      "path": "pv/generated/set-beta/13-PV glyph WB.ts",
+      "code": "typescript-snake-case-binding-name",
+      "message": "comp_13"
+    },
+    {
+      "rule": "rules/code/identifier-case-ts",
+      "path": "pv/generated/set-beta/14-PV glyph WC.ts",
+      "code": "typescript-snake-case-binding-name",
+      "message": "comp_14"
+    },
+    {
+      "rule": "rules/code/identifier-case-ts",
+      "path": "pv/generated/set-beta/15-STEP1 outline.ts",
+      "code": "typescript-snake-case-binding-name",
+      "message": "comp_15"
+    },
+    {
+      "rule": "rules/code/identifier-case-ts",
+      "path": "pv/generated/set-beta/16-STEP2 draft.ts",
+      "code": "typescript-snake-case-binding-name",
+      "message": "comp_16"
+    },
+    {
+      "rule": "rules/code/identifier-case-ts",
+      "path": "pv/generated/set-beta/17-STEP3 draft.ts",
+      "code": "typescript-snake-case-binding-name",
+      "message": "comp_17"
+    },
+    {
+      "rule": "rules/code/identifier-case-ts",
+      "path": "pv/generated/set-beta/18-STEP4 draft.ts",
+      "code": "typescript-snake-case-binding-name",
+      "message": "comp_18"
+    },
+    {
+      "rule": "rules/code/identifier-case-ts",
+      "path": "pv/generated/set-beta/19-wide.ts",
+      "code": "typescript-snake-case-binding-name",
+      "message": "comp_19"
+    },
+    {
+      "rule": "rules/code/identifier-case-ts",
+      "path": "pv/generated/set-beta/20-bunkai [checkpoint before foldgroups].ts",
+      "code": "typescript-snake-case-binding-name",
+      "message": "comp_20"
+    },
+    {
+      "rule": "rules/code/identifier-case-ts",
+      "path": "pv/generated/set-delta/31-master [checkpoint before S4 container] 3.ts",
+      "code": "typescript-snake-case-binding-name",
+      "message": "comp_31"
+    },
+    {
+      "rule": "rules/code/identifier-case-ts",
+      "path": "pv/generated/set-delta/32-master [checkpoint before S4 match].ts",
+      "code": "typescript-snake-case-binding-name",
+      "message": "comp_32"
+    },
+    {
+      "rule": "rules/code/identifier-case-ts",
+      "path": "pv/generated/set-delta/33-master.ts",
+      "code": "typescript-snake-case-binding-name",
+      "message": "comp_33"
+    },
+    {
+      "rule": "rules/code/identifier-case-ts",
+      "path": "pv/generated/set-delta/34-master [checkpoint before S4 slots v3].ts",
+      "code": "typescript-snake-case-binding-name",
+      "message": "comp_34"
+    },
+    {
+      "rule": "rules/code/identifier-case-ts",
+      "path": "pv/generated/set-delta/35-master [checkpoint before S4 slots].ts",
+      "code": "typescript-snake-case-binding-name",
+      "message": "comp_35"
+    },
+    {
+      "rule": "rules/code/identifier-case-ts",
+      "path": "pv/generated/set-delta/36-master.ts",
+      "code": "typescript-snake-case-binding-name",
+      "message": "comp_36"
+    },
+    {
+      "rule": "rules/code/identifier-case-ts",
+      "path": "pv/generated/set-delta/37-master [checkpoint matte + bg strokes + text32 baseline].ts",
+      "code": "typescript-snake-case-binding-name",
+      "message": "comp_37"
+    },
+    {
+      "rule": "rules/code/identifier-case-ts",
+      "path": "pv/generated/set-delta/38-STEP1 outline [checkpoint before wipe removal].ts",
+      "code": "typescript-snake-case-binding-name",
+      "message": "comp_38"
+    },
+    {
+      "rule": "rules/code/identifier-case-ts",
+      "path": "pv/generated/set-delta/39-STEP2 extend [checkpoint before wipe removal].ts",
+      "code": "typescript-snake-case-binding-name",
+      "message": "comp_39"
+    },
+    {
+      "rule": "rules/code/identifier-case-ts",
+      "path": "pv/generated/set-delta/40-STEP3 infer [checkpoint before wipe removal].ts",
+      "code": "typescript-snake-case-binding-name",
+      "message": "comp_40"
+    },
+    {
+      "rule": "rules/code/identifier-case-ts",
+      "path": "pv/generated/set-epsilon/41-BG decomposed strokes.ts",
+      "code": "typescript-snake-case-binding-name",
+      "message": "comp_41"
+    },
+    {
+      "rule": "rules/code/identifier-case-ts",
+      "path": "pv/generated/set-epsilon/42-Comp 1.ts",
+      "code": "typescript-snake-case-binding-name",
+      "message": "comp_42"
+    },
+    {
+      "rule": "rules/code/identifier-case-ts",
+      "path": "pv/generated/set-epsilon/43-Heading.ts",
+      "code": "typescript-snake-case-binding-name",
+      "message": "comp_43"
+    },
+    {
+      "rule": "rules/code/identifier-case-ts",
+      "path": "pv/generated/set-epsilon/44-lens content.ts",
+      "code": "typescript-snake-case-binding-name",
+      "message": "comp_44"
+    },
+    {
+      "rule": "rules/code/identifier-case-ts",
+      "path": "pv/generated/set-epsilon/45-Lens magnifier.ts",
+      "code": "typescript-snake-case-binding-name",
+      "message": "comp_45"
+    },
+    {
+      "rule": "rules/code/identifier-case-ts",
+      "path": "pv/generated/set-epsilon/46-Logo.ts",
+      "code": "typescript-snake-case-binding-name",
+      "message": "comp_46"
+    },
+    {
+      "rule": "rules/code/identifier-case-ts",
+      "path": "pv/generated/set-epsilon/47-overlay.ts",
+      "code": "typescript-snake-case-binding-name",
+      "message": "comp_47"
+    },
+    {
+      "rule": "rules/code/identifier-case-ts",
+      "path": "pv/generated/set-epsilon/48-PV A2.ts",
+      "code": "typescript-snake-case-binding-name",
+      "message": "comp_48"
+    },
+    {
+      "rule": "rules/code/identifier-case-ts",
+      "path": "pv/generated/set-epsilon/49-PV end.ts",
+      "code": "typescript-snake-case-binding-name",
+      "message": "comp_49"
+    },
+    {
+      "rule": "rules/code/identifier-case-ts",
+      "path": "pv/generated/set-epsilon/50-PV frame C.ts",
+      "code": "typescript-snake-case-binding-name",
+      "message": "comp_50"
+    },
+    {
+      "rule": "rules/code/identifier-case-ts",
+      "path": "pv/generated/set-eta/61-pv.ts",
+      "code": "typescript-snake-case-binding-name",
+      "message": "comp_61"
+    },
+    {
+      "rule": "rules/code/identifier-case-ts",
+      "path": "pv/generated/set-eta/62-PV work A.ts",
+      "code": "typescript-snake-case-binding-name",
+      "message": "comp_62"
+    },
+    {
+      "rule": "rules/code/identifier-case-ts",
+      "path": "pv/generated/set-eta/63-PV work B.ts",
+      "code": "typescript-snake-case-binding-name",
+      "message": "comp_63"
+    },
+    {
+      "rule": "rules/code/identifier-case-ts",
+      "path": "pv/generated/set-eta/64-PV work C.ts",
+      "code": "typescript-snake-case-binding-name",
+      "message": "comp_64"
+    },
+    {
+      "rule": "rules/code/identifier-case-ts",
+      "path": "pv/generated/set-eta/65-S4 REC container.ts",
+      "code": "typescript-snake-case-binding-name",
+      "message": "comp_65"
+    },
+    {
+      "rule": "rules/code/identifier-case-ts",
+      "path": "pv/generated/set-eta/66-S4 REC container.ts",
+      "code": "typescript-snake-case-binding-name",
+      "message": "comp_66"
+    },
+    {
+      "rule": "rules/code/identifier-case-ts",
+      "path": "pv/generated/set-eta/67-S4 REC container.ts",
+      "code": "typescript-snake-case-binding-name",
+      "message": "comp_67"
+    },
+    {
+      "rule": "rules/code/identifier-case-ts",
+      "path": "pv/generated/set-eta/68-decompose.ts",
+      "code": "typescript-snake-case-binding-name",
+      "message": "comp_68"
+    },
+    {
+      "rule": "rules/code/identifier-case-ts",
+      "path": "pv/generated/set-eta/69-reprocess.ts",
+      "code": "typescript-snake-case-binding-name",
+      "message": "comp_69"
+    },
+    {
+      "rule": "rules/code/identifier-case-ts",
+      "path": "pv/generated/set-eta/70-stroke.ts",
+      "code": "typescript-snake-case-binding-name",
+      "message": "comp_70"
+    },
+    {
+      "rule": "rules/code/identifier-case-ts",
+      "path": "pv/generated/set-gamma/21-bunkai.ts",
+      "code": "typescript-snake-case-binding-name",
+      "message": "comp_21"
+    },
+    {
+      "rule": "rules/code/identifier-case-ts",
+      "path": "pv/generated/set-gamma/22-kaizoom.ts",
+      "code": "typescript-snake-case-binding-name",
+      "message": "comp_22"
+    },
+    {
+      "rule": "rules/code/identifier-case-ts",
+      "path": "pv/generated/set-gamma/23-master [checkpoint before 4s step matte rebuild].ts",
+      "code": "typescript-snake-case-binding-name",
+      "message": "comp_23"
+    },
+    {
+      "rule": "rules/code/identifier-case-ts",
+      "path": "pv/generated/set-gamma/24-master [checkpoint before foldgroups].ts",
+      "code": "typescript-snake-case-binding-name",
+      "message": "comp_24"
+    },
+    {
+      "rule": "rules/code/identifier-case-ts",
+      "path": "pv/generated/set-gamma/25-master.ts",
+      "code": "typescript-snake-case-binding-name",
+      "message": "comp_25"
+    },
+    {
+      "rule": "rules/code/identifier-case-ts",
+      "path": "pv/generated/set-gamma/26-master.ts",
+      "code": "typescript-snake-case-binding-name",
+      "message": "comp_26"
+    },
+    {
+      "rule": "rules/code/identifier-case-ts",
+      "path": "pv/generated/set-gamma/27-master [checkpoint before matte restructure].ts",
+      "code": "typescript-snake-case-binding-name",
+      "message": "comp_27"
+    },
+    {
+      "rule": "rules/code/identifier-case-ts",
+      "path": "pv/generated/set-gamma/28-master [checkpoint before S3 rig].ts",
+      "code": "typescript-snake-case-binding-name",
+      "message": "comp_28"
+    },
+    {
+      "rule": "rules/code/identifier-case-ts",
+      "path": "pv/generated/set-gamma/29-master [checkpoint before S4 container].ts",
+      "code": "typescript-snake-case-binding-name",
+      "message": "comp_29"
+    },
+    {
+      "rule": "rules/code/identifier-case-ts",
+      "path": "pv/generated/set-gamma/30-master [checkpoint before S4 container] 2.ts",
+      "code": "typescript-snake-case-binding-name",
+      "message": "comp_30"
+    },
+    {
+      "rule": "rules/code/identifier-case-ts",
+      "path": "pv/generated/set-theta/71-bunkai.ts",
+      "code": "typescript-snake-case-binding-name",
+      "message": "comp_71"
+    },
+    {
+      "rule": "rules/code/identifier-case-ts",
+      "path": "pv/generated/set-theta/72-probe.ts",
+      "code": "typescript-snake-case-binding-name",
+      "message": "comp_72"
+    },
+    {
+      "rule": "rules/code/identifier-case-ts",
+      "path": "pv/generated/set-theta/73-fude.ts",
+      "code": "typescript-snake-case-binding-name",
+      "message": "comp_73"
+    },
+    {
+      "rule": "rules/code/identifier-case-ts",
+      "path": "pv/generated/set-zeta/51-PV matte C.ts",
+      "code": "typescript-snake-case-binding-name",
+      "message": "comp_51"
+    },
+    {
+      "rule": "rules/code/identifier-case-ts",
+      "path": "pv/generated/set-zeta/52-PV ops.ts",
+      "code": "typescript-snake-case-binding-name",
+      "message": "comp_52"
+    },
+    {
+      "rule": "rules/code/identifier-case-ts",
+      "path": "pv/generated/set-zeta/53-PV probe char.ts",
+      "code": "typescript-snake-case-binding-name",
+      "message": "comp_53"
+    },
+    {
+      "rule": "rules/code/identifier-case-ts",
+      "path": "pv/generated/set-zeta/54-PV reel C.ts",
+      "code": "typescript-snake-case-binding-name",
+      "message": "comp_54"
+    },
+    {
+      "rule": "rules/code/identifier-case-ts",
+      "path": "pv/generated/set-zeta/55-PV reel cell 1.ts",
+      "code": "typescript-snake-case-binding-name",
+      "message": "comp_55"
+    },
+    {
+      "rule": "rules/code/identifier-case-ts",
+      "path": "pv/generated/set-zeta/56-PV reel cell 2.ts",
+      "code": "typescript-snake-case-binding-name",
+      "message": "comp_56"
+    },
+    {
+      "rule": "rules/code/identifier-case-ts",
+      "path": "pv/generated/set-zeta/57-PV reel cell 3.ts",
+      "code": "typescript-snake-case-binding-name",
+      "message": "comp_57"
+    },
+    {
+      "rule": "rules/code/identifier-case-ts",
+      "path": "pv/generated/set-zeta/58-PV reel strip.ts",
+      "code": "typescript-snake-case-binding-name",
+      "message": "comp_58"
+    },
+    {
+      "rule": "rules/code/identifier-case-ts",
+      "path": "pv/generated/set-zeta/59-PV reel window.ts",
+      "code": "typescript-snake-case-binding-name",
+      "message": "comp_59"
+    },
+    {
+      "rule": "rules/code/identifier-case-ts",
+      "path": "pv/generated/set-zeta/60-PV showreel.ts",
+      "code": "typescript-snake-case-binding-name",
+      "message": "comp_60"
+    },
+    {
+      "rule": "rules/code/identifier-case-ts",
+      "path": "pv/master.ts",
+      "code": "typescript-snake-case-import-shorthand-name",
+      "message": "comp_05"
+    },
+    {
+      "rule": "rules/code/lint-baseline",
+      "path": "legacy/pv/build-a2.jsx",
+      "code": "eslint/no-unused-vars",
+      "message": "Catch parameter 'e' is caught but never used."
+    },
+    {
+      "rule": "rules/code/lint-baseline",
+      "path": "legacy/pv/build-a2.jsx",
+      "code": "eslint/no-unused-vars",
+      "message": "Variable 'INK' is declared but never used. Unused variables should start with a '_'."
+    },
+    {
+      "rule": "rules/code/lint-baseline",
+      "path": "legacy/pv/build-a2.jsx",
+      "code": "eslint/no-var",
+      "message": "Unexpected var, use let or const instead."
+    },
+    {
+      "rule": "rules/code/lint-baseline",
+      "path": "legacy/pv/build-a2b.jsx",
+      "code": "eslint/no-unused-vars",
+      "message": "Catch parameter 'e' is caught but never used."
+    },
+    {
+      "rule": "rules/code/lint-baseline",
+      "path": "legacy/pv/build-a2b.jsx",
+      "code": "eslint/no-unused-vars",
+      "message": "Function 'tr' is declared but never used."
+    },
+    {
+      "rule": "rules/code/lint-baseline",
+      "path": "legacy/pv/build-a2b.jsx",
+      "code": "eslint/no-var",
+      "message": "Unexpected var, use let or const instead."
+    },
+    {
+      "rule": "rules/code/lint-baseline",
+      "path": "legacy/pv/build-description.jsx",
+      "code": "eslint/no-unused-vars",
+      "message": "Catch parameter 'e' is caught but never used."
+    },
+    {
+      "rule": "rules/code/lint-baseline",
+      "path": "legacy/pv/build-description.jsx",
+      "code": "eslint/no-var",
+      "message": "Unexpected var, use let or const instead."
+    },
+    {
+      "rule": "rules/code/lint-baseline",
+      "path": "legacy/pv/build-glyph.jsx",
+      "code": "eslint/no-unused-vars",
+      "message": "Catch parameter 'e' is caught but never used."
+    },
+    {
+      "rule": "rules/code/lint-baseline",
+      "path": "legacy/pv/build-glyph.jsx",
+      "code": "eslint/no-unused-vars",
+      "message": "Function 'prop' is declared but never used."
+    },
+    {
+      "rule": "rules/code/lint-baseline",
+      "path": "legacy/pv/build-glyph.jsx",
+      "code": "eslint/no-var",
+      "message": "Unexpected var, use let or const instead."
+    },
+    {
+      "rule": "rules/code/lint-baseline",
+      "path": "legacy/pv/scene-c.jsx",
+      "code": "eslint/no-unused-vars",
+      "message": "Catch parameter 'e' is caught but never used."
+    },
+    {
+      "rule": "rules/code/lint-baseline",
+      "path": "legacy/pv/scene-c.jsx",
+      "code": "eslint/no-var",
+      "message": "Unexpected var, use let or const instead."
+    },
+    {
+      "rule": "rules/code/lint-baseline",
+      "path": "legacy/pv/scene-c2.jsx",
+      "code": "eslint/no-unused-vars",
+      "message": "Catch parameter 'e' is caught but never used."
+    },
+    {
+      "rule": "rules/code/lint-baseline",
+      "path": "legacy/pv/scene-c2.jsx",
+      "code": "eslint/no-unused-vars",
+      "message": "Variable 'GL_DX' is declared but never used. Unused variables should start with a '_'."
+    },
+    {
+      "rule": "rules/code/lint-baseline",
+      "path": "legacy/pv/scene-c2.jsx",
+      "code": "eslint/no-unused-vars",
+      "message": "Variable 'GL_DY' is declared but never used. Unused variables should start with a '_'."
+    },
+    {
+      "rule": "rules/code/lint-baseline",
+      "path": "legacy/pv/scene-c2.jsx",
+      "code": "eslint/no-unused-vars",
+      "message": "Variable 'ORDER' is declared but never used. Unused variables should start with a '_'."
+    },
+    {
+      "rule": "rules/code/lint-baseline",
+      "path": "legacy/pv/scene-c2.jsx",
+      "code": "eslint/no-var",
+      "message": "Unexpected var, use let or const instead."
+    },
+    {
+      "rule": "rules/code/lint-baseline",
+      "path": "legacy/pv/scene-d.jsx",
+      "code": "eslint/no-var",
+      "message": "Unexpected var, use let or const instead."
+    },
+    {
+      "rule": "rules/code/lint-baseline",
+      "path": "legacy/pv/scene-e.jsx",
+      "code": "eslint/no-unused-vars",
+      "message": "Catch parameter 'e' is caught but never used."
+    },
+    {
+      "rule": "rules/code/lint-baseline",
+      "path": "legacy/pv/scene-e.jsx",
+      "code": "eslint/no-var",
+      "message": "Unexpected var, use let or const instead."
+    },
+    {
+      "rule": "rules/code/lint-baseline",
+      "path": "legacy/pv/scene-e2.jsx",
+      "code": "eslint/no-unused-vars",
+      "message": "Catch parameter 'e' is caught but never used."
+    },
+    {
+      "rule": "rules/code/lint-baseline",
+      "path": "legacy/pv/scene-e2.jsx",
+      "code": "eslint/no-unused-vars",
+      "message": "Catch parameter 'err' is caught but never used."
+    },
+    {
+      "rule": "rules/code/lint-baseline",
+      "path": "legacy/pv/scene-e2.jsx",
+      "code": "eslint/no-var",
+      "message": "Unexpected var, use let or const instead."
+    },
+    {
+      "rule": "rules/code/lint-baseline",
+      "path": "legacy/pv/wire-master.jsx",
+      "code": "eslint/no-var",
+      "message": "Unexpected var, use let or const instead."
+    },
+    {
+      "rule": "rules/code/lint-baseline",
+      "path": "tools/analysis/dump-aep.jsx",
+      "code": "eslint/no-unused-vars",
+      "message": "Catch parameter 'e' is caught but never used."
+    },
+    {
+      "rule": "rules/code/lint-baseline",
+      "path": "tools/analysis/dump-aep.jsx",
+      "code": "eslint/no-unused-vars",
+      "message": "Catch parameter 'e2' is caught but never used."
+    },
+    {
+      "rule": "rules/code/lint-baseline",
+      "path": "tools/analysis/dump-aep.jsx",
+      "code": "eslint/no-unused-vars",
+      "message": "Catch parameter 'e3' is caught but never used."
+    },
+    {
+      "rule": "rules/code/lint-baseline",
+      "path": "tools/analysis/dump-aep.jsx",
+      "code": "eslint/no-var",
+      "message": "Unexpected var, use let or const instead."
+    },
+    {
+      "rule": "rules/code/lint-baseline",
+      "path": "tools/analysis/dump-comp.jsx",
+      "code": "eslint/no-unused-vars",
+      "message": "Catch parameter 'e' is caught but never used."
+    },
+    {
+      "rule": "rules/code/lint-baseline",
+      "path": "tools/analysis/dump-comp.jsx",
+      "code": "eslint/no-unused-vars",
+      "message": "Catch parameter 'e2' is caught but never used."
+    },
+    {
+      "rule": "rules/code/lint-baseline",
+      "path": "tools/analysis/dump-comp.jsx",
+      "code": "eslint/no-unused-vars",
+      "message": "Catch parameter 'e3' is caught but never used."
+    },
+    {
+      "rule": "rules/code/lint-baseline",
+      "path": "tools/analysis/dump-comp.jsx",
+      "code": "eslint/no-unused-vars",
+      "message": "Catch parameter 'pe' is caught but never used."
+    },
+    {
+      "rule": "rules/code/lint-baseline",
+      "path": "tools/analysis/dump-comp.jsx",
+      "code": "eslint/no-unused-vars",
+      "message": "Catch parameter 'se' is caught but never used."
+    },
+    {
+      "rule": "rules/code/lint-baseline",
+      "path": "tools/analysis/dump-comp.jsx",
+      "code": "eslint/no-unused-vars",
+      "message": "Function 'ws' is declared but never used."
+    },
+    {
+      "rule": "rules/code/lint-baseline",
+      "path": "tools/analysis/dump-comp.jsx",
+      "code": "eslint/no-unused-vars",
+      "message": "Variable 'PROP_TYPE' is declared but never used. Unused variables should start with a '_'."
+    },
+    {
+      "rule": "rules/code/lint-baseline",
+      "path": "tools/analysis/dump-comp.jsx",
+      "code": "eslint/no-unused-vars",
+      "message": "Variable 'opened' is assigned a value but never used. Unused variables should start with a '_'."
+    },
+    {
+      "rule": "rules/code/lint-baseline",
+      "path": "tools/analysis/dump-comp.jsx",
+      "code": "eslint/no-var",
+      "message": "Unexpected var, use let or const instead."
+    }
+  ]
+}

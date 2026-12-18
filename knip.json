@@ -7,7 +7,7 @@
     ".tmp/**",
     "legacy/**",
     "verification/**",
-    "specs/**",
+    "pv-pipeline.spec.mjs",
     "tools/analysis/**",
     ".agents/**",
     ".claude/**"
