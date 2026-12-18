@@ -1,8 +1,8 @@
 // Generated from AEP dump 03-description.json — do not edit by hand.
-// Regenerate: bun tools/dump-aep-tree.ts <aep> <dir> && bun tools/convert-dump.ts <dir>
-import type { CompSpec } from "../model/types.ts";
+// Regenerate: bun tools/analysis/dump-tree.ts <aep> <dir> && bun tools/analysis/convert-dump.ts <dir>
+import type { CompSpec } from "../types.ts";
 
-export const comp_03: CompSpec = {
+export const comp03: CompSpec = {
   uid: 2933,
   name: "description",
   width: 416,
@@ -7651,4 +7651,4 @@ export const comp_03: CompSpec = {
     },
   ],
 } as CompSpec;
-export default comp_03;
+export default comp03;

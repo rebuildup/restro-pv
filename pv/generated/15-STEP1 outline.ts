@@ -1,8 +1,8 @@
 // Generated from AEP dump 15-STEP1 outline.json — do not edit by hand.
-// Regenerate: bun tools/dump-aep-tree.ts <aep> <dir> && bun tools/convert-dump.ts <dir>
-import type { CompSpec } from "../model/types.ts";
+// Regenerate: bun tools/analysis/dump-tree.ts <aep> <dir> && bun tools/analysis/convert-dump.ts <dir>
+import type { CompSpec } from "../types.ts";
 
-export const comp_15: CompSpec = {
+export const comp15: CompSpec = {
   uid: 8526,
   name: "STEP1 outline",
   width: 1080,
@@ -12612,4 +12612,4 @@ export const comp_15: CompSpec = {
     },
   ],
 } as CompSpec;
-export default comp_15;
+export default comp15;

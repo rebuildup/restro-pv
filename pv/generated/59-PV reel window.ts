@@ -1,8 +1,8 @@
 // Generated from AEP dump 59-PV reel window.json — do not edit by hand.
-// Regenerate: bun tools/dump-aep-tree.ts <aep> <dir> && bun tools/convert-dump.ts <dir>
-import type { CompSpec } from "../model/types.ts";
+// Regenerate: bun tools/analysis/dump-tree.ts <aep> <dir> && bun tools/analysis/convert-dump.ts <dir>
+import type { CompSpec } from "../types.ts";
 
-export const comp_59: CompSpec = {
+export const comp59: CompSpec = {
   uid: 16138,
   name: "PV reel window",
   width: 600,
@@ -403,4 +403,4 @@ export const comp_59: CompSpec = {
     },
   ],
 } as CompSpec;
-export default comp_59;
+export default comp59;

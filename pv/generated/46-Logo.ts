@@ -1,8 +1,8 @@
 // Generated from AEP dump 46-Logo.json — do not edit by hand.
-// Regenerate: bun tools/dump-aep-tree.ts <aep> <dir> && bun tools/convert-dump.ts <dir>
-import type { CompSpec } from "../model/types.ts";
+// Regenerate: bun tools/analysis/dump-tree.ts <aep> <dir> && bun tools/analysis/convert-dump.ts <dir>
+import type { CompSpec } from "../types.ts";
 
-export const comp_46: CompSpec = {
+export const comp46: CompSpec = {
   uid: 1898,
   name: "Logo",
   width: 416,
@@ -13046,4 +13046,4 @@ export const comp_46: CompSpec = {
     },
   ],
 } as CompSpec;
-export default comp_46;
+export default comp46;

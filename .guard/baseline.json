@@ -1,0 +1,233 @@
+{
+  "version": 1,
+  "findings": [
+    {
+      "rule": "rules/code/lint-baseline",
+      "path": "legacy/pv/build-a2.jsx",
+      "code": "eslint/no-unused-vars",
+      "message": "Catch parameter 'e' is caught but never used."
+    },
+    {
+      "rule": "rules/code/lint-baseline",
+      "path": "legacy/pv/build-a2.jsx",
+      "code": "eslint/no-unused-vars",
+      "message": "Variable 'INK' is declared but never used. Unused variables should start with a '_'."
+    },
+    {
+      "rule": "rules/code/lint-baseline",
+      "path": "legacy/pv/build-a2.jsx",
+      "code": "eslint/no-var",
+      "message": "Unexpected var, use let or const instead."
+    },
+    {
+      "rule": "rules/code/lint-baseline",
+      "path": "legacy/pv/build-a2b.jsx",
+      "code": "eslint/no-unused-vars",
+      "message": "Catch parameter 'e' is caught but never used."
+    },
+    {
+      "rule": "rules/code/lint-baseline",
+      "path": "legacy/pv/build-a2b.jsx",
+      "code": "eslint/no-unused-vars",
+      "message": "Function 'tr' is declared but never used."
+    },
+    {
+      "rule": "rules/code/lint-baseline",
+      "path": "legacy/pv/build-a2b.jsx",
+      "code": "eslint/no-var",
+      "message": "Unexpected var, use let or const instead."
+    },
+    {
+      "rule": "rules/code/lint-baseline",
+      "path": "legacy/pv/build-description.jsx",
+      "code": "eslint/no-unused-vars",
+      "message": "Catch parameter 'e' is caught but never used."
+    },
+    {
+      "rule": "rules/code/lint-baseline",
+      "path": "legacy/pv/build-description.jsx",
+      "code": "eslint/no-var",
+      "message": "Unexpected var, use let or const instead."
+    },
+    {
+      "rule": "rules/code/lint-baseline",
+      "path": "legacy/pv/build-glyph.jsx",
+      "code": "eslint/no-unused-vars",
+      "message": "Catch parameter 'e' is caught but never used."
+    },
+    {
+      "rule": "rules/code/lint-baseline",
+      "path": "legacy/pv/build-glyph.jsx",
+      "code": "eslint/no-unused-vars",
+      "message": "Function 'prop' is declared but never used."
+    },
+    {
+      "rule": "rules/code/lint-baseline",
+      "path": "legacy/pv/build-glyph.jsx",
+      "code": "eslint/no-var",
+      "message": "Unexpected var, use let or const instead."
+    },
+    {
+      "rule": "rules/code/lint-baseline",
+      "path": "legacy/pv/scene-c.jsx",
+      "code": "eslint/no-unused-vars",
+      "message": "Catch parameter 'e' is caught but never used."
+    },
+    {
+      "rule": "rules/code/lint-baseline",
+      "path": "legacy/pv/scene-c.jsx",
+      "code": "eslint/no-var",
+      "message": "Unexpected var, use let or const instead."
+    },
+    {
+      "rule": "rules/code/lint-baseline",
+      "path": "legacy/pv/scene-c2.jsx",
+      "code": "eslint/no-unused-vars",
+      "message": "Catch parameter 'e' is caught but never used."
+    },
+    {
+      "rule": "rules/code/lint-baseline",
+      "path": "legacy/pv/scene-c2.jsx",
+      "code": "eslint/no-unused-vars",
+      "message": "Variable 'GL_DX' is declared but never used. Unused variables should start with a '_'."
+    },
+    {
+      "rule": "rules/code/lint-baseline",
+      "path": "legacy/pv/scene-c2.jsx",
+      "code": "eslint/no-unused-vars",
+      "message": "Variable 'GL_DY' is declared but never used. Unused variables should start with a '_'."
+    },
+    {
+      "rule": "rules/code/lint-baseline",
+      "path": "legacy/pv/scene-c2.jsx",
+      "code": "eslint/no-unused-vars",
+      "message": "Variable 'ORDER' is declared but never used. Unused variables should start with a '_'."
+    },
+    {
+      "rule": "rules/code/lint-baseline",
+      "path": "legacy/pv/scene-c2.jsx",
+      "code": "eslint/no-var",
+      "message": "Unexpected var, use let or const instead."
+    },
+    {
+      "rule": "rules/code/lint-baseline",
+      "path": "legacy/pv/scene-d.jsx",
+      "code": "eslint/no-var",
+      "message": "Unexpected var, use let or const instead."
+    },
+    {
+      "rule": "rules/code/lint-baseline",
+      "path": "legacy/pv/scene-e.jsx",
+      "code": "eslint/no-unused-vars",
+      "message": "Catch parameter 'e' is caught but never used."
+    },
+    {
+      "rule": "rules/code/lint-baseline",
+      "path": "legacy/pv/scene-e.jsx",
+      "code": "eslint/no-var",
+      "message": "Unexpected var, use let or const instead."
+    },
+    {
+      "rule": "rules/code/lint-baseline",
+      "path": "legacy/pv/scene-e2.jsx",
+      "code": "eslint/no-unused-vars",
+      "message": "Catch parameter 'e' is caught but never used."
+    },
+    {
+      "rule": "rules/code/lint-baseline",
+      "path": "legacy/pv/scene-e2.jsx",
+      "code": "eslint/no-unused-vars",
+      "message": "Catch parameter 'err' is caught but never used."
+    },
+    {
+      "rule": "rules/code/lint-baseline",
+      "path": "legacy/pv/scene-e2.jsx",
+      "code": "eslint/no-var",
+      "message": "Unexpected var, use let or const instead."
+    },
+    {
+      "rule": "rules/code/lint-baseline",
+      "path": "legacy/pv/wire-master.jsx",
+      "code": "eslint/no-var",
+      "message": "Unexpected var, use let or const instead."
+    },
+    {
+      "rule": "rules/code/lint-baseline",
+      "path": "tools/analysis/dump-aep.jsx",
+      "code": "eslint/no-unused-vars",
+      "message": "Catch parameter 'e' is caught but never used."
+    },
+    {
+      "rule": "rules/code/lint-baseline",
+      "path": "tools/analysis/dump-aep.jsx",
+      "code": "eslint/no-unused-vars",
+      "message": "Catch parameter 'e2' is caught but never used."
+    },
+    {
+      "rule": "rules/code/lint-baseline",
+      "path": "tools/analysis/dump-aep.jsx",
+      "code": "eslint/no-unused-vars",
+      "message": "Catch parameter 'e3' is caught but never used."
+    },
+    {
+      "rule": "rules/code/lint-baseline",
+      "path": "tools/analysis/dump-aep.jsx",
+      "code": "eslint/no-var",
+      "message": "Unexpected var, use let or const instead."
+    },
+    {
+      "rule": "rules/code/lint-baseline",
+      "path": "tools/analysis/dump-comp.jsx",
+      "code": "eslint/no-unused-vars",
+      "message": "Catch parameter 'e' is caught but never used."
+    },
+    {
+      "rule": "rules/code/lint-baseline",
+      "path": "tools/analysis/dump-comp.jsx",
+      "code": "eslint/no-unused-vars",
+      "message": "Catch parameter 'e2' is caught but never used."
+    },
+    {
+      "rule": "rules/code/lint-baseline",
+      "path": "tools/analysis/dump-comp.jsx",
+      "code": "eslint/no-unused-vars",
+      "message": "Catch parameter 'e3' is caught but never used."
+    },
+    {
+      "rule": "rules/code/lint-baseline",
+      "path": "tools/analysis/dump-comp.jsx",
+      "code": "eslint/no-unused-vars",
+      "message": "Catch parameter 'pe' is caught but never used."
+    },
+    {
+      "rule": "rules/code/lint-baseline",
+      "path": "tools/analysis/dump-comp.jsx",
+      "code": "eslint/no-unused-vars",
+      "message": "Catch parameter 'se' is caught but never used."
+    },
+    {
+      "rule": "rules/code/lint-baseline",
+      "path": "tools/analysis/dump-comp.jsx",
+      "code": "eslint/no-unused-vars",
+      "message": "Function 'ws' is declared but never used."
+    },
+    {
+      "rule": "rules/code/lint-baseline",
+      "path": "tools/analysis/dump-comp.jsx",
+      "code": "eslint/no-unused-vars",
+      "message": "Variable 'PROP_TYPE' is declared but never used. Unused variables should start with a '_'."
+    },
+    {
+      "rule": "rules/code/lint-baseline",
+      "path": "tools/analysis/dump-comp.jsx",
+      "code": "eslint/no-unused-vars",
+      "message": "Variable 'opened' is assigned a value but never used. Unused variables should start with a '_'."
+    },
+    {
+      "rule": "rules/code/lint-baseline",
+      "path": "tools/analysis/dump-comp.jsx",
+      "code": "eslint/no-var",
+      "message": "Unexpected var, use let or const instead."
+    }
+  ]
+}

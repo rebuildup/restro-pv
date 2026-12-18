@@ -1,5 +1,5 @@
-// Shared dormant/hidden property rules used by BOTH tools/convert-dump.ts
-// (which drops them from the generated spec) and tools/compare-aep.ts (which
+// Shared dormant/hidden property rules used by BOTH tools/analysis/convert-dump.ts
+// (which drops them from the generated spec) and tools/analysis/compare-aep.ts (which
 // must not flag them as missing, because AE refuses writes to them — they
 // cannot exist in a generated project no matter what the spec says).
 //

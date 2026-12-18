@@ -1,8 +1,8 @@
 // Generated from AEP dump 43-Heading.json — do not edit by hand.
-// Regenerate: bun tools/dump-aep-tree.ts <aep> <dir> && bun tools/convert-dump.ts <dir>
-import type { CompSpec } from "../model/types.ts";
+// Regenerate: bun tools/analysis/dump-tree.ts <aep> <dir> && bun tools/analysis/convert-dump.ts <dir>
+import type { CompSpec } from "../types.ts";
 
-export const comp_43: CompSpec = {
+export const comp43: CompSpec = {
   uid: 1879,
   name: "Heading",
   width: 416,
@@ -292,4 +292,4 @@ export const comp_43: CompSpec = {
     },
   ],
 } as CompSpec;
-export default comp_43;
+export default comp43;

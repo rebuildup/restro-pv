@@ -13,7 +13,7 @@ TypeScript 正本 → 単一 JSX → 実機 AE → 完成 AEP → 検証 の経�
 | ビルド | `bun run build:jsx` | `tools/build-jsx.ts` → `dist/pv.jsx`（ASCII-only） | 不要 |
 | 生成 | `bun run generate` | `tools/generate.ts` → `AfterFX.exe -r` + レポート待機 | **必要** |
 | 構造検証 | `bun run verify` | `tools/verify.ts`（出力同一性 → 再ダンプ → `compare-aep`） | 必要（ダンプ時） |
-| プレビュー | `bun run render:beats` | `tools/render-pv-beats.ts`（生成 AEP が既定） | 必要 |
+| プレビュー | `bun run render:beats` | `tools/render-beats.ts`（生成 AEP が既定） | 必要 |
 | ベースライン | `bun run render:baseline` | 同上、`legacy/pv-2dc99e1.aep` 固定 | 必要 |
 | リリース検証 | `bun run release-verify` | `tools/release-verify.ts`（全フレーム + mp4 + beats） | 必要 |
 | ae-test | `bun run test:ae` | fake ホストの runner 契約 spec | fake のみ |

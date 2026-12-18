@@ -1,8 +1,8 @@
 // Generated from AEP dump 67-S4 REC container.json — do not edit by hand.
-// Regenerate: bun tools/dump-aep-tree.ts <aep> <dir> && bun tools/convert-dump.ts <dir>
-import type { CompSpec } from "../model/types.ts";
+// Regenerate: bun tools/analysis/dump-tree.ts <aep> <dir> && bun tools/analysis/convert-dump.ts <dir>
+import type { CompSpec } from "../types.ts";
 
-export const comp_67: CompSpec = {
+export const comp67: CompSpec = {
   uid: 7522,
   name: "S4 REC container",
   width: 1016,
@@ -182,4 +182,4 @@ export const comp_67: CompSpec = {
     },
   ],
 } as CompSpec;
-export default comp_67;
+export default comp67;

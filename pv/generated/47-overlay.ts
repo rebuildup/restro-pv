@@ -1,8 +1,8 @@
 // Generated from AEP dump 47-overlay.json — do not edit by hand.
-// Regenerate: bun tools/dump-aep-tree.ts <aep> <dir> && bun tools/convert-dump.ts <dir>
-import type { CompSpec } from "../model/types.ts";
+// Regenerate: bun tools/analysis/dump-tree.ts <aep> <dir> && bun tools/analysis/convert-dump.ts <dir>
+import type { CompSpec } from "../types.ts";
 
-export const comp_47: CompSpec = {
+export const comp47: CompSpec = {
   uid: 1303,
   name: "overlay",
   width: 1080,
@@ -956,4 +956,4 @@ export const comp_47: CompSpec = {
     },
   ],
 } as CompSpec;
-export default comp_47;
+export default comp47;

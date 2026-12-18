@@ -1,8 +1,8 @@
 // Generated from AEP dump 63-PV work B.json — do not edit by hand.
-// Regenerate: bun tools/dump-aep-tree.ts <aep> <dir> && bun tools/convert-dump.ts <dir>
-import type { CompSpec } from "../model/types.ts";
+// Regenerate: bun tools/analysis/dump-tree.ts <aep> <dir> && bun tools/analysis/convert-dump.ts <dir>
+import type { CompSpec } from "../types.ts";
 
-export const comp_63: CompSpec = {
+export const comp63: CompSpec = {
   uid: 13817,
   name: "PV work B",
   width: 1080,
@@ -336,4 +336,4 @@ export const comp_63: CompSpec = {
     },
   ],
 } as CompSpec;
-export default comp_63;
+export default comp63;

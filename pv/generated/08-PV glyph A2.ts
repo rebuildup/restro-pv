@@ -1,8 +1,8 @@
 // Generated from AEP dump 08-PV glyph A2.json — do not edit by hand.
-// Regenerate: bun tools/dump-aep-tree.ts <aep> <dir> && bun tools/convert-dump.ts <dir>
-import type { CompSpec } from "../model/types.ts";
+// Regenerate: bun tools/analysis/dump-tree.ts <aep> <dir> && bun tools/analysis/convert-dump.ts <dir>
+import type { CompSpec } from "../types.ts";
 
-export const comp_08: CompSpec = {
+export const comp08: CompSpec = {
   uid: 18321,
   name: "PV glyph A2",
   width: 1400,
@@ -13758,4 +13758,4 @@ export const comp_08: CompSpec = {
     },
   ],
 } as CompSpec;
-export default comp_08;
+export default comp08;

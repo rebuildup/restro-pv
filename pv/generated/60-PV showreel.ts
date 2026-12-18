@@ -1,8 +1,8 @@
 // Generated from AEP dump 60-PV showreel.json — do not edit by hand.
-// Regenerate: bun tools/dump-aep-tree.ts <aep> <dir> && bun tools/convert-dump.ts <dir>
-import type { CompSpec } from "../model/types.ts";
+// Regenerate: bun tools/analysis/dump-tree.ts <aep> <dir> && bun tools/analysis/convert-dump.ts <dir>
+import type { CompSpec } from "../types.ts";
 
-export const comp_60: CompSpec = {
+export const comp60: CompSpec = {
   uid: 13889,
   name: "PV showreel",
   width: 1080,
@@ -197,4 +197,4 @@ export const comp_60: CompSpec = {
     },
   ],
 } as CompSpec;
-export default comp_60;
+export default comp60;

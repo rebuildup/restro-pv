@@ -1,8 +1,8 @@
 // Generated from AEP dump 41-BG decomposed strokes.json — do not edit by hand.
-// Regenerate: bun tools/dump-aep-tree.ts <aep> <dir> && bun tools/convert-dump.ts <dir>
-import type { CompSpec } from "../model/types.ts";
+// Regenerate: bun tools/analysis/dump-tree.ts <aep> <dir> && bun tools/analysis/convert-dump.ts <dir>
+import type { CompSpec } from "../types.ts";
 
-export const comp_41: CompSpec = {
+export const comp41: CompSpec = {
   uid: 9051,
   name: "BG decomposed strokes",
   width: 1080,
@@ -4078,4 +4078,4 @@ export const comp_41: CompSpec = {
     },
   ],
 } as CompSpec;
-export default comp_41;
+export default comp41;

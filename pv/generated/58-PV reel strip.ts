@@ -1,8 +1,8 @@
 // Generated from AEP dump 58-PV reel strip.json — do not edit by hand.
-// Regenerate: bun tools/dump-aep-tree.ts <aep> <dir> && bun tools/convert-dump.ts <dir>
-import type { CompSpec } from "../model/types.ts";
+// Regenerate: bun tools/analysis/dump-tree.ts <aep> <dir> && bun tools/analysis/convert-dump.ts <dir>
+import type { CompSpec } from "../types.ts";
 
-export const comp_58: CompSpec = {
+export const comp58: CompSpec = {
   uid: 14173,
   name: "PV reel strip",
   width: 1080,
@@ -197,4 +197,4 @@ export const comp_58: CompSpec = {
     },
   ],
 } as CompSpec;
-export default comp_58;
+export default comp58;

@@ -131,7 +131,7 @@ try {
   const beat = spawnSync(
     process.execPath,
     [
-      "tools/render-pv-beats.ts",
+      "tools/render-beats.ts",
       "--aep",
       aep,
       "--comp",

@@ -1,8 +1,8 @@
 // Generated from AEP dump 16-STEP2 draft.json — do not edit by hand.
-// Regenerate: bun tools/dump-aep-tree.ts <aep> <dir> && bun tools/convert-dump.ts <dir>
-import type { CompSpec } from "../model/types.ts";
+// Regenerate: bun tools/analysis/dump-tree.ts <aep> <dir> && bun tools/analysis/convert-dump.ts <dir>
+import type { CompSpec } from "../types.ts";
 
-export const comp_16: CompSpec = {
+export const comp16: CompSpec = {
   uid: 11949,
   name: "STEP2 draft",
   width: 1080,
@@ -12612,4 +12612,4 @@ export const comp_16: CompSpec = {
     },
   ],
 } as CompSpec;
-export default comp_16;
+export default comp16;

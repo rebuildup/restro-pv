@@ -1,8 +1,8 @@
 // Generated from AEP dump 51-PV matte C.json — do not edit by hand.
-// Regenerate: bun tools/dump-aep-tree.ts <aep> <dir> && bun tools/convert-dump.ts <dir>
-import type { CompSpec } from "../model/types.ts";
+// Regenerate: bun tools/analysis/dump-tree.ts <aep> <dir> && bun tools/analysis/convert-dump.ts <dir>
+import type { CompSpec } from "../types.ts";
 
-export const comp_51: CompSpec = {
+export const comp51: CompSpec = {
   uid: 13904,
   name: "PV matte C",
   width: 1080,
@@ -74,4 +74,4 @@ export const comp_51: CompSpec = {
     },
   ],
 } as CompSpec;
-export default comp_51;
+export default comp51;

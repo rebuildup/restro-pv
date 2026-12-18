@@ -255,7 +255,7 @@
 
 実機AE（26系）で作り直す際に判明した、繰り返し踏みやすい点。
 
-- **`copyToComp` はダミーマスクを引き継ぐ**。FUDE筆画を複製すると `Q10` というマスクが付き、複製レイヤーが描画されない。複製直後に `ADBE Mask Parade` の全マスクを削除する（C/D/Eの共通手順。`scripts/pv/build-scene-*.jsx`）。
+- **`copyToComp` はダミーマスクを引き継ぐ**。FUDE筆画を複製すると `Q10` というマスクが付き、複製レイヤーが描画されない。複製直後に `ADBE Mask Parade` の全マスクを削除する（C/D/Eの共通手順。`legacy/pv/scene-*.jsx`）。
 - **`copyToComp` は FUDE 筆画のパスそのものを壊す**。`Baseline` の `FUDE S*`（13枚）を `copyToComp` すると各グループの頂点が 20〜92 → 3 に潰れ、字形の一部しか描画されない（`verts=3`）。**文字はレイヤー単位では再利用できない**。正本は `Baseline` コンポの複製を使う（`scripts/pv/build-glyph.jsx`）。
 - **`Baseline` の文字は 1080 フレームからはみ出す**。実測で文字の領域は x 602〜1290, y 296〜994（中心 946,645）。1080幅だと右側がフレームで切られる。**コンポを 1400px に広げた複製**なら文字全体が出る（切れていたのはフレームサイズだけだった）。
 - **`FUDE outline base` / `FUDE outline inset`（マスク Q7/Q8/Q9 付き）だけでは文字が出ない**。文字を描くのは 13枚の `FUDE S*` で、これらが一つでも欠けると outline 側も描画しなくなる。`PV glyph` は**リグ全体を保持**して複製する（レイヤー削除は不可）。
@@ -350,9 +350,9 @@
 
 **A2**: `PV A2`（1080×1080, 2.30s）を新設し、master `[1.50,3.80)` に `kai-zoom` の上へ配置。内部 `PV glyph A2`（`PV glyph` の複製）で、融合輪郭レイヤー（`FUDE outline base/inset`）が先に読め、13本の `FUDE S*` が書き順に位相差でフェードインしながらオフセット位置から実位置へ収束する「復元」の動きを実形状で実装。`scripts/pv/build-a2.jsx`。
 
-**C**: `PV work A/B/C` を作り替え。各作品は `PV glyph WA/WB/WC`（`PV glyph` の別複製）を使い、(A) 書き順の順次出現、(B) 筆画ごとの漂移、(C) 筆画変形の3種の**異なる動き**を実装。masterフレーム t=8.6/9.6/10.9 で3作品の筆画状態が異なることをPNGで確認済み。縦スクロール窓 `PV reel window` の構成は維持。`scripts/pv/build-scene-c2.jsx`。
+**C**: `PV work A/B/C` を作り替え。各作品は `PV glyph WA/WB/WC`（`PV glyph` の別複製）を使い、(A) 書き順の順次出現、(B) 筆画ごとの漂移、(C) 筆画変形の3種の**異なる動き**を実装。masterフレーム t=8.6/9.6/10.9 で3作品の筆画状態が異なることをPNGで確認済み。縦スクロール窓 `PV reel window` の構成は維持。`legacy/pv/scene-c2.jsx`。
 
-**E**: `PV end` を全面再構成。recapタイル3枚と枠付き商品カードを廃止。`PV glyph EE`（`PV glyph` の複製、筆画に緩やかなドリフト）の文字が下から浮上して右側に定着し、左側に `Restro` / `筆画復元` / `After Effects プラグイン` / `BOOTHで販売中` / URL / 英語機能名をステagger表示。`scripts/pv/build-scene-e2.jsx`。
+**E**: `PV end` を全面再構成。recapタイル3枚と枠付き商品カードを廃止。`PV glyph EE`（`PV glyph` の複製、筆画に緩やかなドリフト）の文字が下から浮上して右側に定着し、左側に `Restro` / `筆画復元` / `After Effects プラグイン` / `BOOTHで販売中` / URL / 英語機能名をステagger表示。`legacy/pv/scene-e2.jsx`。
 
 **説明文**: `description` comp にA区間ペア（0.5–4.15、「交わった線の輪郭から、筆画を復元する」/ 'Rebuild strokes from a connected outline'）を追加。C区間の重複キャプション（「一画の形を変えて…」が2回）を解消し、後半を「動きの違う作品が、同じ筆画データから生まれる / Different works, from the same stroke data」に変更。全編に跨っていた孤立英語レイヤー「Animate each stroke independently」を削除。`scripts/pv/build-description.jsx`。
 

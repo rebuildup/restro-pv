@@ -1,8 +1,8 @@
 // Generated from AEP dump 49-PV end.json — do not edit by hand.
-// Regenerate: bun tools/dump-aep-tree.ts <aep> <dir> && bun tools/convert-dump.ts <dir>
-import type { CompSpec } from "../model/types.ts";
+// Regenerate: bun tools/analysis/dump-tree.ts <aep> <dir> && bun tools/analysis/convert-dump.ts <dir>
+import type { CompSpec } from "../types.ts";
 
-export const comp_49: CompSpec = {
+export const comp49: CompSpec = {
   uid: 15034,
   name: "PV end",
   width: 1080,
@@ -1986,4 +1986,4 @@ export const comp_49: CompSpec = {
     },
   ],
 } as CompSpec;
-export default comp_49;
+export default comp49;

@@ -5,13 +5,13 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
 
-// Regression tests for tools/compare-aep.ts: intentional value or
+// Regression tests for tools/analysis/compare-aep.ts: intentional value or
 // interpolation changes MUST fail verification, while documented AE
 // representation differences (dormant/hidden props, position storage,
 // disabled subtrees) must be absorbed.
 
 const ROOT = join(import.meta.dirname, "..");
-const COMPARE = join(ROOT, "tools", "compare-aep.ts");
+const COMPARE = join(ROOT, "tools", "analysis", "compare-aep.ts");
 
 type Prop = Record<string, unknown>;
 

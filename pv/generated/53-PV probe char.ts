@@ -1,8 +1,8 @@
 // Generated from AEP dump 53-PV probe char.json — do not edit by hand.
-// Regenerate: bun tools/dump-aep-tree.ts <aep> <dir> && bun tools/convert-dump.ts <dir>
-import type { CompSpec } from "../model/types.ts";
+// Regenerate: bun tools/analysis/dump-tree.ts <aep> <dir> && bun tools/analysis/convert-dump.ts <dir>
+import type { CompSpec } from "../types.ts";
 
-export const comp_53: CompSpec = {
+export const comp53: CompSpec = {
   uid: 15453,
   name: "PV probe char",
   width: 1080,
@@ -4078,4 +4078,4 @@ export const comp_53: CompSpec = {
     },
   ],
 } as CompSpec;
-export default comp_53;
+export default comp53;

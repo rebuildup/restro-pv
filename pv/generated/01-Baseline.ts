@@ -1,8 +1,8 @@
 // Generated from AEP dump 01-Baseline.json — do not edit by hand.
-// Regenerate: bun tools/dump-aep-tree.ts <aep> <dir> && bun tools/convert-dump.ts <dir>
-import type { CompSpec } from "../model/types.ts";
+// Regenerate: bun tools/analysis/dump-tree.ts <aep> <dir> && bun tools/analysis/convert-dump.ts <dir>
+import type { CompSpec } from "../types.ts";
 
-export const comp_01: CompSpec = {
+export const comp01: CompSpec = {
   uid: 12036,
   name: "Baseline",
   width: 1080,
@@ -12612,4 +12612,4 @@ export const comp_01: CompSpec = {
     },
   ],
 } as CompSpec;
-export default comp_01;
+export default comp01;

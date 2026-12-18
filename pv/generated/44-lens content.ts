@@ -1,8 +1,8 @@
 // Generated from AEP dump 44-lens content.json — do not edit by hand.
-// Regenerate: bun tools/dump-aep-tree.ts <aep> <dir> && bun tools/convert-dump.ts <dir>
-import type { CompSpec } from "../model/types.ts";
+// Regenerate: bun tools/analysis/dump-tree.ts <aep> <dir> && bun tools/analysis/convert-dump.ts <dir>
+import type { CompSpec } from "../types.ts";
 
-export const comp_44: CompSpec = {
+export const comp44: CompSpec = {
   uid: 9682,
   name: "lens content",
   width: 1080,
@@ -3897,4 +3897,4 @@ export const comp_44: CompSpec = {
     },
   ],
 } as CompSpec;
-export default comp_44;
+export default comp44;
