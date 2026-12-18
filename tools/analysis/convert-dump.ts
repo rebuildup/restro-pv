@@ -409,7 +409,7 @@ const cleanModuleName = (raw: string): string => {
   const prefix = m ? m[1]! + "-" : "";
   const rest = (m ? m[2]! : raw)
     .replace(/\s*\[checkpoint[^\]]*\]/g, "")
-    .replace(/\bTMP\b[ _-]?/g, "")
+    .replace(/TMP[ _-]?/g, "")
     .replace(/\s+TEST copy\b/g, "")
     .replace(/\s*\bv2\b/g, "")
     .replace(/-/g, " ")
@@ -421,11 +421,8 @@ const cleanModuleName = (raw: string): string => {
 for (let di = 0; di < dumps.length; di++) {
   const { file, comp: c } = dumps[di];
   const layers = (c.layers ?? []).map((l) => convertLayer(l, c)).filter(Boolean);
-  const varName = "comp_" + file.slice(0, 2);
+  const varName = "comp" + file.slice(0, 2);
   const modName = cleanModuleName(file.replace(/\.json$/, ""));
-  const SET_NAMES = ["alpha", "beta", "gamma", "delta", "epsilon", "zeta", "eta", "theta"];
-  const setName = "set-" + SET_NAMES[Math.floor((parseInt(modName, 10) - 1) / 10)]!;
-  const setDir = join(outDir, setName);
   const compSpec: Record<string, unknown> = {
     ...(c.id !== undefined ? { uid: c.id } : {}),
     name: c.name,
@@ -439,14 +436,13 @@ for (let di = 0; di < dumps.length; di++) {
   };
   const body = `// Generated from AEP dump ${file} — do not edit by hand.
 // Regenerate: bun tools/analysis/dump-tree.ts <aep> <dir> && bun tools/analysis/convert-dump.ts <dir>
-import type { CompSpec } from '../../types.ts';
+import type { CompSpec } from '../types.ts';
 
 export const ${varName}: CompSpec = ${JSON.stringify(compSpec)} as CompSpec;
 export default ${varName};
 `;
-  mkdirSync(setDir, { recursive: true });
-  writeFileSync(join(setDir, modName + ".ts"), body);
-  compModules.push({ varName, file: `${setName}/${modName}`, name: c.name });
+  writeFileSync(join(outDir, modName + ".ts"), body);
+  compModules.push({ varName, file: modName, name: c.name });
 }
 
 const indexBody = `// Generated index — do not edit by hand.

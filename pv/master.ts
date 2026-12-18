@@ -16,7 +16,7 @@
 // Material comps/footage resolve by name inside the opened material AEP
 // (spec.materialAep); sourceCompIndex is cleared so name lookup is used.
 
-import { comp_05 } from "./generated/set-alpha/05-master.ts";
+import { comp05 } from "./generated/05-master.ts";
 import type { CompSpec, LayerSpec, ProjectSpec } from "./types.ts";
 
 const FPS = 24;
@@ -26,7 +26,7 @@ const T_E = 371 / FPS; // 15.458333 — scene E start
 const T_END = 20;
 
 function pick(name: string): LayerSpec {
-  const l = comp_05.layers.find((x) => x.name === name);
+  const l = comp05.layers.find((x) => x.name === name);
   if (!l) throw new Error('legacy master spec is missing layer "' + name + '"');
   const c = JSON.parse(JSON.stringify(l)) as LayerSpec;
   delete c.sourceCompIndex; // resolve material comps by name, not index
@@ -212,7 +212,7 @@ function pvMasterSpec(): CompSpec {
   // the brackets keep tracking the same transforms as in the legacy master.
   const legacyByIdx = new Map<number, any>();
   const legacyByName = new Map<string, any>();
-  for (const l of comp_05.layers) {
+  for (const l of comp05.layers) {
     legacyByIdx.set(l.index, l);
     legacyByName.set(l.name, l);
   }
@@ -253,7 +253,7 @@ function pvMasterSpec(): CompSpec {
 
   // renumber and remap parentIndex (old master index -> new stack index)
   const oldIndexByName = new Map<string, number>();
-  for (const l of comp_05.layers) oldIndexByName.set(l.name, l.index);
+  for (const l of comp05.layers) oldIndexByName.set(l.name, l.index);
   const newIndexByName = new Map<string, number>();
   layers.forEach((l, i) => {
     l.index = i + 1;
@@ -261,7 +261,7 @@ function pvMasterSpec(): CompSpec {
   });
   for (const l of layers) {
     if (l.parentIndex === undefined || l.parentIndex === null) continue;
-    const parentName = comp_05.layers.find((x) => x.index === l.parentIndex)?.name;
+    const parentName = comp05.layers.find((x) => x.index === l.parentIndex)?.name;
     const ni = parentName ? newIndexByName.get(parentName) : undefined;
     if (ni === undefined) throw new Error("unmapped parent " + parentName + " for " + l.name);
     l.parentIndex = ni;
@@ -269,7 +269,7 @@ function pvMasterSpec(): CompSpec {
   // Layer Control "Layer" params still hold legacy stack indices — remap
   // them to the new indices of the same-named tracker layers.
   const legacyNameByIdx = new Map<number, string>();
-  for (const l of comp_05.layers) legacyNameByIdx.set(l.index, l.name);
+  for (const l of comp05.layers) legacyNameByIdx.set(l.index, l.name);
   remapLayerControlValues(layers, legacyNameByIdx, newIndexByName);
   void oldIndexByName;
   return {
