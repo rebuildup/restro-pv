@@ -1,0 +1,4 @@
+setup ok
+time set ok
+value=0
+time2 set ok value=90.1228206678895

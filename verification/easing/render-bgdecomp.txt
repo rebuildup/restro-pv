@@ -1,0 +1,15 @@
+start Sat Dec 05 2026 00:31:18 GMT+0900
+opened items=144
+comp=BG decomposed strokes dur=20 layers=13
+f102 t=4.2500 size=0
+start Sat Dec 05 2026 00:38:48 GMT+0900
+opened items=144
+comp=BG decomposed strokes dur=20 layers=13
+f102 exists, skip
+f103 t=4.2917 size=18598
+start Sat Dec 05 2026 02:03:38 GMT+0900
+opened items=144
+comp=BG decomposed strokes dur=20 layers=13
+f102 exists, skip
+f103 exists, skip
+f104 t=4.3333 size=0

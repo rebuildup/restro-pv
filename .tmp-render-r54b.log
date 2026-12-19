@@ -1,0 +1,798 @@
+$ bun tools/sync-assets.ts && cd video && bunx remotion render src/index.ts PV-Master ../verification/pv-remotion.mp4 --codec=h264 --audio-codec=aac
+synced 0 file(s) into public/assets
+manifest: verification\render-assets.json (22 files)
+[33mWarning: The root directory of your project is C:\Users\rebui\Desktop\restro-pv-23, but you are executing this command from C:\Users\rebui\Desktop\restro-pv-23\video. The recommendation is to execute commands from the root directory.[39m
+Bundling 6%
+Bundling 18%
+Bundling 36%
+Bundling 54%
+Bundling 61%
+Bundling 69%
+Bundling 74%
+Bundling 80%
+Bundling 85%
+Bundling 90%
+Bundling 95%
+Bundling 100%
+Copying public dir 33.7 MB
+Copying public dir 33.7 MB
+Copying public dir 34.2 MB
+Getting composition
+[90mComposition          PV-Master[39m
+[90mCodec                h264[39m
+[90mOutput               ../verification/pv-remotion.mp4[39m
+[90mConcurrency          8x[39m
+Rendered 0/480
+Rendered 1/480, time remaining: 18m 58s
+Rendered 2/480, time remaining: 9m 45s
+Rendered 3/480, time remaining: 6m 29s
+Rendered 4/480, time remaining: 4m 51s
+Rendered 5/480, time remaining: 3m 52s
+Rendered 6/480, time remaining: 3m 13s
+Rendered 7/480, time remaining: 2m 45s
+Rendered 8/480, time remaining: 2m 32s
+Rendered 9/480, time remaining: 2m 19s
+Rendered 10/480, time remaining: 2m 5s
+Rendered 11/480, time remaining: 1m 56s
+Rendered 12/480, time remaining: 1m 46s
+Rendered 13/480, time remaining: 1m 38s
+Rendered 14/480, time remaining: 1m 31s
+Rendered 15/480, time remaining: 1m 24s
+Rendered 16/480, time remaining: 1m 21s
+Rendered 17/480, time remaining: 1m 21s
+Rendered 18/480, time remaining: 1m 17s
+Rendered 19/480, time remaining: 1m 12s
+Rendered 20/480, time remaining: 1m 9s
+Rendered 21/480, time remaining: 1m 6s
+Rendered 22/480, time remaining: 1m 3s
+Rendered 23/480, time remaining: 1m 0s
+Rendered 24/480, time remaining: 58s
+Rendered 25/480, time remaining: 58s
+Rendered 26/480, time remaining: 57s
+Rendered 27/480, time remaining: 54s
+Rendered 28/480, time remaining: 53s
+Rendered 29/480, time remaining: 51s
+Rendered 30/480, time remaining: 49s
+Rendered 31/480, time remaining: 48s
+Rendered 32/480, time remaining: 46s
+Rendered 33/480, time remaining: 47s
+Rendered 34/480, time remaining: 45s
+Rendered 35/480, time remaining: 44s
+Rendered 35/480, time remaining: 44s
+Rendered 36/480, time remaining: 43s
+Rendered 37/480, time remaining: 42s
+Rendered 38/480, time remaining: 41s
+Rendered 39/480, time remaining: 40s
+Rendered 40/480, time remaining: 39s
+Rendered 41/480, time remaining: 39s
+Rendered 42/480, time remaining: 38s
+Rendered 43/480, time remaining: 37s
+Rendered 44/480, time remaining: 38s
+Rendered 45/480, time remaining: 37s
+Rendered 46/480, time remaining: 36s
+Rendered 47/480, time remaining: 35s
+Rendered 48/480, time remaining: 34s
+Rendered 49/480, time remaining: 33s
+Rendered 50/480, time remaining: 33s
+Rendered 51/480, time remaining: 32s
+Rendered 52/480, time remaining: 33s
+Rendered 52/480, time remaining: 33s
+Rendered 53/480, time remaining: 32s
+Rendered 54/480, time remaining: 32s
+Rendered 55/480, time remaining: 31s
+Rendered 56/480, time remaining: 30s
+Rendered 57/480, time remaining: 30s
+Rendered 58/480, time remaining: 29s
+Rendered 59/480, time remaining: 29s
+Rendered 60/480, time remaining: 29s
+Rendered 61/480, time remaining: 29s
+Rendered 62/480, time remaining: 29s
+Rendered 63/480, time remaining: 28s
+Rendered 64/480, time remaining: 28s
+Rendered 65/480, time remaining: 27s
+Rendered 66/480, time remaining: 27s
+Rendered 67/480, time remaining: 26s
+Rendered 68/480, time remaining: 26s
+Rendered 69/480, time remaining: 26s
+Rendered 69/480, time remaining: 26s
+Rendered 70/480, time remaining: 26s
+Rendered 71/480, time remaining: 26s
+Rendered 72/480, time remaining: 26s
+Rendered 73/480, time remaining: 25s
+Rendered 74/480, time remaining: 25s
+Rendered 75/480, time remaining: 24s
+Rendered 76/480, time remaining: 24s
+Rendered 77/480, time remaining: 25s
+Rendered 78/480, time remaining: 24s
+Rendered 79/480, time remaining: 24s
+Rendered 80/480, time remaining: 24s
+Rendered 81/480, time remaining: 23s
+Rendered 82/480, time remaining: 23s
+Rendered 83/480, time remaining: 23s
+Rendered 84/480, time remaining: 22s
+Rendered 85/480, time remaining: 23s
+Rendered 85/480, time remaining: 23s
+Rendered 86/480, time remaining: 23s
+Rendered 87/480, time remaining: 23s
+Rendered 88/480, time remaining: 22s
+Rendered 89/480, time remaining: 22s
+Rendered 90/480, time remaining: 22s
+Rendered 91/480, time remaining: 21s
+Rendered 92/480, time remaining: 21s
+Rendered 93/480, time remaining: 23s
+Rendered 93/480, time remaining: 23s
+Rendered 94/480, time remaining: 23s
+Rendered 95/480, time remaining: 22s
+Rendered 96/480, time remaining: 22s
+Rendered 97/480, time remaining: 22s
+Rendered 98/480, time remaining: 22s
+Rendered 99/480, time remaining: 22s
+Rendered 100/480, time remaining: 22s
+Rendered 100/480, time remaining: 22s
+Rendered 101/480, time remaining: 23s
+Rendered 102/480, time remaining: 23s
+Rendered 103/480, time remaining: 23s
+Rendered 103/480, time remaining: 23s
+Rendered 104/480, time remaining: 24s
+Rendered 105/480, time remaining: 23s
+Rendered 106/480, time remaining: 23s
+Rendered 107/480, time remaining: 23s
+Rendered 108/480, time remaining: 22s
+Rendered 109/480, time remaining: 23s
+Rendered 110/480, time remaining: 23s
+Rendered 110/480, time remaining: 23s
+Rendered 111/480, time remaining: 23s
+Rendered 112/480, time remaining: 24s
+Rendered 113/480, time remaining: 24s
+Rendered 114/480, time remaining: 24s
+Rendered 115/480, time remaining: 24s
+Rendered 116/480, time remaining: 23s
+Rendered 117/480, time remaining: 23s
+Rendered 117/480, time remaining: 23s
+Rendered 118/480, time remaining: 24s
+Rendered 118/480, time remaining: 24s
+Rendered 119/480, time remaining: 25s
+Rendered 120/480, time remaining: 25s
+Rendered 121/480, time remaining: 25s
+Rendered 122/480, time remaining: 24s
+Rendered 123/480, time remaining: 24s
+Rendered 124/480, time remaining: 24s
+Rendered 125/480, time remaining: 24s
+Rendered 125/480, time remaining: 24s
+Rendered 126/480, time remaining: 24s
+Rendered 127/480, time remaining: 25s
+Rendered 127/480, time remaining: 25s
+Rendered 128/480, time remaining: 25s
+Rendered 129/480, time remaining: 25s
+Rendered 130/480, time remaining: 25s
+Rendered 131/480, time remaining: 24s
+Rendered 132/480, time remaining: 24s
+Rendered 133/480, time remaining: 24s
+Rendered 134/480, time remaining: 24s
+Rendered 134/480, time remaining: 24s
+Rendered 135/480, time remaining: 25s
+Rendered 136/480, time remaining: 25s
+Rendered 137/480, time remaining: 25s
+Rendered 138/480, time remaining: 25s
+Rendered 139/480, time remaining: 24s
+Rendered 140/480, time remaining: 24s
+Rendered 140/480, time remaining: 24s
+Rendered 141/480, time remaining: 24s
+Rendered 142/480, time remaining: 25s
+Rendered 142/480, time remaining: 25s
+Rendered 143/480, time remaining: 25s
+Rendered 144/480, time remaining: 26s
+Rendered 145/480, time remaining: 25s
+Rendered 146/480, time remaining: 25s
+Rendered 147/480, time remaining: 25s
+Rendered 148/480, time remaining: 25s
+Rendered 149/480, time remaining: 24s
+Rendered 149/480, time remaining: 24s
+Rendered 150/480, time remaining: 25s
+Rendered 151/480, time remaining: 20s
+Rendered 151/480, time remaining: 20s
+Rendered 152/480, time remaining: 21s
+Rendered 153/480, time remaining: 21s
+Rendered 154/480, time remaining: 20s
+Rendered 155/480, time remaining: 21s
+Rendered 156/480, time remaining: 20s
+Rendered 157/480, time remaining: 20s
+Rendered 158/480, time remaining: 20s
+Rendered 159/480, time remaining: 20s
+Rendered 159/480, time remaining: 20s
+Rendered 159/480, time remaining: 20s
+Rendered 160/480, time remaining: 22s
+Rendered 161/480, time remaining: 21s
+[40m Tab 7, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 0, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 0, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 7, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 0, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 0, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 7, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 0, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 0, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+Rendered 162/480, time remaining: 22s
+Rendered 163/480, time remaining: 22s
+[40m Tab 1, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 1, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 1, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 1, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 1, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 1, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 1, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 1, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 1, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 2, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 2, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 2, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 2, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 2, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 2, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 2, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 2, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 2, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 2, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 2, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 2, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+Rendered 164/480, time remaining: 22s
+Rendered 165/480, time remaining: 22s
+Rendered 166/480, time remaining: 21s
+Rendered 167/480, time remaining: 21s
+[40m Tab 3, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 3, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 3, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 3, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 3, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 3, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 3, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 3, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 3, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 3, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 3, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 3, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 3, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 3, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 3, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 4, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 5, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 4, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 4, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 4, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 4, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 5, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 4, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 5, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 5, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 4, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 5, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 6, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 4, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 5, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 6, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 4, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 4, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 5, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 4, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 4, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 6, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 6, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 4, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 6, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 4, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 4, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 4, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 5, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 6, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 4, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 5, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 4, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 6, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 5, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 6, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 5, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 5, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 6, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 5, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 6, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 5, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 6, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 6, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 6, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 5, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 6, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 5, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 6, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 5, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 6, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 5, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 6, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 5, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 6, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 5, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 6, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 5, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 6, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 6, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 6, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 6, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 6, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+Rendered 167/480, time remaining: 21s
+Rendered 168/480, time remaining: 22s
+Rendered 169/480, time remaining: 22s
+[40m Tab 7, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 7, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 7, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 7, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 7, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 7, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 7, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 7, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 7, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 7, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 7, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 7, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 7, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 7, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 0, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 7, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 7, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 7, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 7, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 7, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 0, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 7, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 7, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 7, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 0, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 7, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 7, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 0, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 0, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 0, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 0, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 0, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 0, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 0, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 0, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 0, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 0, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 0, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 0, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 0, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 0, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 0, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 0, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 0, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 0, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 0, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 0, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 0, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+Rendered 169/480, time remaining: 22s
+Rendered 170/480, time remaining: 22s
+[40m Tab 1, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 1, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 1, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 1, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 1, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 1, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 1, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 1, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 1, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 1, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 1, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 1, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 1, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 1, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 1, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 1, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 1, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 1, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 1, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 1, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 1, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 1, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 1, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 1, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+Rendered 171/480, time remaining: 22s
+Rendered 172/480, time remaining: 22s
+[40m Tab 2, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 3, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 2, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 3, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 2, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 3, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 2, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 2, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 3, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 3, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 2, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 3, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 2, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 2, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 3, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 2, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 2, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 3, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 2, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 3, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 2, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 3, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 2, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 3, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 3, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 2, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 3, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 2, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 3, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 2, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 2, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 3, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 3, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 2, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 3, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 2, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 2, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 3, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 3, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 2, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 2, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 3, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 2, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 3, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 2, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+Rendered 173/480, time remaining: 22s
+Rendered 174/480, time remaining: 22s
+[40m Tab 4, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 4, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 4, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 4, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 5, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 4, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 5, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 4, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 4, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 5, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 5, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 4, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 4, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 5, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 5, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 4, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 4, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 4, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 5, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 4, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 5, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 4, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 5, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 5, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 4, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 5, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 4, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 5, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 4, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 4, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 5, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 4, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 5, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 4, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 5, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 4, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 5, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 5, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 5, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+Rendered 175/480, time remaining: 22s
+[40m Tab 6, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 6, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 6, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 6, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 6, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 6, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 6, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 6, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 6, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 6, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 6, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 6, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 6, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 6, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 6, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+Rendered 175/480, time remaining: 22s
+Rendered 176/480, time remaining: 23s
+Rendered 177/480, time remaining: 23s
+Rendered 178/480, time remaining: 22s
+Rendered 179/480, time remaining: 22s
+Rendered 180/480, time remaining: 22s
+[40m Tab 7, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 0, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 7, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 0, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 7, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 0, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 7, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 0, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 7, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 7, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 0, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 7, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 0, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 7, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 7, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 0, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 7, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 7, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 0, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 7, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 0, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 1, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 1, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 1, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 1, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 1, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 1, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 2, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 3, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 2, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 2, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 3, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+[40m Tab 3, node_modules/react-dom/cjs/react-dom-client.production.js:1141 [49m 
+Rendered 180/480, time remaining: 22s
+Rendered 181/480, time remaining: 23s
+Rendered 182/480, time remaining: 23s
+Rendered 183/480, time remaining: 23s
+Rendered 184/480, time remaining: 23s
+Rendered 184/480, time remaining: 23s
+Rendered 185/480, time remaining: 23s
+Rendered 186/480, time remaining: 23s
+Rendered 187/480, time remaining: 23s
+Rendered 188/480, time remaining: 23s
+Rendered 189/480, time remaining: 23s
+Rendered 190/480, time remaining: 23s
+Rendered 191/480, time remaining: 23s
+Rendered 191/480, time remaining: 23s
+Rendered 192/480, time remaining: 23s
+Rendered 193/480, time remaining: 23s
+Rendered 194/480, time remaining: 23s
+Rendered 195/480, time remaining: 23s
+Rendered 196/480, time remaining: 23s
+Rendered 197/480, time remaining: 23s
+Rendered 198/480, time remaining: 23s
+Rendered 199/480, time remaining: 23s
+Rendered 199/480, time remaining: 23s
+Rendered 200/480, time remaining: 23s
+Rendered 201/480, time remaining: 23s
+Rendered 202/480, time remaining: 23s
+Rendered 203/480, time remaining: 22s
+Rendered 204/480, time remaining: 22s
+Rendered 205/480, time remaining: 22s
+Rendered 206/480, time remaining: 22s
+Rendered 207/480, time remaining: 22s
+Rendered 207/480, time remaining: 22s
+Rendered 208/480, time remaining: 23s
+Rendered 209/480, time remaining: 23s
+Rendered 210/480, time remaining: 22s
+Rendered 211/480, time remaining: 22s
+Rendered 212/480, time remaining: 22s
+Rendered 213/480, time remaining: 22s
+Rendered 214/480, time remaining: 22s
+Rendered 215/480, time remaining: 22s
+Rendered 216/480, time remaining: 22s
+Rendered 217/480, time remaining: 22s
+Rendered 218/480, time remaining: 22s
+Rendered 219/480, time remaining: 22s
+Rendered 220/480, time remaining: 22s
+Rendered 221/480, time remaining: 22s
+Rendered 222/480, time remaining: 21s
+Rendered 223/480, time remaining: 21s
+Rendered 223/480, time remaining: 21s
+Rendered 224/480, time remaining: 22s
+Rendered 225/480, time remaining: 22s
+Rendered 226/480, time remaining: 22s
+Rendered 227/480, time remaining: 21s
+Rendered 228/480, time remaining: 21s
+Rendered 229/480, time remaining: 21s
+Rendered 230/480, time remaining: 21s
+Rendered 231/480, time remaining: 21s
+Rendered 231/480, time remaining: 21s
+Rendered 232/480, time remaining: 22s
+Rendered 233/480, time remaining: 22s
+Rendered 234/480, time remaining: 22s
+Rendered 235/480, time remaining: 21s
+Rendered 236/480, time remaining: 21s
+Rendered 237/480, time remaining: 21s
+Rendered 238/480, time remaining: 21s
+Rendered 239/480, time remaining: 21s
+Rendered 239/480, time remaining: 21s
+Rendered 240/480, time remaining: 21s
+Rendered 241/480, time remaining: 21s
+Rendered 242/480, time remaining: 21s
+Rendered 243/480, time remaining: 21s
+Rendered 243/480, time remaining: 21s
+Rendered 244/480, time remaining: 21s
+Rendered 245/480, time remaining: 21s
+Rendered 246/480, time remaining: 20s
+Rendered 247/480, time remaining: 20s
+Rendered 248/480, time remaining: 20s
+Rendered 249/480, time remaining: 20s
+Rendered 250/480, time remaining: 20s
+Rendered 251/480, time remaining: 20s
+Rendered 252/480, time remaining: 19s
+Rendered 252/480, time remaining: 19s
+Rendered 253/480, time remaining: 19s
+Rendered 254/480, time remaining: 19s
+Rendered 255/480, time remaining: 19s
+Rendered 256/480, time remaining: 19s
+Rendered 257/480, time remaining: 19s
+Rendered 258/480, time remaining: 19s
+Rendered 259/480, time remaining: 18s
+Rendered 260/480, time remaining: 18s
+Rendered 261/480, time remaining: 18s
+Rendered 262/480, time remaining: 18s
+Rendered 263/480, time remaining: 18s
+Rendered 263/480, time remaining: 18s
+Rendered 264/480, time remaining: 17s
+Rendered 265/480, time remaining: 17s
+Rendered 266/480, time remaining: 17s
+Rendered 267/480, time remaining: 17s
+Rendered 268/480, time remaining: 17s
+Rendered 269/480, time remaining: 16s
+Rendered 270/480, time remaining: 16s
+Rendered 271/480, time remaining: 16s
+Rendered 272/480, time remaining: 16s
+Rendered 273/480, time remaining: 16s
+Rendered 274/480, time remaining: 16s
+Rendered 275/480, time remaining: 16s
+Rendered 276/480, time remaining: 15s
+Rendered 277/480, time remaining: 15s
+Rendered 278/480, time remaining: 15s
+Rendered 279/480, time remaining: 14s
+Rendered 279/480, time remaining: 14s
+Rendered 280/480, time remaining: 15s
+Rendered 281/480, time remaining: 15s
+Rendered 281/480, time remaining: 15s
+Rendered 281/480, time remaining: 15s
+Rendered 281/480, time remaining: 15s
+Rendered 281/480, time remaining: 15s
+Rendered 281/480, time remaining: 15s
+Rendered 281/480, time remaining: 15s
+Rendered 281/480, time remaining: 15s
+Rendered 281/480, time remaining: 15s
+Rendered 281/480, time remaining: 15s
+Rendered 281/480, time remaining: 15s
+Rendered 281/480, time remaining: 15s
+Rendered 281/480, time remaining: 15s
+Rendered 281/480, time remaining: 15s
+Rendered 281/480, time remaining: 15s
+Rendered 281/480, time remaining: 15s
+Rendered 281/480, time remaining: 15s
+Rendered 281/480, time remaining: 15s
+Rendered 281/480, time remaining: 15s
+Rendered 281/480, time remaining: 15s
+Rendered 281/480, time remaining: 15s
+Rendered 281/480, time remaining: 15s
+Rendered 281/480, time remaining: 15s
+Rendered 281/480, time remaining: 15s
+Rendered 281/480, time remaining: 15s
+Rendered 281/480, time remaining: 15s
+Rendered 281/480, time remaining: 15s
+Rendered 281/480, time remaining: 15s
+Rendered 281/480, time remaining: 15s
+Rendered 281/480, time remaining: 15s
+Rendered 281/480, time remaining: 15s
+Rendered 281/480, time remaining: 15s
+Rendered 281/480, time remaining: 15s
+Rendered 281/480, time remaining: 15s
+Rendered 282/480, time remaining: 39s
+Rendered 283/480, time remaining: 38s
+Rendered 284/480, time remaining: 38s
+Rendered 285/480, time remaining: 37s
+Rendered 286/480, time remaining: 37s
+Rendered 287/480, time remaining: 37s
+Rendered 288/480, time remaining: 37s
+Rendered 288/480, time remaining: 37s
+Rendered 288/480, time remaining: 37s
+Rendered 288/480, time remaining: 37s
+Rendered 288/480, time remaining: 37s
+Rendered 288/480, time remaining: 37s
+Rendered 288/480, time remaining: 37s
+Rendered 288/480, time remaining: 37s
+Rendered 288/480, time remaining: 37s
+Rendered 288/480, time remaining: 37s
+Rendered 288/480, time remaining: 37s
+Rendered 288/480, time remaining: 37s
+Rendered 288/480, time remaining: 37s
+Rendered 288/480, time remaining: 37s
+Rendered 288/480, time remaining: 37s
+Rendered 288/480, time remaining: 37s
+Rendered 288/480, time remaining: 37s
+Rendered 288/480, time remaining: 37s
+Rendered 288/480, time remaining: 37s
+
+💡 Get help for this issue at https://remotion.dev/docs/timeout
+
+[31mAn error occurred while rendering frame 288:[39m
+[31m[41m[37m Error [39m[31m[49m[39m [31mA delayRender() "Loading <Html5Video> duration with src=/public/assets/rec/ae-stroke-edit-ui.mp4" was called but not cleared after 28000ms. See https://remotion.dev/docs/timeout for help. [39m
+
+at [4mnode_modules/remotion/dist/esm/index.mjs:1223[24m
+[90m1221[39m │ [90m    scope.remotion_cancelledErrorObject = error;[39m
+[90m1222[39m │ [90m    scope.remotion_cancelledError = getErrorStackWithMessage(error);[39m
+1223 │   } else {
+[90m1224[39m │ [90m    cancelRenderInternal(scope, Error(message));[39m
+[90m1225[39m │ [90m  }[39m
+[90m1226[39m │ [90m};[39m
+
+
+[31m🕧 The delayRender() call is located at:[39m
+
+at [4mnode_modules/remotion/dist/esm/index.mjs:1177[24m
+[90m1175[39m │ [90mconst handle = Math.random();[39m
+[90m1176[39m │ [90mscope.remotion_delayRenderHandles.push(handle);[39m
+1177 │ const called = Error().stack?.replace(/^Error/g, "") ?? "";
+[90m1178[39m │ [90mif (environment.isRendering) {[39m
+[90m1179[39m │ [90m  const timeoutToUse = Math.max(0, (options?.timeoutInMilliseconds ?? scope.remotion_puppeteerTimeout ?? defaultTimeout) - 2000);[39m
+[90m1180[39m │ [90m  const retriesLeft = (options?.retries ?? 0) - (scope.remotion_attempt - 1);[39m
+
+at [4mnode_modules/remotion/dist/esm/index.mjs:1346[24m
+[90m1344[39m │ [90m  return Math.random();[39m
+[90m1345[39m │ [90m}[39m
+1346 │ return delayRenderInternal({
+[90m1347[39m │ [90m  scope,[39m
+[90m1348[39m │ [90m  environment,[39m
+[90m1349[39m │ [90m  label: label ?? null,[39m
+
+at [4mnode_modules/remotion/dist/esm/index.mjs:17410[24m
+[90m17408[39m │ [90m  return;[39m
+[90m17409[39m │ [90m}[39m
+17410 │ const newHandle = delayRender("Loading <Html5Video> duration with src=" + src, {
+[90m17411[39m │ [90m  retries: delayRenderRetries ?? undefined,[39m
+[90m17412[39m │ [90m  timeoutInMilliseconds: delayRenderTimeoutInMilliseconds ?? undefined[39m
+[90m17413[39m │ [90m});[39m
+[90mat commitHookEffectListMount [94m(node_modules/react-dom/cjs/react-dom-client.production.js:9023)[39m[90m[39m
+[90mat commitLayoutEffectOnFiber [94m(node_modules/react-dom/cjs/react-dom-client.production.js:9969)[39m[90m[39m
+[90mat recursivelyTraverseLayoutEffects [94m(node_modules/react-dom/cjs/react-dom-client.production.js:11120)[39m[90m[39m
+[90mat commitLayoutEffectOnFiber [94m(node_modules/react-dom/cjs/react-dom-client.production.js:9968)[39m[90m[39m
+[90mat recursivelyTraverseLayoutEffects [94m(node_modules/react-dom/cjs/react-dom-client.production.js:11120)[39m[90m[39m
+[90mat commitLayoutEffectOnFiber [94m(node_modules/react-dom/cjs/react-dom-client.production.js:10086)[39m[90m[39m
+[90mat recursivelyTraverseLayoutEffects [94m(node_modules/react-dom/cjs/react-dom-client.production.js:11120)[39m[90m[39m
+
+at [4mnode_modules/remotion/dist/esm/index.mjs:1177[24m
+[90m1175[39m │ [90mconst handle = Math.random();[39m
+[90m1176[39m │ [90mscope.remotion_delayRenderHandles.push(handle);[39m
+1177 │ const called = Error().stack?.replace(/^Error/g, "") ?? "";
+[90m1178[39m │ [90mif (environment.isRendering) {[39m
+[90m1179[39m │ [90m  const timeoutToUse = Math.max(0, (options?.timeoutInMilliseconds ?? scope.remotion_puppeteerTimeout ?? defaultTimeout) - 2000);[39m
+[90m1180[39m │ [90m  const retriesLeft = (options?.retries ?? 0) - (scope.remotion_attempt - 1);[39m
+
+at [4mnode_modules/remotion/dist/esm/index.mjs:1346[24m
+[90m1344[39m │ [90m  return Math.random();[39m
+[90m1345[39m │ [90m}[39m
+1346 │ return delayRenderInternal({
+[90m1347[39m │ [90m  scope,[39m
+[90m1348[39m │ [90m  environment,[39m
+[90m1349[39m │ [90m  label: label ?? null,[39m
+
+at [4mnode_modules/remotion/dist/esm/index.mjs:17410[24m
+[90m17408[39m │ [90m  return;[39m
+[90m17409[39m │ [90m}[39m
+17410 │ const newHandle = delayRender("Loading <Html5Video> duration with src=" + src, {
+[90m17411[39m │ [90m  retries: delayRenderRetries ?? undefined,[39m
+[90m17412[39m │ [90m  timeoutInMilliseconds: delayRenderTimeoutInMilliseconds ?? undefined[39m
+[90m17413[39m │ [90m});[39m
+[90mat commitHookEffectListMount [94m(node_modules/react-dom/cjs/react-dom-client.production.js:9023)[39m[90m[39m
+[90mat commitLayoutEffectOnFiber [94m(node_modules/react-dom/cjs/react-dom-client.production.js:9969)[39m[90m[39m
+[90mat recursivelyTraverseLayoutEffects [94m(node_modules/react-dom/cjs/react-dom-client.production.js:11120)[39m[90m[39m
+[90mat commitLayoutEffectOnFiber [94m(node_modules/react-dom/cjs/react-dom-client.production.js:9968)[39m[90m[39m
+[90mat recursivelyTraverseLayoutEffects [94m(node_modules/react-dom/cjs/react-dom-client.production.js:11120)[39m[90m[39m
+[90mat commitLayoutEffectOnFiber [94m(node_modules/react-dom/cjs/react-dom-client.production.js:10086)[39m[90m[39m
+[90mat recursivelyTraverseLayoutEffects [94m(node_modules/react-dom/cjs/react-dom-client.production.js:11120)[39m[90m[39m
+
+at [4mnode_modules/remotion/dist/esm/index.mjs:1224[24m
+[90m1222[39m │ [90m    scope.remotion_cancelledError = getErrorStackWithMessage(error);[39m
+[90m1223[39m │ [90m  } else {[39m
+1224 │     cancelRenderInternal(scope, Error(message));
+[90m1225[39m │ [90m  }[39m
+[90m1226[39m │ [90m};[39m
+[90m1227[39m │ [90mscope.remotion_delayRenderTimeouts[handle] = {[39m
+error: script "render:remotion" exited with code 1
+EXIT=1

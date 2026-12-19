@@ -184,8 +184,13 @@
         if (pick) {
           var pos = pick.property("ADBE Transform Group").property("ADBE Position");
           var v = pos.value;
+          // r72: the rest keyframes sit ON the base position so the glyph
+          // reads assembled for the whole take until the op moves them —
+          // the earlier (70,-50) drift meant a parked CTI already showed
+          // a separated stroke before the operation.
           pos.setValueAtTime(0, [v[0], v[1], v[2] || 0]);
-          pos.setValueAtTime(1.0, [v[0] + 70, v[1] - 50, v[2] || 0]);
+          pos.setValueAtTime(1.0, [v[0], v[1], v[2] || 0]);
+          pos.setValueAtTime(2.0, [v[0], v[1], v[2] || 0]);
           log("KEYFRAMES on " + pick.name + " base=" + v[0] + "," + v[1]);
           info.animatedStroke = pick.name;
           info.animatedBase = [v[0], v[1]];

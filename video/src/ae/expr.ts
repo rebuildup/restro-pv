@@ -3,13 +3,16 @@
 // comparisons on `time`, and array literals of those. Anything else throws
 // so gaps surface instead of silently rendering wrong values.
 
+import { aeEase } from "./easeLut.ts";
+
 export class ExprError extends Error {}
 
 type Env = { time: number; layerName?: string; value?: unknown };
 
 // AE ease-family signature is ease*(t, t1, t2, value1, value2) — note t2
 // comes before the values, unlike linear(t, t1, value1, t2, value2). All
-// expressions in this project use that order consistently.
+// expressions in this project use that order consistently. The curves
+// themselves are AE's measured ones (easeLut.ts), not textbook eases.
 const fns: Record<string, (...a: number[]) => number> = {
   linear: (t, t1, t2, v1, v2) => {
     // Accept both argument orders: if (a2,a3) does not look like
@@ -22,27 +25,10 @@ const fns: Record<string, (...a: number[]) => number> = {
     if (t >= T2) return V2;
     return V1 + ((V2 - V1) * (t - T1)) / (T2 - T1);
   },
-  ease: (t, t1, t2, v1, v2) => {
-    const u = t <= t1 ? 0 : t >= t2 ? 1 : easeVal((t - t1) / (t2 - t1));
-    return v1 + (v2 - v1) * u;
-  },
-  easeIn: (t, t1, t2, v1, v2) => {
-    const u = clamp01((t - t1) / (t2 - t1));
-    return v1 + (v2 - v1) * u * u;
-  },
-  easeOut: (t, t1, t2, v1, v2) => {
-    const u = clamp01((t - t1) / (t2 - t1));
-    return v1 + (v2 - v1) * (1 - (1 - u) * (1 - u));
-  },
+  ease: (t, t1, t2, v1, v2) => aeEase("ease", t, t1, t2, v1, v2),
+  easeIn: (t, t1, t2, v1, v2) => aeEase("easeIn", t, t1, t2, v1, v2),
+  easeOut: (t, t1, t2, v1, v2) => aeEase("easeOut", t, t1, t2, v1, v2),
 };
-
-function clamp01(x: number) {
-  return Math.min(1, Math.max(0, x));
-}
-function easeVal(u: number) {
-  // AE ease ~ smoothstep
-  return u * u * (3 - 2 * u);
-}
 
 // Targeted evaluator for the FUDE stroke-scatter family used on Position
 // properties throughout Baseline/PV glyph comps:

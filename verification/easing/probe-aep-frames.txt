@@ -1,0 +1,12 @@
+start Sat Dec 05 2026 15:48:46 GMT+0900
+project items=144 file=C:\Users\rebui\Desktop\restro-pv-23\legacy\pv-2dc99e1.aep
+comp master numLayers=267 enabled=213 size=1080x1080 dur=20 fps=24
+comp Baseline numLayers=16 enabled=15 size=1080x1080 dur=3.66666666666667 fps=24
+comp bunkai numLayers=37 enabled=36 size=1080x1080 dur=20 fps=24
+comp BG decomposed strokes numLayers=13 enabled=13 size=1080x1080 dur=20 fps=24
+comp PV glyph A2 numLayers=16 enabled=15 size=1400x1080 dur=2.29166666666667 fps=24
+saveFrameToPng master -> short bytes=65743
+saveFrameToPng bunkai -> short bytes=6114
+saveFrameToPng Baseline -> short bytes=12076
+== Baseline / FUDE S13 (Ae_Restro merged shape)
+   numKeys=0 expressionEnabled(before)=true

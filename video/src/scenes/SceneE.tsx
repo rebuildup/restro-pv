@@ -21,7 +21,6 @@ import {
   masterComp,
   mattePairs,
 } from "../ae/project.ts";
-import { HERO_GROUP } from "../ae/masterPatch.ts";
 import { AE_RENDER_CAMERA } from "../design/rig.ts";
 
 // Scene E [15.458, 20) — the closing (frames 371-479).
@@ -51,15 +50,21 @@ import { AE_RENDER_CAMERA } from "../design/rig.ts";
 //       character and settles back — and everything else moves as one
 //       body. There is no per-stroke sine drift: r37's wobble is gone.
 //
-//   E2  THE STROKES LEAVE (17.02 -> 17.65). The character comes apart in
+//   E2  THE STROKES LEAVE (16.5 -> ~17.7). The character comes apart in
 //       its own writing order. This is the film's last idea about what
-//       the product does, and it is a separation, not a fade.
+//       the product does, and it is a separation, not a fade. The
+//       vermilion spine's own lift-and-settle finishes BEFORE it
+//       departs, so the one-stroke action reads as a cause, not as a
+//       smear (r72 review: "the red vertical stroke tilts, then is
+//       already gone by the next sample").
 //
-//   E3  THE RETURN (17.35 -> 18.80). The giant 解 — the film's opening
+//   E3  THE RETURN (17.35 -> ~18.3). The giant 解 — the film's opening
 //       image, the confirmed thumbnail's own arrangement — comes back at
 //       the projection it had at the cut into scene A2 (world.ts
-//       TITLE_PLACEMENT). It arrives as a body of strokes that travel
-//       in from the right and assemble, not as a picture that fades on.
+//       TITLE_PLACEMENT). Its sixteen stroke layers arrive ONE AT A
+//       TIME, each travelling in from the right edge and seating into
+//       its own place in the confirmed arrangement — the strokes
+//       assemble into the character, which is what the product does.
 //       The purchase information is set in the chrome, in the left
 //       column's own empty band, in the confirmed type system
 //       (layout/EndCopy.tsx).
@@ -82,7 +87,7 @@ import { AE_RENDER_CAMERA } from "../design/rig.ts";
 
 const T0 = ECUE.t0; // 15.4583 — first E frame
 
-// --- hero (the restored 筆) ---
+// --- hero (the confirmed thumbnail character) ---
 // The artwork's ENTRY is the shared world's eEntry: the character arrives
 // at the size and place it had inside the real After Effects viewer (the
 // D take's ROI) and the camera grows it out of that window into the
@@ -94,6 +99,21 @@ const T0 = ECUE.t0; // 15.4583 — first E frame
 // 15.75s: the stage dipped toward empty and the glyph then arrived louder
 // than the interface it came from. Nothing about the hand-off needs a
 // fade — the character was already on screen, inside the viewer.
+//
+// THE CHARACTER IS THE CONFIRMED THUMBNAIL'S OWN. r64's review read the
+// return as "a different work", and the measurement shows why: the scene
+// used to send a 筆 (the "PV glyph" FUDE set, 13 strokes) out of the
+// viewer and then assemble a 解 (the master's runs4 group, 16 strokes) —
+// two different glyphs (mean nearest-neighbour distance 0.16 in normalized
+// character units). The strokes that left were never the strokes that
+// arrived, so the return had nothing to return TO. Scene E now works on
+// ONE character — the master's runs4 group, i.e. the exact strokes the
+// confirmed thumbnail is made of — so the strokes that separate are
+// literally the strokes that reassemble. SPEC §5 E requires the ending
+// to return to the confirmed composition and forbids faking a different
+// character as a deformation of the same strokes
+// (「異なる文字を同一筆画の変形と偽らない」); making them literally the
+// same character satisfies both.
 const HERO_FROM = T0;
 
 // The strokes leave before the closing character arrives, so the frame
@@ -103,8 +123,7 @@ const EXIT_START = ECUE.artworkExit;
 // character's own writing order, each with its own start and its own
 // lifetime.
 const EXIT_SPREAD = 0.72;
-const EXIT_DUR = 0.34;
-const ACCENT_EXIT_DUR = 0.22;
+const EXIT_DUR = 0.4;
 
 // --- the return (the confirmed 解) ---
 // The closing character arrives at the confirmed title framing and
@@ -112,29 +131,16 @@ const ACCENT_EXIT_DUR = 0.22;
 // its own place in the character, so the image builds from the frame
 // edge inward instead of appearing.
 const KAI_IN = ECUE.kaiIn;
-// The return starts while the last strokes are still leaving, so the
-// departure and the return are one hand-off instead of the ~0.17s empty
-// plateau r58 measured at 17.58-17.71. r69 review read the still-moving
-// character under the purchase copy as "the end card layered onto the
-// animation": the assembly now completes at ~18.25 and the copy does
-// not start until 18.45 (timeScore), so the payoff holds as a finished
-// artwork before the end card's type arrives.
-/** The return assembles in horizontal bands, not as one sliding
-    picture: band i seats during [KAI_IN + i*BAND_STAGGER,
-    KAI_IN + i*BAND_STAGGER + BAND_SEAT]. The last band lands at
-    ~18.25, so the whole character is formed before the purchase copy
-    starts (r70 review: "little sense that those strokes assemble into
-    it" — the bands make the formation itself the motion). */
-const KAI_BANDS = 6;
-const BAND_STAGGER = 0.08;
-const BAND_SEAT = 0.5;
-/** how far the return rises from below the frame, in screen px. r64
-    review read the horizontal sweep as "a hard cut into a new visual
-    world": the character crossed the whole stage and collided with the
-    Restro logotype's territory mid-travel. A vertical rise keeps the
-    confirmed horizontal arrangement fixed — nothing crosses the logo —
-    while still reading as a travel, not a cut. */
-const KAI_OFFSET = 120;
+// The return assembles stroke by stroke: stroke i seats during
+// [KAI_IN + i*STAGGER, KAI_IN + i*STAGGER + TRAVEL]. The last of the
+// sixteen lands at ~18.2, so the whole character is formed before the
+// purchase copy starts (timeScore), giving the payoff a clean hold.
+// r72 review of the banded version: "the lower strokes of the
+// oversized glyph show offset fragments, then align — reads as a
+// glitch". Slicing the finished image into sliding strips is not an
+// assembly; the strokes themselves have to travel.
+const KAI_STAGGER = 0.035;
+const KAI_TRAVEL = 0.42;
 const INK: [number, number, number] = COLOR.inkRGB;
 // vermilion — the same accent as the seal of scene C's work 01
 const ACCENT: [number, number, number] = COLOR.brandRGB;
@@ -166,22 +172,34 @@ let cached: {
 
 function buildData() {
   if (cached) return cached;
-  const { comp, strokes } = compStrokes("PV glyph", {
-    pattern: /^FUDE S\d+/,
-    poseT: 2,
+  // THE CONFIRMED THUMBNAIL'S OWN STROKES. master layers 239..254 are the
+  // runs4 hero group — the very layers the confirmed composition
+  // (assets/images/samune-v1-master.png) is made of, drawn through the
+  // master's own camera and 3D null. Using them for BOTH the departure and
+  // the arrival is what makes the return a return: the strokes that leave
+  // are the strokes that come back (SPEC §5 E: the ending returns to the
+  // confirmed composition, and the film must not fake one character as a
+  // deformation of another's strokes).
+  const { comp, strokes } = compStrokes("master", {
+    indices: [239, 254],
+    poseT: 0,
   });
-  if (!strokes.length) throw new Error("PV glyph FUDE strokes not found");
+  if (!strokes.length) throw new Error("master runs4 hero strokes not found");
 
-  // Writing order comes from the same derivation scene C uses (the AEP's
-  // own S-numbers are an extraction index, not a writing order).
-  const { roles } = deriveFudeRoles(strokes);
-  const rank = roles.map((r) => r.order - 1);
-  // the accent is the last stroke of the writing order — the character's
-  // central vertical, its spine
-  let accentIndex = 0;
-  roles.forEach((r, i) => {
-    if (r.order > roles[accentIndex].order) accentIndex = i;
-  });
+  // Writing order: the master's layer names carry the AEP's own stroke
+  // indices (STROKE_000 .. STROKE_017), which are the extraction order
+  // the plugin wrote them in — the same "writing order" scene C derives.
+  const byIndex = [...strokes]
+    .map((s, i) => ({ s, i, n: Number(/(\d+)/.exec(s.name)?.[1] ?? i) }))
+    .sort((a, b) => a.n - b.n);
+  const order = new Map(byIndex.map((e, k) => [e.i, k]));
+  const rank = strokes.map((_s, i) => order.get(i) ?? i);
+  // the accent is the LAST stroke of that order — the character's central
+  // vertical, its spine
+  const accentIndex = rank.reduce(
+    (best, r, i) => (r > rank[best] ? i : best),
+    0,
+  );
 
   // The character's core — the point the strokes ease away from, and the
   // direction each one leaves in.
@@ -234,8 +252,12 @@ function buildData() {
       EXIT_START + 0.04 + (o / Math.max(1, inkOrder.length - 1)) * EXIT_SPREAD;
     motion[i].exitDur = EXIT_DUR + (rank[i] % 3) * 0.025;
   });
-  motion[accentIndex].exitStart = EXIT_START;
-  motion[accentIndex].exitDur = ACCENT_EXIT_DUR;
+  // The vermilion spine's departure waits for its own action to finish:
+  // the lift-and-settle runs to ~16.8, so the stroke leaves at 16.85 —
+  // cause, then effect, instead of the two motions stacked into one
+  // smear (r72 review). It is still gone before the return completes.
+  motion[accentIndex].exitStart = EXIT_START + 0.35;
+  motion[accentIndex].exitDur = 0.45;
 
   cached = {
     comp,
@@ -276,31 +298,95 @@ const heroTransform = (t: number): string => {
   );
 };
 
+// The closing return's render context, narrowed to ONE hero stroke.
+//
+// The master draws the group through its own camera and the 3D null's
+// 20-degree rotation — that is what makes the opening frame identical
+// to assets/images/samune-v1-master.png. The closing frame uses the
+// same path per stroke, so the character that comes back is the same
+// picture — assembled stroke by stroke instead of arriving as a strip-
+// sliced image (r72 review).
+// One render context per hero stroke: the same master frame-0 projection
+// the whole-group return used, narrowed to a single layer so the stroke
+// can travel to its seat independently. The hero layers carry no track
+// mattes (all 5012 in the dump), so narrowing the filter cannot orphan a
+// matte source.
+const strokeCtxCache = new Map<number, RenderCtx>();
+function strokeCtxFor(index: number): RenderCtx {
+  let ctx = strokeCtxCache.get(index);
+  if (!ctx) {
+    ctx = {
+      comps: GENERATED_COMPS,
+      footage: GENERATED_FOOTAGE,
+      camera: AE_RENDER_CAMERA,
+      matteMap: mattePairs(),
+      // The context asks the master for ONE frame (t = 0, the frame the
+      // confirmed thumbnail is), so the time gate belongs to the scene,
+      // not to the filter.
+      layerFilter: (c, layer) => c.name === "master" && layer.index === index,
+    };
+    strokeCtxCache.set(index, ctx);
+  }
+  return ctx;
+}
+
+interface KaiStroke {
+  /** the master layer this stroke is drawn from */
+  index: number;
+  /** arrival order: top-to-bottom, then left-to-right in comp space */
+  arriveRank: number;
+  /** how far right of its seat the stroke starts, in screen px */
+  fromRight: number;
+}
+
+let kaiStrokesCache: KaiStroke[] | null = null;
+
 /**
- * The closing return's render context: the A1 hero group alone.
- *
- * The master draws the group through its own camera and the 3D null's
- * 20-degree rotation — that is what makes the opening frame identical
- * to assets/images/samune-v1-master.png. The closing frame uses the
- * same path, so the character that comes back is the same picture.
+ * The sixteen hero strokes in their arrival order. The rank is a spatial
+ * reading order measured on the master comp at the rest pose — the
+ * null's yaw preserves the vertical order, so top-to-bottom then
+ * left-to-right is also the on-screen reading order. DOM order is the
+ * comp's own stacking (index descending = bottom-to-top, matching what
+ * a single CompView would emit), kept separate from the arrival rank.
  */
-const heroReturnCtx: RenderCtx = {
-  comps: GENERATED_COMPS,
-  footage: GENERATED_FOOTAGE,
-  camera: AE_RENDER_CAMERA,
-  matteMap: mattePairs(),
-  // The context asks the master for ONE frame (t = 0, the frame the
-  // confirmed thumbnail is), so the time gate belongs to the scene, not
-  // to the filter.
-  layerFilter: (c, layer) =>
-    c.name === "master" && HERO_GROUP.has(layer.index),
-};
+function kaiStrokes(): KaiStroke[] {
+  if (kaiStrokesCache) return kaiStrokesCache;
+  const comp = masterComp();
+  const { strokes } = compStrokes("master", { indices: [239, 254], poseT: 0 });
+  const ordered = [...strokes].sort(
+    (a, b) => a.center[1] - b.center[1] || a.center[0] - b.center[0],
+  );
+  const items = ordered.map((s, arriveRank) => ({
+    index: s.layer.index,
+    arriveRank,
+    pos: comp.layers.findIndex((l) => l.index === s.layer.index),
+    // The stroke starts beyond the frame's right edge and travels the
+    // distance its own seat sits from it — strokes on the right arrive
+    // quickly, strokes on the left cross the stage, so the character
+    // builds inward from the edge. Comp x ≈ screen x at this pose (the
+    // null's yaw only compresses x slightly), which is close enough for
+    // a travel distance.
+    fromRight: Math.min(720, Math.max(70, (1100 - s.center[0]) * 0.9)),
+  }));
+  // DOM order = comp stacking order (bottom-to-top = descending array
+  // position), so overlaps resolve exactly as they do in one CompView.
+  items.sort((a, b) => b.pos - a.pos);
+  kaiStrokesCache = items.map(({ index, arriveRank, fromRight }) => ({
+    index,
+    arriveRank,
+    fromRight,
+  }));
+  return kaiStrokesCache;
+}
 
 export const SceneE: React.FC<{ t: number }> = ({ t }) => {
   const { comp, inkStrokes, accentIndex, core, motion } = buildData();
 
   // --- hero (the restored 筆) ---
-  const heroLive = t >= HERO_FROM && t < KAI_IN + 0.1;
+  // The hero container stays mounted until the last stroke's exit has
+  // fully dissolved (~17.7); cutting it at the return's start popped the
+  // tail of the departure.
+  const heroLive = t >= HERO_FROM && t < KAI_IN + 0.45;
   // The bloom: the strokes ease out of the core before they leave. It
   // starts well before the exit, so the separation is the film's last
   // idea rather than a cut to the card.
@@ -339,11 +425,14 @@ export const SceneE: React.FC<{ t: number }> = ({ t }) => {
     const tiltA = isAccent ? (lift / 60) * 4 : 0;
     // the exit: each stroke leaves in its own direction and time — far
     // enough that the departure reads as the strokes parting, not as a
-    // dissolve
+    // dissolve. The travel is biased upward and kept short of the stage
+    // edges: r72 review read the old longer horizontal fling as "black
+    // forms clipped at the right and bottom edges" with no silhouette
+    // to follow.
     const p = exitProg(i);
-    const ex = m.dir[0] * (46 + m.rank * 6) * p;
-    const ey = m.dir[1] * (46 + m.rank * 6) * p - (70 + m.rank * 7) * p;
-    const erot = (3.4 + m.rank * 0.7) * p;
+    const ex = m.dir[0] * (30 + m.rank * 4) * p;
+    const ey = m.dir[1] * (30 + m.rank * 4) * p - (95 + m.rank * 8) * p;
+    const erot = (2.6 + m.rank * 0.5) * p;
     const [cx, cy] = s.center;
     return (
       `translate(${(bx + ex + gx).toFixed(2)}px,${(by + ey - own + gy).toFixed(2)}px)` +
@@ -369,18 +458,15 @@ export const SceneE: React.FC<{ t: number }> = ({ t }) => {
   // asks for a return, not for a reproduction
   // (「共通要素の状態が元の構造へ回帰すること」).
   //
-  // It arrives by MOVEMENT: the return rises from below the frame into
-  // the opening framing, so the character travels instead of cutting.
-  // Nothing fades.
+  // It arrives by MOVEMENT: each of the sixteen stroke layers travels in
+  // from the right edge and seats into its own place in the confirmed
+  // arrangement, one after another. Nothing fades — the character is
+  // assembled, not dissolved on. (r72 review: slicing the finished image
+  // into sliding bands read as "offset fragments … a glitch"; the
+  // strokes themselves have to be the thing that moves.)
   const kaiLive = t >= KAI_IN;
-  // Per-band seat progress: each band rises from below and slides in
-  // from alternating sides, easing to its place in the confirmed
-  // arrangement. Nothing fades — the character is assembled, not
-  // dissolved on.
-  const bandP = (i: number) =>
-    aepTravel(
-      clamp01(seg(t, KAI_IN + i * BAND_STAGGER, KAI_IN + i * BAND_STAGGER + BAND_SEAT)),
-    );
+  const strokes = kaiLive ? kaiStrokes() : [];
+  const kaiMaster = kaiLive ? masterComp() : null;
 
   if (!heroLive && !kaiLive) return null;
 
@@ -449,38 +535,42 @@ export const SceneE: React.FC<{ t: number }> = ({ t }) => {
               assets/images/samune-v1-master.png, so the ending does not
               merely resemble the confirmed composition: it IS it, down
               to the character's pose and the background's projection.
-              Each band renders that same frame clipped to its strip and
-              seats independently, so the assembly reads as the image
-              being built, not as a picture sliding in. */}
-          {Array.from({ length: KAI_BANDS }, (_, i) => {
-            const bandH = 1080 / KAI_BANDS;
-            const p = bandP(i);
-            const dx = (i % 2 === 0 ? -1 : 1) * 52 * (1 - p);
-            const dy = (KAI_OFFSET + i * 10) * (1 - p);
+              Each stroke layer renders that same frame on its own and
+              travels to its seat, so the assembly is the character being
+              built stroke by stroke — the product's own claim. */}
+          {strokes.map(({ index, arriveRank, fromRight }) => {
+            const p = aepTravel(
+              clamp01(
+                seg(
+                  t,
+                  KAI_IN + arriveRank * KAI_STAGGER,
+                  KAI_IN + arriveRank * KAI_STAGGER + KAI_TRAVEL,
+                ),
+              ),
+            );
+            // Every stroke comes in from beyond the right edge — the
+            // direction the departing 筆 strokes left toward — each
+            // travelling its own distance, with a small vertical scatter
+            // and a few degrees of tilt, so the arrival reads as strokes
+            // finding their places rather than a picture sliding.
+            const dx = (fromRight + (arriveRank % 3) * 20) * (1 - p);
+            const dy = -(10 + (arriveRank % 4) * 8) * (1 - p);
+            const rot = ((arriveRank % 2 === 0 ? -1 : 1) * (2.5 + (arriveRank % 3))) * (1 - p);
             return (
               <div
-                key={i}
+                key={index}
                 style={{
                   position: "absolute",
                   left: 0,
-                  top: i * bandH,
+                  top: 0,
                   width: 1080,
-                  height: bandH,
-                  overflow: "hidden",
+                  height: 1080,
+                  overflow: "visible",
+                  transform: `translate(${dx.toFixed(2)}px, ${dy.toFixed(2)}px) rotate(${rot.toFixed(2)}deg)`,
+                  transformOrigin: "540px 540px",
                 }}
               >
-                <div
-                  style={{
-                    position: "absolute",
-                    left: 0,
-                    top: -i * bandH,
-                    width: 1080,
-                    height: 1080,
-                    transform: `translate(${dx.toFixed(2)}px, ${dy.toFixed(2)}px)`,
-                  }}
-                >
-                  <CompView comp={masterComp()} ctx={heroReturnCtx} t={0} />
-                </div>
+                <CompView comp={kaiMaster!} ctx={strokeCtxFor(index)} t={0} />
               </div>
             );
           })}

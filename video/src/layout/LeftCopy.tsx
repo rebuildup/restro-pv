@@ -30,7 +30,12 @@ export const LeftCopy: React.FC<{ t: number }> = ({ t }) => {
   if (!dActive) return null;
 
   const dIn = smooth(ramp(t, T0_D, T0_D + 0.3));
-  if (dIn <= 0) return null;
+  // r72 review: the workflow copy vanished on the E boundary while the
+  // brand block was still settling, reading as a column reflow. It now
+  // clears over the last 0.4s of the D window instead of cutting out.
+  const dOut = 1 - smooth(ramp(t, T1_D - 0.4, T1_D));
+  const dOp = dIn * dOut;
+  if (dOp <= 0) return null;
 
   const { nodes } = buildLeftChromeRig(grid, { openProgress: leftChromeOpenProgress(t) });
   const matte = nodes.get("descMatteSlot")!.worldRect!;
@@ -53,8 +58,8 @@ export const LeftCopy: React.FC<{ t: number }> = ({ t }) => {
           left: 6,
           top: 32,
           width: matte.w - 12,
-          opacity: dIn,
-          transform: `translateY(${(1 - dIn) * 10}px)`,
+          opacity: dOp,
+          transform: `translateY(${(1 - dOp) * 10}px)`,
           fontFamily: JP,
           color: "#111",
         }}

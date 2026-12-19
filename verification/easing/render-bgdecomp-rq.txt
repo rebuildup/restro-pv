@@ -1,0 +1,75 @@
+rq start Sat Dec 05 2026 02:07:58 GMT+0900
+opened items=144
+comp=BG decomposed strokes dur=20
+template[0]=AIFF 48kHz
+template[1]=Alpha Only
+template[2]=H.264 - Match Render Settings -  5 Mbps
+template[3]=H.264 - Match Render Settings - 15 Mbps
+template[4]=H.264 - Match Render Settings - 40 Mbps
+template[5]=High Quality
+template[6]=High Quality with Alpha
+template[7]=Lossless
+template[8]=Lossless with Alpha
+template[9]=Multi-Machine Sequence
+template[10]=Photoshop
+template[11]=TIFF Sequence with Alpha
+template[12]=_HIDDEN X-Factor 16
+template[13]=_HIDDEN X-Factor 16 Premul
+template[14]=_HIDDEN X-Factor 32
+template[15]=_HIDDEN X-Factor 32 Premul
+template[16]=_HIDDEN X-Factor 8
+template[17]=_HIDDEN X-Factor 8 Premul
+using template=AIFF 48kHz
+rendering...
+render status=undefined
+DONE
+rq start Sat Dec 05 2026 02:09:13 GMT+0900
+opened items=144
+comp=BG decomposed strokes dur=20
+template[0]=AIFF 48kHz
+template[1]=Alpha Only
+template[2]=H.264 - Match Render Settings -  5 Mbps
+template[3]=H.264 - Match Render Settings - 15 Mbps
+template[4]=H.264 - Match Render Settings - 40 Mbps
+template[5]=High Quality
+template[6]=High Quality with Alpha
+template[7]=Lossless
+template[8]=Lossless with Alpha
+template[9]=Multi-Machine Sequence
+template[10]=Photoshop
+template[11]=TIFF Sequence with Alpha
+template[12]=_HIDDEN X-Factor 16
+template[13]=_HIDDEN X-Factor 16 Premul
+template[14]=_HIDDEN X-Factor 32
+template[15]=_HIDDEN X-Factor 32 Premul
+template[16]=_HIDDEN X-Factor 8
+template[17]=_HIDDEN X-Factor 8 Premul
+using template=TIFF Sequence with Alpha
+rendering...
+render status=undefined
+DONE
+rq start Sat Dec 05 2026 02:49:53 GMT+0900
+opened items=144
+comp=BG decomposed strokes dur=20
+template[0]=AIFF 48kHz
+template[1]=Alpha Only
+template[2]=H.264 - Match Render Settings -  5 Mbps
+template[3]=H.264 - Match Render Settings - 15 Mbps
+template[4]=H.264 - Match Render Settings - 40 Mbps
+template[5]=High Quality
+template[6]=High Quality with Alpha
+template[7]=Lossless
+template[8]=Lossless with Alpha
+template[9]=Multi-Machine Sequence
+template[10]=Photoshop
+template[11]=TIFF Sequence with Alpha
+template[12]=_HIDDEN X-Factor 16
+template[13]=_HIDDEN X-Factor 16 Premul
+template[14]=_HIDDEN X-Factor 32
+template[15]=_HIDDEN X-Factor 32 Premul
+template[16]=_HIDDEN X-Factor 8
+template[17]=_HIDDEN X-Factor 8 Premul
+using template=TIFF Sequence with Alpha
+rendering...
+render status=undefined
+DONE

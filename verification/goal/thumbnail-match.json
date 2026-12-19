@@ -29,8 +29,8 @@
           "x": 186,
           "y": 199
         },
-        "differingPixels": 453383,
-        "differingRatio": 0.3887028463648834,
+        "differingPixels": 451745,
+        "differingRatio": 0.3872985253772291,
         "strongDifferenceBox": {
           "minX": 0,
           "minY": 0,
@@ -42,10 +42,10 @@
     {
       "frame": 470,
       "inkBox": {
-        "minX": 460,
-        "minY": 195,
-        "maxX": 1079,
-        "maxY": 667
+        "minX": 1080,
+        "minY": 1080,
+        "maxX": -1,
+        "maxY": -1
       },
       "thumbInkBox": {
         "minX": 460,
@@ -53,15 +53,15 @@
         "maxX": 1079,
         "maxY": 667
       },
-      "placementMatches": true,
+      "placementMatches": false,
       "difference": {
         "maxDifference": 247,
         "maxDifferenceAt": {
           "x": 186,
           "y": 199
         },
-        "differingPixels": 462486,
-        "differingRatio": 0.39650720164609055,
+        "differingPixels": 464874,
+        "differingRatio": 0.3985545267489712,
         "strongDifferenceBox": {
           "minX": 0,
           "minY": 0,

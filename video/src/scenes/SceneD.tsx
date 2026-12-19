@@ -123,6 +123,12 @@ interface RegionSpec {
       distinguishable by WHAT THEY DO, not only by title (r69 review:
       "distinguishable by title only; demonstrated behavior is not") */
   desc: string;
+  /** viewer strip width. Decompose/Merge prove themselves in the layer
+      list (rows appearing/collapsing), so they get a narrower viewer;
+      Refine/Stroke edit prove themselves in the viewer (strokes
+      redrawing/separating), so they get the wide one — r70 codex review:
+      "Refine and Stroke edit are hardest to distinguish". */
+  viewW: number;
   /** position inside the bench frame, bench-local px */
   x: number;
   y: number;
@@ -192,6 +198,7 @@ const REGIONS: RegionSpec[] = [
     id: "DECOMPOSE",
     label: "Decompose",
     desc: "1つの筆画グループ → 13のストロークレイヤー",
+    viewW: 250,
     x: 10,
     y: 92,
     w: 574,
@@ -205,6 +212,7 @@ const REGIONS: RegionSpec[] = [
     id: "MERGE",
     label: "Merge",
     desc: "13のストロークレイヤー → 1つのグループ",
+    viewW: 250,
     x: 10,
     y: 350,
     w: 574,
@@ -218,6 +226,7 @@ const REGIONS: RegionSpec[] = [
     id: "REFINE",
     label: "Refine",
     desc: "ストロークを再構成して描き直す",
+    viewW: 340,
     x: 10,
     y: 578,
     w: 574,
@@ -231,6 +240,7 @@ const REGIONS: RegionSpec[] = [
     id: "STROKE",
     label: "Stroke edit",
     desc: "1本のストロークをキーで独立して動かす",
+    viewW: 340,
     x: 10,
     y: 806,
     w: 574,
@@ -330,13 +340,13 @@ const CropFeed: React.FC<{ feed: Feed; roi: Roi; w: number; h: number; anchor?: 
  * synchronised. The function tag floats over the footage's top-left —
  * it is chrome of the bench, not a bar of the window.
  */
-const VIEW_W = 300;
 const GAP_W = 8;
 const TAG_H = 24;
 
 const RegionFootage: React.FC<{ reg: RegionSpec; f: number }> = ({ reg, f }) => {
   const contentH = reg.h - TAG_H;
-  const listW = reg.w - VIEW_W - GAP_W;
+  const viewW = reg.viewW;
+  const listW = reg.w - viewW - GAP_W;
   const active = f >= reg.op[0] && f <= reg.op[1];
   return (
     <>
@@ -345,17 +355,17 @@ const RegionFootage: React.FC<{ reg: RegionSpec; f: number }> = ({ reg, f }) => 
           position: "absolute",
           left: 0,
           top: TAG_H,
-          width: VIEW_W,
+          width: viewW,
           height: contentH,
           overflow: "hidden",
         }}
       >
-        <CropFeed feed={reg.view} roi={ROI_VIEW} w={VIEW_W} h={contentH} />
+        <CropFeed feed={reg.view} roi={ROI_VIEW} w={viewW} h={contentH} />
       </div>
       <div
         style={{
           position: "absolute",
-          left: VIEW_W + GAP_W,
+          left: viewW + GAP_W,
           top: TAG_H,
           width: listW,
           height: contentH,
@@ -505,7 +515,13 @@ export const SceneD: React.FC<{ t: number }> = ({ t }) => {
   // The rig recedes as the closing act takes over: the scene stays
   // mounted well past the cut so the bench can fade out UNDER the
   // returning artwork — the hand-off is one space, not a switch.
-  const recede = 1 - seg(f, 96, 110);
+  // r72 review: at full strength until f96 the bench competed with the
+  // returning artwork for a beat too long ("the 筆 covers the feature
+  // panel while its labels and timelines are still visible"). The
+  // recede now starts on the cut itself and completes ~0.5s sooner, so
+  // the interface is already yielding while the character grows out of
+  // where the viewer was.
+  const recede = 1 - seg(f, 89, 101);
 
   // The header's progress rule: the bench is an instrument, so it shows
   // its own elapsed time. Continuous motion for the whole scene, in

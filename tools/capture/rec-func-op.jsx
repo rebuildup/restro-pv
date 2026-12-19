@@ -112,18 +112,33 @@
       log("OP " + mode + " " + reply);
     } else if (mode === "animate") {
       // The build step put a Position keyframe on one stroke; moving it
-      // separates the glyph on camera.
+      // separates the glyph on camera. r72: the first take recorded no
+      // visible change — the keyframe write can fail silently, so every
+      // step is verified and the comp's CTI is parked where the offset
+      // holds before DONE is written.
       var pick = null;
       for (var m = 1; m <= comp.numLayers; m++) {
         var TL2 = comp.layer(m);
         try { if (TL2 instanceof ShapeLayer && /^STROKE_/.test(TL2.name) && !pick) pick = TL2; } catch (e) {}
       }
       if (pick) {
-        var p2 = pick.property("ADBE Transform Group").property("ADBE Position");
-        var v = p2.value;
-        p2.setValueAtTime(0, [v[0] + 120, v[1] - 90, 0]);
-        p2.setValueAtTime(1.0, [v[0] + 190, v[1] - 140, 0]);
-        log("OP animate moved " + pick.name + " from " + v[0] + "," + v[1]);
+        var grp = pick.property("ADBE Transform Group");
+        var p2 = grp ? grp.property("ADBE Position") : null;
+        if (!p2) {
+          log("OP animate FAILED: no Position on " + pick.name);
+        } else {
+          var v = p2.value;
+          log("OP animate " + pick.name + " before=" + v[0] + "," + v[1] + "," + v[2]);
+          p2.setValueAtTime(0, [v[0] + 120, v[1] - 90, v[2] || 0]);
+          p2.setValueAtTime(1.0, [v[0] + 190, v[1] - 140, v[2] || 0]);
+          p2.setValueAtTime(2.0, [v[0] + 190, v[1] - 140, v[2] || 0]);
+          var v2 = p2.valueAtTime(1.5, false);
+          log("OP animate after t1.5=" + v2[0] + "," + v2[1] + "," + v2[2]);
+          try { comp.time = 1.5; } catch (e) { log("CTI fail " + serr(e)); }
+          try { app.updateUI(); } catch (e) {}
+          $.sleep(800);
+          reply = "animate " + pick.name + " -> " + v2[0] + "," + v2[1];
+        }
       } else {
         log("OP animate FAILED: no stroke found");
       }

@@ -106,11 +106,14 @@ export const ECUE = {
   artworkExit: 16.5,
   kaiIn: 17.35,
   kaiSettled: 18.25,
-  // r70 review: the purchase callout was already fading in on the first
-  // frame showing 解 — there was no standalone payoff beat. The copy now
-  // starts as the assembled character finishes seating (~18.25), giving
-  // ~0.9s of clean artwork before the end card's type arrives.
-  purchaseIn: 18.45,
+  // r72 review of the banded return: the assembled glyph held nearly
+  // still from ~18.25 while the purchase copy only became readable at
+  // ~18.75 — under a second of clean CTA before the fade. The stroke-
+  // level assembly now completes at ~18.2, so the copy starts at 18.3:
+  // every line is fully set by ~19.0 and the URL holds ~0.5s clean plus
+  // the 0.7s fade tail — the same total reading window the earlier cue
+  // promised, now actually delivered because the artwork arrives sooner.
+  purchaseIn: 18.3,
   endFade: 19.3,
 } as const;
 

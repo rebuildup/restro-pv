@@ -100,6 +100,20 @@ const rawCtx: RenderCtx = {
   matteMap: mattePairs(),
 };
 
+// `bg` overrides the comp's dumped bgColor for root renders. After
+// Effects' saveFrameToPng does NOT paint the comp background colour —
+// untouched pixels stay transparent and the comparison composites them
+// over white — while the port paints comp.bgColor (black for the
+// decomposed-stroke comps). Parity renders pass bg="#ffffff" so both
+// sides measure the same effective picture.
+const bgColorOverride = (bg: string | undefined): [number, number, number] | undefined => {
+  if (!bg) return undefined;
+  const m = /^#?([0-9a-fA-F]{6})$/.exec(bg.trim());
+  if (!m) return undefined;
+  const n = parseInt(m[1], 16);
+  return [((n >> 16) & 255) / 255, ((n >> 8) & 255) / 255, (n & 255) / 255];
+};
+
 export const CompOnly: React.FC<{ compName?: string; raw?: boolean; unpatched?: boolean; onlyLayers?: number[]; excludeLayers?: number[]; bg?: string }> = ({ compName, raw, unpatched, onlyLayers, excludeLayers, bg }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
@@ -109,10 +123,12 @@ export const CompOnly: React.FC<{ compName?: string; raw?: boolean; unpatched?: 
   // applyMasterPatches() has already run at module load (Chrome.tsx), so
   // the pristine clone captured inside it is the only faithful source.
   const found = GENERATED_COMPS.find((c) => c.name === (compName ?? "description"));
-  const comp =
+  const base =
     raw && unpatched && compName === "master"
       ? (unpatchedMasterComp() ?? found)
       : found;
+  const override = bgColorOverride(bg);
+  const comp = base && override ? { ...base, bgColor: override } : base;
   if (!comp) return null;
   // onlyLayers/excludeLayers apply to the ROOT comp only: nested comps
   // render their full layer set (their indices collide with the root's).

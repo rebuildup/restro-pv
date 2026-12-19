@@ -1,0 +1,25 @@
+series 80 frames, sheets 7, black 0, freeze 4, luma 480 samples
+sha256 7712ef22c5c5274e2f409526783565b55ca918cbef017a600973e9672da4266e
+pairs 479, cuts 300, quiet pairs 55 in 16 run(s), frozen pairs 14 in 8 run(s), motion ratio A1=0.9333 A2=0.8929 B=0.7333 C=0.9333 D=1 E=0.8519
+  frozen f43..f43 (1.792s..1.833s) 1f
+  frozen f153..f153 (6.375s..6.417s) 1f
+  frozen f187..f187 (7.792s..7.833s) 1f
+  frozen f277..f277 (11.542s..11.583s) 1f
+  frozen f455..f455 (18.958s..19s) 1f
+  frozen f457..f462 (19.042s..19.083s) 6f
+  frozen f464..f465 (19.333s..19.375s) 2f
+  frozen f469..f469 (19.542s..19.583s) 1f
+  quiet  f56..f59 (2.333s..2.375s) 4f
+  quiet  f130..f140 (5.417s..5.458s) 11f
+  quiet  f147..f153 (6.125s..6.167s) 7f
+  quiet  f274..f279 (11.417s..11.458s) 6f
+  quiet  f453..f462 (18.875s..18.917s) 10f
+A1->A2  f36-62  max step   11px at f48  travelled
+A2->B   f86-106  max step   11px at f97  travelled
+B->C    f182-198  max step  101px at f192  travelled
+C-in-1  f222-240  max step   74px at f240  travelled
+C-in-2  f256-272  max step   25px at f262  travelled
+C->D    f276-292  max step  105px at f281  travelled
+D->E    f362-380  max step    8px at f380  travelled
+E-in    f414-436  max step   49px at f424  travelled
+EXIT=0

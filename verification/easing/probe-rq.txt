@@ -1,0 +1,7 @@
+probe start Sat Dec 05 2026 02:29:09 GMT+0900
+items=144 rqItems(before)=1
+comp=TMP_fude layers=0 dur=1
+rqItems(after add)=2
+calling render()
+render returned status=undefined type=undefined
+DONE
