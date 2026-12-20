@@ -20,7 +20,101 @@
 
 export const FPS = 24;
 
-/** The grid's unit. The AEP's own beat, 128 BPM. */
+// ---------------------------------------------------------------------------
+// SSOT 43-Beat Timebase (docs/design/11-storyboard-spec.md, 129.2 BPM)
+// ---------------------------------------------------------------------------
+
+/** Master tempo (BPM). */
+export const BPM = 129.2;
+/** Total musical beats across the 480-frame film. */
+export const TOTAL_BEATS = 43;
+/** Total frames in the 24fps master composition (frames 0..479). */
+export const TOTAL_FRAMES = 480;
+/** Exact seconds per beat. */
+export const SEC_PER_BEAT = 60 / BPM;
+
+/**
+ * Single source of truth for beat -> frame conversion.
+ * Note: Beat 43 (exclusive end of the film) maps to TOTAL_FRAMES (480)
+ * so the 6-cut interval table tiles [0, 480) exactly.
+ */
+export const beatToFrame = (beat: number): number => {
+  if (beat === TOTAL_BEATS) return TOTAL_FRAMES;
+  return Math.round(beat * SEC_PER_BEAT * FPS);
+};
+
+/** Inverse conversion: frame index -> continuous beat. */
+export const frameToBeat = (frame: number): number => frame / (SEC_PER_BEAT * FPS);
+
+/** Seconds -> continuous beat. */
+export const secToBeat = (sec: number): number => sec / SEC_PER_BEAT;
+
+/** Beat -> seconds. */
+export const beatToSec = (beat: number): number => beat * SEC_PER_BEAT;
+
+/** Canonical 6-cut beat boundaries (SSOT). */
+export const CUT_BEATS = {
+  A1: [0, 4] as const,
+  A2: [4, 10] as const,
+  B: [10, 16] as const,
+  C: [16, 26] as const,
+  D: [26, 34] as const,
+  E: [34, 43] as const,
+  E1: [34, 40] as const,
+  E2: [40, 43] as const,
+} as const;
+
+export type CutId = keyof typeof CUT_BEATS;
+
+/** Canonical 6-cut frame boundaries derived strictly via beatToFrame(). */
+export const CUT_FRAMES = {
+  A1: [beatToFrame(CUT_BEATS.A1[0]), beatToFrame(CUT_BEATS.A1[1])] as const,
+  A2: [beatToFrame(CUT_BEATS.A2[0]), beatToFrame(CUT_BEATS.A2[1])] as const,
+  B: [beatToFrame(CUT_BEATS.B[0]), beatToFrame(CUT_BEATS.B[1])] as const,
+  C: [beatToFrame(CUT_BEATS.C[0]), beatToFrame(CUT_BEATS.C[1])] as const,
+  D: [beatToFrame(CUT_BEATS.D[0]), beatToFrame(CUT_BEATS.D[1])] as const,
+  E: [beatToFrame(CUT_BEATS.E[0]), beatToFrame(CUT_BEATS.E[1])] as const,
+  E1: [beatToFrame(CUT_BEATS.E1[0]), beatToFrame(CUT_BEATS.E1[1])] as const,
+  E2: [beatToFrame(CUT_BEATS.E2[0]), beatToFrame(CUT_BEATS.E2[1])] as const,
+} as const;
+
+/** All 18 storyboard contact-sheet boards in chronological order. */
+export const STORYBOARD_BOARDS = [
+  { index: 1, cut: "A1", key: "IN", beat: 0 },
+  { index: 2, cut: "A1", key: "PEAK", beat: 2 },
+  { index: 3, cut: "A1", key: "OUT", beat: 3.5 },
+  { index: 4, cut: "A2", key: "IN", beat: 4 },
+  { index: 5, cut: "A2", key: "PEAK", beat: 7 },
+  { index: 6, cut: "A2", key: "OUT", beat: 9.5 },
+  { index: 7, cut: "B", key: "IN", beat: 10.5 },
+  { index: 8, cut: "B", key: "PEAK", beat: 12.8 },
+  { index: 9, cut: "B", key: "OUT", beat: 15 },
+  { index: 10, cut: "C", key: "IN", beat: 16 },
+  { index: 11, cut: "C", key: "PEAK", beat: 21 },
+  { index: 12, cut: "C", key: "OUT", beat: 25.5 },
+  { index: 13, cut: "D", key: "IN", beat: 27.5 },
+  { index: 14, cut: "D", key: "PEAK", beat: 31.2 },
+  { index: 15, cut: "D", key: "OUT", beat: 33.2 },
+  { index: 16, cut: "E", key: "IN", beat: 34.8 },
+  { index: 17, cut: "E", key: "PEAK", beat: 37.5 },
+  { index: 18, cut: "E", key: "OUT", beat: 41.5 },
+] as const;
+
+/** Left-column 4-composition open/close transition windows in beats. */
+export const LEFT_CHROME_BEATS = {
+  openStart: 9.0,
+  openEnd: 10.0,
+  closeStart: 33.0,
+  closeEnd: 34.0,
+} as const;
+
+/** Exponential ease-out used for left-column open/close and snap landings. */
+export const expoOut = (u: number): number => {
+  const x = Math.max(0, Math.min(1, u));
+  return x === 1 ? 1 : 1 - Math.pow(2, -10 * x);
+};
+
+/** The grid's unit. Legacy AEP nominal beat (128 BPM) kept for unmigrated files. */
 export const BEAT = 0.46875;
 
 /** A grid position, in beats from the film's start. */

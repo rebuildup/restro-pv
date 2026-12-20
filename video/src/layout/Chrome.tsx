@@ -32,6 +32,20 @@ import { EndCopy } from "./EndCopy.tsx";
 import { DescriptionCopy } from "./DescriptionCopy.tsx";
 import { LEFT_COLUMN_MAX_X } from "./zones.ts";
 import { AE_RENDER_CAMERA } from "../design/rig.ts";
+import {
+  GRID,
+  TOKENS,
+  colSpanW,
+  colX,
+  rowSpanH,
+  rowY,
+} from "../design/tokens.ts";
+import {
+  LEFT_CHROME_BEATS,
+  clamp01,
+  expoOut,
+  seg,
+} from "../design/timeScore.ts";
 
 // The authoritative common composition (Issue #30): background grid,
 // brand lockup, left information column (dumped description/Heading plus
@@ -242,3 +256,348 @@ export const PvChrome: React.FC<{ t: number }> = ({ t }) => (
     <PvChromeOverlay t={t} />
   </>
 );
+
+// ---------------------------------------------------------------------------
+// SSOT Left-Column 4-Composition Open/Close Foundation (Issue #39)
+//   COMP-AE   : Col 0..4, Row 0..2 fixed
+//   COMP-LOGO : Col 0..4, Closed Row 9..13 <-> Open Row 4..8
+//   COMP-DESC : Col 0..4, Closed h=0       <-> Open Row 9..17 (body regular)
+//   COMP-HEAD : Col 0..4, Closed Row 14..16 <-> Open Row 18..21
+// Timing: open B9.0–10.0 (expoOut), close B33.0–34.0 (expoOut).
+// Right stage x in [460, 1080] is strictly protected by leftGuardX = 460.
+// ---------------------------------------------------------------------------
+
+export const LEFT_COMP_ROWS = {
+  ae: { closed: [0, 2] as const, open: [0, 2] as const },
+  logo: { closed: [9, 13] as const, open: [4, 8] as const },
+  desc: { open: [9, 17] as const },
+  head: { closed: [14, 16] as const, open: [18, 21] as const },
+} as const;
+
+export interface CompRect {
+  readonly x: number;
+  readonly y: number;
+  readonly w: number;
+  readonly h: number;
+}
+
+export interface LeftColumnLayout {
+  readonly openProgress: number;
+  readonly ae: CompRect;
+  readonly logo: CompRect;
+  readonly desc: CompRect;
+  readonly head: CompRect;
+}
+
+/** Deterministic 0..1 open progress for the 4 left-column compositions. */
+export const leftColumnOpenProgress = (beat: number): number => {
+  const { openStart, openEnd, closeStart, closeEnd } = LEFT_CHROME_BEATS;
+  if (beat < openStart) return 0;
+  if (beat < openEnd) return expoOut(seg(beat, openStart, openEnd));
+  if (beat < closeStart) return 1;
+  if (beat < closeEnd) return 1 - expoOut(seg(beat, closeStart, closeEnd));
+  return 0;
+};
+
+const lerp = (a: number, b: number, u: number): number => a + (b - a) * u;
+
+/** Exact SSOT pixel rects for all 4 left-column compositions at any beat. */
+export const leftColumnLayout = (beat: number): LeftColumnLayout => {
+  const u = clamp01(leftColumnOpenProgress(beat));
+  const x = colX(0);
+  const w = colSpanW(0, 4);
+
+  const aeY = rowY(LEFT_COMP_ROWS.ae.closed[0]);
+  const aeH = rowSpanH(LEFT_COMP_ROWS.ae.closed[0], LEFT_COMP_ROWS.ae.closed[1]);
+
+  const logoY = lerp(
+    rowY(LEFT_COMP_ROWS.logo.closed[0]),
+    rowY(LEFT_COMP_ROWS.logo.open[0]),
+    u,
+  );
+  const logoH = lerp(
+    rowSpanH(LEFT_COMP_ROWS.logo.closed[0], LEFT_COMP_ROWS.logo.closed[1]),
+    rowSpanH(LEFT_COMP_ROWS.logo.open[0], LEFT_COMP_ROWS.logo.open[1]),
+    u,
+  );
+
+  const descY = rowY(LEFT_COMP_ROWS.desc.open[0]);
+  const descFullH = rowSpanH(LEFT_COMP_ROWS.desc.open[0], LEFT_COMP_ROWS.desc.open[1]);
+  const descH = descFullH * u;
+
+  const headY = lerp(
+    rowY(LEFT_COMP_ROWS.head.closed[0]),
+    rowY(LEFT_COMP_ROWS.head.open[0]),
+    u,
+  );
+  const headH = lerp(
+    rowSpanH(LEFT_COMP_ROWS.head.closed[0], LEFT_COMP_ROWS.head.closed[1]),
+    rowSpanH(LEFT_COMP_ROWS.head.open[0], LEFT_COMP_ROWS.head.open[1]),
+    u,
+  );
+
+  return {
+    openProgress: u,
+    ae: { x, y: aeY, w, h: aeH },
+    logo: { x, y: logoY, w, h: logoH },
+    desc: { x, y: descY, w, h: descH },
+    head: { x, y: headY, w, h: headH },
+  };
+};
+
+export interface LeftCopySpec {
+  readonly kicker?: string;
+  readonly descLines?: readonly string[];
+  readonly headLines: readonly string[];
+}
+
+/** SSOT copy mapping per beat (matches docs/design/storyboard/app.js). */
+export const getLeftCopyForBeat = (beat: number): LeftCopySpec => {
+  if (beat < 2) {
+    return { headLines: ["文字の輪郭から、", "筆画ごとのシェイプへ。"] };
+  }
+  if (beat < 10) {
+    return { headLines: ["こんな文字分解、", "見たことがありますか？"] };
+  }
+  if (beat < 16) {
+    return {
+      kicker: "HOW IT WORKS",
+      descLines: [
+        "つながった文字の輪郭から、",
+        "重なって隠れた頂点まで推定。",
+        "一画ごとの閉じた塗りシェイプを",
+        "自動で復元します。",
+      ],
+      headLines: ["輪郭の奥にある筆画まで、", "そのままシェイプとして復元。"],
+    };
+  }
+  if (beat < 26) {
+    return {
+      kicker: "EXPRESSIONS",
+      descLines: [
+        "一画ずつ独立したシェイプになるため、",
+        "筆順・Z深度・回転・飛散など、",
+        "テキストレイヤーでは不可能な",
+        "モーション表現が自在に組めます。",
+      ],
+      headLines: ["分かれた筆画で、", "もっと自由な動き・表現。"],
+    };
+  }
+  if (beat < 34) {
+    return {
+      kicker: "AE WORKFLOW",
+      descLines: [
+        "After Effectsの専用パネルから",
+        "ワンクリックで筆画レイヤーを生成。",
+        "アンカー位置やベジェ曲線も、",
+        "普段のタイムラインで直接調整できます。",
+      ],
+      headLines: ["いつものタイムラインで、", "思い通りに動かす。"],
+    };
+  }
+  if (beat < 40) {
+    return { headLines: ["筆画復元「Restro」", "After Effects プラグイン"] };
+  }
+  return { headLines: ["文字の輪郭から、", "筆画ごとのシェイプへ。"] };
+};
+
+const FONT_SANS =
+  "'Zen Kaku Gothic Antique', 'Noto Sans JP', 'Hiragino Sans', sans-serif";
+
+/**
+ * Pure SSOT left-column chrome for the 43-beat storyboard master.
+ * Paints the opaque paper guard x in [0, 460) and renders the 4
+ * deterministic compositions (COMP-AE / COMP-LOGO / COMP-DESC / COMP-HEAD).
+ */
+export const StoryboardLeftChrome: React.FC<{ beat: number }> = ({ beat }) => {
+  const layout = leftColumnLayout(beat);
+  const copy = getLeftCopyForBeat(beat);
+  const descOpacity = clamp01((layout.openProgress - 0.15) / 0.85);
+
+  return (
+    <div
+      style={{
+        position: "absolute",
+        left: 0,
+        top: 0,
+        width: GRID.leftGuardX,
+        height: GRID.h,
+        backgroundColor: TOKENS.paper,
+        overflow: "hidden",
+        pointerEvents: "none",
+        fontFamily: FONT_SANS,
+      }}
+    >
+      {/* COMP-AE: Row 0..2 fixed */}
+      <div
+        data-comp="COMP-AE"
+        style={{
+          position: "absolute",
+          left: layout.ae.x,
+          top: layout.ae.y,
+          width: layout.ae.w,
+          height: layout.ae.h,
+          display: "flex",
+          alignItems: "center",
+          gap: 12,
+        }}
+      >
+        <div
+          style={{
+            marginLeft: 4,
+            width: 76,
+            height: 76,
+            borderRadius: 12,
+            backgroundColor: "#00005B",
+            color: "#9999FF",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            fontSize: 40,
+            fontWeight: 800,
+            lineHeight: 1,
+            flexShrink: 0,
+          }}
+        >
+          Ae
+        </div>
+        <div
+          style={{
+            fontSize: 21,
+            fontWeight: 800,
+            lineHeight: 1.24,
+            color: TOKENS.raw,
+          }}
+        >
+          <div>AFTER EFFECTS</div>
+          <div>PLUGIN</div>
+        </div>
+      </div>
+
+      {/* COMP-LOGO: Closed Row 9..13 <-> Open Row 4..8 */}
+      <div
+        data-comp="COMP-LOGO"
+        style={{
+          position: "absolute",
+          left: layout.logo.x,
+          top: layout.logo.y,
+          width: layout.logo.w,
+          height: layout.logo.h,
+          display: "flex",
+          flexDirection: "column",
+          justifyContent: "center",
+        }}
+      >
+        <div
+          style={{
+            marginLeft: 4,
+            fontSize: 96,
+            fontWeight: 900,
+            letterSpacing: -3,
+            lineHeight: 0.96,
+            color: TOKENS.raw,
+          }}
+        >
+          <span style={{ color: TOKENS.accent }}>R</span>estro
+        </div>
+        <div
+          style={{
+            marginLeft: 6,
+            marginTop: 8,
+            fontSize: 46,
+            fontWeight: 900,
+            letterSpacing: 10,
+            lineHeight: 1.05,
+            color: TOKENS.raw,
+          }}
+        >
+          筆画復元
+        </div>
+      </div>
+
+      {/* COMP-DESC: Closed h=0 <-> Open Row 9..17 (body regular weight) */}
+      {layout.desc.h > 0.5 && copy.descLines && (
+        <div
+          data-comp="COMP-DESC"
+          style={{
+            position: "absolute",
+            left: layout.desc.x,
+            top: layout.desc.y,
+            width: layout.desc.w,
+            height: layout.desc.h,
+            overflow: "hidden",
+            opacity: descOpacity,
+          }}
+        >
+          <div style={{ paddingLeft: 6, paddingTop: 22 }}>
+            {copy.kicker && (
+              <div
+                style={{
+                  fontSize: 14,
+                  fontWeight: 800,
+                  color: TOKENS.accent,
+                  letterSpacing: 2.5,
+                  lineHeight: 1.2,
+                }}
+              >
+                {copy.kicker}
+              </div>
+            )}
+            <div
+              style={{
+                width: 60,
+                height: 1.5,
+                backgroundColor: TOKENS.raw,
+                marginTop: 10,
+                marginBottom: 18,
+              }}
+            />
+            {copy.descLines.map((line) => (
+              <div
+                key={line}
+                style={{
+                  fontSize: 17.5,
+                  fontWeight: 400,
+                  lineHeight: 1.77,
+                  color: TOKENS.muted,
+                }}
+              >
+                {line}
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {/* COMP-HEAD: Closed Row 14..16 <-> Open Row 18..21 */}
+      <div
+        data-comp="COMP-HEAD"
+        style={{
+          position: "absolute",
+          left: layout.head.x,
+          top: layout.head.y,
+          width: layout.head.w,
+          height: layout.head.h,
+          display: "flex",
+          flexDirection: "column",
+          justifyContent: "center",
+          paddingLeft: 6,
+        }}
+      >
+        {copy.headLines.map((line) => (
+          <div
+            key={line}
+            style={{
+              fontSize: 21,
+              fontWeight: 800,
+              lineHeight: 1.62,
+              color: TOKENS.raw,
+            }}
+          >
+            {line}
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+};

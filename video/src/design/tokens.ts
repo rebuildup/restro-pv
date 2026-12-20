@@ -15,7 +15,63 @@
 //     colours; Scene C's works are free).
 
 // ---------------------------------------------------------------------------
-// Core tokens
+// SSOT 5-Token Semantic Palette & 12x24 Grid (docs/design/11-storyboard-spec.md)
+// ---------------------------------------------------------------------------
+
+/** Strict 5-token semantic palette plus Scene D AE surfaces (zero Web chrome). */
+export const TOKENS = {
+  /** Unprocessed glyphs and confirmed typography. */
+  raw: "#0A0A0A",
+  /** Shared paper backdrop and protected left column (x in [0, 460]). */
+  paper: "#F5F5F5",
+  /** Hero restored brush stroke and hidden interior vertices. */
+  accent: "#E51515",
+  /** Crossing / penetrating adjacent brush stroke and contour analysis. */
+  secondary: "#1D4ED8",
+  /** Resolved contextual brush strokes (achromatic suppression). */
+  muted: "#52525B",
+  /** Subtle neutral tone for shadows and inactive marks inside editorial frames. */
+  mutedLight: "#A1A1AA",
+  /** Scene D AE surface — back depth tier. */
+  aeBack: "#24262E",
+  /** Scene D AE surface — mid hero depth tier. */
+  aeMid: "#181A20",
+  /** Scene D AE surface — front depth tier. */
+  aeFront: "#111217",
+  /** Scene D AE surface hairline divider. */
+  aeLine: "#2E313B",
+} as const;
+
+export type TokenKey = keyof typeof TOKENS;
+
+/** 12x24 master layout grid constants (SSOT). */
+export const GRID = {
+  cols: 12,
+  rows: 24,
+  marginX: 32,
+  marginY: 80,
+  gutter: 12,
+  w: 1080,
+  h: 1080,
+  leftGuardX: 460,
+} as const;
+
+export const COL_W =
+  (GRID.w - 2 * GRID.marginX - (GRID.cols - 1) * GRID.gutter) / GRID.cols;
+export const COL_PITCH = COL_W + GRID.gutter;
+export const ROW_H =
+  (GRID.h - 2 * GRID.marginY - (GRID.rows - 1) * GRID.gutter) / GRID.rows;
+export const ROW_PITCH = ROW_H + GRID.gutter;
+
+export const colX = (c: number): number => GRID.marginX + c * COL_PITCH;
+export const colSpanW = (c0: number, c1Inclusive: number): number =>
+  (c1Inclusive - c0 + 1) * COL_W + (c1Inclusive - c0) * GRID.gutter;
+export const rowY = (r: number): number => GRID.marginY + r * ROW_PITCH;
+export const rowSpanH = (r0: number, r1Inclusive: number): number =>
+  (r1Inclusive - r0 + 1) * ROW_H + (r1Inclusive - r0) * GRID.gutter;
+
+// ---------------------------------------------------------------------------
+// Core tokens (legacy compatibility for unmigrated modules)
 // ---------------------------------------------------------------------------
 
 export const COLOR = {
