@@ -1,0 +1,18 @@
+{
+  "maxImageBytes": 524288,
+  "maxVideoBytes": 5242880,
+  "exceptions": [
+    {
+      "prefix": "assets/images/",
+      "reason": "Lossless After Effects footage and pixel-exact thumbnail master (Ae.png, samune-master.png) require PNG"
+    },
+    {
+      "prefix": "docs/verification/beats/",
+      "reason": "Lossless After Effects reference beat captures require pixel-exact PNG comparison"
+    },
+    {
+      "prefix": "docs/verification/design/",
+      "reason": "Historical design verification snapshots preserved verbatim for traceability"
+    }
+  ]
+}

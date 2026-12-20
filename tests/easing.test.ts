@@ -141,7 +141,7 @@ test("joinCurve refuses a discontinuous join", () => {
 });
 
 test("hermite's slopes are the ones it was built with", () => {
-  const fn = hermite(0, 1, 0.5, -0.25);
+  const _fn = hermite(0, 1, 0.5, -0.25);
   assert.ok(Math.abs(hermiteSlope(0, 1, 0.5, -0.25, 0) - 0.5) < EPS);
   assert.ok(Math.abs(hermiteSlope(0, 1, 0.5, -0.25, 1) + 0.25) < EPS);
 });

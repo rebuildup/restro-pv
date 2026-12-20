@@ -2,7 +2,7 @@ import React from "react";
 import type { CSSProperties } from "react";
 import { compByName } from "../ae/project.ts";
 import type { CompSpec, LayerSpec } from "../ae/project.ts";
-import type { PropNode, ShapeSpec } from "../../../pv/model/types.ts";
+import type { PropNode, ShapeSpec } from "../../../pv/types.ts";
 import { worldMatrix } from "../ae/transform.ts";
 import { VectorShapes, shapeToD } from "../ae/shapes.tsx";
 import { child, children, evalNum, evalProp, evalVec } from "../ae/eval.ts";

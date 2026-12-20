@@ -20,7 +20,7 @@ import { dirname, join, relative, resolve } from "node:path";
 const ROOT = resolve(import.meta.dir, "..");
 const SRC = join(ROOT, "assets");
 const DST = join(ROOT, "public", "assets");
-const MANIFEST = join(ROOT, "verification", "render-assets.json");
+const MANIFEST = join(ROOT, "docs", "verification", "render-assets.json");
 
 function walk(dir: string, base = dir): string[] {
   if (!existsSync(dir)) return [];
@@ -53,7 +53,9 @@ for (const rel of dstFiles) if (!srcFiles.includes(rel)) extra.push(rel);
 const check = process.argv.includes("--check");
 if (check) {
   if (missing.length || changed.length) {
-    console.error(`public/assets is out of date:\n  missing: ${missing.join(", ") || "-"}\n  changed: ${changed.join(", ") || "-"}`);
+    console.error(
+      `public/assets is out of date:\n  missing: ${missing.join(", ") || "-"}\n  changed: ${changed.join(", ") || "-"}`,
+    );
     process.exit(1);
   }
   console.log(`public/assets matches assets/ (${srcFiles.length} files)`);
@@ -63,7 +65,9 @@ if (check) {
     mkdirSync(dirname(to), { recursive: true });
     writeFileSync(to, readFileSync(join(SRC, rel)));
   }
-  console.log(`synced ${missing.length + changed.length} file(s) into public/assets${extra.length ? ` (${extra.length} extra file(s) left in place)` : ""}`);
+  console.log(
+    `synced ${missing.length + changed.length} file(s) into public/assets${extra.length ? ` (${extra.length} extra file(s) left in place)` : ""}`,
+  );
 }
 
 // the manifest: what a render made from this tree would use

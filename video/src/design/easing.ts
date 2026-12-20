@@ -21,7 +21,7 @@
 // match by construction and checked by tests/easing.test.ts.
 
 import { sampleKeys } from "../ae/eval.ts";
-import type { KeySpec } from "../../../pv/model/types.ts";
+import type { KeySpec } from "../../../pv/types.ts";
 
 // ---------------------------------------------------------------------------
 // The curve toolkit

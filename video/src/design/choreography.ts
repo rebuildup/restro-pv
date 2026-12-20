@@ -17,7 +17,7 @@ export interface StrokeKeyframePose {
 const easeOutCubic = (u: number) => 1 - Math.pow(1 - Math.max(0, Math.min(1, u)), 3);
 const easeInOutCubic = (u: number) =>
   u <= 0 ? 0 : u >= 1 ? 1 : u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;
-const easeInCubic = (u: number) => Math.pow(Math.max(0, Math.min(1, u)), 3);
+const _easeInCubic = (u: number) => Math.pow(Math.max(0, Math.min(1, u)), 3);
 const clamp01 = (u: number) => Math.max(0, Math.min(1, u));
 const seg = (t: number, a: number, b: number) => clamp01((t - a) / (b - a));
 

@@ -89,7 +89,7 @@ export function evalExpression(expr: string, time: number, ctx?: { layerName?: s
   function ws() {
     while (i < src.length && /\s/.test(src[i])) i++;
   }
-  function num(): number {
+  function _num(): number {
     ws();
     const m = /^-?\d+(\.\d+)?([eE][+-]?\d+)?/.exec(src.slice(i));
     if (!m) throw new ExprError("expected number at " + i + " in " + expr);

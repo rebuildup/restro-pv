@@ -1,5 +1,5 @@
 {
-  "specs": ["specs/**/*.spec.mjs"],
+  "specs": ["tests/**/*.spec.mjs"],
   "host": "fake",
   "resultsDir": ".ae-test-results",
   "baselineDir": "__snapshots__",

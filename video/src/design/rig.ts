@@ -353,7 +353,7 @@ export interface SceneBAccordionParams {
 
 export function buildSceneBAccordionRig(grid: GridRef, params: SceneBAccordionParams) {
   const col = grid.colSpan(6, 11); // x=546, w=502.08
-  const row = grid.rowSpan(3, 22); // y=196.5..960.5 -> align to P15/23 band 191..967
+  const _row = grid.rowSpan(3, 22); // y=196.5..960.5 -> align to P15/23 band 191..967
   const bandTop = grid.gutterNode(6, 3)[1] + 1; // 191
   const bandBottom = grid.gutterNode(6, 23)[1] + 1; // 967 (height 776)
   const bandH = bandBottom - bandTop; // 776
@@ -375,7 +375,7 @@ export function buildSceneBAccordionRig(grid: GridRef, params: SceneBAccordionPa
   for (let k = 0; k < nSteps; k++) {
     // When s >= k, step k belongs to TOP stack (top = bandTop + k * tabH).
     // When s < k, step k belongs to BOTTOM stack (top = bandTop + activeSlotH + (k - 1) * tabH).
-    const blend = Math.max(0, Math.min(1, s - k + 1)); // smooth 0->1 when tab k-1 yields to k? Wait: step k drops DOWN when k > s
+    const _blend = Math.max(0, Math.min(1, s - k + 1)); // smooth 0->1 when tab k-1 yields to k? Wait: step k drops DOWN when k > s
     // Exact monotonic switch: at integer s, k <= s -> top offset k*tabH; k > s -> top offset activeSlotH + (k-1)*tabH
     const topWeight = k === 0 ? 1 : Math.max(0, Math.min(1, s - (k - 1)));
     const localYTop = k * tabH;

@@ -1,0 +1,214 @@
+{
+  "composition": "PV-Master",
+  "generatedAt": "2026-12-20T16:41:27.153Z",
+  "contactSheet": "docs/verification/master/contact-sheet.webp",
+  "contactSheetBytes": 380642,
+  "sheetFrames": [
+    {
+      "label": "A1 IN",
+      "beat": 0,
+      "frame": 0
+    },
+    {
+      "label": "A1 PEAK",
+      "beat": 2,
+      "frame": 22
+    },
+    {
+      "label": "A1 OUT",
+      "beat": 3.5,
+      "frame": 39
+    },
+    {
+      "label": "A2 IN",
+      "beat": 4,
+      "frame": 45
+    },
+    {
+      "label": "A2 PEAK",
+      "beat": 7,
+      "frame": 78
+    },
+    {
+      "label": "A2 OUT",
+      "beat": 9.5,
+      "frame": 106
+    },
+    {
+      "label": "B IN",
+      "beat": 10.5,
+      "frame": 117
+    },
+    {
+      "label": "B PEAK",
+      "beat": 12.8,
+      "frame": 143
+    },
+    {
+      "label": "B OUT",
+      "beat": 15,
+      "frame": 167
+    },
+    {
+      "label": "C IN",
+      "beat": 16,
+      "frame": 178
+    },
+    {
+      "label": "C PEAK",
+      "beat": 21,
+      "frame": 234
+    },
+    {
+      "label": "C OUT",
+      "beat": 25.5,
+      "frame": 284
+    },
+    {
+      "label": "D IN",
+      "beat": 27.5,
+      "frame": 307
+    },
+    {
+      "label": "D PEAK",
+      "beat": 31.2,
+      "frame": 348
+    },
+    {
+      "label": "D OUT",
+      "beat": 33.2,
+      "frame": 370
+    },
+    {
+      "label": "E IN",
+      "beat": 34.8,
+      "frame": 388
+    },
+    {
+      "label": "E PEAK",
+      "beat": 37.5,
+      "frame": 418
+    },
+    {
+      "label": "E OUT",
+      "beat": 41.5,
+      "frame": 463
+    }
+  ],
+  "loopCheck": {
+    "frameA": 0,
+    "frameB": 479,
+    "diffPixels": 0,
+    "meanDelta": 0,
+    "ssim": 1,
+    "pass": true
+  },
+  "leftColumnGuard": {
+    "crop": "x in [0, 455), y in [0, 1080)",
+    "threshold": 0.999,
+    "checks": [
+      {
+        "frame": 0,
+        "ssim": 1,
+        "diffPixels": 0,
+        "pass": true
+      },
+      {
+        "frame": 45,
+        "ssim": 0.999982,
+        "diffPixels": 591,
+        "pass": true
+      },
+      {
+        "frame": 111,
+        "ssim": 1,
+        "diffPixels": 0,
+        "pass": true
+      },
+      {
+        "frame": 178,
+        "ssim": 1,
+        "diffPixels": 0,
+        "pass": true
+      },
+      {
+        "frame": 290,
+        "ssim": 0.999999,
+        "diffPixels": 4477,
+        "pass": true
+      },
+      {
+        "frame": 379,
+        "ssim": 1,
+        "diffPixels": 0,
+        "pass": true
+      },
+      {
+        "frame": 446,
+        "ssim": 0.999982,
+        "diffPixels": 591,
+        "pass": true
+      },
+      {
+        "frame": 479,
+        "ssim": 1,
+        "diffPixels": 0,
+        "pass": true
+      }
+    ],
+    "pass": true
+  },
+  "boundaryChecks": {
+    "checks": [
+      {
+        "name": "A1->A2 (B4.0)",
+        "prevFrame": 44,
+        "nextFrame": 45,
+        "meanDelta": 64.44,
+        "changedRatio": 0.5844,
+        "pass": true
+      },
+      {
+        "name": "A2->B (B10.0)",
+        "prevFrame": 110,
+        "nextFrame": 111,
+        "meanDelta": 38.92,
+        "changedRatio": 0.2897,
+        "pass": true
+      },
+      {
+        "name": "B->C (B16.0)",
+        "prevFrame": 177,
+        "nextFrame": 178,
+        "meanDelta": 91.66,
+        "changedRatio": 1,
+        "pass": true
+      },
+      {
+        "name": "C->D (B26.0)",
+        "prevFrame": 289,
+        "nextFrame": 290,
+        "meanDelta": 103.74,
+        "changedRatio": 1,
+        "pass": true
+      },
+      {
+        "name": "D->E (B34.0)",
+        "prevFrame": 378,
+        "nextFrame": 379,
+        "meanDelta": 1.77,
+        "changedRatio": 0.011,
+        "pass": true
+      },
+      {
+        "name": "E1->E2 (B40.0)",
+        "prevFrame": 445,
+        "nextFrame": 446,
+        "meanDelta": 76.31,
+        "changedRatio": 0.3513,
+        "pass": true
+      }
+    ],
+    "pass": true
+  }
+}

@@ -3,15 +3,8 @@ import { CompView, type RenderCtx } from "./ae/layer.tsx";
 import { GENERATED_COMPS, GENERATED_FOOTAGE, mattePairs, mattePairsFor } from "./ae/project.ts";
 import { unpatchedMasterComp } from "./ae/masterPatch.ts";
 import { AE_RENDER_CAMERA } from "./design/rig.ts";
-import { chromeCtx, PvChrome, PvChromeBase, PvChromeOverlay, PvLeftGuard, StoryboardLeftChrome } from "./layout/Chrome.tsx";
+import { chromeCtx, PvChrome, PvChromeBase, PvChromeOverlay, PvLeftGuard } from "./layout/Chrome.tsx";
 import { PvStage } from "./layout/Stage.tsx";
-import { CUT_FRAMES, ECUE, TOTAL_FRAMES, frameToBeat } from "./design/timeScore.ts";
-import { GRID, TOKENS } from "./design/tokens.ts";
-import { SceneA1Storyboard, SceneA2Storyboard } from "./scenes/SceneA2.tsx";
-import { SceneBStoryboard } from "./scenes/SceneB.tsx";
-import { SceneCStoryboard } from "./scenes/SceneC.tsx";
-import { SceneDStoryboard } from "./scenes/SceneD.tsx";
-import { SceneEStoryboard } from "./scenes/SceneE.tsx";
 import { clamp01, easeInOutCubic, seg } from "./scenes/glyph.tsx";
 import { useCurrentFrame, useVideoConfig } from "remotion";
 
@@ -64,24 +57,15 @@ export const PvVideo: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const t = frame / fps;
-  // The film ends on a fade, not on a cut to nothing: the purchase card
-  // was still fully lit in the last frame (blind review of r28, 20.00s:
-  // "the film hard-cuts to black while the CTA card is still fully
-  // lit, so the purchase URL gets no fade-out or hold").
-  const endFade = 1 - easeInOutCubic(clamp01(seg(t, ECUE.endFade, ECUE.endFade + 0.7)));
+  // Issue #44: E2 returns 100% to samune-v1-master.png with zero fade-out
+  // so f479 matches f000 pixel-for-pixel (diffPixels = 0) for seamless loop.
   return (
     <div
       style={{
         position: "relative",
         width: 1080,
         height: 1080,
-        opacity: endFade.toFixed(4),
-        // No whole-frame push: the closing frame must BE the confirmed
-        // thumbnail's composition (SPEC §5 E), and a camera move away
-        // from it would break that. The ending's motion comes from the
-        // character arriving and the purchase information being set —
-        // and the last frame before the fade is the confirmed frame
-        // itself, pixel for pixel.
+        opacity: 1,
         transform: "none",
         transformOrigin: "50% 50%",
       }}
@@ -177,190 +161,6 @@ export const ChromeOnly: React.FC = () => {
       }}
     >
       <PvChrome t={t} />
-    </div>
-  );
-};
-
-// ---------------------------------------------------------------------------
-// 43-Beat Storyboard Master Composition (Issue #45)
-// Wires all 6 SSOT storyboard cuts (A1, A2, B, C, D, E) and the 4-comp
-// open/close left chrome onto a single 480-frame (24fps, 129.2 BPM) clock.
-// ---------------------------------------------------------------------------
-
-const StoryboardPerspectiveGrid: React.FC<{ tiltLevel: 0 | 1 }> = ({
-  tiltLevel,
-}) => {
-  if (tiltLevel === 0) {
-    const indices = Array.from({ length: 21 }, (_, i) => i);
-    return (
-      <svg
-        viewBox={`0 0 ${GRID.w} ${GRID.h}`}
-        width={GRID.w}
-        height={GRID.h}
-        style={{ position: "absolute", left: 0, top: 0, pointerEvents: "none" }}
-      >
-        <title>Drafting Grid</title>
-        {indices.map((i) => (
-          <line
-            key={`v-${i}`}
-            x1={i * 54}
-            y1={0}
-            x2={i * 54}
-            y2={GRID.h}
-            stroke="#E4E4E7"
-            strokeWidth={1}
-            opacity={0.65}
-          />
-        ))}
-        {indices.map((j) => (
-          <line
-            key={`h-${j}`}
-            x1={0}
-            y1={j * 54}
-            x2={GRID.w}
-            y2={j * 54}
-            stroke="#E4E4E7"
-            strokeWidth={1}
-            opacity={0.65}
-          />
-        ))}
-      </svg>
-    );
-  }
-
-  const dx = -210;
-  const dy = -135;
-  const vIndices = Array.from({ length: 33 }, (_, i) => i - 5);
-  const hIndices = Array.from({ length: 29 }, (_, j) => j - 3);
-  return (
-    <svg
-      viewBox={`0 0 ${GRID.w} ${GRID.h}`}
-      width={GRID.w}
-      height={GRID.h}
-      style={{ position: "absolute", left: 0, top: 0, pointerEvents: "none" }}
-    >
-      <title>Perspective Drafting Grid</title>
-      {vIndices.map((i) => (
-        <line
-          key={`pv-${i}`}
-          x1={i * 52}
-          y1={-40}
-          x2={i * 52 + dx}
-          y2={1120}
-          stroke="#D4D4D8"
-          strokeWidth={1.3}
-          opacity={0.78}
-        />
-      ))}
-      {hIndices.map((j) => (
-        <line
-          key={`ph-${j}`}
-          x1={-40}
-          y1={j * 52 + 48}
-          x2={1120}
-          y2={j * 52 + dy}
-          stroke="#D4D4D8"
-          strokeWidth={1.3}
-          opacity={0.78}
-        />
-      ))}
-    </svg>
-  );
-};
-
-export const PvStoryboardStage: React.FC<{ beat: number; frame: number }> = ({
-  beat,
-  frame,
-}) => {
-  const safeFrame = Math.max(0, Math.min(TOTAL_FRAMES - 1, frame));
-  const [, a1End] = CUT_FRAMES.A1;
-  const [a2Start, a2End] = CUT_FRAMES.A2;
-  const [bStart, bEnd] = CUT_FRAMES.B;
-  const [cStart, cEnd] = CUT_FRAMES.C;
-  const [dStart, dEnd] = CUT_FRAMES.D;
-  const [eStart] = CUT_FRAMES.E;
-
-  if (safeFrame < a1End) {
-    return <SceneA1Storyboard beat={beat} frame={safeFrame} />;
-  }
-  if (safeFrame >= a2Start && safeFrame < a2End) {
-    return <SceneA2Storyboard beat={beat} frame={safeFrame} />;
-  }
-  if (safeFrame >= bStart && safeFrame < bEnd) {
-    return <SceneBStoryboard beat={beat} frame={safeFrame} />;
-  }
-  if (safeFrame >= cStart && safeFrame < cEnd) {
-    return <SceneCStoryboard beat={beat} frame={safeFrame} />;
-  }
-  if (safeFrame >= dStart && safeFrame < dEnd) {
-    return <SceneDStoryboard beat={beat} frame={safeFrame} />;
-  }
-  if (safeFrame >= eStart) {
-    return <SceneEStoryboard beat={beat} frame={safeFrame} />;
-  }
-  return null;
-};
-
-export const PvStoryboardMaster: React.FC = () => {
-  const frame = useCurrentFrame();
-  const safeFrame = Math.max(0, Math.min(TOTAL_FRAMES - 1, frame));
-  // Clamp final frame (479) to beat 0 so 0f and 479f are 100% pixel-identical for seamless loop.
-  const isLoopReturnHold = safeFrame >= CUT_FRAMES.E2[0] + 11; // >= B41.0 (~457f)
-  const beat = frameToBeat(safeFrame);
-  const tiltLevel: 0 | 1 =
-    safeFrame < CUT_FRAMES.A1[1] || isLoopReturnHold ? 1 : 0;
-
-  return (
-    <div
-      style={{
-        position: "relative",
-        width: GRID.w,
-        height: GRID.h,
-        backgroundColor: TOKENS.paper,
-        overflow: "hidden",
-      }}
-    >
-      <StoryboardPerspectiveGrid tiltLevel={tiltLevel} />
-      {/* Hard-clipped right stage x in [460, 1080] */}
-      <div
-        data-stage="right"
-        style={{
-          position: "absolute",
-          left: 0,
-          top: 0,
-          width: GRID.w,
-          height: GRID.h,
-          clipPath: `inset(0 0 0 ${GRID.leftGuardX}px)`,
-        }}
-      >
-        <PvStoryboardStage beat={beat} frame={safeFrame} />
-      </div>
-      {/* Protected left-column 4-comp chrome painted last over x in [0, 460) */}
-      <StoryboardLeftChrome beat={isLoopReturnHold ? 0 : beat} />
-    </div>
-  );
-};
-
-export const PvStoryboardChromeOnly: React.FC = () => {
-  const frame = useCurrentFrame();
-  const safeFrame = Math.max(0, Math.min(TOTAL_FRAMES - 1, frame));
-  const isLoopReturnHold = safeFrame >= CUT_FRAMES.E2[0] + 11;
-  const beat = frameToBeat(safeFrame);
-  const tiltLevel: 0 | 1 =
-    safeFrame < CUT_FRAMES.A1[1] || isLoopReturnHold ? 1 : 0;
-
-  return (
-    <div
-      style={{
-        position: "relative",
-        width: GRID.w,
-        height: GRID.h,
-        backgroundColor: TOKENS.paper,
-        overflow: "hidden",
-      }}
-    >
-      <StoryboardPerspectiveGrid tiltLevel={tiltLevel} />
-      <StoryboardLeftChrome beat={isLoopReturnHold ? 0 : beat} />
     </div>
   );
 };

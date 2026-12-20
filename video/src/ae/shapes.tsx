@@ -1,5 +1,5 @@
 import React from "react";
-import type { PropNode, ShapeSpec } from "../../../pv/model/types.ts";
+import type { PropNode, ShapeSpec } from "../../../pv/types.ts";
 import { child, children, evalNum, evalProp, evalVec } from "./eval.ts";
 
 // Renders an AE "ADBE Root Vectors Group" tree as SVG.

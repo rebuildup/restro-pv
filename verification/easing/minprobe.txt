@@ -1,3 +1,0 @@
-app.type=object
-newProject=ok
-comp=MINPROBE dur=2

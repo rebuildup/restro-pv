@@ -1,5 +1,5 @@
 import React from "react";
-import type { LayerSpec, PropNode } from "../../../pv/model/types.ts";
+import type { LayerSpec, PropNode } from "../../../pv/types.ts";
 import { child, children, evalProp, evalVec } from "./eval.ts";
 
 // AE layer effects (Effect Parade) interpreted for the CompSpec dump.

@@ -1,31 +1,22 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { test } from "node:test";
 import {
   BPM,
+  beatToFrame,
   CUT_BEATS,
   CUT_FRAMES,
   FPS,
   SEC_PER_BEAT,
-  STORYBOARD_BOARDS,
   TOTAL_BEATS,
   TOTAL_FRAMES,
-  beatToFrame,
 } from "../video/src/design/timeScore.ts";
-import {
-  GRID,
-  TOKENS,
-  colSpanW,
-  colX,
-  rowSpanH,
-  rowY,
-} from "../video/src/design/tokens.ts";
-import {
-  LEFT_COMP_ROWS,
-  leftColumnLayout,
-  leftColumnOpenProgress,
-} from "../video/src/layout/Chrome.tsx";
+import { GRID, TOKENS } from "../video/src/design/tokens.ts";
 
-test("SSOT 43-beat timebase constants and beatToFrame boundaries", () => {
+const ROOT = join(import.meta.dirname, "..");
+
+test("PV-Master unified 43-beat timebase constants and beatToFrame boundaries", () => {
   assert.equal(BPM, 129.2);
   assert.equal(FPS, 24);
   assert.equal(TOTAL_BEATS, 43);
@@ -52,18 +43,14 @@ test("SSOT 43-beat timebase constants and beatToFrame boundaries", () => {
 
   assert.equal(CUT_BEATS.A1[0], 0);
   assert.equal(CUT_BEATS.E[1], TOTAL_BEATS);
-  assert.equal(STORYBOARD_BOARDS.length, 18);
 });
 
-test("SSOT 5-token palette and grid constants", () => {
+test("PV-Master tokens and grid constants", () => {
   assert.equal(TOKENS.raw, "#0A0A0A");
   assert.equal(TOKENS.accent, "#E51515");
   assert.equal(TOKENS.secondary, "#1D4ED8");
   assert.equal(TOKENS.muted, "#52525B");
   assert.equal(TOKENS.paper, "#F5F5F5");
-  assert.equal(TOKENS.aeBack, "#24262E");
-  assert.equal(TOKENS.aeMid, "#181A20");
-  assert.equal(TOKENS.aeFront, "#111217");
 
   assert.equal(GRID.w, 1080);
   assert.equal(GRID.h, 1080);
@@ -75,46 +62,11 @@ test("SSOT 5-token palette and grid constants", () => {
   assert.equal(GRID.leftGuardX, 460);
 });
 
-test("left-column 4-comp open/close matches SSOT at B0, B9, B10, B33, B34", () => {
-  assert.equal(leftColumnOpenProgress(0), 0);
-  assert.equal(leftColumnOpenProgress(9.0), 0);
-  assert.equal(leftColumnOpenProgress(10.0), 1);
-  assert.equal(leftColumnOpenProgress(33.0), 1);
-  assert.equal(leftColumnOpenProgress(34.0), 0);
-
-  const midOpen = leftColumnOpenProgress(9.5);
-  assert.ok(midOpen > 0.9 && midOpen < 1, `expoOut at 9.5 should be > 0.9, got ${midOpen}`);
-
-  const lx = colX(0);
-  const lw = colSpanW(0, 4);
-  assert.ok(lx + lw <= GRID.leftGuardX, "left column must stay strictly inside leftGuardX=460");
-
-  const closed = leftColumnLayout(0);
-  assert.equal(closed.ae.y, rowY(LEFT_COMP_ROWS.ae.closed[0]));
-  assert.equal(closed.ae.h, rowSpanH(0, 2));
-  assert.equal(closed.logo.y, rowY(9));
-  assert.equal(closed.logo.h, rowSpanH(9, 13));
-  assert.equal(closed.desc.h, 0);
-  assert.equal(closed.head.y, rowY(14));
-  assert.equal(closed.head.h, rowSpanH(14, 16));
-
-  const open = leftColumnLayout(10.0);
-  assert.equal(open.ae.y, rowY(0));
-  assert.equal(open.logo.y, rowY(4));
-  assert.equal(open.logo.h, rowSpanH(4, 8));
-  assert.equal(open.desc.y, rowY(9));
-  assert.equal(open.desc.h, rowSpanH(9, 17));
-  assert.equal(open.head.y, rowY(18));
-  assert.equal(open.head.h, rowSpanH(18, 21));
-
-  // Verify B33.0 is still open and B34.0 is completely closed
-  const b33 = leftColumnLayout(33.0);
-  assert.equal(b33.openProgress, 1);
-  assert.equal(b33.logo.y, rowY(4));
-
-  const b34 = leftColumnLayout(34.0);
-  assert.equal(b34.openProgress, 0);
-  assert.equal(b34.desc.h, 0);
-  assert.equal(b34.logo.y, rowY(9));
-  assert.equal(b34.head.y, rowY(14));
+test("PV-Master is the sole production composition (no PV-Storyboard)", () => {
+  const rootSrc = readFileSync(join(ROOT, "video/src/Root.tsx"), "utf8");
+  const pvSrc = readFileSync(join(ROOT, "video/src/PvVideo.tsx"), "utf8");
+  assert.ok(rootSrc.includes('id="PV-Master"'));
+  assert.ok(!rootSrc.includes("PV-Storyboard"));
+  assert.ok(!pvSrc.includes("PvStoryboard"));
+  assert.ok(!pvSrc.includes("StoryboardLeftChrome"));
 });

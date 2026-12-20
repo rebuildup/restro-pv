@@ -7,9 +7,9 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
-import { specLiteral } from "../pv/emit/spec-literal.ts";
 import { buildSpec } from "../pv/main.ts";
-import { AE_RUNTIME } from "../pv/runtime/aeRuntime.ts";
+import { AE_RUNTIME } from "../pv/runtime.ts";
+import { specLiteral } from "../pv/spec-literal.ts";
 
 const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 

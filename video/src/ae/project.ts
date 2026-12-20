@@ -2,7 +2,7 @@ import {
   GENERATED_COMPS,
   GENERATED_FOOTAGE,
 } from "../../../pv/generated/index.ts";
-import type { CompSpec, FootageSpec, LayerSpec } from "../../../pv/model/types.ts";
+import type { CompSpec, FootageSpec, LayerSpec } from "../../../pv/types.ts";
 
 export { GENERATED_COMPS, GENERATED_FOOTAGE };
 export type { CompSpec, FootageSpec, LayerSpec };
@@ -30,9 +30,9 @@ export function footageByName(name: string | undefined): FootageSpec | undefined
 // assets themselves (ffmpeg -i); all rec clips are 1920x1080@24fps.
 const FILE_FOOTAGE_DIMS: Record<string, { width: number; height: number }> = {
   "assets/images/Ae.png": { width: 240, height: 234 },
-  "assets/rec/ae-decompose-ops.mp4": { width: 1920, height: 1080 },
-  "assets/rec/ae-stroke-animate.mp4": { width: 1920, height: 1080 },
-  "assets/rec/ae-reprocess.mp4": { width: 1920, height: 1080 },
+  "assets/rec/decompose-ops.mp4": { width: 1920, height: 1080 },
+  "assets/rec/stroke-animate.mp4": { width: 1920, height: 1080 },
+  "assets/rec/reprocess.mp4": { width: 1920, height: 1080 },
 };
 
 // Pixel size of a footage item's layer space, or null when unknown
@@ -63,7 +63,7 @@ export function masterComp(): CompSpec {
 // PV ops needs no entries: its W* matte layers are already the adjacent
 // i-1 rule. Confirm against tools/analysis/dump-mattes.jsx output when an AE
 // session is available.
-export function mattePairsFor(comp: CompSpec): Map<number, number> {
+export function mattePairsFor(_comp: CompSpec): Map<number, number> {
   return new Map<number, number>([
     [3, 2],
     [10, 8],

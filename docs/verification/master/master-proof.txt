@@ -1,0 +1,19 @@
+=== PV-Master Integration Proof (#45) ===
+Contact sheet: docs/verification/master/contact-sheet.webp (18 frames, 6x3, 43-beat SSOT)
+Loop check (f000 vs f479): SSIM=1.000000, diffPixels=0, meanDelta=0.0000 [PASS]
+Left column guard (x < 455, threshold >= 0.999): PASS
+  - f000: SSIM=1.000000, diffPixels=0 [PASS]
+  - f045: SSIM=0.999982, diffPixels=591 [PASS]
+  - f111: SSIM=1.000000, diffPixels=0 [PASS]
+  - f178: SSIM=1.000000, diffPixels=0 [PASS]
+  - f290: SSIM=0.999999, diffPixels=4477 [PASS]
+  - f379: SSIM=1.000000, diffPixels=0 [PASS]
+  - f446: SSIM=0.999982, diffPixels=591 [PASS]
+  - f479: SSIM=1.000000, diffPixels=0 [PASS]
+6 Boundaries (right stage x >= 460): PASS
+  - A1->A2 (B4.0) (44f->45f): delta=64.44, changed=58.4% [PASS]
+  - A2->B (B10.0) (110f->111f): delta=38.92, changed=29.0% [PASS]
+  - B->C (B16.0) (177f->178f): delta=91.66, changed=100.0% [PASS]
+  - C->D (B26.0) (289f->290f): delta=103.74, changed=100.0% [PASS]
+  - D->E (B34.0) (378f->379f): delta=1.77, changed=1.1% [PASS]
+  - E1->E2 (B40.0) (445f->446f): delta=76.31, changed=35.1% [PASS]

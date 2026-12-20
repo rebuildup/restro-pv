@@ -1,4 +1,4 @@
-import type { KeySpec, PropNode, ShapeSpec } from "../../../pv/model/types.ts";
+import type { KeySpec, PropNode, ShapeSpec } from "../../../pv/types.ts";
 import { evalExpression } from "./expr.ts";
 
 // Property evaluation for the AEP dump schema. Keyframe times are seconds in
@@ -81,7 +81,7 @@ function lerpValue(a: unknown, b: unknown, u: number): unknown {
 }
 
 // cubic-bezier solver (x parametric)
-function cubicBezier(x1: number, y1: number, x2: number, y2: number, x: number): number {
+function _cubicBezier(x1: number, y1: number, x2: number, y2: number, x: number): number {
   const cx = 3 * x1;
   const bx = 3 * (x2 - x1) - cx;
   const ax = 1 - cx - bx;
@@ -170,7 +170,7 @@ function temporalEaseValue(
   // the handles' time offsets, as fractions of the segment
   const hx0 = f0 * dt;
   const hx1 = f1 * dt;
-  let x1 = hx0;
+  const x1 = hx0;
   let x2 = dt - hx1;
   // AE never lets the two handles cross: the incoming handle is pushed
   // forward to meet the outgoing one.
@@ -228,11 +228,11 @@ function spatialLerp(
   const p1 = a.map((_, i) => (a[i] as number) + tan(ka.spOut, i));
   const p2 = b.map((_, i) => (b[i] as number) + tan(kb.spIn, i));
   const bx = (t: number, i: number) => {
-    const u_ = 1 - t;
+    const uClamped = 1 - t;
     return (
-      u_ * u_ * u_ * (a[i] as number) +
-      3 * u_ * u_ * t * p1[i] +
-      3 * u_ * t * t * p2[i] +
+      uClamped * uClamped * uClamped * (a[i] as number) +
+      3 * uClamped * uClamped * t * p1[i] +
+      3 * uClamped * t * t * p2[i] +
       t * t * t * (b[i] as number)
     );
   };

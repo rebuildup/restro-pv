@@ -1,5 +1,5 @@
 import React from "react";
-import type { PropNode } from "../../../pv/model/types.ts";
+import type { PropNode } from "../../../pv/types.ts";
 import { child, evalProp } from "./eval.ts";
 import { isTextDoc } from "./eval.ts";
 

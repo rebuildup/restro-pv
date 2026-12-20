@@ -1,4 +1,4 @@
-import type { CompSpec, LayerSpec, PropNode } from "../../../pv/model/types.ts";
+import type { CompSpec, LayerSpec, PropNode } from "../../../pv/types.ts";
 import { GENERATED_COMPS } from "../../../pv/generated/index.ts";
 import { masterComp } from "./project.ts";
 import { child, children } from "./eval.ts";
@@ -468,11 +468,11 @@ export const HERO_GROUP = new Set<number>([
 ]);
 
 export const D_HIDDEN = new Set([13]); // PV ops
-export const D_WINDOW: [number, number] = [11.71, 15.46];
+export const D_WINDOW: [number, number] = [11.7, 15.8];
 
 // Replace a layer's opacity keys with a short fade-in at `inP` and a
 // fade-out ending at `outP`, keeping full opacity between.
-function fadeOpacity(layer: LayerSpec, inP: number, outP: number): void {
+function _fadeOpacity(layer: LayerSpec, inP: number, outP: number): void {
   const opacity = child(layer.transform, "ADBE Opacity");
   if (!opacity) return;
   const fin = Math.min(inP + 0.08, outP - 0.2);
@@ -511,7 +511,7 @@ export const B_HIDDEN = new Set([
   9, 23, 166, 167, 168, 169, 171, 172, 173, 174, 175, 176, 177, 178, 179,
   264, 265, 266, 267, 301, 302, 303, 304,
 ]);
-export const B_WINDOW: [number, number] = [3.9, 7.96];
+export const B_WINDOW: [number, number] = [3.9, 8.0];
 
 // Scene-E: the dumped PV end comp lays its product copy out at x≈124 in the
 // left column with no card frame, colliding with the persistent brand
@@ -530,7 +530,7 @@ export const E_WINDOW: [number, number] = [15.44, 20.0];
 // C's "内容と動きの異なる複数作品". Hide the master reel layer; SceneC
 // authors three distinct works from the same real stroke paths.
 export const C_HIDDEN = new Set([14]); // PV reel C
-export const C_WINDOW: [number, number] = [7.96, 11.71];
+export const C_WINDOW: [number, number] = [7.4, 12.1];
 
 // Scene-A2 [1.875,3.75): the dumped "PV A2" comp (11) stays visible — its
 // FUDE rigs evaluate to opacity 0, so it renders exactly the giant-解
@@ -565,16 +565,12 @@ export const A1_TAIL_WINDOW: [number, number] = [0, 45 / 24]; // PV A2 ghost + k
 // was SceneA2's own ink stroke STROKE_004_runs4 (see SceneA2.tsx). Kept
 // hidden defensively: its dumped tail animation does drift fragments
 // toward the stage's left edge.
-export const A2_WINDOW: [number, number] = [1.875, 3.92];
-// bunkai (232) is the A3 bridge zoom. v15: hidden until 3.9s — its
-// opacity fade was retimed to 3.92-4.1 above so it arrives exactly as
-// the authored A2 stroke cluster exits (~f94), giving a sequential
-// handoff instead of the f87-94 double-hero the M3 critique flagged.
+export const A2_WINDOW: [number, number] = [1.875, 4.7];
+// bunkai (232) is hidden across the entire A2 window through B10.0 so
+// the legacy A3 bridge cannot ghost over the new A2->B cut.
 export const A2B_HIDDEN = new Set([232]); // bunkai
-export const A2B_WINDOW: [number, number] = [1.875, 3.8];
+export const A2B_WINDOW: [number, number] = [1.875, 4.7];
 
-// A2 tail: once the authored comparison hold ends (~f85), the giant-解
-// ghost would double-image the incoming bunkai A3 bridge. Hide PV A2 for
-// the bridge window; the bridge carries the upward scroll into scene B.
+// A2 tail: keep PV A2 ghost hidden through the A2->B cut.
 export const A2T_HIDDEN = new Set([11]); // PV A2 ghost
-export const A2T_WINDOW: [number, number] = [3.55, 4.3];
+export const A2T_WINDOW: [number, number] = [3.55, 4.7];

@@ -1,5 +1,0 @@
-start items=0
-setup done
-pos.numKeys => 2
-pos.isTimeVarying => true
-comp.time set

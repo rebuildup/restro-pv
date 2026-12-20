@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "status": "completed",
+  "completedAt": "2026-11-20",
+  "sourceRepository": "rebuildup/Ae_Restro (promotion/)",
+  "artifacts": [
+    "PROVENANCE.md",
+    "promotion-README.md"
+  ],
+  "notes": "Completed repository split provenance record; retained for traceability."
+}

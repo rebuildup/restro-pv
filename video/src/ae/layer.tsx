@@ -1,13 +1,13 @@
 import React from "react";
-import type { CompSpec, FootageSpec, LayerSpec, PropNode } from "../../../pv/model/types.ts";
+import type { CompSpec, FootageSpec, LayerSpec, PropNode } from "../../../pv/types.ts";
 import { child, children, evalProp } from "./eval.ts";
 import { VectorShapes, vectorSilhouette } from "./shapes.tsx";
 import { LayerEffects } from "./effects.tsx";
 import { TextLayer } from "./text.tsx";
 import { compByIndex, footageByName, footageSize } from "./project.ts";
-import { cssMatrix3d, mIdentity, mMultiply, mScreenFromClip, mLookAt, mPerspective, type Mat4 } from "./mat4.ts";
+import { cssMatrix3d, mMultiply, mScreenFromClip, mLookAt, mPerspective, type Mat4 } from "./mat4.ts";
 import { worldMatrix, layerTransform } from "./transform.ts";
-import { staticFile, useCurrentFrame, useVideoConfig, Sequence } from "remotion";
+import { staticFile, useCurrentFrame, Sequence } from "remotion";
 import { Video, Audio, Img } from "remotion";
 
 export interface RenderCtx {

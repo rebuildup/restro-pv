@@ -23,7 +23,7 @@ import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import * as acorn from "acorn";
 
-import { AE_RUNTIME } from "../pv/runtime/aeRuntime.ts";
+import { AE_RUNTIME } from "../pv/runtime.ts";
 import { checkEs3 } from "./lib/es3-check.ts";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");

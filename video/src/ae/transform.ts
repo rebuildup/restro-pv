@@ -1,5 +1,5 @@
-import type { LayerSpec, PropNode } from "../../../pv/model/types.ts";
-import { child, evalNum, evalProp, evalVec } from "./eval.ts";
+import type { LayerSpec, PropNode } from "../../../pv/types.ts";
+import { child, evalNum, evalVec } from "./eval.ts";
 import {
   mIdentity,
   mMultiply,

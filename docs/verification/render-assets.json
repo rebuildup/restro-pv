@@ -1,0 +1,67 @@
+{
+  "syncedAt": "2026-12-20T16:29:57.223Z",
+  "source": "assets/",
+  "renderTarget": "public/assets/",
+  "files": [
+    {
+      "path": "images/Ae.png",
+      "bytes": 5088,
+      "sha256_16": "97fecd60cc921c11"
+    },
+    {
+      "path": "images/samune-master.png",
+      "bytes": 141303,
+      "sha256_16": "fcaffafc942b26cf"
+    },
+    {
+      "path": "images/samune-v1.png",
+      "bytes": 32255,
+      "sha256_16": "233094c5c2effab7"
+    },
+    {
+      "path": "media/bgm.mp3",
+      "bytes": 481533,
+      "sha256_16": "d3f9cac6cf2285e4"
+    },
+    {
+      "path": "media/grunge.mp4",
+      "bytes": 33229276,
+      "sha256_16": "defcd9cdd19354c8"
+    },
+    {
+      "path": "rec/decompose-ops.mp4",
+      "bytes": 1921790,
+      "sha256_16": "8927b5b11dd61a1a"
+    },
+    {
+      "path": "rec/decompose-take2.mp4",
+      "bytes": 458072,
+      "sha256_16": "fbf9e00ad711d585"
+    },
+    {
+      "path": "rec/merge-ui.mp4",
+      "bytes": 512866,
+      "sha256_16": "a7546274d76d026d"
+    },
+    {
+      "path": "rec/refine-ui.mp4",
+      "bytes": 751613,
+      "sha256_16": "5cf995cd9ee7fb46"
+    },
+    {
+      "path": "rec/reprocess.mp4",
+      "bytes": 1867004,
+      "sha256_16": "29e310c9d1145b4f"
+    },
+    {
+      "path": "rec/stroke-animate.mp4",
+      "bytes": 2119771,
+      "sha256_16": "266859f2c6598b43"
+    },
+    {
+      "path": "rec/stroke-edit.mp4",
+      "bytes": 437951,
+      "sha256_16": "ec18f2840ecf9434"
+    }
+  ]
+}

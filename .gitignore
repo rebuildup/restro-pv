@@ -1,3 +1,9 @@
+# Secrets (AG-SEC-001)
+.env
+.env.*
+!.env.example
+!.env.schema
+
 # Dependencies / build output
 node_modules/
 dist/
