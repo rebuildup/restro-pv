@@ -1,5 +1,5 @@
 import React from "react";
-import { COLOR, TYPE } from "../design/tokens.ts";
+import { COLOR, GRID, TOKENS, TYPE } from "../design/tokens.ts";
 import {
   clamp01,
   compStrokes,
@@ -12,7 +12,13 @@ import type { StrokeItem } from "./glyph.tsx";
 import { deriveFudeRoles } from "../design/strokeSemantics.ts";
 import { eEntry } from "../design/world.ts";
 import { aepTravel } from "../design/easing.ts";
-import { ECUE } from "../design/timeScore.ts";
+import {
+  beatToFrame,
+  CUT_BEATS,
+  easeInCubic,
+  ECUE,
+  expoOut,
+} from "../design/timeScore.ts";
 import { STAGE_MIN_X } from "../layout/zones.ts";
 import { CompView, type RenderCtx } from "../ae/layer.tsx";
 import {
@@ -486,6 +492,359 @@ export const SceneE: React.FC<{ t: number }> = ({ t }) => {
           })}
         </div>
       )}
+    </div>
+  );
+};
+
+// ---------------------------------------------------------------------------
+// Storyboard SSOT implementation (Issue #44 — docs/design/11-storyboard-spec.md)
+// ---------------------------------------------------------------------------
+
+interface StoryboardStroke {
+  kind: "polygon" | "path";
+  data: string;
+  fill: string;
+  /** Brush-axis entry/exit offset vector (px). */
+  ox: number;
+  oy: number;
+  /** Local stagger index within its glyph wave (delay = stagger * 1.5f). */
+  stagger: number;
+}
+
+const E1_STROKES: readonly StoryboardStroke[] = [
+  // 「販」 (6 closed contour strokes)
+  { kind: "polygon", data: "10,72 26,72 26,198 10,198", fill: TOKENS.raw, ox: 0, oy: -18, stagger: 0 },
+  { kind: "polygon", data: "16,72 82,72 82,198 66,198 66,86 16,86", fill: TOKENS.accent, ox: 8, oy: -12, stagger: 1 },
+  { kind: "polygon", data: "22,112 70,112 70,124 22,124", fill: TOKENS.muted, ox: -14, oy: 0, stagger: 2 },
+  { kind: "polygon", data: "22,152 70,152 70,164 22,164", fill: TOKENS.muted, ox: 14, oy: 0, stagger: 3 },
+  { kind: "polygon", data: "24,206 40,210 20,250 4,242", fill: TOKENS.raw, ox: -8, oy: 10, stagger: 4 },
+  { kind: "polygon", data: "52,210 68,204 86,240 70,248", fill: TOKENS.accent, ox: 8, oy: 10, stagger: 5 },
+  // 「反」 (4 closed contour strokes)
+  { kind: "polygon", data: "98,76 176,76 176,92 98,92", fill: TOKENS.raw, ox: 12, oy: -10, stagger: 1 },
+  { kind: "path", data: "M 94 82 L 110 82 C 110 152, 104 206, 88 246 L 74 238 C 88 200, 94 148, 94 82 Z", fill: TOKENS.raw, ox: -10, oy: 14, stagger: 2 },
+  { kind: "path", data: "M 108 124 L 176 124 C 166 182, 142 224, 106 250 L 96 236 C 128 214, 148 178, 156 140 L 108 140 Z", fill: TOKENS.accent, ox: 12, oy: 0, stagger: 3 },
+  { kind: "path", data: "M 110 150 L 126 144 C 142 184, 162 216, 184 238 L 172 252 C 148 228, 128 194, 110 150 Z", fill: TOKENS.raw, ox: 8, oy: 12, stagger: 4 },
+  // 「売」 (6 closed contour strokes)
+  { kind: "polygon", data: "212,84 354,84 354,100 212,100", fill: TOKENS.accent, ox: 0, oy: -16, stagger: 2 },
+  { kind: "polygon", data: "275,56 291,56 291,134 275,134", fill: TOKENS.raw, ox: 0, oy: -12, stagger: 3 },
+  { kind: "polygon", data: "230,122 336,122 336,138 230,138", fill: TOKENS.muted, ox: -14, oy: 0, stagger: 4 },
+  { kind: "polygon", data: "198,158 368,158 358,194 342,190 348,174 214,174 214,194 198,194", fill: TOKENS.raw, ox: 0, oy: 6, stagger: 5 },
+  { kind: "path", data: "M 252 184 L 268 186 C 262 224, 242 246, 208 256 L 202 240 C 232 232, 246 214, 252 184 Z", fill: TOKENS.accent, ox: -12, oy: 12, stagger: 6 },
+  { kind: "path", data: "M 296 184 L 312 184 L 312 232 C 312 238, 316 240, 348 240 L 352 222 L 368 226 L 360 256 L 310 256 C 300 256, 296 248, 296 236 Z", fill: TOKENS.raw, ox: 12, oy: 12, stagger: 7 },
+  // 「中」 (4 closed contour strokes)
+  { kind: "polygon", data: "398,106 414,106 414,202 398,202", fill: TOKENS.raw, ox: -12, oy: 0, stagger: 4 },
+  { kind: "polygon", data: "404,106 546,106 546,202 530,202 530,122 404,122", fill: TOKENS.muted, ox: 12, oy: -8, stagger: 5 },
+  { kind: "polygon", data: "404,186 540,186 540,202 404,202", fill: TOKENS.raw, ox: 0, oy: 10, stagger: 6 },
+  { kind: "polygon", data: "463,52 481,52 481,256 463,256", fill: TOKENS.accent, ox: 0, oy: -20, stagger: 7 },
+  // 「B」 (3 closed contour strokes)
+  { kind: "polygon", data: "12,350 32,350 32,456 12,456", fill: TOKENS.accent, ox: -14, oy: 0, stagger: 3 },
+  { kind: "path", data: "M 22 350 L 66 350 C 92 350, 94 406, 66 406 L 22 406 L 22 390 L 62 390 C 74 390, 74 366, 62 366 L 22 366 Z", fill: TOKENS.accent, ox: 10, oy: -10, stagger: 4 },
+  { kind: "path", data: "M 22 398 L 70 398 C 98 398, 98 456, 70 456 L 22 456 L 22 440 L 66 440 C 78 440, 78 414, 66 414 L 22 414 Z", fill: TOKENS.raw, ox: 12, oy: 12, stagger: 5 },
+  // 「O1」 (2 closed contour strokes)
+  { kind: "path", data: "M 164 350 C 116 350, 116 456, 164 456 L 164 438 C 138 438, 138 368, 164 368 Z", fill: TOKENS.raw, ox: -10, oy: -8, stagger: 4 },
+  { kind: "path", data: "M 164 350 C 212 350, 212 456, 164 456 L 164 438 C 190 438, 190 368, 164 368 Z", fill: TOKENS.accent, ox: 10, oy: 8, stagger: 5 },
+  // 「O2」 (2 closed contour strokes)
+  { kind: "path", data: "M 232 403 C 232 350, 326 350, 326 403 L 308 403 C 308 370, 250 370, 250 403 Z", fill: TOKENS.raw, ox: 0, oy: -12, stagger: 5 },
+  { kind: "path", data: "M 232 403 C 232 456, 326 456, 326 403 L 308 403 C 308 436, 250 436, 250 403 Z", fill: TOKENS.muted, ox: 0, oy: 12, stagger: 6 },
+  // 「T」 (2 closed contour strokes)
+  { kind: "polygon", data: "342,350 428,350 428,368 342,368", fill: TOKENS.accent, ox: 0, oy: -14, stagger: 6 },
+  { kind: "polygon", data: "375,364 395,364 395,456 375,456", fill: TOKENS.raw, ox: 0, oy: 12, stagger: 7 },
+  // 「H」 (3 closed contour strokes)
+  { kind: "polygon", data: "444,350 464,350 464,456 444,456", fill: TOKENS.raw, ox: -8, oy: -10, stagger: 7 },
+  { kind: "polygon", data: "454,394 524,394 524,412 454,412", fill: TOKENS.accent, ox: 14, oy: 0, stagger: 8 },
+  { kind: "polygon", data: "514,350 534,350 534,456 514,456", fill: TOKENS.raw, ox: 8, oy: 10, stagger: 9 },
+];
+
+const E1_START_FRAME = beatToFrame(CUT_BEATS.E1[0]); // 379f (B34.0)
+const E1_SETTLE_BEAT = 36.0;
+const E1_SWEEP_START_BEAT = 39.2;
+const E1_SWEEP_END_BEAT = CUT_BEATS.E1[1]; // B40.0 (446f)
+const E1_STAGGER_FRAMES = 1.5;
+const E1_STROKE_SETTLE_FRAMES = 8.0;
+
+const E2_START_BEAT = CUT_BEATS.E2[0]; // B40.0 (446f)
+const E2_LAND_END_BEAT = 41.0;
+
+/**
+ * Storyboard-faithful Scene E (Issue #44).
+ *
+ * - E1 (B34.0–40.0 / 379–446f): Solo 「販売中 / BOOTH」 hero built from exact
+ *   closed filled-contour polygons/paths with 1.5f stagger entry (expoOut),
+ *   clean static hold (B36.0–39.2), and brush-vector sweep-out (easeInCubic).
+ *   Zero 「解」, zero URL, zero buttons/badges/cards.
+ * - E2 (B40.0–43.0 / 446–480f): Smooth expoOut settle into the exact 3D
+ *   tilted 「解」 composition, holding 100% identical to A1 B0 across B41–43.
+ */
+export const SceneEStoryboard: React.FC<{ beat: number; frame: number }> = ({
+  beat,
+  frame,
+}) => {
+  const isE1 = beat >= CUT_BEATS.E1[0] && beat < CUT_BEATS.E1[1];
+  const isE2 = beat >= E2_START_BEAT;
+
+  if (!isE1 && !isE2) return null;
+
+  return (
+    <div
+      style={{
+        position: "absolute",
+        left: 0,
+        top: 0,
+        width: GRID.w,
+        height: GRID.h,
+        overflow: "hidden",
+        pointerEvents: "none",
+      }}
+    >
+      <svg
+        width={GRID.w}
+        height={GRID.h}
+        viewBox={`0 0 ${GRID.w} ${GRID.h}`}
+        role="img"
+        aria-label="Scene E closing"
+        style={{ display: "block" }}
+      >
+        <defs>
+          <clipPath id="scene-e-storyboard-stage-clip">
+            <rect
+              x={GRID.leftGuardX}
+              y={0}
+              width={GRID.w - GRID.leftGuardX}
+              height={GRID.h}
+            />
+          </clipPath>
+        </defs>
+
+        <g clipPath="url(#scene-e-storyboard-stage-clip)">
+          {isE1 && (() => {
+            const elapsedFrames = frame - E1_START_FRAME;
+            const inProgress = clamp01(
+              seg(beat, CUT_BEATS.E1[0], E1_SETTLE_BEAT),
+            );
+            const inHold =
+              beat >= E1_SETTLE_BEAT && beat < E1_SWEEP_START_BEAT;
+            const isSweeping = beat >= E1_SWEEP_START_BEAT;
+            const sweepRaw = clamp01(
+              seg(beat, E1_SWEEP_START_BEAT, E1_SWEEP_END_BEAT),
+            );
+            const sweepEase = easeInCubic(sweepRaw);
+            const guideOpacity = isSweeping
+              ? 0
+              : clamp01(1 - expoOut(inProgress));
+            const ruleAccentEnd = inHold
+              ? 144
+              : isSweeping
+                ? 144 * (1 - sweepEase) + 6 * sweepEase
+                : 290 * expoOut(inProgress) + (144 - 290) * clamp01(seg(beat, 35.4, E1_SETTLE_BEAT));
+            const ruleBlackEnd = inHold
+              ? 548
+              : isSweeping
+                ? 548 * (1 - sweepEase) + 6 * sweepEase
+                : 6 + (548 - 6) * expoOut(clamp01(seg(beat, 34.8, E1_SETTLE_BEAT)));
+
+            return (
+              <g transform="translate(494, 210)">
+                {/* Clean static hold (B36.0–39.2) */}
+                {inHold ? (
+                  <>
+                    <text
+                      x="0"
+                      y="230"
+                      fontSize="184"
+                      fontWeight="900"
+                      fill={TOKENS.raw}
+                      letterSpacing="6"
+                      fontFamily="sans-serif"
+                    >
+                      販売中
+                    </text>
+                    <line
+                      x1="6"
+                      y1="292"
+                      x2="548"
+                      y2="292"
+                      stroke={TOKENS.raw}
+                      strokeWidth="3.5"
+                    />
+                    <line
+                      x1="6"
+                      y1="292"
+                      x2="144"
+                      y2="292"
+                      stroke={TOKENS.accent}
+                      strokeWidth="6.5"
+                    />
+                    <text
+                      x="4"
+                      y="455"
+                      fontSize="136"
+                      fontWeight="900"
+                      fill={TOKENS.raw}
+                      letterSpacing="6"
+                      fontFamily="sans-serif"
+                    >
+                      <tspan fill={TOKENS.accent}>B</tspan>OOTH
+                    </text>
+                  </>
+                ) : (
+                  <>
+                    {/* Subtle dashed guide silhouette fading out during entry */}
+                    {guideOpacity > 0.01 && (
+                      <g opacity={guideOpacity}>
+                        <text
+                          x="0"
+                          y="230"
+                          fontSize="184"
+                          fontWeight="900"
+                          fill="none"
+                          stroke="#D4D4D8"
+                          strokeWidth="1.5"
+                          strokeDasharray="5 5"
+                          letterSpacing="6"
+                          fontFamily="sans-serif"
+                        >
+                          販売中
+                        </text>
+                        <text
+                          x="4"
+                          y="455"
+                          fontSize="136"
+                          fontWeight="900"
+                          fill="none"
+                          stroke="#D4D4D8"
+                          strokeWidth="1.5"
+                          strokeDasharray="5 5"
+                          letterSpacing="6"
+                          fontFamily="sans-serif"
+                        >
+                          BOOTH
+                        </text>
+                      </g>
+                    )}
+
+                    {/* Exact closed filled-contour strokes entering (B34–36) or sweeping out (B39.2–40) */}
+                    {E1_STROKES.map((s, idx) => {
+                      let tx = 0;
+                      let ty = 0;
+                      let opacity = 1;
+
+                      if (isSweeping) {
+                        const strokeSweep = easeInCubic(
+                          clamp01(sweepRaw * 1.15 - s.stagger * 0.015),
+                        );
+                        const dirX = s.ox === 0 ? 1 : Math.sign(s.ox);
+                        const dirY = s.oy === 0 ? -0.35 : Math.sign(s.oy);
+                        tx = (s.ox + dirX * 92) * strokeSweep;
+                        ty = (s.oy + dirY * 68) * strokeSweep;
+                        opacity = 1 - strokeSweep;
+                      } else {
+                        const delayFrames = s.stagger * E1_STAGGER_FRAMES;
+                        const localU = clamp01(
+                          (elapsedFrames - delayFrames) /
+                            E1_STROKE_SETTLE_FRAMES,
+                        );
+                        const settled = expoOut(localU);
+                        tx = s.ox * (1 - settled);
+                        ty = s.oy * (1 - settled);
+                        opacity = localU > 0 ? clamp01(0.25 + settled * 0.75) : 0;
+                      }
+
+                      if (opacity <= 0.005) return null;
+
+                      const transform = `translate(${tx.toFixed(2)}, ${ty.toFixed(2)})`;
+                      return s.kind === "polygon" ? (
+                        <polygon
+                          key={idx}
+                          points={s.data}
+                          fill={s.fill}
+                          transform={transform}
+                          opacity={opacity}
+                        />
+                      ) : (
+                        <path
+                          key={idx}
+                          d={s.data}
+                          fill={s.fill}
+                          transform={transform}
+                          opacity={opacity}
+                        />
+                      );
+                    })}
+
+                    {/* Vermilion / black rule at y=292 */}
+                    {ruleBlackEnd > 6.5 && (
+                      <line
+                        x1="6"
+                        y1="292"
+                        x2={ruleBlackEnd.toFixed(2)}
+                        y2="292"
+                        stroke={TOKENS.raw}
+                        strokeWidth="3.5"
+                      />
+                    )}
+                    {ruleAccentEnd > 6.5 && (
+                      <line
+                        x1="6"
+                        y1="292"
+                        x2={ruleAccentEnd.toFixed(2)}
+                        y2="292"
+                        stroke={TOKENS.accent}
+                        strokeWidth="6.5"
+                      />
+                    )}
+                  </>
+                )}
+              </g>
+            );
+          })()}
+
+          {isE2 && (() => {
+            const isSettled = beat >= E2_LAND_END_BEAT;
+            if (isSettled) {
+              // 100% pixel-identical to A1 B0 (0f === 479f seamless loop)
+              return (
+                <g transform="translate(500, 120) skewY(-6)">
+                  <text
+                    x="-10"
+                    y="640"
+                    fontSize="660"
+                    fontWeight="900"
+                    fill={TOKENS.raw}
+                    fontFamily="sans-serif"
+                  >
+                    解
+                  </text>
+                </g>
+              );
+            }
+
+            // Smooth expoOut settle landing strictly by B41.0
+            const settle = expoOut(
+              clamp01(seg(beat, E2_START_BEAT, E2_LAND_END_BEAT)),
+            );
+            const dx = 36 * (1 - settle);
+            const dy = 28 * (1 - settle);
+            const scale = 1 + 0.06 * (1 - settle);
+            return (
+              <g
+                transform={`translate(${(500 + dx).toFixed(2)}, ${(120 + dy).toFixed(2)}) skewY(-6) scale(${scale.toFixed(4)})`}
+                opacity={clamp01(0.35 + settle * 0.65)}
+              >
+                <text
+                  x="-10"
+                  y="640"
+                  fontSize="660"
+                  fontWeight="900"
+                  fill={TOKENS.raw}
+                  fontFamily="sans-serif"
+                >
+                  解
+                </text>
+              </g>
+            );
+          })()}
+        </g>
+      </svg>
     </div>
   );
 };

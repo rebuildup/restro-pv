@@ -29,9 +29,21 @@ import {
   MASTER_GRID,
   buildSceneBAccordionRig,
 } from "../design/rig.ts";
-import { easeInOutCubic, seg } from "../design/timeScore.ts";
+import {
+  CUT_BEATS,
+  beatToFrame,
+  easeInOutCubic,
+  expoOut,
+  seg,
+} from "../design/timeScore.ts";
 import { bEntry } from "../design/world.ts";
-import { COLOR, STEP, STEP_INFERRED_FILL } from "../design/tokens.ts";
+import {
+  COLOR,
+  GRID,
+  STEP,
+  STEP_INFERRED_FILL,
+  TOKENS,
+} from "../design/tokens.ts";
 
 // Scene B [3.9, 7.96) per SPEC §5 B.
 //
@@ -1709,6 +1721,412 @@ const appear = ramp(t, 3.9, 4.3);
           </div>
         );
       })}
+    </div>
+  );
+};
+
+// ---------------------------------------------------------------------------
+// SSOT Storyboard Scene B (Issue #41, docs/design/11-storyboard-spec.md)
+// Edge-to-edge horizontal filter band over a fixed giant 「筆」 hero.
+// All coordinates match docs/design/storyboard/render-stage.js 1:1.
+// ---------------------------------------------------------------------------
+
+const SB_FONT_FAMILY =
+  "'Noto Sans JP', 'Hiragino Sans', 'Zen Kaku Gothic Antique', sans-serif";
+const SB_BAND_X = GRID.leftGuardX; // 460
+const SB_BAND_W = GRID.w - GRID.leftGuardX; // 620
+const SB_BAND_FILL_OPACITY = 0.93;
+
+const SB_STEP_BANDS = {
+  s01: { y: 156, h: 360 },
+  s03: { y: 196, h: 400 },
+  s04: { y: 116, h: 840 },
+} as const;
+
+type SeparatedStroke =
+  | {
+      kind: "path";
+      d: string;
+      fill: string;
+      offset: readonly [number, number];
+    }
+  | {
+      kind: "polygon";
+      points: string;
+      fill: string;
+      offset: readonly [number, number];
+    };
+
+/**
+ * Closed filled-contour separated strokes of 「筆」 matching render-stage.js.
+ * The central vertical stroke (x=756..792, y=412..892, #E51515) is one single
+ * unbroken closed polygon with no horizontal slicing.
+ */
+const SB_SEPARATED_STROKES: readonly SeparatedStroke[] = [
+  {
+    kind: "path",
+    d: "M 612 296 L 648 304 C 630 356, 602 406, 566 444 L 534 426 C 568 390, 594 344, 612 296 Z",
+    fill: TOKENS.secondary,
+    offset: [-14, -10],
+  },
+  {
+    kind: "polygon",
+    points: "602,344 742,344 742,374 592,374",
+    fill: TOKENS.muted,
+    offset: [-8, -14],
+  },
+  {
+    kind: "polygon",
+    points: "650,378 678,372 698,430 670,436",
+    fill: TOKENS.accent,
+    offset: [-10, 6],
+  },
+  {
+    kind: "path",
+    d: "M 838 296 L 874 304 C 858 354, 834 402, 804 438 L 774 420 C 802 386, 824 342, 838 296 Z",
+    fill: TOKENS.muted,
+    offset: [10, -12],
+  },
+  {
+    kind: "polygon",
+    points: "834,344 1004,344 1004,374 826,374",
+    fill: TOKENS.raw,
+    offset: [14, -8],
+  },
+  {
+    kind: "polygon",
+    points: "894,378 922,372 942,430 914,436",
+    fill: TOKENS.secondary,
+    offset: [12, 6],
+  },
+  {
+    kind: "polygon",
+    points: "586,454 952,454 952,608 920,608 920,484 586,484",
+    fill: TOKENS.muted,
+    offset: [8, -6],
+  },
+  {
+    kind: "polygon",
+    points: "528,518 1020,518 1020,548 528,548",
+    fill: TOKENS.secondary,
+    offset: [-12, 0],
+  },
+  {
+    kind: "polygon",
+    points: "586,580 952,580 952,608 586,608",
+    fill: TOKENS.raw,
+    offset: [10, 4],
+  },
+  {
+    kind: "polygon",
+    points: "566,640 968,640 968,668 566,668",
+    fill: TOKENS.muted,
+    offset: [-10, 8],
+  },
+  {
+    kind: "polygon",
+    points: "528,700 1020,700 1020,730 528,730",
+    fill: TOKENS.raw,
+    offset: [12, 12],
+  },
+  {
+    kind: "polygon",
+    points: "756,412 792,412 792,892 756,892",
+    fill: TOKENS.accent,
+    offset: [0, 14],
+  },
+];
+
+const GiantFude: React.FC<{
+  fill: string;
+  stroke?: string;
+  strokeWidth?: number;
+}> = ({ fill, stroke = "none", strokeWidth = 0 }) => (
+  <text
+    x={488}
+    y={800}
+    fontSize={600}
+    fontWeight={900}
+    fill={fill}
+    stroke={stroke}
+    strokeWidth={strokeWidth}
+    fontFamily={SB_FONT_FAMILY}
+  >
+    筆
+  </text>
+);
+
+const lerp = (a: number, b: number, t: number): number => a + (b - a) * t;
+
+export const SceneBStoryboard: React.FC<{ beat: number; frame: number }> = ({
+  beat,
+  frame,
+}) => {
+  // Suppress unused warning while keeping frame available in the public contract.
+  void frame;
+
+  const bStart = CUT_BEATS.B[0]; // 10.0
+  const bEnd = CUT_BEATS.B[1]; // 16.0
+  const b03 = 12.0;
+  const b04 = 14.2;
+  const bExit = 15.5;
+
+  const isStep04 = beat >= b04;
+  const isStep03 = beat >= b03 && beat < b04;
+  const stepCode = isStep04 ? "04" : isStep03 ? "03" : "01";
+
+  // Smooth band geometry transitions using expoOut (settled before each board beat).
+  const to03 = expoOut(seg(beat, b03, b03 + 0.45));
+  const to04 = expoOut(seg(beat, b04, b04 + 0.35));
+
+  const bandY01to03 = lerp(SB_STEP_BANDS.s01.y, SB_STEP_BANDS.s03.y, to03);
+  const bandH01to03 = lerp(SB_STEP_BANDS.s01.h, SB_STEP_BANDS.s03.h, to03);
+  const bandY = lerp(bandY01to03, SB_STEP_BANDS.s04.y, to04);
+  const bandH = lerp(bandH01to03, SB_STEP_BANDS.s04.h, to04);
+
+  // Subtle step-03 inset reveal (settled cleanly before B12.8 PEAK board).
+  const insetProgress = expoOut(seg(beat, b03 + 0.15, b03 + 0.55));
+  const insetOpacity = isStep03 ? insetProgress : 0;
+
+  // Step-04 separation converges smoothly with expoOut onto exact SSOT polygons.
+  const s04Settle = expoOut(seg(beat, b04, b04 + 0.6));
+  const sepFactor = 1 - s04Settle;
+
+  // Smooth B -> C left-push transition over B15.5-16.0 as Scene C enters from x=1080.
+  const exitProgress = easeInOutCubic(seg(beat, bExit, bEnd));
+  const exitTranslateX = -exitProgress * SB_BAND_W;
+
+  // Deterministic frame-based sanity reference for timeline alignment.
+  const isActive = beat >= bStart && beat <= bEnd;
+  const _startFrame = beatToFrame(bStart);
+  void _startFrame;
+
+  if (!isActive) return null;
+
+  return (
+    <div
+      style={{
+        position: "absolute",
+        left: SB_BAND_X,
+        top: 0,
+        width: SB_BAND_W,
+        height: GRID.h,
+        overflow: "hidden",
+        pointerEvents: "none",
+      }}
+    >
+      <svg
+        width={GRID.w}
+        height={GRID.h}
+        viewBox={`0 0 ${GRID.w} ${GRID.h}`}
+        style={{
+          position: "absolute",
+          left: -SB_BAND_X,
+          top: 0,
+          overflow: "hidden",
+        }}
+      >
+        <defs>
+          <clipPath id="sb-b-right-stage">
+            <rect x={SB_BAND_X} y={0} width={SB_BAND_W} height={GRID.h} />
+          </clipPath>
+          <clipPath id="sb-b-filter-band">
+            <rect x={SB_BAND_X} y={bandY} width={SB_BAND_W} height={bandH} />
+          </clipPath>
+          <clipPath id="sb-b-aux-inset">
+            <rect x={1} y={1} width={310} height={310} />
+          </clipPath>
+        </defs>
+        <title>Scene B Storyboard</title>
+
+        <g clipPath="url(#sb-b-right-stage)">
+          <g transform={`translate(${exitTranslateX}, 0)`}>
+            {/* Fixed giant raw 「筆」 hero (never moves or shrinks across B10-B16). */}
+            <GiantFude fill={TOKENS.raw} />
+
+            {/* Full-width hairline filter band surface (x=460..1080). */}
+            <rect
+              x={SB_BAND_X}
+              y={bandY}
+              width={SB_BAND_W}
+              height={bandH}
+              fill={TOKENS.paper}
+              fillOpacity={SB_BAND_FILL_OPACITY}
+            />
+
+            {/* Clipped internal filter content. */}
+            <g clipPath="url(#sb-b-filter-band)">
+              {!isStep03 && !isStep04 && (
+                <>
+                  <GiantFude
+                    fill="rgba(229,21,21,0.14)"
+                    stroke={TOKENS.accent}
+                    strokeWidth={4.5}
+                  />
+                  <rect
+                    x={556}
+                    y={246}
+                    width={132}
+                    height={132}
+                    fill="none"
+                    stroke={TOKENS.raw}
+                    strokeWidth={1.5}
+                    strokeDasharray="6 4"
+                  />
+                </>
+              )}
+
+              {isStep03 && (
+                <>
+                  <GiantFude
+                    fill="rgba(29,78,216,0.18)"
+                    stroke={TOKENS.secondary}
+                    strokeWidth={4}
+                  />
+                  <rect
+                    x={574}
+                    y={264}
+                    width={96}
+                    height={96}
+                    fill="none"
+                    stroke={TOKENS.accent}
+                    strokeWidth={2}
+                    strokeDasharray="6 4"
+                  />
+                </>
+              )}
+
+              {isStep04 && (
+                <>
+                  <GiantFude fill="none" stroke="#E4E4E7" strokeWidth={1.5} />
+                  {SB_SEPARATED_STROKES.map((s, idx) => {
+                    const tx = s.offset[0] * sepFactor;
+                    const ty = s.offset[1] * sepFactor;
+                    if (s.kind === "path") {
+                      return (
+                        <path
+                          key={`sb-s-${idx}`}
+                          d={s.d}
+                          fill={s.fill}
+                          transform={`translate(${tx}, ${ty})`}
+                        />
+                      );
+                    }
+                    return (
+                      <polygon
+                        key={`sb-s-${idx}`}
+                        points={s.points}
+                        fill={s.fill}
+                        transform={`translate(${tx}, ${ty})`}
+                      />
+                    );
+                  })}
+                  <rect
+                    x={1044}
+                    y={SB_STEP_BANDS.s04.y}
+                    width={36}
+                    height={SB_STEP_BANDS.s04.h}
+                    fill="#111216"
+                  />
+                </>
+              )}
+            </g>
+
+            {/* Top and bottom 1.5px hairlines bounding the filter band. */}
+            <line
+              x1={SB_BAND_X}
+              y1={bandY}
+              x2={GRID.w}
+              y2={bandY}
+              stroke={TOKENS.raw}
+              strokeWidth={1.5}
+            />
+            <line
+              x1={SB_BAND_X}
+              y1={bandY + bandH}
+              x2={GRID.w}
+              y2={bandY + bandH}
+              stroke={TOKENS.raw}
+              strokeWidth={1.5}
+            />
+
+            {/* Minimal step index code (no verbose explanation banner). */}
+            <text
+              x={478}
+              y={bandY - 12}
+              fontSize={16}
+              fontWeight={800}
+              fill={TOKENS.accent}
+              letterSpacing={1.5}
+              fontFamily="monospace"
+            >
+              {stepCode}
+            </text>
+
+            {/* Step 03 lower-right rectilinear inset + leader line. */}
+            {isStep03 && (
+              <g opacity={insetOpacity}>
+                <line
+                  x1={654}
+                  y1={358}
+                  x2={736}
+                  y2={648}
+                  stroke={TOKENS.raw}
+                  strokeWidth={1.5}
+                  strokeDasharray="5 4"
+                />
+                <g transform="translate(736, 648)">
+                  <rect
+                    x={0}
+                    y={0}
+                    width={312}
+                    height={312}
+                    fill="#FFFFFF"
+                    stroke={TOKENS.raw}
+                    strokeWidth={1.5}
+                  />
+                  <g clipPath="url(#sb-b-aux-inset)">
+                    <path
+                      d="M 78 0 L 128 0 C 122 108, 102 214, 62 312 L 10 312 C 52 214, 72 108, 78 0 Z"
+                      fill="rgba(29,78,216,0.22)"
+                      stroke={TOKENS.secondary}
+                      strokeWidth={2}
+                    />
+                    <polygon
+                      points="64,124 312,124 312,184 56,184"
+                      fill="rgba(29,78,216,0.24)"
+                      stroke={TOKENS.secondary}
+                      strokeWidth={2}
+                    />
+                    <path
+                      d="M 164 152 L 204 148 C 224 204, 246 258, 268 312 L 214 312 C 194 258, 178 206, 164 152 Z"
+                      fill="rgba(229,21,21,0.26)"
+                      stroke={TOKENS.accent}
+                      strokeWidth={3}
+                    />
+                    <circle
+                      cx={164}
+                      cy={152}
+                      r={7}
+                      fill={TOKENS.accent}
+                      stroke="#FFFFFF"
+                      strokeWidth={2.5}
+                    />
+                    <circle
+                      cx={204}
+                      cy={148}
+                      r={7}
+                      fill={TOKENS.accent}
+                      stroke="#FFFFFF"
+                      strokeWidth={2.5}
+                    />
+                  </g>
+                </g>
+              </g>
+            )}
+          </g>
+        </g>
+      </svg>
     </div>
   );
 };

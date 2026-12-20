@@ -1,5 +1,6 @@
 import React from "react";
-import { TYPE } from "../design/tokens.ts";
+import { GRID, TOKENS, TYPE } from "../design/tokens.ts";
+import { CUT_BEATS, SEC_PER_BEAT } from "../design/timeScore.ts";
 import {
   rampQuadratic,
   clamp01,
@@ -1605,6 +1606,894 @@ export const SceneC: React.FC<{ t: number; leadIn?: number }> = ({ t, leadIn }) 
             );
           })}
         </div>
+      </div>
+    </div>
+  );
+};
+
+// ===========================================================================
+// SceneCStoryboard — Issue #42 (Cut C, B16.0–B26.0)
+// SSOT: docs/design/11-storyboard-spec.md & docs/design/storyboard/render-pieces.js
+//
+// Full-bleed cropped 2-row gallery strip inside the fixed right stage window
+// x in [460, 1080]. All 10 works (00..09) use closed filled-contour vector
+// geometry ported 1:1 from render-pieces.js with distinct deterministic
+// per-stroke motion grammars driven by `beat`. Zero Math.random(), zero Web
+// card chrome/borders/rounded corners/shadows, zero in-frame labels.
+// ===========================================================================
+
+const SB_TILE_W = 290;
+const SB_TILE_H = 442;
+const SB_PITCH = 312;
+const SB_TOP_Y = 86;
+const SB_BOTTOM_Y = 558;
+const SB_TOP_START_X = 340;
+const SB_BOTTOM_START_X = 300;
+const SB_TOP_VEL_PX_S = -220;
+const SB_BOTTOM_VEL_PX_S = -202;
+
+const SB_STAGE_X = GRID.leftGuardX;
+const SB_STAGE_W = GRID.w - GRID.leftGuardX;
+
+const SB_EDITORIAL_GROUNDS = {
+  dark: "#111216",
+  warmPaper: "#FAF8F4",
+  stone: "#EAEAE6",
+  slate: "#181A20",
+  white: "#FFFFFF",
+  guide: "#D4D4D8",
+} as const;
+
+type GalleryWorkId =
+  | "00"
+  | "01"
+  | "02"
+  | "03"
+  | "04"
+  | "05"
+  | "06"
+  | "07"
+  | "08"
+  | "09";
+
+const SB_TOP_ROW_IDS: readonly GalleryWorkId[] = ["00", "01", "02", "06", "08"];
+const SB_BOTTOM_ROW_IDS: readonly GalleryWorkId[] = [
+  "03",
+  "04",
+  "05",
+  "07",
+  "09",
+];
+
+const TAU = Math.PI * 2;
+
+function wave01(phase: number): number {
+  return 0.5 + 0.5 * Math.sin(phase);
+}
+
+function galleryBg(id: GalleryWorkId): string {
+  switch (id) {
+    case "00":
+      return SB_EDITORIAL_GROUNDS.dark;
+    case "01":
+      return SB_EDITORIAL_GROUNDS.warmPaper;
+    case "02":
+      return TOKENS.raw;
+    case "03":
+      return SB_EDITORIAL_GROUNDS.stone;
+    case "04":
+      return SB_EDITORIAL_GROUNDS.slate;
+    case "05":
+      return SB_EDITORIAL_GROUNDS.white;
+    case "06":
+      return TOKENS.raw;
+    case "07":
+      return SB_EDITORIAL_GROUNDS.dark;
+    case "08":
+      return TOKENS.paper;
+    case "09":
+      return SB_EDITORIAL_GROUNDS.stone;
+  }
+}
+
+/**
+ * Render one of the 10 closed filled-contour gallery works in local tile space
+ * `[0, 0, 290, 442]` with its own deterministic beat-driven motion grammar.
+ */
+function renderGalleryWorkBody(
+  id: GalleryWorkId,
+  beat: number,
+): React.ReactNode {
+  const b = beat - CUT_BEATS.C[0];
+
+  if (id === "00") {
+    // 音: Radial filled-contour stroke burst pulse around (145, 220)
+    const pulse = wave01(b * Math.PI * 0.9);
+    const rOuter = 134 + pulse * 10;
+    const rInner = 88 + (1 - pulse) * 8;
+    const burst = (dx: number, dy: number, phaseOffset: number): string => {
+      const k = Math.sin((b + phaseOffset) * Math.PI * 0.9) * 0.5 + 0.5;
+      return `translate(${(dx * k).toFixed(2)}, ${(dy * k).toFixed(2)})`;
+    };
+    return (
+      <>
+        <circle
+          cx={145}
+          cy={220}
+          r={rOuter}
+          fill="none"
+          stroke={TOKENS.accent}
+          strokeWidth={1}
+          opacity={0.35 + pulse * 0.3}
+        />
+        <circle
+          cx={145}
+          cy={220}
+          r={rInner}
+          fill="none"
+          stroke={TOKENS.muted}
+          strokeWidth={1}
+          strokeDasharray="5 5"
+        />
+        <polygon
+          points="135,70 155,70 155,112 135,112"
+          fill={TOKENS.accent}
+          transform={burst(0, -10, 0.0)}
+        />
+        <polygon
+          points="58,120 232,120 232,138 58,138"
+          fill={TOKENS.paper}
+          transform={burst(0, -6, 0.15)}
+        />
+        <polygon
+          points="88,146 106,146 118,184 100,184"
+          fill={TOKENS.secondary}
+          transform={burst(-9, -4, 0.25)}
+        />
+        <polygon
+          points="184,146 202,146 188,184 170,184"
+          fill={TOKENS.secondary}
+          transform={burst(9, -4, 0.25)}
+        />
+        <polygon
+          points="34,194 256,194 256,214 34,214"
+          fill={TOKENS.accent}
+          transform={burst(0, 0, 0.35)}
+        />
+        <polygon
+          points="68,232 88,232 88,374 68,374"
+          fill={TOKENS.paper}
+          transform={burst(-9, 6, 0.45)}
+        />
+        <polygon
+          points="92,232 224,232 224,374 204,374 204,250 92,250"
+          fill={TOKENS.muted}
+          transform={burst(9, 6, 0.5)}
+        />
+        <polygon
+          points="94,292 198,292 198,310 94,310"
+          fill={TOKENS.accent}
+          transform={burst(0, 7, 0.6)}
+        />
+        <polygon
+          points="86,356 206,356 206,374 86,374"
+          fill={TOKENS.paper}
+          transform={burst(0, 11, 0.7)}
+        />
+      </>
+    );
+  }
+
+  if (id === "01") {
+    // 筆: Stroke-order staggered reveal (active penetrating vermilion stem)
+    const cycle = (b * 0.42) % 1;
+    const stepOpacity = (idx: number, total: number): number => {
+      const start = (idx / total) * 0.58;
+      const u = clamp01((cycle - start) / 0.18);
+      return 0.22 + 0.78 * u;
+    };
+    const stepShiftY = (idx: number, total: number): number => {
+      const start = (idx / total) * 0.58;
+      const u = clamp01((cycle - start) / 0.18);
+      return (1 - u) * -8;
+    };
+    const total = 10;
+    return (
+      <>
+        <text
+          x={24}
+          y={SB_TILE_H * 0.69}
+          fontSize={245}
+          fontWeight={900}
+          fill="none"
+          stroke={SB_EDITORIAL_GROUNDS.guide}
+          strokeWidth={1.5}
+          fontFamily="sans-serif"
+        >
+          筆
+        </text>
+        <path
+          d="M 74 92 L 92 96 C 80 134, 62 162, 44 182 L 28 172 C 46 152, 64 124, 74 92 Z"
+          fill={TOKENS.raw}
+          opacity={stepOpacity(0, total)}
+          transform={`translate(0, ${stepShiftY(0, total).toFixed(2)})`}
+        />
+        <polygon
+          points="66,122 138,122 138,138 62,138"
+          fill={TOKENS.raw}
+          opacity={stepOpacity(1, total)}
+          transform={`translate(0, ${stepShiftY(1, total).toFixed(2)})`}
+        />
+        <polygon
+          points="92,142 108,142 118,172 102,172"
+          fill={TOKENS.muted}
+          opacity={stepOpacity(2, total)}
+          transform={`translate(0, ${stepShiftY(2, total).toFixed(2)})`}
+        />
+        <path
+          d="M 174 92 L 192 96 C 182 130, 168 154, 154 174 L 138 164 C 152 144, 164 122, 174 92 Z"
+          fill={TOKENS.raw}
+          opacity={stepOpacity(3, total)}
+          transform={`translate(0, ${stepShiftY(3, total).toFixed(2)})`}
+        />
+        <polygon
+          points="168,122 246,122 246,138 164,138"
+          fill={TOKENS.raw}
+          opacity={stepOpacity(4, total)}
+          transform={`translate(0, ${stepShiftY(4, total).toFixed(2)})`}
+        />
+        <polygon
+          points="72,186 230,186 230,274 212,274 212,204 72,204"
+          fill={TOKENS.muted}
+          opacity={stepOpacity(5, total)}
+          transform={`translate(0, ${stepShiftY(5, total).toFixed(2)})`}
+        />
+        <polygon
+          points="42,224 252,224 252,242 42,242"
+          fill={TOKENS.secondary}
+          opacity={stepOpacity(6, total)}
+          transform={`translate(0, ${stepShiftY(6, total).toFixed(2)})`}
+        />
+        <polygon
+          points="72,260 214,260 214,276 72,276"
+          fill={TOKENS.raw}
+          opacity={stepOpacity(7, total)}
+          transform={`translate(0, ${stepShiftY(7, total).toFixed(2)})`}
+        />
+        {/* Continuous penetrating central vertical stroke */}
+        <polygon
+          points="136,166 156,166 156,374 136,374"
+          fill={TOKENS.accent}
+          opacity={stepOpacity(8, total)}
+          transform={`translate(0, ${(stepShiftY(9, total) * 2.2).toFixed(2)})`}
+        />
+      </>
+    );
+  }
+
+  if (id === "02") {
+    // 解: 3-plane Z-depth drift (Far cobalt, Mid paper/muted, Near vermilion)
+    const drift = Math.sin(b * Math.PI * 0.55);
+    const farX = 16 + drift * 10;
+    const farY = -14 - drift * 8;
+    const midX = drift * -3;
+    const midY = drift * 2;
+    const nearX = -10 - drift * 10;
+    const nearY = 10 + drift * 8;
+    return (
+      <>
+        <g
+          transform={`translate(${farX.toFixed(2)}, ${farY.toFixed(2)})`}
+          opacity={0.72}
+        >
+          <polygon
+            points="62,240 142,240 142,256 62,256"
+            fill={TOKENS.secondary}
+          />
+          <polygon
+            points="62,288 142,288 142,304 62,304"
+            fill={TOKENS.secondary}
+          />
+          <polygon
+            points="166,238 252,238 252,256 166,256"
+            fill={TOKENS.secondary}
+          />
+        </g>
+        <g transform={`translate(${midX.toFixed(2)}, ${midY.toFixed(2)})`}>
+          <polygon
+            points="48,190 66,190 66,360 48,360"
+            fill={TOKENS.paper}
+          />
+          <polygon
+            points="52,190 148,190 148,360 130,360 130,208 52,208"
+            fill={TOKENS.muted}
+          />
+          <path
+            d="M 162 110 L 254 110 C 252 172, 242 204, 214 210 L 206 190 C 226 186, 232 162, 234 128 L 162 128 Z"
+            fill={TOKENS.paper}
+          />
+          <polygon
+            points="158,290 262,290 262,308 158,308"
+            fill={TOKENS.paper}
+          />
+        </g>
+        <g transform={`translate(${nearX.toFixed(2)}, ${nearY.toFixed(2)})`}>
+          <path
+            d="M 82 94 L 102 98 C 88 142, 68 178, 44 204 L 26 192 C 50 168, 68 134, 82 94 Z"
+            fill={TOKENS.accent}
+          />
+          <path
+            d="M 74 120 L 148 120 L 118 192 L 98 184 L 122 138 L 74 138 Z"
+            fill={TOKENS.accent}
+          />
+          <polygon
+            points="202,218 222,218 222,374 202,374"
+            fill={TOKENS.accent}
+          />
+        </g>
+      </>
+    );
+  }
+
+  if (id === "03") {
+    // 無: Directional H/V/dot separation (horizontals right, verticals drop, 4 dots bounce)
+    const sep = wave01(b * Math.PI * 0.72);
+    const hShift = sep * 14;
+    const vDrop = sep * 14;
+    const dotBounce = (idx: number): number =>
+      Math.abs(Math.sin((b + idx * 0.22) * Math.PI * 0.85)) * -12;
+    return (
+      <>
+        <polygon
+          points="66,88 84,94 52,146 34,138"
+          fill={TOKENS.raw}
+          transform={`translate(${(-hShift * 0.5).toFixed(2)}, ${(-vDrop * 0.35).toFixed(2)})`}
+        />
+        <polygon
+          points="66,114 254,114 254,132 66,132"
+          fill={TOKENS.raw}
+          transform={`translate(${(hShift * 0.7).toFixed(2)}, 0)`}
+        />
+        <polygon
+          points="42,176 268,176 268,196 42,196"
+          fill={TOKENS.accent}
+          transform={`translate(${hShift.toFixed(2)}, 0)`}
+        />
+        <polygon
+          points="60,238 248,238 248,256 60,256"
+          fill={TOKENS.raw}
+          transform={`translate(${(hShift * 0.55).toFixed(2)}, 0)`}
+        />
+        <polygon
+          points="76,130 92,130 92,238 76,238"
+          fill={TOKENS.secondary}
+          transform={`translate(0, ${(vDrop * 0.6).toFixed(2)})`}
+        />
+        <polygon
+          points="118,148 134,148 134,256 118,256"
+          fill={TOKENS.muted}
+          transform={`translate(0, ${vDrop.toFixed(2)})`}
+        />
+        <polygon
+          points="160,126 176,126 176,234 160,234"
+          fill={TOKENS.muted}
+          transform={`translate(0, ${(vDrop * 0.45).toFixed(2)})`}
+        />
+        <polygon
+          points="202,154 218,154 218,262 202,262"
+          fill={TOKENS.secondary}
+          transform={`translate(0, ${(vDrop * 0.85).toFixed(2)})`}
+        />
+        <polygon
+          points="58,292 76,294 62,356 44,352"
+          fill={TOKENS.raw}
+          transform={`translate(0, ${dotBounce(0).toFixed(2)})`}
+        />
+        <polygon
+          points="108,308 128,308 132,368 112,368"
+          fill={TOKENS.raw}
+          transform={`translate(0, ${dotBounce(1).toFixed(2)})`}
+        />
+        <polygon
+          points="164,286 184,286 192,348 172,348"
+          fill={TOKENS.accent}
+          transform={`translate(0, ${dotBounce(2).toFixed(2)})`}
+        />
+        <polygon
+          points="216,302 236,298 254,360 234,366"
+          fill={TOKENS.raw}
+          transform={`translate(0, ${dotBounce(3).toFixed(2)})`}
+        />
+      </>
+    );
+  }
+
+  if (id === "04") {
+    // 波: Elastic shear wave across closed contours (phase-shifted by vertical position)
+    const shear = (phaseOffset: number): string => {
+      const s = Math.sin(b * Math.PI * 0.85 + phaseOffset);
+      const tx = s * 9;
+      const sk = s * 5.5;
+      return `translate(${tx.toFixed(2)}, 0) skewX(${sk.toFixed(2)})`;
+    };
+    return (
+      <>
+        <polygon
+          points="44,116 62,112 90,146 74,156"
+          fill={TOKENS.secondary}
+          transform={shear(0.0)}
+        />
+        <polygon
+          points="32,192 50,188 80,222 64,232"
+          fill={TOKENS.secondary}
+          transform={shear(0.8)}
+        />
+        <polygon
+          points="40,342 58,350 90,270 72,262"
+          fill={TOKENS.secondary}
+          transform={shear(1.6)}
+        />
+        <path
+          d="M 118 142 Q 188 116, 260 142 L 240 198 L 222 190 L 234 156 Q 188 138, 118 162 Z"
+          fill={TOKENS.paper}
+          transform={shear(0.5)}
+        />
+        <path
+          d="M 116 144 L 136 144 C 136 236, 124 312, 100 370 L 82 360 C 104 304, 116 232, 116 144 Z"
+          fill={TOKENS.paper}
+          transform={shear(1.1)}
+        />
+        <polygon
+          points="176,88 196,88 196,224 176,224"
+          fill={TOKENS.accent}
+          transform={shear(0.2)}
+        />
+        <path
+          d="M 136 222 L 248 222 C 232 294, 192 344, 132 374 L 120 356 C 174 330, 208 288, 222 240 L 136 240 Z"
+          fill={TOKENS.muted}
+          transform={shear(1.5)}
+        />
+        <path
+          d="M 142 256 L 160 248 Q 204 314, 264 360 L 250 376 Q 188 328, 142 256 Z"
+          fill={TOKENS.accent}
+          transform={shear(2.0)}
+        />
+      </>
+    );
+  }
+
+  if (id === "05") {
+    // 飛: Per-stroke Centre-anchor rotation around crosshair anchors
+    const upperAngle = -11 + Math.sin(b * Math.PI * 0.78) * 10;
+    const lowerAngle = 13 + Math.sin(b * Math.PI * 0.78 + Math.PI * 0.75) * 11;
+    const featherA = Math.sin(b * Math.PI * 0.9) * 8;
+    const featherB = -Math.sin(b * Math.PI * 0.9) * 8;
+    return (
+      <>
+        <g transform={`rotate(${upperAngle.toFixed(2)} 150 146)`}>
+          <path
+            d="M 58 108 L 206 108 C 206 164, 224 198, 258 202 L 254 222 C 208 216, 186 176, 186 128 L 58 128 Z"
+            fill={TOKENS.raw}
+          />
+          <circle
+            cx={150}
+            cy={146}
+            r={7}
+            fill="none"
+            stroke={TOKENS.accent}
+            strokeWidth={2}
+          />
+          <line
+            x1={140}
+            y1={146}
+            x2={160}
+            y2={146}
+            stroke={TOKENS.accent}
+            strokeWidth={1.5}
+          />
+          <line
+            x1={150}
+            y1={136}
+            x2={150}
+            y2={156}
+            stroke={TOKENS.accent}
+            strokeWidth={1.5}
+          />
+        </g>
+        <polygon
+          points="122,152 142,152 142,360 122,360"
+          fill={TOKENS.muted}
+        />
+        <g transform={`rotate(${lowerAngle.toFixed(2)} 164 288)`}>
+          <path
+            d="M 68 246 L 206 246 C 206 308, 226 342, 262 346 L 258 366 C 210 360, 186 318, 186 266 L 68 266 Z"
+            fill={TOKENS.accent}
+          />
+          <circle
+            cx={164}
+            cy={288}
+            r={7}
+            fill="none"
+            stroke={TOKENS.raw}
+            strokeWidth={2}
+          />
+          <line
+            x1={154}
+            y1={288}
+            x2={174}
+            y2={288}
+            stroke={TOKENS.raw}
+            strokeWidth={1.5}
+          />
+          <line
+            x1={164}
+            y1={278}
+            x2={164}
+            y2={298}
+            stroke={TOKENS.raw}
+            strokeWidth={1.5}
+          />
+        </g>
+        <polygon
+          points="212,132 248,112 256,126 220,146"
+          fill={TOKENS.secondary}
+          transform={`rotate(${featherA.toFixed(2)} 234 129)`}
+        />
+        <polygon
+          points="214,272 250,252 258,266 222,286"
+          fill={TOKENS.raw}
+          transform={`rotate(${featherB.toFixed(2)} 236 269)`}
+        />
+      </>
+    );
+  }
+
+  if (id === "06") {
+    // 明: Stroke-by-stroke polarity pulse across split paper/raw ground
+    const phase = Math.floor(b * 1.25) % 4;
+    const invLeft = phase === 1 || phase === 3;
+    const invRight = phase === 2 || phase === 3;
+    const leftInk = invLeft ? TOKENS.muted : TOKENS.raw;
+    const leftAccent = invLeft ? TOKENS.secondary : TOKENS.accent;
+    const rightAccent = invRight ? TOKENS.paper : TOKENS.accent;
+    const rightMain = invRight ? TOKENS.accent : TOKENS.paper;
+    return (
+      <>
+        <rect x={0} y={0} width={SB_TILE_W / 2} height={SB_TILE_H} fill={TOKENS.paper} />
+        <polygon points="36,140 56,140 56,320 36,320" fill={leftInk} />
+        <polygon
+          points="42,140 132,140 132,320 112,320 112,160 42,160"
+          fill={leftAccent}
+        />
+        <polygon
+          points="52,218 118,218 118,236 52,236"
+          fill={phase === 2 ? TOKENS.accent : TOKENS.raw}
+        />
+        <polygon
+          points="36,302 132,302 132,320 36,320"
+          fill={invLeft ? TOKENS.accent : TOKENS.secondary}
+        />
+        <path
+          d="M 168 108 L 188 108 L 188 268 C 188 322, 176 352, 156 374 L 140 362 C 158 342, 168 314, 168 268 Z"
+          fill={rightAccent}
+        />
+        <polygon
+          points="176,108 262,108 262,364 224,364 224,344 242,344 242,128 176,128"
+          fill={rightMain}
+        />
+        <polygon
+          points="184,184 246,184 246,202 184,202"
+          fill={phase === 1 ? TOKENS.secondary : TOKENS.paper}
+        />
+        <polygon
+          points="182,260 246,260 246,278 182,278"
+          fill={invRight ? TOKENS.paper : TOKENS.secondary}
+        />
+      </>
+    );
+  }
+
+  if (id === "07") {
+    // 光: Per-stroke contour-to-fill stagger
+    const fillLevel = (idx: number): number => {
+      const wave = wave01(b * Math.PI * 0.75 + idx * (TAU / 6));
+      return wave > 0.42 ? 1 : 0;
+    };
+    return (
+      <>
+        <polygon
+          points="135,90 155,90 155,226 135,226"
+          fill={TOKENS.accent}
+          fillOpacity={fillLevel(0)}
+          stroke={TOKENS.accent}
+          strokeWidth={2.5}
+        />
+        <polygon
+          points="62,134 80,126 110,190 92,198"
+          fill={TOKENS.paper}
+          fillOpacity={fillLevel(1)}
+          stroke={TOKENS.paper}
+          strokeWidth={2.5}
+        />
+        <polygon
+          points="212,124 230,134 198,198 180,190"
+          fill={TOKENS.secondary}
+          fillOpacity={fillLevel(2)}
+          stroke={TOKENS.secondary}
+          strokeWidth={2.5}
+        />
+        <polygon
+          points="38,218 252,218 252,238 38,238"
+          fill={TOKENS.paper}
+          fillOpacity={fillLevel(3)}
+          stroke={TOKENS.paper}
+          strokeWidth={2.5}
+        />
+        <path
+          d="M 106 236 L 126 236 C 120 306, 92 352, 50 380 L 36 364 C 74 338, 100 298, 106 236 Z"
+          fill={TOKENS.accent}
+          fillOpacity={fillLevel(4)}
+          stroke={TOKENS.accent}
+          strokeWidth={3}
+        />
+        <path
+          d="M 164 236 L 184 236 L 184 340 C 184 354, 194 358, 236 358 L 242 328 L 262 334 L 252 378 L 190 378 C 170 378, 164 364, 164 342 Z"
+          fill={TOKENS.paper}
+          fillOpacity={fillLevel(5)}
+          stroke={TOKENS.paper}
+          strokeWidth={2.5}
+        />
+      </>
+    );
+  }
+
+  if (id === "08") {
+    // 風: Outer 「几」 anchored, inner 「虫」 strokes blown rightward
+    const gust = (phaseOffset: number, amp: number): number =>
+      wave01(b * Math.PI * 0.9 + phaseOffset) * amp;
+    const g1 = gust(0.0, 14);
+    const g2 = gust(0.45, 22);
+    const g3 = gust(0.9, 18);
+    const g4 = gust(1.3, 24);
+    const g5 = gust(1.7, 28);
+    return (
+      <>
+        {/* Anchored outer 「几」 */}
+        <path
+          d="M 48 102 L 68 102 L 68 268 C 68 326, 54 358, 34 380 L 18 368 C 36 348, 48 318, 48 268 Z"
+          fill={TOKENS.raw}
+        />
+        <path
+          d="M 56 102 L 232 102 C 232 254, 242 336, 272 358 L 260 378 C 220 350, 212 262, 212 122 L 56 122 Z"
+          fill={TOKENS.raw}
+        />
+        {/* Inner 「虫」 strokes blown rightward independently */}
+        <polygon
+          points="98,154 214,132 218,148 102,170"
+          fill={TOKENS.secondary}
+          transform={`translate(${g1.toFixed(2)}, ${(-g1 * 0.2).toFixed(2)})`}
+        />
+        <g
+          transform={`translate(${(12 + g2 * 0.65).toFixed(2)}, -6) rotate(${(5 + g2 * 0.22).toFixed(2)} 148 226)`}
+        >
+          <path
+            d="M 94 196 L 186 196 L 186 258 L 94 258 Z M 110 212 L 110 242 L 170 242 L 170 212 Z"
+            fill={TOKENS.muted}
+            fillRule="evenodd"
+          />
+        </g>
+        <polygon
+          points="148,162 166,164 152,328 134,326"
+          fill={TOKENS.accent}
+          transform={`translate(${g3.toFixed(2)}, 0)`}
+        />
+        <polygon
+          points="104,324 234,300 238,316 108,340"
+          fill={TOKENS.secondary}
+          transform={`translate(${g4.toFixed(2)}, ${(-g4 * 0.15).toFixed(2)})`}
+        />
+        <polygon
+          points="214,282 230,276 266,320 250,328"
+          fill={TOKENS.accent}
+          transform={`translate(${g5.toFixed(2)}, ${(-g5 * 0.22).toFixed(2)})`}
+        />
+      </>
+    );
+  }
+
+  // 09 立: Directional shadow elevation breathing
+  const lift = (phaseOffset: number): number =>
+    wave01(b * Math.PI * 0.75 + phaseOffset) * 7;
+  const fg = (offset: number): string => {
+    const l = lift(offset);
+    return `translate(${(-l * 0.7).toFixed(2)}, ${(-l).toFixed(2)})`;
+  };
+  const sh = (offset: number): string => {
+    const l = lift(offset);
+    return `translate(${(l * 0.55).toFixed(2)}, ${(l * 0.55).toFixed(2)})`;
+  };
+  return (
+    <>
+      <polygon
+        points="54,342 258,342 258,364 54,364"
+        fill={TOKENS.mutedLight}
+        transform={sh(0.0)}
+      />
+      <polygon
+        points="42,328 246,328 246,350 42,350"
+        fill={TOKENS.raw}
+        transform={fg(0.0)}
+      />
+
+      <polygon
+        points="92,198 112,194 138,322 118,326"
+        fill={TOKENS.mutedLight}
+        transform={sh(0.5)}
+      />
+      <polygon
+        points="78,186 98,182 124,310 104,314"
+        fill={TOKENS.muted}
+        transform={fg(0.5)}
+      />
+
+      <polygon
+        points="202,192 222,198 188,326 168,320"
+        fill={TOKENS.mutedLight}
+        transform={sh(1.0)}
+      />
+      <polygon
+        points="188,178 208,184 174,312 154,306"
+        fill={TOKENS.accent}
+        transform={fg(1.0)}
+      />
+
+      <polygon
+        points="72,164 238,164 238,184 72,184"
+        fill={TOKENS.mutedLight}
+        transform={sh(1.5)}
+      />
+      <polygon
+        points="58,148 224,148 224,168 58,168"
+        fill={TOKENS.raw}
+        transform={fg(1.5)}
+      />
+
+      <polygon
+        points="148,100 168,100 168,154 148,154"
+        fill={TOKENS.mutedLight}
+        transform={sh(2.0)}
+      />
+      <polygon
+        points="134,84 154,84 154,138 134,138"
+        fill={TOKENS.accent}
+        transform={fg(2.0)}
+      />
+    </>
+  );
+}
+
+interface GallerySlot {
+  key: string;
+  id: GalleryWorkId;
+  x: number;
+  y: number;
+}
+
+/**
+ * Deterministic wrapped horizontal slots for one scrolling gallery row.
+ * Guarantees seamless full-bleed density across B16.0–B26.0 (and beyond)
+ * with exact SSOT positions at B16.0 (`t = 0`).
+ */
+function buildRowSlots(
+  ids: readonly GalleryWorkId[],
+  startX: number,
+  y: number,
+  velPxPerSec: number,
+  tSec: number,
+  rowKey: string,
+): GallerySlot[] {
+  const period = ids.length * SB_PITCH;
+  const rawShift = velPxPerSec * tSec;
+  const slots: GallerySlot[] = [];
+
+  for (let i = 0; i < ids.length; i++) {
+    const base = startX + i * SB_PITCH + rawShift;
+    // Wrap seamlessly at the exact left clip edge (`x + SB_TILE_W === SB_STAGE_X`)
+    // so every slot preserves exact pitch and all 10 works enter in order with zero pop.
+    const minX = SB_STAGE_X - SB_TILE_W;
+    const offset = (((base - minX) % period) + period) % period;
+    const x = minX + offset;
+    if (x + SB_TILE_W >= SB_STAGE_X && x <= GRID.w) {
+      slots.push({
+        key: `${rowKey}-${i}-${ids[i]}`,
+        id: ids[i],
+        x,
+        y,
+      });
+    }
+  }
+  return slots;
+}
+
+export const SceneCStoryboard: React.FC<{ beat: number; frame: number }> = ({
+  beat,
+}) => {
+  const t = (beat - CUT_BEATS.C[0]) * SEC_PER_BEAT;
+  const topSlots = buildRowSlots(
+    SB_TOP_ROW_IDS,
+    SB_TOP_START_X,
+    SB_TOP_Y,
+    SB_TOP_VEL_PX_S,
+    t,
+    "top",
+  );
+  const bottomSlots = buildRowSlots(
+    SB_BOTTOM_ROW_IDS,
+    SB_BOTTOM_START_X,
+    SB_BOTTOM_Y,
+    SB_BOTTOM_VEL_PX_S,
+    t,
+    "bot",
+  );
+  const visibleSlots = [...topSlots, ...bottomSlots];
+
+  return (
+    <div
+      style={{
+        position: "absolute",
+        left: 0,
+        top: 0,
+        width: GRID.w,
+        height: GRID.h,
+        pointerEvents: "none",
+      }}
+    >
+      {/* Fixed right-stage trim window hard-clipped to x in [460, 1080] */}
+      <div
+        style={{
+          position: "absolute",
+          left: SB_STAGE_X,
+          top: 0,
+          width: SB_STAGE_W,
+          height: GRID.h,
+          overflow: "hidden",
+          background: TOKENS.paper,
+        }}
+      >
+        <svg
+          width={SB_STAGE_W}
+          height={GRID.h}
+          viewBox={`${SB_STAGE_X} 0 ${SB_STAGE_W} ${GRID.h}`}
+          style={{ display: "block" }}
+        >
+          <defs>
+            {visibleSlots.map((slot) => (
+              <clipPath
+                key={`clip-${slot.key}`}
+                id={`sc-sb-clip-${slot.key}`}
+              >
+                <rect x={0} y={0} width={SB_TILE_W} height={SB_TILE_H} />
+              </clipPath>
+            ))}
+          </defs>
+          {visibleSlots.map((slot) => (
+            <g
+              key={slot.key}
+              transform={`translate(${slot.x.toFixed(2)}, ${slot.y})`}
+            >
+              <rect
+                x={0}
+                y={0}
+                width={SB_TILE_W}
+                height={SB_TILE_H}
+                fill={galleryBg(slot.id)}
+              />
+              <g clipPath={`url(#sc-sb-clip-${slot.key})`}>
+                {renderGalleryWorkBody(slot.id, beat)}
+              </g>
+            </g>
+          ))}
+        </svg>
       </div>
     </div>
   );

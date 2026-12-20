@@ -7,7 +7,8 @@ import {
   tintedStrokes,
 } from "./glyph.tsx";
 import type { StrokeItem } from "./glyph.tsx";
-import { COLOR } from "../design/tokens.ts";
+import { COLOR, GRID, TOKENS } from "../design/tokens.ts";
+import { CUT_BEATS, clamp01, expoOut } from "../design/timeScore.ts";
 import { mTranslation, type Mat4 } from "../ae/mat4.ts";
 import { SCENE_A2 } from "../design/choreography.ts";
 
@@ -239,5 +240,231 @@ export const SceneA2: React.FC<{ t: number }> = ({ t }) => {
         </svg>
       </div>
     </div>
+  );
+};
+
+// ---------------------------------------------------------------------------
+// Storyboard SSOT Scenes — Cut A1 & Cut A2 (docs/design/11-storyboard-spec.md)
+// ---------------------------------------------------------------------------
+
+const STAGE_CLIP_X = GRID.leftGuardX;
+const STAGE_CLIP_W = GRID.w - GRID.leftGuardX;
+
+const A1_VERMILION_FILL_PEAK = "rgba(229,21,21,0.10)";
+const A1_VERMILION_FILL_OUT = "rgba(229,21,21,0.12)";
+const A2_VERMILION_CONTOUR_FILL = "rgba(229,21,21,0.28)";
+const A2_COBALT_CONTOUR_FILL = "rgba(29,78,216,0.22)";
+
+// Closed filled contour paths for 「解」 → 「角」上部「ク」 single curve crossing.
+// Exact geometry from docs/design/storyboard/render-stage.js (no single-line sticks).
+const A2_KAI_STROKE_VERMILION =
+  "M 96 10 C 82 78, 50 144, 2 200 L 40 220 C 92 158, 126 88, 140 18 Z";
+const A2_KAI_STROKE_COBALT =
+  "M 76 62 C 132 58, 184 56, 224 54 C 210 116, 184 164, 146 206 L 112 182 C 146 148, 168 114, 178 88 C 138 90, 100 94, 62 100 Z";
+
+const lerp = (a: number, b: number, u: number): number => a + (b - a) * clamp01(u);
+
+export const SceneA1Storyboard: React.FC<{ beat: number; frame: number }> = ({ beat }) => {
+  const [a1Start, a1End] = CUT_BEATS.A1;
+  if (beat < a1Start || beat >= a1End) return null;
+
+  // B0.0–2.0: Hold exact 3D tilted composition (matches E2 B41–43 for seamless loop 0f === 479f).
+  // B2.0–3.0: Push toward upper-left corner 「ク」 keeping skewY(-6) constant (no 3D→2D un-tilt).
+  // B3.0–3.5: Continue push to OUT framing (445, 25) scale 1.36, hold B3.5–4.0 into A2 match cut.
+  const p1 = easeInOutCubic(seg(beat, 2.0, 3.0));
+  const p2 = easeInOutCubic(seg(beat, 3.0, 3.5));
+
+  const tx = beat < 3.0 ? lerp(500, 480, p1) : lerp(480, 445, p2);
+  const ty = beat < 3.0 ? lerp(120, 95, p1) : lerp(95, 25, p2);
+  const scale = beat < 3.0 ? lerp(1.0, 1.06, p1) : lerp(1.06, 1.36, p2);
+
+  const ringOp = easeInOutCubic(seg(beat, 2.0, 2.35));
+  const ringR = lerp(82, 72, p2);
+  const ringFill = p2 > 0.5 ? A1_VERMILION_FILL_OUT : A1_VERMILION_FILL_PEAK;
+  const ringDash = p2 > 0.5 ? "12 7" : "14 8";
+
+  const transform =
+    beat <= 2.0
+      ? "translate(500, 120) skewY(-6)"
+      : `translate(${tx.toFixed(2)}, ${ty.toFixed(2)}) skewY(-6) scale(${scale.toFixed(4)})`;
+
+  return (
+    <svg
+      width={GRID.w}
+      height={GRID.h}
+      viewBox={`0 0 ${GRID.w} ${GRID.h}`}
+      style={{
+        position: "absolute",
+        left: 0,
+        top: 0,
+        pointerEvents: "none",
+        overflow: "hidden",
+      }}
+      aria-hidden="true"
+    >
+      <defs>
+        <clipPath id="scene-a1-stage-clip">
+          <rect x={STAGE_CLIP_X} y={0} width={STAGE_CLIP_W} height={GRID.h} />
+        </clipPath>
+      </defs>
+      <g clipPath="url(#scene-a1-stage-clip)">
+        <g transform={transform}>
+          <text
+            x={-10}
+            y={640}
+            fontSize={660}
+            fontWeight={900}
+            fill={TOKENS.raw}
+            fontFamily="sans-serif"
+          >
+            解
+          </text>
+          {ringOp > 0.001 && (
+            <circle
+              cx={152}
+              cy={148}
+              r={ringR}
+              fill={ringFill}
+              stroke={TOKENS.accent}
+              strokeWidth={5}
+              strokeDasharray={ringDash}
+              opacity={ringOp}
+            />
+          )}
+        </g>
+      </g>
+    </svg>
+  );
+};
+
+export const SceneA2Storyboard: React.FC<{ beat: number; frame: number }> = ({ beat }) => {
+  const [a2Start, a2End] = CUT_BEATS.A2;
+  if (beat < a2Start || beat >= a2End) return null;
+
+  // B4.0–4.5: Strong-beat match cut landing deceleration (1.04 -> 1.00).
+  const landScale = lerp(1.04, 1.0, expoOut(seg(beat, 4.0, 4.5)));
+
+  // B6.0–9.5: Body fill dims quietly (1.0 -> 0.14 at B7.0 -> 0.08 at B9.5) while thin contour emerges.
+  const dimPhase1 = easeInOutCubic(seg(beat, 6.0, 7.0));
+  const dimPhase2 = easeInOutCubic(seg(beat, 7.0, 9.5));
+  const bodyFillOp = beat < 7.0 ? lerp(1.0, 0.14, dimPhase1) : lerp(0.14, 0.08, dimPhase2);
+  const contourOp = beat < 7.0 ? lerp(0.0, 0.9, dimPhase1) : lerp(0.9, 0.55, dimPhase2);
+
+  // B5.8–6.6: Closed filled contour crossing reveal on 「角」上部「ク」.
+  const crossOp = easeInOutCubic(seg(beat, 5.8, 6.6));
+  const peakRingOp =
+    easeInOutCubic(seg(beat, 6.2, 6.9)) * (1 - easeInOutCubic(seg(beat, 8.5, 9.2)));
+
+  // B8.5–10.0: A2→B descending hairline shutter (x=460..1080, height 0 -> 156px).
+  const shutterH = lerp(0, 156, expoOut(seg(beat, 8.5, 10.0)));
+
+  return (
+    <svg
+      width={GRID.w}
+      height={GRID.h}
+      viewBox={`0 0 ${GRID.w} ${GRID.h}`}
+      style={{
+        position: "absolute",
+        left: 0,
+        top: 0,
+        pointerEvents: "none",
+        overflow: "hidden",
+      }}
+      aria-hidden="true"
+    >
+      <defs>
+        <clipPath id="scene-a2-stage-clip">
+          <rect x={STAGE_CLIP_X} y={0} width={STAGE_CLIP_W} height={GRID.h} />
+        </clipPath>
+      </defs>
+      <g clipPath="url(#scene-a2-stage-clip)">
+        <g transform={`translate(485, 65) scale(${landScale.toFixed(4)})`}>
+          <text
+            x={-12}
+            y={750}
+            fontSize={820}
+            fontWeight={900}
+            fill={TOKENS.raw}
+            fillOpacity={bodyFillOp}
+            fontFamily="sans-serif"
+          >
+            解
+          </text>
+          {contourOp > 0.001 && (
+            <text
+              x={-12}
+              y={750}
+              fontSize={820}
+              fontWeight={900}
+              fill="none"
+              stroke={TOKENS.raw}
+              strokeWidth={2}
+              opacity={contourOp}
+              fontFamily="sans-serif"
+            >
+              解
+            </text>
+          )}
+        </g>
+
+        {crossOp > 0.001 && (
+          <g transform="translate(546, 134)" opacity={crossOp}>
+            <path
+              d={A2_KAI_STROKE_VERMILION}
+              fill={A2_VERMILION_CONTOUR_FILL}
+              stroke={TOKENS.accent}
+              strokeWidth={3.5}
+            />
+            <path
+              d={A2_KAI_STROKE_COBALT}
+              fill={A2_COBALT_CONTOUR_FILL}
+              stroke={TOKENS.secondary}
+              strokeWidth={3.5}
+            />
+            <circle
+              cx={96}
+              cy={78}
+              r={8}
+              fill={TOKENS.accent}
+              stroke="#FFFFFF"
+              strokeWidth={2.5}
+            />
+            {peakRingOp > 0.001 && (
+              <circle
+                cx={96}
+                cy={78}
+                r={50}
+                fill="none"
+                stroke={TOKENS.accent}
+                strokeWidth={2}
+                strokeDasharray="8 5"
+                opacity={peakRingOp}
+              />
+            )}
+          </g>
+        )}
+
+        {shutterH > 0.5 && (
+          <>
+            <rect
+              x={STAGE_CLIP_X}
+              y={0}
+              width={STAGE_CLIP_W}
+              height={shutterH}
+              fill={TOKENS.paper}
+              fillOpacity={0.72}
+            />
+            <line
+              x1={STAGE_CLIP_X}
+              y1={shutterH}
+              x2={GRID.w}
+              y2={shutterH}
+              stroke={TOKENS.raw}
+              strokeWidth={2}
+            />
+          </>
+        )}
+      </g>
+    </svg>
   );
 };
