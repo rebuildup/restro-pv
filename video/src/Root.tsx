@@ -1,6 +1,13 @@
 import React from "react";
 import { Composition } from "remotion";
-import { PvVideo, CompOnly, ChromeOnly } from "./PvVideo.tsx";
+import {
+  PvVideo,
+  PvStoryboardMaster,
+  PvStoryboardChromeOnly,
+  CompOnly,
+  ChromeOnly,
+} from "./PvVideo.tsx";
+import { FPS, TOTAL_FRAMES } from "./design/timeScore.ts";
 
 // Official compositions (Issue #30):
 //   PV-Master — the production entry. Renders the confirmed common
@@ -14,6 +21,22 @@ import { PvVideo, CompOnly, ChromeOnly } from "./PvVideo.tsx";
 export const RemotionRoot: React.FC = () => {
   return (
     <>
+      <Composition
+        id="PV-Storyboard"
+        component={PvStoryboardMaster}
+        durationInFrames={TOTAL_FRAMES}
+        fps={FPS}
+        width={1080}
+        height={1080}
+      />
+      <Composition
+        id="PV-Storyboard-Chrome"
+        component={PvStoryboardChromeOnly}
+        durationInFrames={TOTAL_FRAMES}
+        fps={FPS}
+        width={1080}
+        height={1080}
+      />
       <Composition
         id="PV-Master"
         component={PvVideo}

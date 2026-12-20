@@ -1,0 +1,288 @@
+{
+  "generatedAt": "2026-12-20T03:49:41.704Z",
+  "contactSheet": "verification/goal/storyboard-contact-sheet.png",
+  "boards": [
+    {
+      "index": 1,
+      "cut": "A1",
+      "key": "IN",
+      "beat": 0,
+      "frame": 0
+    },
+    {
+      "index": 2,
+      "cut": "A1",
+      "key": "PEAK",
+      "beat": 2,
+      "frame": 22
+    },
+    {
+      "index": 3,
+      "cut": "A1",
+      "key": "OUT",
+      "beat": 3.5,
+      "frame": 39
+    },
+    {
+      "index": 4,
+      "cut": "A2",
+      "key": "IN",
+      "beat": 4,
+      "frame": 45
+    },
+    {
+      "index": 5,
+      "cut": "A2",
+      "key": "PEAK",
+      "beat": 7,
+      "frame": 78
+    },
+    {
+      "index": 6,
+      "cut": "A2",
+      "key": "OUT",
+      "beat": 9.5,
+      "frame": 106
+    },
+    {
+      "index": 7,
+      "cut": "B",
+      "key": "IN",
+      "beat": 10.5,
+      "frame": 117
+    },
+    {
+      "index": 8,
+      "cut": "B",
+      "key": "PEAK",
+      "beat": 12.8,
+      "frame": 143
+    },
+    {
+      "index": 9,
+      "cut": "B",
+      "key": "OUT",
+      "beat": 15,
+      "frame": 167
+    },
+    {
+      "index": 10,
+      "cut": "C",
+      "key": "IN",
+      "beat": 16,
+      "frame": 178
+    },
+    {
+      "index": 11,
+      "cut": "C",
+      "key": "PEAK",
+      "beat": 21,
+      "frame": 234
+    },
+    {
+      "index": 12,
+      "cut": "C",
+      "key": "OUT",
+      "beat": 25.5,
+      "frame": 284
+    },
+    {
+      "index": 13,
+      "cut": "D",
+      "key": "IN",
+      "beat": 27.5,
+      "frame": 307
+    },
+    {
+      "index": 14,
+      "cut": "D",
+      "key": "PEAK",
+      "beat": 31.2,
+      "frame": 348
+    },
+    {
+      "index": 15,
+      "cut": "D",
+      "key": "OUT",
+      "beat": 33.2,
+      "frame": 370
+    },
+    {
+      "index": 16,
+      "cut": "E",
+      "key": "IN",
+      "beat": 34.8,
+      "frame": 388
+    },
+    {
+      "index": 17,
+      "cut": "E",
+      "key": "PEAK",
+      "beat": 37.5,
+      "frame": 418
+    },
+    {
+      "index": 18,
+      "cut": "E",
+      "key": "OUT",
+      "beat": 41.5,
+      "frame": 463
+    }
+  ],
+  "loopCheck": {
+    "frameA": 0,
+    "frameB": 479,
+    "diffPixels": 0,
+    "totalPixels": 1166400,
+    "meanAbsChannelDelta": 0,
+    "pass": true
+  },
+  "leftColumnGuard": {
+    "leftGuardX": 460,
+    "checks": [
+      {
+        "frame": 0,
+        "beat": 0,
+        "diffPixels": 0,
+        "totalPixels": 496800,
+        "meanAbsChannelDelta": 0,
+        "pass": true
+      },
+      {
+        "frame": 45,
+        "beat": 4.04,
+        "diffPixels": 0,
+        "totalPixels": 496800,
+        "meanAbsChannelDelta": 0,
+        "pass": true
+      },
+      {
+        "frame": 111,
+        "beat": 9.96,
+        "diffPixels": 0,
+        "totalPixels": 496800,
+        "meanAbsChannelDelta": 0,
+        "pass": true
+      },
+      {
+        "frame": 178,
+        "beat": 15.97,
+        "diffPixels": 0,
+        "totalPixels": 496800,
+        "meanAbsChannelDelta": 0,
+        "pass": true
+      },
+      {
+        "frame": 290,
+        "beat": 26.02,
+        "diffPixels": 0,
+        "totalPixels": 496800,
+        "meanAbsChannelDelta": 0,
+        "pass": true
+      },
+      {
+        "frame": 379,
+        "beat": 34,
+        "diffPixels": 0,
+        "totalPixels": 496800,
+        "meanAbsChannelDelta": 0,
+        "pass": true
+      },
+      {
+        "frame": 446,
+        "beat": 40.02,
+        "diffPixels": 0,
+        "totalPixels": 496800,
+        "meanAbsChannelDelta": 0,
+        "pass": true
+      },
+      {
+        "frame": 479,
+        "beat": 42.98,
+        "diffPixels": 0,
+        "totalPixels": 496800,
+        "meanAbsChannelDelta": 0,
+        "pass": true
+      }
+    ],
+    "pass": true
+  },
+  "boundaryChecks": {
+    "checks": [
+      {
+        "name": "A1->A2",
+        "beat": 4,
+        "frame": 45,
+        "prevFrame": 44,
+        "nextFrame": 45,
+        "expectedBeatFrame": 45,
+        "beatSynced": true,
+        "rightStageDelta": 44.32,
+        "changedRatio": 0.2949,
+        "pass": true
+      },
+      {
+        "name": "A2->B",
+        "beat": 10,
+        "frame": 111,
+        "prevFrame": 110,
+        "nextFrame": 111,
+        "expectedBeatFrame": 111,
+        "beatSynced": true,
+        "rightStageDelta": 12.92,
+        "changedRatio": 0.4825,
+        "pass": true
+      },
+      {
+        "name": "B->C",
+        "beat": 16,
+        "frame": 178,
+        "prevFrame": 177,
+        "nextFrame": 178,
+        "expectedBeatFrame": 178,
+        "beatSynced": true,
+        "rightStageDelta": 84.77,
+        "changedRatio": 0.7532,
+        "pass": true
+      },
+      {
+        "name": "C->D",
+        "beat": 26,
+        "frame": 290,
+        "prevFrame": 289,
+        "nextFrame": 290,
+        "expectedBeatFrame": 290,
+        "beatSynced": true,
+        "rightStageDelta": 71.1,
+        "changedRatio": 0.667,
+        "pass": true
+      },
+      {
+        "name": "D->E1",
+        "beat": 34,
+        "frame": 379,
+        "prevFrame": 378,
+        "nextFrame": 379,
+        "expectedBeatFrame": 379,
+        "beatSynced": true,
+        "rightStageDelta": 57.99,
+        "changedRatio": 0.8203,
+        "pass": true
+      },
+      {
+        "name": "E1->E2",
+        "beat": 40,
+        "frame": 446,
+        "prevFrame": 445,
+        "nextFrame": 446,
+        "expectedBeatFrame": 446,
+        "beatSynced": true,
+        "rightStageDelta": 35.95,
+        "changedRatio": 0.3876,
+        "pass": true
+      }
+    ],
+    "pass": true
+  },
+  "overallPass": true
+}
