@@ -14,6 +14,8 @@ import { spawnSync } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { bundle } from "@remotion/bundler";
+import { openBrowser, renderStill, selectComposition } from "@remotion/renderer";
 import { PNG } from "pngjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..", "..");
@@ -32,7 +34,7 @@ const frames = opt("--frames", DEFAULT_FRAMES.join(","))
   .map((s) => Number(s.trim()))
   .filter((n) => Number.isFinite(n));
 const outDir = resolve(opt("--out", join(ROOT, ".tmp", "layout-verify")));
-const _COMPS = ["PV-Master", "PV-Chrome"] as const;
+const COMPS = ["PV-Master", "PV-Chrome"] as const;
 const SSIM_THRESHOLD = 0.999;
 // Left-column crop: ends inside the 460-480 safety gap so intentional
 // bleed near the boundary is not flagged.
@@ -40,18 +42,44 @@ const CROP = "crop=455:1080:0:0";
 
 mkdirSync(outDir, { recursive: true });
 
-function still(comp: string, frame: number): string {
-  const png = join(outDir, `${comp}-f${String(frame).padStart(4, "0")}.png`);
-  if (existsSync(png)) return png;
-  const r = spawnSync(
-    "bunx",
-    ["remotion", "still", "src/index.ts", comp, png, `--frame=${frame}`],
-    { cwd: VIDEO, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] },
-  );
-  if (r.status !== 0 || !existsSync(png)) {
-    throw new Error(`remotion still failed for ${comp} frame ${frame}:\n${r.stderr ?? r.stdout}`);
+function stillPath(comp: string, frame: number): string {
+  return join(outDir, `${comp}-f${String(frame).padStart(4, "0")}.png`);
+}
+
+async function ensureStills(): Promise<void> {
+  const missingByComp = COMPS.map((comp) => ({
+    comp,
+    missing: frames.filter((f) => !existsSync(stillPath(comp, f))),
+  })).filter((entry) => entry.missing.length > 0);
+  if (missingByComp.length === 0) return;
+
+  const serveUrl = await bundle({
+    entryPoint: join(VIDEO, "src", "index.ts"),
+    publicDir: join(ROOT, "public"),
+  });
+  const browser = await openBrowser("chrome");
+  try {
+    for (const { comp, missing } of missingByComp) {
+      const composition = await selectComposition({
+        serveUrl,
+        id: comp,
+        puppeteerInstance: browser,
+        timeoutInMilliseconds: 120000,
+      });
+      for (const frame of missing) {
+        await renderStill({
+          composition,
+          serveUrl,
+          output: stillPath(comp, frame),
+          frame,
+          puppeteerInstance: browser,
+          timeoutInMilliseconds: 120000,
+        });
+      }
+    }
+  } finally {
+    await browser.close({ silent: true });
   }
-  return png;
 }
 
 function leftSsim(pa: string, pb: string): number {
@@ -108,11 +136,12 @@ function leftSsim(pa: string, pb: string): number {
   );
 }
 
+await ensureStills();
 const report: { frame: number; ssim: number; pass: boolean }[] = [];
 let failures = 0;
 for (const frame of frames) {
-  const a = still("PV-Master", frame);
-  const b = still("PV-Chrome", frame);
+  const a = stillPath("PV-Master", frame);
+  const b = stillPath("PV-Chrome", frame);
   const ssim = leftSsim(a, b);
   const pass = ssim >= SSIM_THRESHOLD;
   if (!pass) failures++;

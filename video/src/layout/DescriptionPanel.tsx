@@ -46,47 +46,38 @@ const B_END = CUT_FRAMES.B[1] / FPS; // f178 (B16.0)
 const C_START = CUT_FRAMES.C[0] / FPS; // f178 (B16.0) — exact frame sync with Scene C
 const C_END = CUT_FRAMES.C[1] / FPS; // f290 (B26.0) — crisp hand-off to Scene D
 
-/** The B act's copy (the AEP's `03-description` layers 6 / 4 / 2 / 1). */
+/** The B act's copy — concise, legible Japanese hierarchy (no tiny EN ghost lines). */
 const B_COPY = {
   label: "HOW IT WORKS",
   heading: ["つながった輪郭から、", "一画ずつの形を復元する"],
-  body:
-    "線が交わると、文字の輪郭はひとつにつながる。Restroは輪郭を延長し、隠れた頂点と反対側の辺まで推定して、筆画を分け直す。",
-  en: "Hidden vertices and edges are inferred to rebuild each stroke.",
+  body: [
+    "交差でつながった輪郭を延長し、",
+    "隠れた頂点まで推定して",
+    "独立した筆画へ分け直す。",
+  ],
 };
 
 /**
- * The C act's copy (the AEP's `03-description` layers 15 / 17 and the
- * four timed sub-captions 18..25). The sub-caption changes as the ribbon
- * carries the works past, exactly as the AEP timed them.
+ * The C act's copy — consistent 3-tier hierarchy synced to the mosaic showcase.
  */
 const C_COPY = {
+  label: "SHOWCASE",
   heading: ["分解した筆画で作れる", "アニメーション"],
-  body: "分解した筆画は、それぞれ自由に動かせる",
   variants: [
     {
       from: 0.0,
-      to: 1.15, // 墨帖 is being written (active from B16.0 frame 0)
-      jp: "書き順に合わせて、一画ずつ文字を描く",
-      en: "Animate strokes in writing order",
+      to: 1.55,
+      lines: ["書き順どおりに一画ずつ描き、", "筆画ごとに動きを与える。"],
     },
     {
-      from: 1.15,
-      to: 2.35, // 夢 / 深解 reveal & structural depth separation
-      jp: "筆画ごとに異なる動きを付ける",
-      en: "Give each stroke its own motion",
+      from: 1.55,
+      to: 3.1,
+      lines: ["パーツの奥行きや軌道を分け、", "文字そのものを自在に変形。"],
     },
     {
-      from: 2.35,
-      to: 3.55, // 飛白 strokes in flight
-      jp: "一画の形を変えて、文字そのものを変形",
-      en: "Reshape individual strokes",
-    },
-    {
-      from: 3.55,
-      to: 4.75, // 龍 orbital assembly through B26.0 hard cut
-      jp: "動きの違う作品が、同じ筆画データから生まれる",
-      en: "Different works, from the same stroke data",
+      from: 3.1,
+      to: 4.8,
+      lines: ["同じ筆画データから、", "多彩なモーションが生まれる。"],
     },
   ],
 };
@@ -102,7 +93,8 @@ const Label: React.FC<{ children: string }> = ({ children }) => (
       letterSpacing: TYPE.tracking.meta * 12,
       lineHeight: TYPE.leading.meta,
       color: COLOR.ink,
-      marginBottom: 6,
+      opacity: 0.72,
+      marginBottom: 12,
     }}
   >
     {children}
@@ -115,7 +107,7 @@ const Heading: React.FC<{ lines: string[] }> = ({ lines }) => (
       <div
         key={l}
         style={{
-          fontSize: TYPE.scale.heading,
+          fontSize: 32,
           fontWeight: TYPE.uiBold,
           lineHeight: TYPE.leading.heading,
           letterSpacing: TYPE.tracking.heading,
@@ -126,6 +118,24 @@ const Heading: React.FC<{ lines: string[] }> = ({ lines }) => (
       </div>
     ))}
   </>
+);
+
+const BodyLines: React.FC<{ lines: string[] }> = ({ lines }) => (
+  <div
+    style={{
+      marginTop: 18,
+      fontSize: TYPE.scale.body,
+      fontWeight: TYPE.uiRegular,
+      color: COLOR.ink,
+      opacity: 0.88,
+      lineHeight: TYPE.leading.body,
+      letterSpacing: TYPE.tracking.body,
+    }}
+  >
+    {lines.map((line) => (
+      <div key={line}>{line}</div>
+    ))}
+  </div>
 );
 
 export const DescriptionCopy: React.FC<{ t: number }> = ({ t }) => {
@@ -145,9 +155,8 @@ export const DescriptionCopy: React.FC<{ t: number }> = ({ t }) => {
   const matte = nodes.get("descMatteSlot")!.worldRect!;
 
   const variant = inC
-    ? C_COPY.variants.find(
-        (v) => t - C_START >= v.from && t - C_START < v.to,
-      )
+    ? (C_COPY.variants.find((v) => t - C_START >= v.from && t - C_START < v.to) ??
+      C_COPY.variants[C_COPY.variants.length - 1])
     : undefined;
 
   return (
@@ -155,92 +164,27 @@ export const DescriptionCopy: React.FC<{ t: number }> = ({ t }) => {
       style={{
         position: "absolute",
         left: matte.x + INSET,
-        top: matte.y + 8,
+        top: matte.y + 22,
         width: matte.w - INSET * 2,
-        height: matte.h - 10,
+        height: Math.max(0, matte.h - 32),
         overflow: "hidden",
         pointerEvents: "none",
         fontFamily: TYPE.uiFont,
         opacity,
-        transform: `translateY(${((1 - u) * 14).toFixed(2)}px)`,
+        transform: `translateY(${((1 - u) * 12).toFixed(2)}px)`,
       }}
     >
       {inB ? (
         <>
           <Label>{B_COPY.label}</Label>
           <Heading lines={B_COPY.heading} />
-          <div
-            style={{
-              marginTop: 8,
-              fontSize: TYPE.scale.body,
-              fontWeight: TYPE.uiRegular,
-              color: COLOR.ink,
-              opacity: 0.86,
-              lineHeight: 1.42,
-              letterSpacing: TYPE.tracking.body,
-            }}
-          >
-            {B_COPY.body}
-          </div>
-          <div
-            style={{
-              marginTop: 4,
-              fontSize: TYPE.scale.meta,
-              fontWeight: TYPE.uiRegular,
-              color: COLOR.ink,
-              opacity: 0.66,
-              lineHeight: 1.35,
-              letterSpacing: TYPE.tracking.meta * 0.4,
-            }}
-          >
-            {B_COPY.en}
-          </div>
+          <BodyLines lines={B_COPY.body} />
         </>
       ) : (
         <>
+          <Label>{C_COPY.label}</Label>
           <Heading lines={C_COPY.heading} />
-          <div
-            style={{
-              marginTop: 14,
-              fontSize: TYPE.scale.body,
-              fontWeight: TYPE.uiRegular,
-              color: COLOR.ink,
-              opacity: 0.86,
-              lineHeight: TYPE.leading.body,
-              letterSpacing: TYPE.tracking.body,
-            }}
-          >
-            {C_COPY.body}
-          </div>
-          {variant && (
-            <>
-              <div
-                style={{
-                  marginTop: 16,
-                  fontSize: TYPE.scale.body,
-                  fontWeight: TYPE.uiBold,
-                  color: COLOR.ink,
-                  lineHeight: TYPE.leading.body,
-                  letterSpacing: TYPE.tracking.body,
-                }}
-              >
-                {variant.jp}
-              </div>
-              <div
-                style={{
-                  marginTop: 8,
-                  fontSize: TYPE.scale.meta,
-                  fontWeight: TYPE.uiRegular,
-                  color: COLOR.ink,
-                  opacity: 0.66,
-                  lineHeight: TYPE.leading.meta,
-                  letterSpacing: TYPE.tracking.meta * 0.4,
-                }}
-              >
-                {variant.en}
-              </div>
-            </>
-          )}
+          {variant && <BodyLines lines={variant.lines} />}
         </>
       )}
     </div>

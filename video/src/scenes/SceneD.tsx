@@ -8,29 +8,32 @@ import {
   beatToSec,
   expoOut,
 } from "../design/timeScore.ts";
-import { COLOR, TOKENS, TYPE } from "../design/tokens.ts";
+import { TOKENS } from "../design/tokens.ts";
 import { STAGE_MIN_X } from "../layout/zones.ts";
 
-// Scene D — Multi-layer depth composition of four live After Effects recordings
+// Scene D — Multi-layer depth composition of four real After Effects recordings
 // (Issue #43, SPEC §5 D).
 //
-// Four real WGC captures (2576x1456, 24fps) of Restro's actual menu commands
-// run simultaneously across a 3-tier Z-depth spatial rig on the right stage
-// (x >= STAGE_MIN_X, leaving x < 460 strictly to the protected left column):
+// Zero floating internal feature-name tabs ("Decompose" etc.) — every window
+// displays authentic AE workspace panes (Comp Viewer + real Restro Panel /
+// Properties + full AE Timeline) so the viewer directly reads "operation ->
+// timeline/layer expansion -> glyph transformation" inside After Effects:
 //
-//   Tier 0 (Back, z=10, scale=0.94, bleed +30px right):
-//     - Merge       (ae-merge-ui.mp4, from f33)    13 strokes -> 1 group
-//     - Refine      (ae-refine-ui.mp4, from f58)   stroke set rebuilt & redrawn
-//   Tier 1 (Mid Hero, z=20, scale=1.00, commanding focal plane):
-//     - Decompose   (ae-decompose-take2.mp4, f36)  SOURCE 筆 -> 13 STROKE_* rows
-//   Tier 2 (Front Foreground, z=30, scale=1.03, overlaps Hero & Lower-Back):
-//     - Stroke edit (ae-stroke-edit-ui.mp4, f225)  independent keyframe drag
+//   Tier 0 (Back-Top, z=10, scale=0.88):
+//     merge-ui.mp4       — 13 STROKE_* rows collapse into 1 merged shape + red bbox
+//   Tier 0 (Back-Bottom, z=10, scale=0.88):
+//     refine-ui.mp4      — red bezier handles rebuild crown strokes + 22-row timeline
+//   Tier 1 (Mid Hero, z=20, scale=1.00):
+//     decompose-take2.mp4 — Comp Viewer + real Restro panel + Timeline (1 -> 13 STROKE_*)
+//   Tier 2 (Front Foreground, z=30, scale=1.04):
+//     stroke-animate.mp4 — individual strokes rotating/traveling along red bezier paths
 //
 // Timing (SSOT 43-beat timebase, 129.2 BPM):
-//   B26.0 (f290): Hard cut entry at full opacity with crisp expoOut depth settle.
-//   B26.0-32.5:   Monotonic depth-tiered parallax camera travel (no jitter/wobble).
-//   B32.5-34.0:   3-layer staggered cubic whip exit (Front -> Mid -> Back) with
-//                 depth-linked scale-up and hard unmount off-screen (zero ghosts).
+//   B26.0 (f290):       Hard cut entry at full opacity with crisp depth settle.
+//   B26.0-32.4:         Monotonic depth-tiered parallax travel (zero wobble).
+//   B32.4-33.92 (f361..f378):
+//                       3-layer staggered high-speed whip exit (Front -> Mid -> Back)
+//                       with directional speed trails and hard unmount off-screen.
 
 const F_IN = CUT_FRAMES.D[0]; // f290 (B26.0)
 const F_OUT = CUT_FRAMES.D[1]; // f379 (B34.0)
@@ -38,29 +41,24 @@ const T0 = F_IN / FPS;
 const T1 = F_OUT / FPS;
 const SEQ_DURATION = 95;
 
-const SRC_W = 2576;
-const SRC_H = 1456;
 const STAGE_W = 1080;
 const STAGE_H = 1080;
+const PANE_DIVIDER = 2;
 
 type DepthTier = 0 | 1 | 2;
-type Roi = { x: number; y: number; w: number; h: number };
-type TagAnchor = "top-left" | "bottom-left";
-
-// Measured ROIs in 2576x1456 source coordinates (shared across all 4 REC-FUNC takes):
-//   ROI_VIEW  comp viewer showing 筆 on the clean #f7f7f7 canvas
-//   ROI_LIST  timeline layer rows band where STROKE_* rows create/collapse/rebuild
-const ROI_VIEW: Roi = { x: 430, y: 150, w: 900, h: 680 };
-const ROI_LIST: Roi = { x: 40, y: 780, w: 620, h: 360 };
+interface Roi {
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+}
 
 interface FeedSpec {
   src: string;
-  /** First source frame shown (passed to OffthreadVideo trimBefore). */
+  srcW: number;
+  srcH: number;
   from: number;
-  /** Verified source frames spanning pre-op -> operation -> hold. */
-  frames: number;
-  /** Scene-local frames over which `frames` play (slightly brisk so all 4 ops land before B32.5). */
-  screenFrames: number;
+  rate: number;
 }
 
 interface TierMotion {
@@ -78,174 +76,206 @@ interface TierMotion {
     dy: number;
     dScale: number;
     rotateDeg: number;
+    trailSpan: number;
   };
 }
 
 interface WindowSpec {
   id: string;
-  label: string;
   tier: DepthTier;
   hero?: boolean;
-  tagPos: TagAnchor;
   x: number;
   y: number;
   w: number;
   h: number;
-  viewW: number;
+  topH: number;
+  topLeftW: number;
   feed: FeedSpec;
-  /** Scene-local frame interval during which this op cluster is visibly executing. */
+  roiTopLeft: Roi;
+  roiTopRight: Roi;
+  roiBottom: Roi;
+  bottomAnchor: "center" | "topleft";
   op: readonly [number, number];
-  /** Initial displacement at f0 that settles to 0 via expoOut over tier.settleFrames. */
   settle: { dx: number; dy: number; dScale: number };
 }
 
-const DECOMPOSE: FeedSpec = {
+// Verified source timings calibrated so Panel 13 (f307, local +17f) shows the
+// pre-op / launching state and Panel 14 (f348, local +58f) shows the completed
+// timeline expansion & live glyph transformation.
+const DECOMPOSE_FEED: FeedSpec = {
   src: "assets/rec/decompose-take2.mp4",
-  from: 36,
-  frames: 104,
-  screenFrames: 90,
+  srcW: 2576,
+  srcH: 1456,
+  from: 36, // 1.50s (SOURCE 筆) -> @+58f = f94 (3.92s: 13 STROKE_* rows + Properties)
+  rate: 1.05,
 };
 
-const MERGE: FeedSpec = {
+const STROKE_ANIM_FEED: FeedSpec = {
+  src: "assets/rec/stroke-animate.mp4",
+  srcW: 1920,
+  srcH: 1080,
+  from: 468, // 19.5s (strokes selected) -> @+58f = 26.8s (strokes flying along red bezier paths!)
+  rate: 3.0,
+};
+
+const MERGE_FEED: FeedSpec = {
   src: "assets/rec/merge-ui.mp4",
-  from: 33,
-  frames: 110,
-  screenFrames: 90,
+  srcW: 2576,
+  srcH: 1456,
+  from: 40, // 1.67s (13 rows) -> @+58f = f110 (4.58s: 1 Ae_Restro merged shape + red bbox)
+  rate: 1.2,
 };
 
-const REFINE: FeedSpec = {
+const REFINE_FEED: FeedSpec = {
   src: "assets/rec/refine-ui.mp4",
-  from: 58,
-  frames: 112,
-  screenFrames: 90,
+  srcW: 2576,
+  srcH: 1456,
+  from: 86, // 3.58s (13 rows) -> @+58f = f158 (6.58s: red bezier handles + 22 rows)
+  rate: 1.25,
 };
 
-const STROKE: FeedSpec = {
-  src: "assets/rec/stroke-edit.mp4",
-  from: 225,
-  frames: 105,
-  screenFrames: 90,
-};
-
+// Staggered 3-tier whip timing calibrated so Panel 15 (B33.2 = f370) captures
+// all 3 depth layers actively flying off-right at distinct velocities.
 const TIER_MOTION: Record<DepthTier, TierMotion> = {
   0: {
     zIndex: 10,
-    baseScale: 0.94,
+    baseScale: 0.88,
     surface: TOKENS.aeBack,
-    border: `1px solid ${TOKENS.aeLine}`,
-    shadow: "0 10px 26px rgba(0, 0, 0, 0.30)",
+    border: `1.5px solid ${TOKENS.aeLine}`,
+    shadow: "0 12px 28px rgba(0, 0, 0, 0.34)",
     settleFrames: 7,
-    parallax: { dx: -2, dy: -5, dScale: 0.005 },
+    parallax: { dx: -3, dy: -5, dScale: 0.005 },
     whip: {
-      startFrame: beatToFrame(33.15), // f369
+      startFrame: beatToFrame(32.9), // f367
       endFrame: beatToFrame(33.92), // f378
-      dx: 720,
-      dy: 40,
-      dScale: 0.06,
-      rotateDeg: 0,
+      dx: 760,
+      dy: 32,
+      dScale: 0.07,
+      rotateDeg: 1.0,
+      trailSpan: 95,
     },
   },
   1: {
     zIndex: 20,
     baseScale: 1.0,
     surface: TOKENS.aeMid,
-    border: "1.5px solid rgba(255, 255, 255, 0.14)",
-    shadow: "0 22px 48px rgba(0, 0, 0, 0.44)",
+    border: "1.5px solid rgba(255, 255, 255, 0.18)",
+    shadow: "0 24px 52px rgba(0, 0, 0, 0.48)",
     settleFrames: 9,
-    parallax: { dx: -4, dy: -11, dScale: 0.01 },
+    parallax: { dx: -6, dy: -11, dScale: 0.012 },
     whip: {
-      startFrame: beatToFrame(32.85), // f366
-      endFrame: beatToFrame(33.6), // f374
-      dx: 740,
-      dy: -35,
-      dScale: 0.1,
-      rotateDeg: 1.4,
+      startFrame: beatToFrame(32.6), // f363
+      endFrame: beatToFrame(33.55), // f374
+      dx: 780,
+      dy: -34,
+      dScale: 0.12,
+      rotateDeg: 2.2,
+      trailSpan: 145,
     },
   },
   2: {
     zIndex: 30,
-    baseScale: 1.03,
+    baseScale: 1.04,
     surface: TOKENS.aeFront,
-    border: "2px solid rgba(255, 255, 255, 0.22)",
-    shadow: "0 30px 64px rgba(0, 0, 0, 0.58)",
+    border: "2px solid rgba(255, 255, 255, 0.26)",
+    shadow: "0 32px 68px rgba(0, 0, 0, 0.60)",
     settleFrames: 11,
-    parallax: { dx: -9, dy: -18, dScale: 0.018 },
+    parallax: { dx: -10, dy: -16, dScale: 0.018 },
     whip: {
       startFrame: beatToFrame(32.5), // f362
-      endFrame: beatToFrame(33.25), // f371
+      endFrame: beatToFrame(33.42), // f372
       dx: 760,
-      dy: -95,
+      dy: -76,
       dScale: 0.16,
-      rotateDeg: 2.2,
+      rotateDeg: 3.2,
+      trailSpan: 220,
     },
   },
 };
 
 const WINDOWS: readonly WindowSpec[] = [
+  // Back-Top (Tier 0, compact recessed): Merge workflow
   {
     id: "MERGE",
-    label: "Merge",
     tier: 0,
-    tagPos: "top-left",
-    x: 578,
-    y: 26,
-    w: 532,
-    h: 300,
-    viewW: 240,
-    feed: MERGE,
-    op: [36, 77],
-    settle: { dx: 20, dy: -12, dScale: -0.025 },
+    x: 642,
+    y: 22,
+    w: 458,
+    h: 222,
+    topH: 110,
+    topLeftW: 186,
+    feed: MERGE_FEED,
+    roiTopLeft: { x: 450, y: 120, w: 860, h: 620 },
+    roiTopRight: { x: 1360, y: 215, w: 740, h: 350 },
+    roiBottom: { x: 25, y: 785, w: 1480, h: 350 },
+    bottomAnchor: "topleft",
+    op: [34, 78],
+    settle: { dx: 24, dy: -14, dScale: -0.025 },
   },
+  // Back-Bottom (Tier 0, compact recessed): Refine bezier rebuild workflow
   {
     id: "REFINE",
-    label: "Refine",
     tier: 0,
-    // Bottom-left tag stays cleanly visible below the foreground Stroke edit overlap.
-    tagPos: "bottom-left",
-    x: 562,
-    y: 748,
-    w: 548,
-    h: 304,
-    viewW: 248,
-    feed: REFINE,
-    op: [44, 86],
-    settle: { dx: 22, dy: 14, dScale: -0.025 },
+    x: 484,
+    y: 822,
+    w: 468,
+    h: 234,
+    topH: 118,
+    topLeftW: 204,
+    feed: REFINE_FEED,
+    roiTopLeft: { x: 450, y: 120, w: 860, h: 520 },
+    roiTopRight: { x: 1360, y: 200, w: 760, h: 350 },
+    roiBottom: { x: 25, y: 785, w: 1480, h: 360 },
+    bottomAnchor: "topleft",
+    op: [40, 84],
+    settle: { dx: 24, dy: 16, dScale: -0.025 },
   },
+  // Mid Hero (Tier 1, commanding focal workspace): Decompose -> 13 STROKE_* layers
   {
     id: "DECOMPOSE",
-    label: "Decompose",
     tier: 1,
     hero: true,
-    tagPos: "top-left",
     x: 486,
-    y: 196,
-    w: 576,
-    h: 448,
-    viewW: 310,
-    feed: DECOMPOSE,
-    op: [28, 84],
-    settle: { dx: 32, dy: -10, dScale: 0.03 },
+    y: 206,
+    w: 564,
+    h: 378,
+    topH: 166,
+    topLeftW: 224,
+    feed: DECOMPOSE_FEED,
+    roiTopLeft: { x: 440, y: 120, w: 860, h: 630 },
+    // Real Restro panel (all 3 Decompose / Merge / Refine buttons uncropped) + Properties above
+    roiTopRight: { x: 1356, y: 365, w: 854, h: 416 },
+    // Full-width AE Timeline (Layer Name column + red shape bars)
+    roiBottom: { x: 20, y: 782, w: 1580, h: 385 },
+    bottomAnchor: "topleft",
+    op: [24, 82],
+    settle: { dx: 34, dy: -12, dScale: 0.03 },
   },
+  // Front Foreground (Tier 2, overlaps lower-right): Live stroke motion along red bezier paths
   {
-    id: "STROKE",
-    label: "Stroke edit",
+    id: "STROKE_ANIM",
     tier: 2,
-    tagPos: "top-left",
-    x: 508,
-    y: 560,
-    w: 486,
-    h: 342,
-    viewW: 276,
-    feed: STROKE,
-    op: [28, 60],
-    settle: { dx: 42, dy: 16, dScale: 0.045 },
+    x: 546,
+    y: 544,
+    w: 506,
+    h: 308,
+    topH: 180,
+    topLeftW: 278,
+    feed: STROKE_ANIM_FEED,
+    // Strictly above y=535 so zero error banner enters the frame
+    roiTopLeft: { x: 545, y: 140, w: 525, h: 350 },
+    // Properties transform + Restro panel on right
+    roiTopRight: { x: 1340, y: 120, w: 280, h: 210 },
+    // STROKE_009..000 timeline rows + moving blue CTI
+    roiBottom: { x: 12, y: 632, w: 1200, h: 280 },
+    bottomAnchor: "topleft",
+    op: [22, 68],
+    settle: { dx: 46, dy: 18, dScale: 0.045 },
   },
 ];
 
-const PANE_DIVIDER = 2;
-
-/** Uniform cover of `roi` inside a w x h viewport, keeping the name column intact on `topleft`. */
 function coverBox(
+  feed: FeedSpec,
   roi: Roi,
   w: number,
   h: number,
@@ -257,8 +287,8 @@ function coverBox(
   const top =
     anchor === "topleft" ? -roi.y * s : h / 2 - (roi.y + roi.h / 2) * s;
   return {
-    width: SRC_W * s,
-    height: SRC_H * s,
+    width: feed.srcW * s,
+    height: feed.srcH * s,
     left,
     top,
   };
@@ -271,8 +301,7 @@ const CropFeed: React.FC<{
   h: number;
   anchor?: "center" | "topleft";
 }> = ({ feed, roi, w, h, anchor = "center" }) => {
-  const vb = coverBox(roi, w, h, anchor);
-  const rate = feed.frames / feed.screenFrames;
+  const vb = coverBox(feed, roi, w, h, anchor);
   return (
     <div
       style={{
@@ -287,7 +316,7 @@ const CropFeed: React.FC<{
         <OffthreadVideo
           src={staticFile(feed.src)}
           trimBefore={feed.from}
-          playbackRate={rate}
+          playbackRate={feed.rate}
           muted
           style={{ width: "100%", height: "100%", display: "block" }}
         />
@@ -304,12 +333,12 @@ const DepthWindow: React.FC<{
 }> = ({ win, globalFrame, localFrame, travel }) => {
   const tier = TIER_MOTION[win.tier];
 
-  // Staggered cubic whip exit: unmounts immediately once off-screen (zero opacity ghosts).
+  // Energetic quadratic whip exit: builds immediate visual speed across B32.4..33.92
+  // and hard-unmounts once off-screen (zero ghosts).
   const whipU = seg(globalFrame, tier.whip.startFrame, tier.whip.endFrame);
-  const whip = whipU * whipU * whipU;
+  const whip = whipU * whipU;
   if (whip >= 1) return null;
 
-  // Hard-cut entry settle (f0..settleFrames) at full opacity.
   const settleRem = 1 - expoOut(seg(localFrame, 0, tier.settleFrames));
 
   const dx =
@@ -327,139 +356,177 @@ const DepthWindow: React.FC<{
     tier.whip.dScale * whip;
   const rotateDeg = tier.whip.rotateDeg * whip;
 
-  const active = localFrame >= win.op[0] && localFrame <= win.op[1];
   const opRamp =
     seg(localFrame, win.op[0], win.op[0] + 4) *
     (1 - seg(localFrame, win.op[1] - 4, win.op[1]));
 
-  const listW = win.w - win.viewW - PANE_DIVIDER;
-  const tagVertStyle: React.CSSProperties =
-    win.tagPos === "bottom-left" ? { bottom: 10 } : { top: 10 };
+  const topRightW = win.w - win.topLeftW - PANE_DIVIDER;
+  const bottomH = win.h - win.topH - PANE_DIVIDER;
+
+  // Directional speed trail bars trailing cleanly to the left during whip flight
+  const whipSpeed = whipU > 0.04 ? Math.sin(whipU * Math.PI) : 0;
 
   return (
-    <div
-      style={{
-        position: "absolute",
-        left: win.x,
-        top: win.y,
-        width: win.w,
-        height: win.h,
-        zIndex: tier.zIndex,
-        boxSizing: "border-box",
-        background: tier.surface,
-        border: tier.border,
-        borderRadius: 0,
-        boxShadow: tier.shadow,
-        overflow: "hidden",
-        transformOrigin: "50% 50%",
-        transform: `translate3d(${dx.toFixed(2)}px, ${dy.toFixed(2)}px, 0) scale(${scale.toFixed(4)}) rotate(${rotateDeg.toFixed(3)}deg)`,
-      }}
-    >
-      {/* Comp viewer pane (left) */}
+    <>
+      {whipSpeed > 0.02 && (
+        <>
+          <div
+            style={{
+              position: "absolute",
+              left: win.x,
+              top: win.y,
+              width: win.w,
+              height: win.h,
+              zIndex: tier.zIndex - 2,
+              background: tier.surface,
+              border: `1.5px solid rgba(255, 255, 255, 0.18)`,
+              opacity: 0.34 * whipSpeed,
+              transformOrigin: "50% 50%",
+              transform: `translate3d(${(dx - tier.whip.trailSpan * whipSpeed).toFixed(2)}px, ${(dy + 8 * whipSpeed).toFixed(2)}px, 0) scale(${(scale - 0.025).toFixed(4)}) rotate(${(rotateDeg * 0.55).toFixed(3)}deg)`,
+            }}
+          />
+          <div
+            style={{
+              position: "absolute",
+              left: win.x,
+              top: win.y,
+              width: win.w,
+              height: win.h,
+              zIndex: tier.zIndex - 1,
+              background: tier.surface,
+              border: `1.5px solid rgba(255, 255, 255, 0.24)`,
+              opacity: 0.52 * whipSpeed,
+              transformOrigin: "50% 50%",
+              transform: `translate3d(${(dx - tier.whip.trailSpan * 0.48 * whipSpeed).toFixed(2)}px, ${(dy + 4 * whipSpeed).toFixed(2)}px, 0) scale(${(scale - 0.012).toFixed(4)}) rotate(${(rotateDeg * 0.78).toFixed(3)}deg)`,
+            }}
+          />
+        </>
+      )}
+
       <div
         style={{
           position: "absolute",
-          left: 0,
-          top: 0,
-          width: win.viewW,
+          left: win.x,
+          top: win.y,
+          width: win.w,
           height: win.h,
-          overflow: "hidden",
+          zIndex: tier.zIndex,
+          boxSizing: "border-box",
           background: tier.surface,
+          border: tier.border,
+          borderRadius: 0,
+          boxShadow: tier.shadow,
+          overflow: "hidden",
+          transformOrigin: "50% 50%",
+          transform: `translate3d(${dx.toFixed(2)}px, ${dy.toFixed(2)}px, 0) scale(${scale.toFixed(4)}) rotate(${rotateDeg.toFixed(3)}deg)`,
         }}
       >
-        <CropFeed
-          feed={win.feed}
-          roi={ROI_VIEW}
-          w={win.viewW}
-          h={win.h}
-          anchor="center"
-        />
-      </div>
-
-      {/* Hairline pane divider */}
-      <div
-        style={{
-          position: "absolute",
-          left: win.viewW,
-          top: 0,
-          width: PANE_DIVIDER,
-          height: win.h,
-          background: TOKENS.aeLine,
-          zIndex: 2,
-        }}
-      />
-
-      {/* Timeline layer rows pane (right) */}
-      <div
-        style={{
-          position: "absolute",
-          left: win.viewW + PANE_DIVIDER,
-          top: 0,
-          width: listW,
-          height: win.h,
-          overflow: "hidden",
-          background: tier.surface,
-        }}
-      >
-        <CropFeed
-          feed={win.feed}
-          roi={ROI_LIST}
-          w={listW}
-          h={win.h}
-          anchor="topleft"
-        />
-      </div>
-
-      {/* Hero active brand-red edge accent (Decompose) */}
-      {win.hero && opRamp > 0 && (
+        {/* Top-Left: Comp Viewer pane */}
         <div
           style={{
             position: "absolute",
             left: 0,
             top: 0,
-            right: 0,
-            height: 2,
-            background: TOKENS.accent,
-            opacity: opRamp,
-            zIndex: 4,
+            width: win.topLeftW,
+            height: win.topH,
+            overflow: "hidden",
+            background: tier.surface,
           }}
-        />
-      )}
+        >
+          <CropFeed
+            feed={win.feed}
+            roi={win.roiTopLeft}
+            w={win.topLeftW}
+            h={win.topH}
+            anchor="center"
+          />
+        </div>
 
-      {/* Minimal dark tag strip */}
-      <div
-        style={{
-          position: "absolute",
-          left: 10,
-          ...tagVertStyle,
-          zIndex: 5,
-          display: "flex",
-          alignItems: "center",
-          gap: 8,
-          padding: win.hero ? "6px 12px" : "5px 10px",
-          background: "rgba(11, 12, 16, 0.90)",
-          borderLeft: `2px solid ${active ? COLOR.brand : TOKENS.aeLine}`,
-          borderRadius: 0,
-          fontFamily: TYPE.uiFont,
-          fontSize: win.hero ? 20 : 18,
-          fontWeight: TYPE.uiBold,
-          letterSpacing: "0.05em",
-          lineHeight: 1.15,
-          color: active ? "#F5F5F7" : "#C4C6CE",
-          whiteSpace: "nowrap",
-        }}
-      >
-        <span
+        {/* Vertical pane divider */}
+        <div
           style={{
-            width: 7,
-            height: 7,
-            background: active ? TOKENS.accent : "#4A4D58",
-            flex: "0 0 auto",
+            position: "absolute",
+            left: win.topLeftW,
+            top: 0,
+            width: PANE_DIVIDER,
+            height: win.topH,
+            background: TOKENS.aeLine,
+            zIndex: 2,
           }}
         />
-        {win.label}
+
+        {/* Top-Right: Real Restro Panel / Properties pane */}
+        <div
+          style={{
+            position: "absolute",
+            left: win.topLeftW + PANE_DIVIDER,
+            top: 0,
+            width: topRightW,
+            height: win.topH,
+            overflow: "hidden",
+            background: tier.surface,
+          }}
+        >
+          <CropFeed
+            feed={win.feed}
+            roi={win.roiTopRight}
+            w={topRightW}
+            h={win.topH}
+            anchor="center"
+          />
+        </div>
+
+        {/* Horizontal pane divider */}
+        <div
+          style={{
+            position: "absolute",
+            left: 0,
+            top: win.topH,
+            width: win.w,
+            height: PANE_DIVIDER,
+            background: TOKENS.aeLine,
+            zIndex: 2,
+          }}
+        />
+
+        {/* Bottom: Full-width AE Timeline pane (Layer Names + Bars) */}
+        <div
+          style={{
+            position: "absolute",
+            left: 0,
+            top: win.topH + PANE_DIVIDER,
+            width: win.w,
+            height: bottomH,
+            overflow: "hidden",
+            background: tier.surface,
+          }}
+        >
+          <CropFeed
+            feed={win.feed}
+            roi={win.roiBottom}
+            w={win.w}
+            h={bottomH}
+            anchor={win.bottomAnchor}
+          />
+        </div>
+
+        {/* Subtle 2px brand-red active edge signal on the Hero window during execution */}
+        {win.hero && opRamp > 0 && (
+          <div
+            style={{
+              position: "absolute",
+              left: 0,
+              top: 0,
+              right: 0,
+              height: 2,
+              background: TOKENS.accent,
+              opacity: opRamp,
+              zIndex: 4,
+            }}
+          />
+        )}
       </div>
-    </div>
+    </>
   );
 };
 
@@ -469,25 +536,27 @@ export const SceneD: React.FC<{ t: number }> = ({ t }) => {
   const globalFrame = Math.round(t * FPS);
   const localFrame = globalFrame - F_IN;
 
-  // Back-tier whip progress also drives the stage scrim retraction so the entire
-  // right stage clears to the bright #f7f7f7 drafting grid by f378 (zero ghosts).
   const backWhipU = seg(
     globalFrame,
     TIER_MOTION[0].whip.startFrame,
     TIER_MOTION[0].whip.endFrame,
   );
-  const backWhip = backWhipU * backWhipU * backWhipU;
+  const backWhip = backWhipU * backWhipU;
   if (backWhip >= 1) return null;
 
-  // Monotonic depth-parallax travel across B26.0-32.5 (f290..f362).
-  const travel = aepTravel(seg(t, T0, beatToSec(32.5)), {
+  // Stage scrim retracts slightly ahead of back tier so clean drafting grid
+  // visibly opens behind the whipping windows on Panel 15 (f370).
+  const scrimU = seg(globalFrame, beatToFrame(32.5), beatToFrame(33.8));
+  const scrimWhip = scrimU * scrimU;
+
+  const travel = aepTravel(seg(t, T0, beatToSec(32.35)), {
     head: 0.25,
     tail: 0.35,
   });
 
   const scrimSpan = STAGE_W - STAGE_MIN_X;
-  const scrimLeft = STAGE_MIN_X + scrimSpan * backWhip;
-  const scrimWidth = scrimSpan * (1 - backWhip);
+  const scrimLeft = STAGE_MIN_X + scrimSpan * scrimWhip;
+  const scrimWidth = Math.max(0, scrimSpan * (1 - scrimWhip));
 
   return (
     <div
@@ -498,18 +567,19 @@ export const SceneD: React.FC<{ t: number }> = ({ t }) => {
         pointerEvents: "none",
       }}
     >
-      {/* Subtle dark stage scrim on x >= STAGE_MIN_X that wipes off cleanly with the back tier */}
-      <div
-        style={{
-          position: "absolute",
-          left: scrimLeft,
-          top: 0,
-          width: scrimWidth,
-          height: STAGE_H,
-          background: "rgba(10, 12, 16, 0.42)",
-          zIndex: 1,
-        }}
-      />
+      {scrimWidth > 0.5 && (
+        <div
+          style={{
+            position: "absolute",
+            left: scrimLeft,
+            top: 0,
+            width: scrimWidth,
+            height: STAGE_H,
+            background: "rgba(10, 12, 16, 0.44)",
+            zIndex: 1,
+          }}
+        />
+      )}
 
       {WINDOWS.map((win) => (
         <DepthWindow

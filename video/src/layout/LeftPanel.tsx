@@ -52,33 +52,30 @@ export const LeftCopy: React.FC<{ t: number }> = ({ t }) => {
         style={{
           position: "absolute",
           left: 6,
-          top: 32,
+          top: 22,
           width: matte.w - 12,
           opacity: dIn,
           transform: `translateY(${(1 - dIn) * 10}px)`,
           fontFamily: JP,
-          color: "#111",
+          color: COLOR.ink,
         }}
       >
-        {/* The micro label is a label, not a whisper: at 1080x1080 the
-            old 13px sat at ~11 effective pixels and disappeared against
-            the drafting grid. The shared scale's meta size is 16px with
-            the confirmed tracking, and the body line below it is set in
-            the confirmed ink rather than in a grey that the grid ate. */}
         <div
           style={{
             fontSize: TYPE.scale.meta,
             fontWeight: TYPE.uiBold,
             letterSpacing: TYPE.tracking.meta * 12,
-            marginBottom: 16,
+            lineHeight: TYPE.leading.meta,
+            marginBottom: 12,
             color: COLOR.ink,
+            opacity: 0.72,
           }}
         >
           AE WORKFLOW
         </div>
         <div
           style={{
-            fontSize: TYPE.scale.heading,
+            fontSize: 32,
             fontWeight: TYPE.uiBold,
             lineHeight: TYPE.leading.heading,
             letterSpacing: TYPE.tracking.heading,
@@ -89,7 +86,7 @@ export const LeftCopy: React.FC<{ t: number }> = ({ t }) => {
         </div>
         <div
           style={{
-            fontSize: TYPE.scale.heading,
+            fontSize: 32,
             fontWeight: TYPE.uiBold,
             lineHeight: TYPE.leading.heading,
             letterSpacing: TYPE.tracking.heading,
@@ -100,11 +97,11 @@ export const LeftCopy: React.FC<{ t: number }> = ({ t }) => {
         </div>
         <div
           style={{
-            marginTop: 16,
+            marginTop: 18,
             fontSize: TYPE.scale.body,
             fontWeight: TYPE.uiRegular,
             color: COLOR.ink,
-            opacity: 0.72,
+            opacity: 0.88,
             lineHeight: TYPE.leading.body,
             letterSpacing: TYPE.tracking.body,
           }}

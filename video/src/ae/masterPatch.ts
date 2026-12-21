@@ -156,7 +156,7 @@ export function applyMasterPatches(): void {
       if (
         l.inPoint >= 0.4 &&
         l.inPoint < 1.0 &&
-        / 2$/.test(l.name)
+        l.name.endsWith(" 2")
       ) {
         l.outPoint = l.inPoint;
         continue;

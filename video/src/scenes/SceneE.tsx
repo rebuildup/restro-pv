@@ -1,58 +1,68 @@
 import React from "react";
-import { COLOR } from "../design/tokens.ts";
-import {
-  compStrokes,
-  StrokeField,
-  tintedStrokes,
-} from "./glyph.tsx";
-import type { StrokeItem } from "./glyph.tsx";
-import { aepSettle } from "../design/easing.ts";
-import {
-  CUT_FRAMES,
-  FPS,
-  beatToFrame,
-  clamp01,
-  easeInCubic,
-  easeOutCubic,
-  expoOut,
-  seg,
-} from "../design/timeScore.ts";
-import { STAGE_MIN_X } from "../layout/zones.ts";
 import { CompView, type RenderCtx } from "../ae/layer.tsx";
+import { HERO_GROUP } from "../ae/masterPatch.ts";
 import {
+  type CompSpec,
+  compByName,
   GENERATED_COMPS,
   GENERATED_FOOTAGE,
-  compByName,
   masterComp,
   mattePairs,
 } from "../ae/project.ts";
-import type { CompSpec } from "../ae/project.ts";
-import { HERO_GROUP } from "../ae/masterPatch.ts";
+import { aepSettle } from "../design/easing.ts";
 import { AE_RENDER_CAMERA } from "../design/rig.ts";
+import {
+  beatToFrame,
+  CUT_FRAMES,
+  clamp01,
+  easeInCubic,
+  easeInOutCubic,
+  easeOutCubic,
+  expoOut,
+  FPS,
+  seg,
+} from "../design/timeScore.ts";
+import { COLOR, TOKENS } from "../design/tokens.ts";
+import { STAGE_MIN_X } from "../layout/zones.ts";
+import {
+  type ContourPath,
+  compStrokes,
+  StrokeField,
+  type StrokeItem,
+  strokeContours,
+  tintedStrokes,
+} from "./glyph.tsx";
 
-// Scene E [B34.0–43.0, f379..f479] — real Restro sales lockup & 100% thumbnail loop return.
+// Scene E [B34.0–43.0, f379..f479] — real Restro stroke-assembly announcement
+// & 100% thumbnail loop return (Issue #44).
 //
 // Two acts on the unified 43-beat / 129.2 BPM SSOT timebase:
 //
 //   Act E1 (B34.0–40.0, f379..f445):
 //     Solo hero on the right stage driven exclusively by real AE + Ae_Restro
-//     Decompose outputs:
-//       - "NEWMAT BOOTH" (8 real Restro closed filled strokes)
-//       - "NEWMAT 販売中" (25 real Restro closed filled strokes)
-//     Zero fallback glyphs, zero SVG/rectangle mocks, zero URL/Web chrome.
-//     Three beats inside B34.0–40.0:
-//       1. Assemble (B34.0–36.2): immediate launch, reading-order stagger via aepSettle.
-//       2. Readable Hold (B36.2–38.4): crisp typographic lockup ("BOOTH" above "販売中")
-//          with gentle monotonic push and a single non-periodic accent lift.
-//       3. Per-Stroke Sweep-Out (B38.4–40.0): strokes exit along their own outward
-//          directions in reading order, completing before f446 for a spotless stage.
+//     Decompose outputs ("NEWMAT BOOTH" 8 strokes + "NEWMAT 販売中" 25 strokes).
+//     Zero fallback glyphs, zero SVG mocks, zero URL/Web UI chrome.
+//       1. Orderly Brush-Axis Assembly (B34.0–36.2, Panel 16 @ B34.8):
+//          Rest-position cobalt blueprint contours establish the visual target;
+//          each real closed stroke glides cleanly into place strictly along its
+//          own dominant axis (vertical strokes descend, horizontal strokes glide
+//          from right) in reading order (B->O->O->T->H / 販->売->中) with zero
+//          chaotic rotation or collision.
+//       2. Living Stroke Relief Hold (B36.2–38.4, Panel 17 @ B37.5):
+//          Monumental, balanced `BOOTH / 販売中` lockup stays 100% readable while
+//          Restro's independent closed strokes visibly separate in relief:
+//          `中`'s brand-red central vertical spine lifts authoritatively forward
+//          and secondary structural strokes breathe gently along their own axes,
+//          exposing the cobalt closed-contour registration underneath.
+//       3. Orderly Reading-Order Sweep-Out (B38.4–40.0):
+//          Strokes glide out cleanly along their own axes before f446.
 //
 //   Act E2 (B40.0–43.0, f446..f479):
-//     100% thumbnail loop return using the exact confirmed HERO_GROUP from masterComp()
-//     at t = 0 through AE_RENDER_CAMERA:
-//       - B40.0–41.2 (f446..f459): single-body authoritative arrival (expoOut).
-//       - B41.2–43.0 (f460..f479): exact static hold with zero transform/opacity/clip
-//         wrapper differences so f479 matches f000 pixel-for-pixel (diffPixels = 0).
+//     100% thumbnail loop return using exact HERO_GROUP from masterComp() at
+//     t = 0 through AE_RENDER_CAMERA:
+//       - B40.0–41.2 (f446..f458): crisp expoOut arrival.
+//       - B41.2–43.0 (f459..f479): exact static hold -> f479 matches f000
+//         pixel-for-pixel (diffPixels = 0).
 
 const T_E1 = CUT_FRAMES.E1[0] / FPS; // f379 (B34.0)
 const T_HOLD = beatToFrame(36.2) / FPS; // f403 (B36.2)
@@ -69,16 +79,15 @@ const INK: [number, number, number] = COLOR.inkRGB;
 const ACCENT: [number, number, number] = COLOR.brandRGB;
 
 interface StrokeMotion {
-  /** dense 0-based writing / reading order index */
   rank: number;
-  /** unit vector from group core toward this stroke */
-  dir: [number, number];
-  /** proximity to the accent stroke (0..1) */
-  near: number;
-  /** assemble window strictly inside [T_E1 - lead, T_HOLD) */
+  /** Clean brush-axis entry vector [dx, dy] in comp px (vertical->from top, horizontal->from right). */
+  enterVec: [number, number];
+  /** Clean brush-axis exit vector [dx, dy] in comp px. */
+  exitVec: [number, number];
+  /** Disciplined relief offset during Hold [dx, dy] in comp px (proves independent closed strokes). */
+  reliefVec: [number, number];
   enterStart: number;
   enterDur: number;
-  /** sweep-out window strictly inside [T_SWEEP, T_E2) */
   exitStart: number;
   exitDur: number;
 }
@@ -88,7 +97,9 @@ interface E1StrokeGroup {
   comp: CompSpec;
   poseT: number;
   inkStrokes: StrokeItem[];
+  contours: ContourPath[][];
   accentIndex: number;
+  secondaryIndices: Set<number>;
   core: [number, number];
   baseScale: number;
   targetCenter: [number, number];
@@ -116,7 +127,9 @@ function buildGroup(
   poseT: number,
   orderedIndices: number[],
   accentIndex: number,
+  secondaryIndices: Set<number>,
   targetBox: { cx: number; cy: number; maxW: number; maxH: number },
+  assembleDelaySec: number,
 ): E1StrokeGroup {
   const [x0, y0, x1, y1] = measureUnionBBox(strokes);
   const core: [number, number] = [(x0 + x1) / 2, (y0 + y1) / 2];
@@ -124,54 +137,80 @@ function buildGroup(
     targetBox.maxW / Math.max(1, x1 - x0),
     targetBox.maxH / Math.max(1, y1 - y0),
   );
-  const accentCenter = strokes[accentIndex].center;
 
-  const rankByStroke = new Array<number>(strokes.length).fill(0);
+  const rankByStroke = Array.from({ length: strokes.length }, () => 0);
   orderedIndices.forEach((strokeIdx, seqRank) => {
     rankByStroke[strokeIdx] = seqRank;
   });
 
   const n = Math.max(1, strokes.length - 1);
-  const assembleSpan = T_HOLD - T_E1;
-  // Slight lead on stroke 0 ensures visible motion on the very first E1 frame (f379)
-  // while the last stroke finishes settling before T_HOLD.
+  const assembleSpan = T_HOLD - T_E1 - assembleDelaySec;
   const assembleLead = 1.5 / FPS;
-  const assembleStagger = assembleSpan * 0.44;
-  const assembleDur = assembleSpan * 0.54;
+  const assembleStagger = assembleSpan * 0.56;
+  const assembleDur = assembleSpan * 0.42;
 
   const sweepSpan = T_E2 - T_SWEEP;
-  // Every stroke completes exit by T_SWEEP + 0.92 * sweepSpan (< f445/24 < T_E2)
-  // so zero strokes linger past f445 when E2 lands on the stage.
-  const sweepStagger = sweepSpan * 0.46;
-  const sweepDur = sweepSpan * 0.46;
+  const sweepStagger = sweepSpan * 0.48;
+  const sweepDur = sweepSpan * 0.44;
 
   const motion: StrokeMotion[] = strokes.map((s, i) => {
     const rank = rankByStroke[i];
     const frac = rank / n;
-    const dx = s.center[0] - core[0];
-    const dy = s.center[1] - core[1];
-    const len = Math.hypot(dx, dy);
-    const dir: [number, number] = len > 40 ? [dx / len, dy / len] : [0, -1];
-    const near = Math.exp(
-      -Math.hypot(s.center[0] - accentCenter[0], s.center[1] - accentCenter[1]) / 240,
-    );
+    const w = s.bbox[2] - s.bbox[0];
+    const h = s.bbox[3] - s.bbox[1];
+    const isVertical = h >= w * 1.15;
+    const isHero = i === accentIndex;
+    const isSecondary = secondaryIndices.has(i);
+
+    // Orderly vertical-lane entry (zero horizontal cross-character collisions):
+    // vertical strokes descend cleanly from above; horizontal strokes rise cleanly
+    // from below into their exact blueprint target contours in reading order.
+    const enterVec: [number, number] = isVertical
+      ? [0, -(112 + (rank % 3) * 14)]
+      : [0, 96 + (rank % 3) * 14];
+
+    const exitVec: [number, number] = isVertical
+      ? [0, -(250 + rank * 10)]
+      : [290 + rank * 12, -40];
+
+    // Disciplined relief separation during Hold: hero red vertical lifts boldly;
+    // subtle micro-steps expose the cobalt closed-contour registration underneath
+    // while keeping BOOTH / 販売中 razor-sharp and readable.
+    let reliefVec: [number, number] = [0, 0];
+    if (isHero) {
+      reliefVec = [0, -46];
+    } else if (isSecondary) {
+      reliefVec = isVertical ? [0, -16] : [0, -12];
+    } else if (rank % 4 === 0) {
+      reliefVec = isVertical ? [0, 8] : [0, 8];
+    }
+
     return {
       rank,
-      dir,
-      near,
-      enterStart: T_E1 - assembleLead + frac * assembleStagger,
+      enterVec,
+      exitVec,
+      reliefVec,
+      enterStart: T_E1 + assembleDelaySec - assembleLead + frac * assembleStagger,
       enterDur: assembleDur,
       exitStart: T_SWEEP + frac * sweepStagger,
       exitDur: sweepDur,
     };
   });
 
+  const contours = strokes.map((s) => strokeContours(comp, s, poseT));
+  const inkStrokes = tintedStrokes(strokes, (_s, i) => {
+    if (i === accentIndex) return ACCENT;
+    return INK;
+  });
+
   return {
     id,
     comp,
     poseT,
-    inkStrokes: tintedStrokes(strokes, (_s, i) => (i === accentIndex ? ACCENT : INK)),
+    inkStrokes,
+    contours,
     accentIndex,
+    secondaryIndices,
     core,
     baseScale,
     targetCenter: [targetBox.cx, targetBox.cy],
@@ -183,6 +222,7 @@ function buildNewmatGroup(
   compName: string,
   targetBox: { cx: number; cy: number; maxW: number; maxH: number },
   useBrandAccent: boolean,
+  assembleDelaySec: number,
 ): E1StrokeGroup {
   if (!compByName(compName)) {
     throw new Error(`Required real Restro E1 comp missing from pv/generated: ${compName}`);
@@ -195,19 +235,23 @@ function buildNewmatGroup(
     throw new Error(`Required real Restro E1 comp has zero STROKE_* layers: ${compName}`);
   }
 
+  // Strict reading order: character column (left -> right), then top -> bottom within char
   const orderedIndices = strokes
     .map((_s, i) => i)
     .sort((a, b) => {
       const sa = strokes[a].center;
       const sb = strokes[b].center;
-      return sa[0] * 0.85 + sa[1] * 0.15 - (sb[0] * 0.85 + sb[1] * 0.15);
+      const colA = Math.floor(sa[0] / 180);
+      const colB = Math.floor(sb[0] / 180);
+      if (colA !== colB) return colA - colB;
+      return sa[1] - sb[1] || sa[0] - sb[0];
     });
 
-  // For the primary Japanese sales word ("販売中"), accent the tall central vertical
-  // spine of "中" (rightmost tall vertical stroke); for "BOOTH", keep pure ink so the
-  // lockup carries one restrained brand-red focal point.
   let accentIndex = -1;
+  const secondaryIndices = new Set<number>();
+
   if (useBrandAccent) {
+    // Primary focal stroke: tall central vertical spine of 「中」 (rightmost tall vertical)
     let bestScore = -Infinity;
     strokes.forEach((s, i) => {
       const w = s.bbox[2] - s.bbox[0];
@@ -218,25 +262,26 @@ function buildNewmatGroup(
         accentIndex = i;
       }
     });
+    // Pick the top vertical spine of 「売」 (STROKE_012_runs6) for subtle relief lift
+    const uriTopVert = strokes.findIndex((s) => s.name === "STROKE_012_runs6");
+    if (uriTopVert >= 0 && uriTopVert !== accentIndex) secondaryIndices.add(uriTopVert);
+  } else {
+    // In BOOTH, give the T crossbar subtle cobalt registration relief on hold
+    const tBar = strokes.findIndex((s) => s.name === "STROKE_003_runs5");
+    if (tBar >= 0) secondaryIndices.add(tBar);
   }
 
-  const group = buildGroup(
+  return buildGroup(
     compName,
     comp,
     strokes,
     0.5,
     orderedIndices,
-    accentIndex >= 0 ? accentIndex : 0,
+    accentIndex,
+    secondaryIndices,
     targetBox,
+    assembleDelaySec,
   );
-  if (!useBrandAccent) {
-    return {
-      ...group,
-      accentIndex: -1,
-      inkStrokes: tintedStrokes(strokes, () => INK),
-    };
-  }
-  return group;
 }
 
 let cachedGroups: E1StrokeGroup[] | null = null;
@@ -244,36 +289,35 @@ let cachedGroups: E1StrokeGroup[] | null = null;
 function loadE1Groups(): E1StrokeGroup[] {
   if (cachedGroups) return cachedGroups;
 
+  // Monumental, well-balanced editorial lockup filling x=505..1055, y=310..760
+  // in direct visual harmony with the Left Column (Ae + Restro + 筆画復元 + Heading).
   const boothGroup = buildNewmatGroup(
     SALES_COMP_SECONDARY,
     {
       cx: STAGE_WIDTH / 2,
-      cy: 430,
-      maxW: 432,
-      maxH: 138,
+      cy: 395,
+      maxW: 528,
+      maxH: 165,
     },
     false,
+    0,
   );
   const salesGroup = buildNewmatGroup(
     SALES_COMP_PRIMARY,
     {
       cx: STAGE_WIDTH / 2,
-      cy: 615,
-      maxW: 484,
-      maxH: 190,
+      cy: 630,
+      maxW: 552,
+      maxH: 225,
     },
     true,
+    0.16,
   );
 
   cachedGroups = [boothGroup, salesGroup];
   return cachedGroups;
 }
 
-/**
- * Render context for Act E2: renders ONLY the confirmed A1 HERO_GROUP from
- * masterComp() through AE_RENDER_CAMERA at t = 0 — the exact same layers and
- * projection that PvChromeBase renders at f000 (samune-v1-master.png).
- */
 const heroReturnCtx: RenderCtx = {
   comps: GENERATED_COMPS,
   footage: GENERATED_FOOTAGE,
@@ -288,16 +332,24 @@ export const SceneE: React.FC<{ t: number }> = ({ t }) => {
 
   if (!e1Live && !e2Live) return null;
 
-  // Act E1 (B34.0–40.0, f379..f445): real Restro closed strokes on the right stage.
+  // Act E1 (B34.0–40.0, f379..f445): orderly real-Restro stroke assembly + living relief hold.
   if (e1Live) {
     const groups = loadE1Groups();
-    // Gentle monotonic camera push across Assemble + Hold (no periodic wobble).
-    const push = 1 + 0.055 * easeOutCubic(seg(t, T_E1, T_SWEEP));
-    // Single non-periodic spine lift during Readable Hold (B36.2–38.4),
-    // cleanly settled back to 0 before Per-Stroke Sweep-Out begins at B38.4.
-    const liftUp = easeOutCubic(seg(t, T_HOLD + 0.08, T_HOLD + 0.42));
-    const liftDown = easeOutCubic(seg(t, T_HOLD + 0.5, T_HOLD + 0.86));
-    const spineLift = 34 * (liftUp - liftDown);
+    // Subtle monotonic forward scale breath through Hold
+    const push = 1 + 0.045 * easeOutCubic(seg(t, T_E1, T_SWEEP));
+
+    // Smooth single-arc living relief envelope across Readable Hold (B36.2..38.4),
+    // peaking cleanly across Panel 17 (B37.5 = f418) so independent closed strokes
+    // and blueprint registration contours read unmistakably.
+    const reliefIn = easeOutCubic(seg(t, T_HOLD - 0.05, T_HOLD + 0.45));
+    const reliefOut = easeInOutCubic(seg(t, T_SWEEP - 0.35, T_SWEEP));
+    const relief = clamp01(reliefIn * (1 - reliefOut));
+
+    // Blueprint registration contours appear immediately at E1 start (guiding the eye
+    // during orderly assembly on Panel 16) and fade cleanly as sweep-out begins.
+    const guideIn = easeOutCubic(seg(t, T_E1, T_E1 + 0.2));
+    const guideOut = 1 - easeInCubic(seg(t, T_SWEEP, T_SWEEP + 0.35));
+    const guideAlpha = guideIn * guideOut;
 
     return (
       <div style={{ position: "absolute", inset: 0, pointerEvents: "none" }}>
@@ -316,42 +368,32 @@ export const SceneE: React.FC<{ t: number }> = ({ t }) => {
             const tx = group.targetCenter[0] - k * group.core[0];
             const ty = group.targetCenter[1] - k * group.core[1];
 
-            const strokeTransform = (s: StrokeItem, i: number): string => {
+            const strokeTransform = (_s: StrokeItem, i: number): string => {
               const m = group.motion[i];
               const rawIn = clamp01((t - m.enterStart) / m.enterDur);
               const settle = aepSettle(rawIn, {
-                anticipate: 0.1,
-                pullback: 0.04,
-                overshoot: 0.035,
+                anticipate: 0.06,
+                pullback: 0.025,
+                overshoot: 0.025,
               });
               const remainIn = 1 - settle;
-              const enterDist = 140 + (m.rank % 3) * 32;
-              const ax = m.dir[0] * enterDist * remainIn;
-              const ay = m.dir[1] * enterDist * remainIn + 36 * remainIn;
-              const arot = (m.rank % 2 === 0 ? -1 : 1) * (4.5 + (m.rank % 3) * 1.8) * remainIn;
+              const ax = m.enterVec[0] * remainIn;
+              const ay = m.enterVec[1] * remainIn;
 
-              const isAccent = i === group.accentIndex;
-              const ownY = isAccent ? -spineLift : 0.14 * spineLift * m.near;
-              const tiltA = isAccent ? (spineLift / 34) * 1.8 : 0;
+              const rx = m.reliefVec[0] * relief;
+              const ry = m.reliefVec[1] * relief;
 
               const rawOut = clamp01((t - m.exitStart) / m.exitDur);
               const outEase = easeInCubic(rawOut);
-              const sweepDist = 180 + m.rank * 14;
-              const ex = m.dir[0] * sweepDist * outEase;
-              const ey = m.dir[1] * sweepDist * outEase - (110 + m.rank * 9) * outEase;
-              const erot = (m.rank % 2 === 0 ? 1 : -1) * (6 + m.rank * 0.65) * outEase;
+              const ex = m.exitVec[0] * outEase;
+              const ey = m.exitVec[1] * outEase;
 
-              const [cx, cy] = s.center;
-              return (
-                `translate(${(ax + ex).toFixed(2)}px,${(ay + ey + ownY).toFixed(2)}px)` +
-                ` translate(${cx}px,${cy}px) rotate(${(arot + tiltA + erot).toFixed(3)}deg)` +
-                ` translate(${-cx}px,${-cy}px)`
-              );
+              return `translate(${(ax + rx + ex).toFixed(2)}px, ${(ay + ry + ey).toFixed(2)}px)`;
             };
 
             const strokeOpacity = (_s: StrokeItem, i: number): number => {
               const m = group.motion[i];
-              const inAlpha = clamp01((t - m.enterStart) / 0.075);
+              const inAlpha = clamp01((t - m.enterStart) / 0.08);
               const rawOut = clamp01((t - m.exitStart) / m.exitDur);
               const outAlpha = 1 - clamp01((rawOut - 0.65) / 0.35);
               return inAlpha * outAlpha;
@@ -370,14 +412,123 @@ export const SceneE: React.FC<{ t: number }> = ({ t }) => {
                   transformOrigin: "0 0",
                 }}
               >
-                <StrokeField
-                  comp={group.comp}
-                  strokes={group.inkStrokes}
-                  poseT={group.poseT}
-                  zIndex={(_s, i) => (i === group.accentIndex ? 1 : 0)}
-                  strokeOpacity={strokeOpacity}
-                  strokeTransform={strokeTransform}
-                />
+                {/* Real Restro rest-position closed blueprint contours: gives visual order
+                    during assembly (Panel 16) and exposes closed-stroke geometry under
+                    relief lift (Panel 17). */}
+                {guideAlpha > 0.01 && (
+                  <svg
+                    width={group.comp.width}
+                    height={group.comp.height}
+                    viewBox={`0 0 ${group.comp.width} ${group.comp.height}`}
+                    style={{
+                      position: "absolute",
+                      left: 0,
+                      top: 0,
+                      overflow: "visible",
+                      opacity: guideAlpha,
+                    }}
+                  >
+                    {group.contours.map((paths, i) => {
+                      const isAccent = i === group.accentIndex;
+                      const strokeColor = isAccent
+                        ? TOKENS.accent
+                        : TOKENS.secondary;
+                      const op = isAccent ? 0.55 : 0.28;
+                      return (
+                        <g key={i} opacity={op}>
+                          {paths.map((cp, j) => (
+                            <path
+                              key={j}
+                              d={cp.d}
+                              transform={cp.matrix}
+                              fill={isAccent ? TOKENS.accent : "none"}
+                              fillOpacity={isAccent ? 0.12 : 0}
+                              stroke={strokeColor}
+                              strokeWidth={isAccent ? 4.2 : 2.8}
+                              strokeLinejoin="round"
+                            />
+                          ))}
+                        </g>
+                      );
+                    })}
+                  </svg>
+                )}
+
+                {/* Paper halo behind lifted strokes during Hold relief so every crossing
+                    between independent closed strokes reads razor-sharp */}
+                {relief > 0.02 && (
+                  <svg
+                    width={group.comp.width}
+                    height={group.comp.height}
+                    viewBox={`0 0 ${group.comp.width} ${group.comp.height}`}
+                    style={{
+                      position: "absolute",
+                      left: 0,
+                      top: 0,
+                      overflow: "visible",
+                      zIndex: 1,
+                    }}
+                  >
+                    {group.contours.map((paths, i) => {
+                      const m = group.motion[i];
+                      if (
+                        Math.abs(m.reliefVec[0]) < 1 &&
+                        Math.abs(m.reliefVec[1]) < 1
+                      ) {
+                        return null;
+                      }
+                      const rx = m.reliefVec[0] * relief;
+                      const ry = m.reliefVec[1] * relief;
+                      return (
+                        <g
+                          key={i}
+                          transform={`translate(${rx.toFixed(2)}, ${ry.toFixed(2)})`}
+                        >
+                          {paths.map((cp, j) => (
+                            <path
+                              key={j}
+                              d={cp.d}
+                              transform={cp.matrix}
+                              fill="none"
+                              stroke={TOKENS.paper}
+                              strokeWidth={8.5 * relief}
+                              strokeLinejoin="round"
+                            />
+                          ))}
+                        </g>
+                      );
+                    })}
+                  </svg>
+                )}
+
+                {/* Real Restro closed filled strokes */}
+                <div
+                  style={{
+                    position: "absolute",
+                    left: 0,
+                    top: 0,
+                    zIndex: 2,
+                    filter:
+                      relief > 0.02
+                        ? `drop-shadow(0px ${(8 * relief).toFixed(1)}px ${(14 * relief).toFixed(1)}px rgba(10, 10, 10, ${(0.18 * relief).toFixed(3)}))`
+                        : undefined,
+                  }}
+                >
+                  <StrokeField
+                    comp={group.comp}
+                    strokes={group.inkStrokes}
+                    poseT={group.poseT}
+                    zIndex={(_s, i) =>
+                      i === group.accentIndex
+                        ? 10
+                        : group.secondaryIndices.has(i)
+                          ? 5
+                          : 1
+                    }
+                    strokeOpacity={strokeOpacity}
+                    strokeTransform={strokeTransform}
+                  />
+                </div>
               </div>
             );
           })}
@@ -387,8 +538,8 @@ export const SceneE: React.FC<{ t: number }> = ({ t }) => {
   }
 
   // Act E2 (B40.0–43.0, f446..f479): 100% thumbnail loop return (samune-v1-master.png).
-  // B41.2–43.0 (t >= T_LAND, f459..f479): exact static hold with ZERO transform,
-  // ZERO opacity wrapper, ZERO overflow difference, ZERO band divs -> diffPixels = 0 vs f000.
+  // B41.2–43.0 (f459..f479): exact static hold with ZERO transform/opacity wrapper
+  // differences so f479 matches f000 pixel-for-pixel (diffPixels = 0).
   if (t >= T_LAND) {
     return (
       <div
@@ -405,7 +556,6 @@ export const SceneE: React.FC<{ t: number }> = ({ t }) => {
     );
   }
 
-  // B40.0–41.2 (f446..f458): crisp single-body landing into the exact thumbnail pose.
   const p = expoOut(clamp01((t - T_E2) / (T_LAND - T_E2)));
   const dx = 90 * (1 - p);
   const dy = 56 * (1 - p);

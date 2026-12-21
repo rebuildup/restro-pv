@@ -28,65 +28,63 @@ import {
 
 // Scene B — Cut B (B10.0..16.0, frames 111..177, Issue #41).
 //
-// Expressive structure on the right stage (x >= 480, left column x < 460 protected):
-//   1. Fixed monumental `筆` silhouette in raw ink (#0A0A0A), anchored cleanly on the
-//      right stage without shrinking or jumping during B10.0..15.5.
-//   2. Optical filter band (B10.0..14.2) sweeps smoothly over the fixed `筆`:
-//      - Strictly outside the band: `筆` remains 100% raw solid black (#0A0A0A).
-//      - Strictly inside the band: 1:1 aligned live analysis from real Restro assets:
-//        * Phase 1 (B10.0..11.8): unified outer silhouette contour (#1D4ED8) +
-//          real `FUDE extend A/B` bezier extension paths revealing smoothly.
-//        * Phase 2 (B11.5..13.8): crossing analysis on `FUDE S05 x S06` showing
-//          `S06` translucent cobalt fill, `S05` penetrating closed contour, and
-//          the 2 real hidden interior vertices dynamically measured inside `S06`.
-//   3. Non-occluding auxiliary inset (B11.6..14.2) below the fixed `筆` magnifying
-//      the real `S05 x S06` junction (~2.75x) with the 2 real hidden interior
-//      vertices clearly inside `S06`'s filled interior.
-//   4. Independent closed stroke separation (B13.8..15.5): all 13 real Restro
-//      closed strokes (`FUDE S01..S13`) separate cleanly, with the central
-//      vertical stroke (`FUDE S13`, role="vertical") lifting in brand red (#E51515)
-//      as ONE unbroken closed piece across all 5 horizontal bars.
-//   5. Upward directional push-out (B15.5..16.0) handing momentum into Cut C.
+// Three causal stages on a fixed monumental `筆` (right stage x >= 480,
+// left column x < 460 protected):
+//   1. Contour & extension analysis (B10.0..11.8, Board 7 @ B10.5):
+//      Opaque cobalt-tinted optical filter plane sweeps over the upper `筆`,
+//      creating unmistakable plane-vs-plane contrast against the 100% raw solid
+//      black lower `筆` outside the band. Inside the band, bold unified outer
+//      contour + real `FUDE extend A/B` extension lines + inferred solver zones
+//      pop cleanly with zero grid muddying.
+//   2. Hidden interior vertices (B11.6..14.1, Board 8 @ B12.8):
+//      The optical band frames the `S05 x S06` junction while keeping the lower
+//      `筆` 100% raw solid black and keeping the upper `筆` clearly legible.
+//      Strictly below `筆` (93px clear vertical air, ZERO occlusion), a 3.1x
+//      auxiliary inset proves the 2 real hidden interior vertices of `S05` sit
+//      strictly INSIDE `S06`'s filled interior (not on the outer outline).
+//   3. 13 independent closed strokes separated (B13.8..15.5, Board 9 @ B15.0):
+//      All 13 real Restro closed strokes (`FUDE S01..S13`) burst cleanly apart
+//      with clear daylight gaps between every stroke so all 13 shapes read
+//      individually, while the central vertical stroke (`FUDE S13`) lifts in
+//      brand red (#E51515) as ONE unbroken closed piece across all 5 bars.
+//   4. Upward directional push-out (B15.5..16.0) handing momentum into Cut C.
 
 const PROC_COMP = "STEP3 infer [checkpoint before wipe removal]";
 const POSE_T = 6.0;
 
-// Exact 43-beat timebase window from SSOT CUT_FRAMES.B.
 const B_START_SEC = CUT_FRAMES.B[0] / FPS;
 const B_END_SEC = CUT_FRAMES.B[1] / FPS;
 
-// Right-stage framing (strictly clear of x < 480; left guard sits at x = 460).
-const GLYPH_SCREEN_CX = 785;
-const GLYPH_SCREEN_CY = 455;
-const GLYPH_SCALE = 0.72;
+// Fixed `筆` framing: occupies y ≈ 172..617, leaving 93px clear vertical air
+// above the non-occluding auxiliary inset (y = 710..996).
+const GLYPH_SCREEN_CX = 780;
+const GLYPH_SCREEN_CY = 395;
+const GLYPH_SCALE = 0.64;
 
-// Comp-space SVG viewport wide enough to contain FUDE maxX (~1291) without clipping.
 const COMP_SVG_W = 1400;
 const COMP_SVG_H = 1100;
 
-// Optical filter band horizontal bounds (spans the full glyph cleanly in x >= 480).
-const BAND_LEFT = 492;
-const BAND_RIGHT = 1056;
+// Optical filter plane bounds across the right stage (clear of x < 460).
+const BAND_LEFT = 488;
+const BAND_RIGHT = 1062;
 
-// Non-occluding auxiliary inset strictly below the main `筆` (glyph ends at y ≈ 706).
-const INSET_X = 537;
-const INSET_Y = 748;
-const INSET_W = 496;
-const INSET_H = 248;
-const INSET_ZOOM_REL = 2.75; // 2.75x relative to main glyph
+// Non-occluding auxiliary inset strictly below `筆` (glyph ends at y ≈ 617).
+const INSET_X = 516;
+const INSET_Y = 710;
+const INSET_W = 524;
+const INSET_H = 286;
+const INSET_ZOOM_REL = 3.1;
 const INSET_COMP_SCALE = GLYPH_SCALE * INSET_ZOOM_REL;
 
-// Right-margin corridor for the thin solid leader connecting source frame to inset.
-const LEADER_RAIL_X = 1046;
+const LEADER_RAIL_X = 1054;
 
-// SVG filter / clip IDs (unique to Scene B).
 const OUTER_CONTOUR_FILTER_ID = "scene-b-outer-contour";
 const EXTEND_CLIP_ID = "scene-b-extend-clip";
 const S06_INTERIOR_CLIP_ID = "scene-b-s06-interior-clip";
 const S06_INSET_CLIP_ID = "scene-b-s06-inset-clip";
 
 function hexToRgb01(hex: string): [number, number, number] {
-  const n = parseInt(hex.slice(1), 16);
+  const n = Number.parseInt(hex.slice(1), 16);
   return [(n >> 16) / 255, ((n >> 8) & 255) / 255, (n & 255) / 255];
 }
 
@@ -131,10 +129,6 @@ function distToRingEdge(
   return best;
 }
 
-/**
- * Find the deepest strictly-interior vertices of `probeRings` that lie inside
- * `hostRings` (excluding boundary-grazing points and near-duplicate vertices).
- */
 function findDeepInteriorVertices(
   probeRings: [number, number][][],
   hostRings: [number, number][][],
@@ -184,15 +178,10 @@ interface SceneBPack {
   s04Contours: ContourPath[];
   s05Contours: ContourPath[];
   s06Contours: ContourPath[];
-  /** 2 real hidden interior vertices of FUDE S05 strictly inside FUDE S06 */
   hiddenVertices: [number, number][];
-  /** Comp-space focal point for the S05 x S06 magnified inset */
   insetFocus: [number, number];
-  /** Index of the unbroken central vertical stroke (FUDE S13, role="vertical") */
   verticalIndex: number;
-  /** Resolved strokes: 12 muted contextual strokes + 1 brand-red unbroken vertical */
   resolvedStrokes: StrokeItem[];
-  /** Per-stroke comp-space micro-separation vectors at full resolve */
   separationOffsets: [number, number][];
 }
 
@@ -243,13 +232,11 @@ function buildPack(): SceneBPack {
   const s06Rings = strokeRings(comp, s06, POSE_T);
   const hiddenVertices = findDeepInteriorVertices(s05Rings, s06Rings, 2, 6, 12);
 
-  // Center the magnified inset on the measured hidden vertices with slight
-  // downward bias so S05's diagonal body and S06's full bar thickness read cleanly.
   const insetFocus: [number, number] =
     hiddenVertices.length >= 2
       ? [
           (hiddenVertices[0][0] + hiddenVertices[1][0]) / 2 + 12,
-          (hiddenVertices[0][1] + hiddenVertices[1][1]) / 2 + 14,
+          (hiddenVertices[0][1] + hiddenVertices[1][1]) / 2 + 16,
         ]
       : [s05.center[0], s06.center[1] + 16];
 
@@ -257,41 +244,30 @@ function buildPack(): SceneBPack {
     i === verticalIndex ? RGB_ACCENT : RGB_MUTED,
   );
 
-  // Subtle, disciplined per-stroke separation along each stroke's real writing
-  // role and position so all 13 closed strokes read independently while the
-  // central vertical stroke lifts cleanly as one unbroken piece.
+  // Generous exploded-view comp-space offsets so ALL 13 closed strokes open
+  // unmistakable daylight gaps and read as 13 independent shapes, while the
+  // unbroken central vertical stroke (`FUDE S13`) lifts cleanly in brand red.
   const separationOffsets: [number, number][] = strokes.map((s, i) => {
     const info = roles[i];
     if (i === verticalIndex) {
-      // Screen lift: dx = +10px, dy = -26px -> comp-space offset at scale 0.72.
-      return [10 / GLYPH_SCALE, -26 / GLYPH_SCALE];
+      return [22, -36];
     }
-    const axDx = info.axis.end[0] - info.axis.start[0];
-    const axDy = info.axis.end[1] - info.axis.start[1];
-    const axLen = Math.hypot(axDx, axDy) || 1;
-    const ux = axDx / axLen;
-    const uy = axDy / axLen;
-
-    // Bamboo crown (orders 1..6): gentle lift and local parting.
-    if (info.order <= 3) {
-      const nudge = info.role === "dot" ? 10 : info.role === "sweep" ? 8 : 6;
-      return [-14 + ux * nudge, -16 + uy * nudge];
-    }
-    if (info.order <= 6) {
-      // Echo the S05 x S06 separation: S05 (dot, order 6) parts down-right from S06.
-      if (info.role === "dot") return [18, 12];
-      if (info.role === "bar") return [14, -18];
-      return [6 + ux * 8, -20 + uy * 6];
-    }
-    // Body fold-bar (order 7 step 0) and fold-stem (order 7 step 1).
-    if (info.role === "fold-bar") return [-10, -10];
-    if (info.role === "fold-stem") return [18, 4];
-
-    // Remaining 4 horizontal bars (orders 8..11): quiet staggered breathing.
-    const barIdx = info.order - 8;
-    const signX = barIdx % 2 === 0 ? -1 : 1;
-    const shiftY = -2 + barIdx * 6;
-    return [signX * 12, shiftY];
+    // Left bamboo radical (orders 1..3): fan cleanly up-left
+    if (info.order === 1) return [-68, -74];
+    if (info.order === 2) return [-30, -56];
+    if (info.order === 3) return [-20, -2];
+    // Right bamboo radical (orders 4..6): fan up-right, S05 detaches cleanly below S06
+    if (info.order === 4) return [24, -76];
+    if (info.order === 5) return [64, -54];
+    if (info.order === 6) return [74, 6];
+    // Body fold-bar (order 7 step 0) and fold-stem (order 7 step 1)
+    if (info.role === "fold-bar") return [-48, -16];
+    if (info.role === "fold-stem") return [72, 18];
+    // Remaining 4 horizontal bars (orders 8..11): clear vertical + alternating spread
+    if (info.order === 8) return [-58, 28];
+    if (info.order === 9) return [56, 62];
+    if (info.order === 10) return [-48, 98];
+    return [44, 136];
   });
 
   return {
@@ -383,10 +359,8 @@ export const SceneB: React.FC<{ t: number }> = ({ t }) => {
     separationOffsets,
   } = pack;
 
-  // Continuous musical beat (B10.0 .. B16.0).
   const b = secToBeat(t);
 
-  // Comp -> right-stage screen affine mapping (fixed during B10.0..15.5).
   const glyphTx = GLYPH_SCREEN_CX - glyphCenter[0] * GLYPH_SCALE;
   const glyphTy = GLYPH_SCREEN_CY - glyphCenter[1] * GLYPH_SCALE;
   const glyphTransform = `translate(${glyphTx.toFixed(3)}px, ${glyphTy.toFixed(3)}px) scale(${GLYPH_SCALE})`;
@@ -394,66 +368,58 @@ export const SceneB: React.FC<{ t: number }> = ({ t }) => {
   const compToScreenX = (cx: number) => glyphTx + cx * GLYPH_SCALE;
   const compToScreenY = (cy: number) => glyphTy + cy * GLYPH_SCALE;
 
-  // Screen Y bounds of the fixed `筆`.
-  const glyphTopY = compToScreenY(glyphBbox[1]); // ~204
-  const glyphBottomY = compToScreenY(glyphBbox[3]); // ~706
+  const glyphTopY = compToScreenY(glyphBbox[1]); // ~172
+  const glyphBottomY = compToScreenY(glyphBbox[3]); // ~617
 
-  // -------------------------------------------------------------------------
-  // Beat-choreographed phase progress (B10.0..16.0)
-  // -------------------------------------------------------------------------
+  // Phase 1 (B10.0..11.8): Optical filter plane scans the upper `筆`
+  const bandEntry = expoOut(seg(b, 9.95, 10.6));
+  const extReveal = expoOut(seg(b, 10.05, 11.4));
+  const inferredReveal = expoOut(seg(b, 10.35, 11.6));
 
-  // Phase 1 (B10.0..11.8): Optical filter band opens over the upper `筆` and
-  // sweeps into the bamboo crown + upper spine; real extension paths draw on.
-  const bandEntry = expoOut(seg(b, 9.95, 10.65));
-  const extReveal = expoOut(seg(b, 10.1, 11.75));
-  const inferredReveal = expoOut(seg(b, 10.8, 11.9));
-
-  // Phase 2 (B11.5..13.8): Crossing focus on S05 x S06 + hidden interior vertices.
+  // Phase 2 (B11.5..13.8): S05 x S06 crossing + hidden interior vertices
   const crossReveal = expoOut(seg(b, 11.5, 12.2));
   const vertexReveal = expoOut(seg(b, 11.85, 12.45));
 
-  // Optical filter band vertical envelope:
-  // - B10.0..11.6: top stays above crown (~188), bottom glides from 268 -> 418
-  //   so at B10.5 (Board 7) upper crown is analyzed and lower 60% is raw black.
-  // - B11.6..13.6: top eases slightly (188 -> 208), bottom glides 418 -> 555
-  //   so at B12.8 (Board 8) S05 x S06 + upper spine are inside the band while
-  //   the bottom bars remain 100% raw solid black outside the band.
-  // - B13.6..14.2: band sweeps down past the glyph bottom and closes cleanly.
-  const phase2Sweep = easeInOutCubic(seg(b, 11.6, 13.6));
-  const bandClear = easeInOutCubic(seg(b, 13.6, 14.2));
+  // Optical filter plane vertical sweep:
+  // - At B10.5 (Panel 7): covers upper ~48% of `筆` (y ≈ 156..388), leaving lower 52% 100% raw black.
+  // - At B12.8 (Panel 8): covers upper-mid `S05 x S06` zone (y ≈ 178..452), leaving lower body
+  //   (y = 452..617) 100% raw solid black outside the band!
+  // - At B13.6..14.15: sweeps cleanly past the bottom of `筆` and closes.
+  const phase2Sweep = easeInOutCubic(seg(b, 11.6, 13.5));
+  const bandClear = easeInOutCubic(seg(b, 13.55, 14.15));
   const bandTop =
-    glyphTopY - 16 + 20 * phase2Sweep + (glyphBottomY + 28 - (glyphTopY + 4)) * bandClear;
+    glyphTopY - 16 + 22 * phase2Sweep + (glyphBottomY + 26 - (glyphTopY + 6)) * bandClear;
   const bandBottom =
     glyphTopY +
-    64 +
-    150 * bandEntry +
-    137 * phase2Sweep +
-    (glyphBottomY + 32 - (glyphTopY + 351)) * bandClear;
-  const bandActiveOp = 1 - seg(b, 14.0, 14.22);
+    80 +
+    144 * bandEntry +
+    62 * phase2Sweep +
+    (glyphBottomY + 30 - (glyphTopY + 286)) * bandClear;
+  const bandActiveOp = 1 - seg(b, 13.95, 14.18);
   const bandVisible = bandActiveOp > 0.001 && bandBottom > bandTop + 2;
 
-  // Phase 3 (B11.6..14.2): Non-occluding auxiliary inset strictly below `筆`.
+  // Phase 3 (B11.6..14.15): Non-occluding auxiliary inset strictly below `筆` (93px clear gap).
   const insetIn = expoOut(seg(b, 11.6, 12.15));
-  const insetOut = expoOut(seg(b, 13.7, 14.2));
+  const insetOut = expoOut(seg(b, 13.65, 14.15));
   const insetOp = clamp01(insetIn * (1 - insetOut));
   const insetDy = (1 - insetIn) * 18 + insetOut * 16;
 
-  // Phase 4 (B13.8..15.5): 13 independent closed strokes separate cleanly;
-  // central vertical stroke (`FUDE S13`) lifts in #E51515 as 1 unbroken piece.
-  const resolveFade = easeInOutCubic(seg(b, 13.72, 14.12));
-  const sepProgress = expoOut(seg(b, 13.85, 14.9));
+  // Phase 4 (B13.75..15.5): 13 independent closed strokes burst cleanly apart;
+  // central vertical stroke (`FUDE S13`) lifts in #E51515 as ONE unbroken piece.
+  const resolveFade = easeInOutCubic(seg(b, 13.72, 14.08));
+  const sepProgress = expoOut(seg(b, 13.85, 14.85));
   const verticalLift =
-    expoOut(seg(b, 13.98, 15.05)) + 0.1 * easeInOutCubic(seg(b, 15.05, 15.5));
+    expoOut(seg(b, 13.95, 14.95)) + 0.08 * easeInOutCubic(seg(b, 14.95, 15.5));
   const showResolved = resolveFade > 0.001;
   const rawBaseOpacity = 1 - resolveFade;
 
-  // Phase 5 (B15.5..16.0): Smooth directional upward push-out into Scene C.
+  // Phase 5 (B15.5..16.0): Smooth directional upward push-out into Cut C.
   const exitU = aepTravel(seg(b, 15.5, 16.0), { head: 0.42, tail: 0.12 });
-  const exitDy = -140 * exitU;
-  const exitScale = 1 + 0.035 * exitU;
+  const exitDy = -160 * exitU;
+  const exitScale = 1 + 0.04 * exitU;
   const exitOpacity = 1 - 0.12 * seg(b, 15.84, 16.0);
 
-  // Source-frame rect on the main `筆` corresponding 1:1 to the magnified inset crop.
+  // Source-frame rect on `筆` corresponding 1:1 to the magnified inset crop.
   const cropCompW = INSET_W / INSET_COMP_SCALE;
   const cropCompH = INSET_H / INSET_COMP_SCALE;
   const cropCompX0 = insetFocus[0] - cropCompW / 2;
@@ -463,21 +429,16 @@ export const SceneB: React.FC<{ t: number }> = ({ t }) => {
   const srcRectW = cropCompW * GLYPH_SCALE;
   const srcRectH = cropCompH * GLYPH_SCALE;
 
-  // Inset internal SVG transform mapping comp space -> inset viewport (496 x 248).
   const insetTx = INSET_W / 2 - insetFocus[0] * INSET_COMP_SCALE;
   const insetTy = INSET_H / 2 - insetFocus[1] * INSET_COMP_SCALE;
 
-  // Extension path clip bounds (sweeps smoothly top-to-bottom across FUDE extend A/B).
   const extClipTop = 340;
   const extClipMaxH = 590;
   const extClipH = Math.max(0, extClipMaxH * extReveal);
 
-  // Keep beatToSec referenced for exact boundary auditability.
   const _sceneDurationSec = beatToSec(16) - beatToSec(10);
   void _sceneDurationSec;
 
-  // Unified raw black `筆` rendered with exact exclusion of the active filter band
-  // (so strictly outside the band = 100% raw solid black; inside = 0% black bleed).
   const clampedBandTop = Math.max(0, Math.min(1080, bandTop));
   const clampedBandBottom = Math.max(clampedBandTop, Math.min(1080, bandBottom));
 
@@ -513,12 +474,10 @@ export const SceneB: React.FC<{ t: number }> = ({ t }) => {
     </div>
   );
 
-  // Leader anchor points connecting the S05 x S06 source rect to the auxiliary inset
-  // via the quiet right margin (never crossing the raw black glyph body).
   const leaderStartX = srcRectX + srcRectW;
   const leaderStartY = srcRectY + srcRectH * 0.5;
   const leaderEndX = INSET_X + INSET_W;
-  const leaderEndY = INSET_Y + insetDy + 24;
+  const leaderEndY = INSET_Y + insetDy + 26;
 
   return (
     <div
@@ -538,21 +497,18 @@ export const SceneB: React.FC<{ t: number }> = ({ t }) => {
           transformOrigin: `${GLYPH_SCREEN_CX}px ${GLYPH_SCREEN_CY}px`,
         }}
       >
-        {/* 1. FIXED GIANT `筆` — RAW SOLID BLACK STRICTLY OUTSIDE FILTER BAND */}
-        {rawBaseOpacity > 0.001 && (
-          bandVisible ? (
+        {/* 1. FIXED MONUMENTAL `筆` — 100% RAW SOLID BLACK STRICTLY OUTSIDE FILTER PLANE */}
+        {rawBaseOpacity > 0.001 &&
+          (bandVisible ? (
             <>
-              {/* Region strictly above the filter band */}
               {renderRawBlackGlyph(
                 `inset(0px 0px ${(1080 - clampedBandTop).toFixed(2)}px 0px)`,
                 "raw-above",
               )}
-              {/* Region strictly below the filter band */}
               {renderRawBlackGlyph(
                 `inset(${clampedBandBottom.toFixed(2)}px 0px 0px 0px)`,
                 "raw-below",
               )}
-              {/* Regions left/right of band edges (guard for exact horizontal band bounds) */}
               {renderRawBlackGlyph(
                 `inset(${clampedBandTop.toFixed(2)}px ${(1080 - BAND_LEFT).toFixed(2)}px ${(1080 - clampedBandBottom).toFixed(2)}px 0px)`,
                 "raw-left",
@@ -564,10 +520,9 @@ export const SceneB: React.FC<{ t: number }> = ({ t }) => {
             </>
           ) : (
             renderRawBlackGlyph("inset(0px 0px 0px 0px)", "raw-full")
-          )
-        )}
+          ))}
 
-        {/* 2. OPTICAL FILTER BAND INTERIOR (B10.0..14.2) — 1:1 ALIGNED ANALYSIS */}
+        {/* 2. OPTICAL FILTER PLANE INTERIOR (B10.0..14.15) — HIGH-CONTRAST BLUEPRINT SURFACE */}
         {bandVisible && (
           <div
             style={{
@@ -577,7 +532,7 @@ export const SceneB: React.FC<{ t: number }> = ({ t }) => {
               opacity: bandActiveOp,
             }}
           >
-            {/* Subtle drafting wash inside the optical filter band only */}
+            {/* Opaque cobalt-tinted optical plane — cleanly blocks drafting grid for sharp surface contrast */}
             <div
               style={{
                 position: "absolute",
@@ -585,7 +540,10 @@ export const SceneB: React.FC<{ t: number }> = ({ t }) => {
                 top: clampedBandTop,
                 width: BAND_RIGHT - BAND_LEFT,
                 height: Math.max(0, clampedBandBottom - clampedBandTop),
-                background: "rgba(245, 245, 245, 0.92)",
+                background:
+                  "linear-gradient(180deg, rgba(224, 236, 255, 0.97) 0%, rgba(238, 245, 255, 0.97) 50%, rgba(224, 236, 255, 0.97) 100%)",
+                boxShadow:
+                  "inset 0 8px 16px rgba(29, 78, 216, 0.14), inset 0 -8px 16px rgba(29, 78, 216, 0.14)",
               }}
             />
 
@@ -611,8 +569,7 @@ export const SceneB: React.FC<{ t: number }> = ({ t }) => {
                 }}
               >
                 <defs>
-                  {/* Morphological outer-contour extractor on the unified `筆` silhouette:
-                      shows ONLY the connected outer contour, never internal splits. */}
+                  {/* Bold morphological outer-contour extractor on the unified `筆` silhouette */}
                   <filter
                     id={OUTER_CONTOUR_FILTER_ID}
                     filterUnits="userSpaceOnUse"
@@ -625,7 +582,7 @@ export const SceneB: React.FC<{ t: number }> = ({ t }) => {
                     <feMorphology
                       in="SourceAlpha"
                       operator="erode"
-                      radius="3.2"
+                      radius="4.6"
                       result="eroded"
                     />
                     <feComposite
@@ -642,7 +599,6 @@ export const SceneB: React.FC<{ t: number }> = ({ t }) => {
                     <feComposite in="ink" in2="rim" operator="in" />
                   </filter>
 
-                  {/* Smooth reveal clip for real FUDE extend A/B paths */}
                   <clipPath id={EXTEND_CLIP_ID}>
                     <rect
                       x={640}
@@ -652,7 +608,6 @@ export const SceneB: React.FC<{ t: number }> = ({ t }) => {
                     />
                   </clipPath>
 
-                  {/* S06 filled interior clip for highlighting S05's hidden interior boundary */}
                   <clipPath id={S06_INTERIOR_CLIP_ID}>
                     {s06Contours.map((cp, idx) => (
                       <path key={idx} d={cp.d} transform={cp.matrix} />
@@ -660,17 +615,17 @@ export const SceneB: React.FC<{ t: number }> = ({ t }) => {
                   </clipPath>
                 </defs>
 
-                {/* Phase 1: Soft cobalt silhouette body + crisp unified outer contour */}
+                {/* Phase 1 & 2: Strong blueprint fill + bold unified outer contour (never washes out!) */}
                 <PathGroup
                   paths={outlineBaseContours}
                   fill={TOKENS.secondary}
-                  fillOpacity={0.07 - 0.025 * crossReveal}
+                  fillOpacity={0.18 - 0.03 * crossReveal}
                 />
                 <PathGroup
                   paths={outlineBaseContours}
                   fill={TOKENS.secondary}
                   filter={`url(#${OUTER_CONTOUR_FILTER_ID})`}
-                  opacity={0.94 - 0.36 * crossReveal}
+                  opacity={1 - 0.18 * crossReveal}
                 />
 
                 {/* Phase 1: Real solver-inferred polygons (`FUDE inferred`) */}
@@ -678,10 +633,10 @@ export const SceneB: React.FC<{ t: number }> = ({ t }) => {
                   <PathGroup
                     paths={inferredContours}
                     fill={TOKENS.secondary}
-                    fillOpacity={0.14 * inferredReveal}
+                    fillOpacity={0.22 * inferredReveal}
                     stroke={TOKENS.secondary}
-                    strokeWidth={2.4}
-                    strokeOpacity={0.55 * inferredReveal}
+                    strokeWidth={3.2}
+                    strokeOpacity={0.78 * inferredReveal}
                   />
                 )}
 
@@ -690,15 +645,15 @@ export const SceneB: React.FC<{ t: number }> = ({ t }) => {
                   <g clipPath={`url(#${EXTEND_CLIP_ID})`}>
                     <PathGroup
                       paths={[...extendAContours, ...extendBContours]}
-                      stroke={TOKENS.paper}
-                      strokeWidth={7.2}
-                      strokeOpacity={0.9}
+                      stroke="#FFFFFF"
+                      strokeWidth={9.2}
+                      strokeOpacity={0.95}
                     />
                     <PathGroup
                       paths={[...extendAContours, ...extendBContours]}
                       stroke={TOKENS.secondary}
-                      strokeWidth={3.8}
-                      strokeOpacity={0.95 - 0.35 * crossReveal}
+                      strokeWidth={5.2}
+                      strokeOpacity={1 - 0.25 * crossReveal}
                     />
                   </g>
                 )}
@@ -706,27 +661,24 @@ export const SceneB: React.FC<{ t: number }> = ({ t }) => {
                 {/* Phase 2: S05 x S06 crossing analysis directly on the fixed `筆` */}
                 {crossReveal > 0.01 && (
                   <g opacity={crossReveal}>
-                    {/* S06 horizontal bar: translucent cobalt fill + crisp solid contour */}
                     <PathGroup
                       paths={s06Contours}
                       fill={TOKENS.secondary}
-                      fillOpacity={0.22}
+                      fillOpacity={0.36}
                       stroke={TOKENS.secondary}
-                      strokeWidth={3.0}
+                      strokeWidth={4.2}
                     />
-                    {/* S05 diagonal stroke: real closed Restro contour penetrating S06 */}
                     <PathGroup
                       paths={s05Contours}
                       fill={TOKENS.raw}
-                      fillOpacity={0.09}
+                      fillOpacity={0.16}
                       stroke={TOKENS.raw}
-                      strokeWidth={2.8}
+                      strokeWidth={3.8}
                     />
-                    {/* Hidden interior segment of S05 strictly inside S06 fill */}
                     <PathGroup
                       paths={s05Contours}
                       stroke={TOKENS.accent}
-                      strokeWidth={3.2}
+                      strokeWidth={4.6}
                       clipPath={`url(#${S06_INTERIOR_CLIP_ID})`}
                     />
                   </g>
@@ -735,17 +687,17 @@ export const SceneB: React.FC<{ t: number }> = ({ t }) => {
                 {/* Phase 2: 2 real hidden interior vertices strictly inside S06 fill */}
                 {vertexReveal > 0.01 &&
                   hiddenVertices.map(([vx, vy], idx) => {
-                    const r = 7.4 * vertexReveal;
+                    const r = 8.6 * vertexReveal;
                     return (
                       <g key={idx} opacity={vertexReveal}>
                         <circle
                           cx={vx}
                           cy={vy}
-                          r={r + 6.5}
+                          r={r + 7.5}
                           fill="none"
                           stroke={TOKENS.accent}
-                          strokeWidth={2.0}
-                          strokeOpacity={0.45}
+                          strokeWidth={2.5}
+                          strokeOpacity={0.55}
                         />
                         <circle
                           cx={vx}
@@ -753,7 +705,7 @@ export const SceneB: React.FC<{ t: number }> = ({ t }) => {
                           r={r}
                           fill={TOKENS.accent}
                           stroke="#FFFFFF"
-                          strokeWidth={3.0}
+                          strokeWidth={3.4}
                         />
                       </g>
                     );
@@ -763,7 +715,7 @@ export const SceneB: React.FC<{ t: number }> = ({ t }) => {
           </div>
         )}
 
-        {/* 2b. OPTICAL FILTER BAND LEADING EDGES (solid 1.5px #1D4ED8 hairlines) */}
+        {/* 2b. OPTICAL FILTER PLANE SCANNER RAILS (bold 2.5px #1D4ED8 frame) */}
         {bandVisible && (
           <svg
             width={1080}
@@ -776,64 +728,38 @@ export const SceneB: React.FC<{ t: number }> = ({ t }) => {
               opacity: bandActiveOp,
             }}
           >
-            {/* Top leading hairline + corner ticks */}
+            <rect
+              x={BAND_LEFT}
+              y={clampedBandTop}
+              width={BAND_RIGHT - BAND_LEFT}
+              height={Math.max(1, clampedBandBottom - clampedBandTop)}
+              fill="none"
+              stroke={TOKENS.secondary}
+              strokeWidth={1.2}
+              strokeOpacity={0.38}
+            />
             <line
               x1={BAND_LEFT}
               y1={clampedBandTop}
               x2={BAND_RIGHT}
               y2={clampedBandTop}
               stroke={TOKENS.secondary}
-              strokeWidth={1.5}
+              strokeWidth={2.8}
             />
-            <line
-              x1={BAND_LEFT}
-              y1={clampedBandTop}
-              x2={BAND_LEFT}
-              y2={clampedBandTop + 7}
-              stroke={TOKENS.secondary}
-              strokeWidth={1.5}
-            />
-            <line
-              x1={BAND_RIGHT}
-              y1={clampedBandTop}
-              x2={BAND_RIGHT}
-              y2={clampedBandTop + 7}
-              stroke={TOKENS.secondary}
-              strokeWidth={1.5}
-            />
-
-            {/* Bottom leading hairline + corner ticks */}
             <line
               x1={BAND_LEFT}
               y1={clampedBandBottom}
               x2={BAND_RIGHT}
               y2={clampedBandBottom}
               stroke={TOKENS.secondary}
-              strokeWidth={1.5}
-            />
-            <line
-              x1={BAND_LEFT}
-              y1={clampedBandBottom - 7}
-              x2={BAND_LEFT}
-              y2={clampedBandBottom}
-              stroke={TOKENS.secondary}
-              strokeWidth={1.5}
-            />
-            <line
-              x1={BAND_RIGHT}
-              y1={clampedBandBottom - 7}
-              x2={BAND_RIGHT}
-              y2={clampedBandBottom}
-              stroke={TOKENS.secondary}
-              strokeWidth={1.5}
+              strokeWidth={2.8}
             />
           </svg>
         )}
 
-        {/* 3. NON-OCCLUDING AUXILIARY INSET (B11.6..14.2) — BELOW `筆` */}
+        {/* 3. NON-OCCLUDING AUXILIARY INSET (B11.6..14.15) — 93PX CLEAR BELOW `筆` */}
         {insetOp > 0.005 && (
           <>
-            {/* Solid source-region indicator on S05 x S06 + right-margin leader line */}
             <svg
               width={1080}
               height={1080}
@@ -852,24 +778,23 @@ export const SceneB: React.FC<{ t: number }> = ({ t }) => {
                 height={srcRectH}
                 fill="none"
                 stroke={TOKENS.secondary}
-                strokeWidth={1.5}
+                strokeWidth={2}
               />
               <polyline
                 points={`${leaderStartX.toFixed(1)},${leaderStartY.toFixed(1)} ${LEADER_RAIL_X},${leaderStartY.toFixed(1)} ${LEADER_RAIL_X},${leaderEndY.toFixed(1)} ${leaderEndX},${leaderEndY.toFixed(1)}`}
                 fill="none"
                 stroke={TOKENS.secondary}
-                strokeWidth={1.25}
-                strokeOpacity={0.62}
+                strokeWidth={1.6}
+                strokeOpacity={0.75}
               />
               <circle
                 cx={leaderStartX}
                 cy={leaderStartY}
-                r={2.5}
+                r={3.2}
                 fill={TOKENS.secondary}
               />
             </svg>
 
-            {/* Magnified auxiliary plate strictly below `筆` (zero overlap with glyph) */}
             <div
               style={{
                 position: "absolute",
@@ -878,11 +803,11 @@ export const SceneB: React.FC<{ t: number }> = ({ t }) => {
                 width: INSET_W,
                 height: INSET_H,
                 background: "#FFFFFF",
-                border: `1.5px solid ${TOKENS.raw}`,
+                border: `2px solid ${TOKENS.raw}`,
                 boxSizing: "border-box",
                 overflow: "hidden",
                 opacity: insetOp,
-                boxShadow: "0 6px 18px rgba(10, 10, 10, 0.08)",
+                boxShadow: "0 10px 26px rgba(10, 10, 10, 0.12)",
               }}
             >
               <svg
@@ -899,11 +824,10 @@ export const SceneB: React.FC<{ t: number }> = ({ t }) => {
                   </clipPath>
                 </defs>
 
-                {/* Magnified real FUDE S05 x S06 geometry (2.75x) */}
+                {/* Magnified real FUDE S05 x S06 geometry (3.1x) */}
                 <g
                   transform={`translate(${insetTx.toFixed(2)}, ${insetTy.toFixed(2)}) scale(${INSET_COMP_SCALE.toFixed(4)})`}
                 >
-                  {/* Quiet neighboring bamboo sweep S04 for structural grounding */}
                   <PathGroup
                     paths={s04Contours}
                     fill={TOKENS.muted}
@@ -912,37 +836,33 @@ export const SceneB: React.FC<{ t: number }> = ({ t }) => {
                     strokeWidth={0.8}
                   />
 
-                  {/* FUDE S06 horizontal bar: translucent cobalt fill + crisp solid border */}
                   <PathGroup
                     paths={s06Contours}
                     fill={TOKENS.secondary}
-                    fillOpacity={0.22}
+                    fillOpacity={0.3}
                     stroke={TOKENS.secondary}
-                    strokeWidth={1.25}
+                    strokeWidth={1.6}
                   />
 
-                  {/* FUDE S05 diagonal stroke: real closed Restro polygon entering S06 */}
                   <PathGroup
                     paths={s05Contours}
                     fill={TOKENS.raw}
-                    fillOpacity={0.11}
+                    fillOpacity={0.14}
                     stroke={TOKENS.raw}
-                    strokeWidth={1.25}
+                    strokeWidth={1.7}
                   />
 
-                  {/* Hidden interior boundary of S05 strictly inside S06's filled interior */}
                   <PathGroup
                     paths={s05Contours}
                     stroke={TOKENS.accent}
-                    strokeWidth={1.5}
+                    strokeWidth={2.2}
                     clipPath={`url(#${S06_INSET_CLIP_ID})`}
                   />
 
-                  {/* 2 real hidden interior vertices strictly inside S06 fill */}
                   {vertexReveal > 0.01 &&
                     hiddenVertices.map(([vx, vy], idx) => {
-                      const dotR = (7.8 / INSET_COMP_SCALE) * vertexReveal;
-                      const haloR = (15.5 / INSET_COMP_SCALE) * vertexReveal;
+                      const dotR = (9.2 / INSET_COMP_SCALE) * vertexReveal;
+                      const haloR = (18.0 / INSET_COMP_SCALE) * vertexReveal;
                       return (
                         <g key={idx} opacity={vertexReveal}>
                           <circle
@@ -951,8 +871,8 @@ export const SceneB: React.FC<{ t: number }> = ({ t }) => {
                             r={haloR}
                             fill="none"
                             stroke={TOKENS.accent}
-                            strokeWidth={1.4 / INSET_COMP_SCALE}
-                            strokeOpacity={0.45}
+                            strokeWidth={1.8 / INSET_COMP_SCALE}
+                            strokeOpacity={0.55}
                           />
                           <circle
                             cx={vx}
@@ -960,26 +880,26 @@ export const SceneB: React.FC<{ t: number }> = ({ t }) => {
                             r={dotR}
                             fill={TOKENS.accent}
                             stroke="#FFFFFF"
-                            strokeWidth={2.5 / INSET_COMP_SCALE}
+                            strokeWidth={3.0 / INSET_COMP_SCALE}
                           />
                         </g>
                       );
                     })}
                 </g>
 
-                {/* Crisp solid corner registration ticks (no dashes, no text) */}
-                <g stroke={TOKENS.mutedLight} strokeWidth={1}>
-                  <polyline points="10,18 10,10 18,10" fill="none" />
+                {/* Subtle solid registration ticks (no dashes, no text) */}
+                <g stroke={TOKENS.mutedLight} strokeWidth={1.2}>
+                  <polyline points="10,20 10,10 20,10" fill="none" />
                   <polyline
-                    points={`${INSET_W - 18},10 ${INSET_W - 10},10 ${INSET_W - 10},18`}
+                    points={`${INSET_W - 20},10 ${INSET_W - 10},10 ${INSET_W - 10},20`}
                     fill="none"
                   />
                   <polyline
-                    points={`10,${INSET_H - 18} 10,${INSET_H - 10} 18,${INSET_H - 10}`}
+                    points={`10,${INSET_H - 20} 10,${INSET_H - 10} 20,${INSET_H - 10}`}
                     fill="none"
                   />
                   <polyline
-                    points={`${INSET_W - 18},${INSET_H - 10} ${INSET_W - 10},${INSET_H - 10} ${INSET_W - 10},${INSET_H - 18}`}
+                    points={`${INSET_W - 20},${INSET_H - 10} ${INSET_W - 10},${INSET_H - 10} ${INSET_W - 10},${INSET_H - 20}`}
                     fill="none"
                   />
                 </g>
@@ -988,7 +908,7 @@ export const SceneB: React.FC<{ t: number }> = ({ t }) => {
           </>
         )}
 
-        {/* 4. INDEPENDENT CLOSED STROKE SEPARATION (B13.8..15.5) */}
+        {/* 4. 13 INDEPENDENT CLOSED STROKES EXPLODED SEPARATION (B13.8..15.5) */}
         {showResolved && (
           <div
             style={{
@@ -1000,8 +920,7 @@ export const SceneB: React.FC<{ t: number }> = ({ t }) => {
               opacity: resolveFade,
             }}
           >
-            {/* Paper-tone separation hairlines behind the 12 contextual strokes so every
-                independent closed stroke reads cleanly even where adjacent strokes meet */}
+            {/* Paper-tone separation rim around each of the 12 contextual strokes */}
             <svg
               width={COMP_SVG_W}
               height={COMP_SVG_H}
@@ -1026,40 +945,48 @@ export const SceneB: React.FC<{ t: number }> = ({ t }) => {
                     <PathGroup
                       paths={paths}
                       stroke={TOKENS.paper}
-                      strokeWidth={4.2}
+                      strokeWidth={6.4}
                     />
                   </g>
                 );
               })}
             </svg>
 
-            {/* 12 contextual closed strokes rendered via real Restro StrokeField */}
-            <StrokeField
-              comp={comp}
-              strokes={resolvedStrokes}
-              poseT={POSE_T}
-              strokeOpacity={(_item, i) => (i === verticalIndex ? 0 : 1)}
-              strokeTransform={(_item, i) => {
-                if (i === verticalIndex) return undefined;
-                const [ox, oy] = separationOffsets[i];
-                const dx = ox * sepProgress;
-                const dy = oy * sepProgress;
-                return `translate(${dx.toFixed(2)}px, ${dy.toFixed(2)}px)`;
+            {/* 12 contextual closed strokes clearly separated into independent shapes */}
+            <div
+              style={{
+                position: "absolute",
+                left: 0,
+                top: 0,
+                filter: `drop-shadow(0px ${(5 * sepProgress).toFixed(1)}px ${(9 * sepProgress).toFixed(1)}px rgba(10, 10, 10, ${(0.14 * sepProgress).toFixed(3)}))`,
               }}
-            />
+            >
+              <StrokeField
+                comp={comp}
+                strokes={resolvedStrokes}
+                poseT={POSE_T}
+                strokeOpacity={(_item, i) => (i === verticalIndex ? 0 : 1)}
+                strokeTransform={(_item, i) => {
+                  if (i === verticalIndex) return undefined;
+                  const [ox, oy] = separationOffsets[i];
+                  const dx = ox * sepProgress;
+                  const dy = oy * sepProgress;
+                  return `translate(${dx.toFixed(2)}px, ${dy.toFixed(2)}px)`;
+                }}
+              />
+            </div>
 
-            {/* Central vertical stroke (`FUDE S13`, role="vertical") — ONE single unbroken
-                closed piece in brand red (#E51515), lifted cleanly above all 5 horizontal bars */}
+            {/* Central vertical stroke (`FUDE S13`) — ONE single unbroken closed piece
+                in brand red (#E51515), lifted boldly forward across all 5 separated bars */}
             <div
               style={{
                 position: "absolute",
                 left: 0,
                 top: 0,
                 zIndex: 10,
-                filter: `drop-shadow(0px ${(12 * verticalLift).toFixed(1)}px ${(18 * verticalLift).toFixed(1)}px rgba(10, 10, 10, ${(0.2 * clamp01(verticalLift)).toFixed(3)}))`,
+                filter: `drop-shadow(0px ${(16 * verticalLift).toFixed(1)}px ${(24 * verticalLift).toFixed(1)}px rgba(10, 10, 10, ${(0.28 * clamp01(verticalLift)).toFixed(3)}))`,
               }}
             >
-              {/* Clean paper separation halo beneath the unbroken red spine */}
               <svg
                 width={COMP_SVG_W}
                 height={COMP_SVG_H}
@@ -1077,7 +1004,7 @@ export const SceneB: React.FC<{ t: number }> = ({ t }) => {
                   <PathGroup
                     paths={strokeContourList[verticalIndex]}
                     stroke={TOKENS.paper}
-                    strokeWidth={5.2 * clamp01(verticalLift)}
+                    strokeWidth={8.0 * clamp01(verticalLift)}
                   />
                 </g>
               </svg>

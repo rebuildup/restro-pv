@@ -1,8 +1,8 @@
 {
   "composition": "PV-Master",
-  "generatedAt": "2026-12-20T16:41:27.153Z",
+  "generatedAt": "2026-12-21T01:11:19.570Z",
   "contactSheet": "docs/verification/master/contact-sheet.webp",
-  "contactSheetBytes": 380642,
+  "contactSheetBytes": 384050,
   "sheetFrames": [
     {
       "label": "A1 IN",
@@ -115,8 +115,8 @@
       },
       {
         "frame": 45,
-        "ssim": 0.999982,
-        "diffPixels": 591,
+        "ssim": 1,
+        "diffPixels": 0,
         "pass": true
       },
       {
@@ -133,8 +133,8 @@
       },
       {
         "frame": 290,
-        "ssim": 0.999999,
-        "diffPixels": 4477,
+        "ssim": 1,
+        "diffPixels": 1424,
         "pass": true
       },
       {
@@ -164,40 +164,40 @@
         "name": "A1->A2 (B4.0)",
         "prevFrame": 44,
         "nextFrame": 45,
-        "meanDelta": 64.44,
-        "changedRatio": 0.5844,
+        "meanDelta": 80.19,
+        "changedRatio": 0.6462,
         "pass": true
       },
       {
         "name": "A2->B (B10.0)",
         "prevFrame": 110,
         "nextFrame": 111,
-        "meanDelta": 38.92,
-        "changedRatio": 0.2897,
+        "meanDelta": 9,
+        "changedRatio": 0.1108,
         "pass": true
       },
       {
         "name": "B->C (B16.0)",
         "prevFrame": 177,
         "nextFrame": 178,
-        "meanDelta": 91.66,
-        "changedRatio": 1,
+        "meanDelta": 106.71,
+        "changedRatio": 0.9996,
         "pass": true
       },
       {
         "name": "C->D (B26.0)",
         "prevFrame": 289,
         "nextFrame": 290,
-        "meanDelta": 103.74,
-        "changedRatio": 1,
+        "meanDelta": 122.16,
+        "changedRatio": 0.9939,
         "pass": true
       },
       {
         "name": "D->E (B34.0)",
         "prevFrame": 378,
         "nextFrame": 379,
-        "meanDelta": 1.77,
-        "changedRatio": 0.011,
+        "meanDelta": 2.04,
+        "changedRatio": 0.0117,
         "pass": true
       },
       {

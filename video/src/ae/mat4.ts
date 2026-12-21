@@ -10,7 +10,7 @@ export function mIdentity(): Mat4 {
 
 export function mMultiply(a: Mat4, b: Mat4): Mat4 {
   // a * b
-  const o = new Array(16).fill(0);
+  const o = Array.from({ length: 16 }, () => 0);
   for (let c = 0; c < 4; c++) {
     for (let r = 0; r < 4; r++) {
       let s = 0;
@@ -61,7 +61,7 @@ export function mRotateZ(deg: number): Mat4 {
 export function mPerspective(fovDeg: number, aspect: number, near = 0.1, far = 10000): Mat4 {
   // OpenGL-style perspective, column-major, maps view space -> clip space.
   const f = 1 / Math.tan((fovDeg * Math.PI) / 360);
-  const m = new Array(16).fill(0);
+  const m = Array.from({ length: 16 }, () => 0);
   m[0] = f / aspect;
   m[5] = f;
   m[10] = (far + near) / (near - far);
