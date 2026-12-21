@@ -1,8 +1,8 @@
 {
   "composition": "PV-Master",
-  "generatedAt": "2026-12-21T10:42:24.655Z",
+  "generatedAt": "2026-12-21T16:04:08.453Z",
   "contactSheet": "docs/verification/master/contact-sheet.webp",
-  "contactSheetBytes": 354374,
+  "contactSheetBytes": 366978,
   "sheetFrames": [
     {
       "label": "A1 IN",
@@ -180,24 +180,24 @@
         "name": "B->C (B16.0)",
         "prevFrame": 177,
         "nextFrame": 178,
-        "meanDelta": 65.52,
-        "changedRatio": 0.963,
+        "meanDelta": 55.49,
+        "changedRatio": 0.9624,
         "pass": true
       },
       {
         "name": "C->D (B26.0)",
         "prevFrame": 289,
         "nextFrame": 290,
-        "meanDelta": 133.26,
-        "changedRatio": 0.9707,
+        "meanDelta": 134.16,
+        "changedRatio": 0.9692,
         "pass": true
       },
       {
         "name": "D->E (B34.0)",
         "prevFrame": 378,
         "nextFrame": 379,
-        "meanDelta": 2.98,
-        "changedRatio": 0.0136,
+        "meanDelta": 12.3,
+        "changedRatio": 0.1363,
         "pass": true
       },
       {

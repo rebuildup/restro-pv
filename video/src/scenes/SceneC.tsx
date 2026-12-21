@@ -63,6 +63,8 @@ const SCROLL_FROM = 85;
 const SCROLL_TO = 1320;
 const RAMP_HEAD = 0.12;
 const RAMP_TAIL = 0.12;
+/** Calibrated visual scroll multiplier so each featured tile stays readable at 24fps. */
+const VISUAL_SCROLL_SCALE = 0.58;
 
 function ribbonRamp(u: number): number {
   const x = clamp01(u);
@@ -276,9 +278,9 @@ const DIVIDER_COLOR = "#DFDFE6";
 /** Balanced Swiss editorial columns: 299 + 2 + 299 = 600px exact (x=480..1080). */
 const LANE_W: readonly [number, number] = [299, 299];
 const LANE_X: readonly [number, number] = [0, LANE_W[0] + LANE_GAP];
-/** Full-bleed top entry & staggered differential scroll speeds (zero horizontal seam alignment). */
-const LANE_BASE_Y: readonly [number, number] = [-36, -128];
-const LANE_SPEED: readonly [number, number] = [0.93, 1.01];
+/** Full-bleed top entry & calm readable scroll speeds so normal-speed playback reads every stroke. */
+const LANE_BASE_Y: readonly [number, number] = [-28, -96];
+const LANE_SPEED: readonly [number, number] = [0.85, 0.92];
 
 /** Balanced legibility + unmistakable kinetic motion bounds across consecutive frames. */
 const MAX_DISP_FRAC = 0.16;
@@ -323,12 +325,12 @@ const SURFACE_PALETTE: Record<
     midRGB: hexToRgb01("#27272A"),
   },
   obsidian: {
-    bg: "#111115",
-    border: null,
-    gridLine: "rgba(245, 245, 245, 0.06)",
-    inkRGB: hexToRgb01(TOKENS.paper),
-    mutedRGB: hexToRgb01(TOKENS.mutedLight),
-    midRGB: hexToRgb01("#D4D4D8"),
+    bg: "#E6E6EC",
+    border: "#D4D4DC",
+    gridLine: "rgba(10, 10, 10, 0.048)",
+    inkRGB: hexToRgb01(TOKENS.raw),
+    mutedRGB: hexToRgb01(TOKENS.muted),
+    midRGB: hexToRgb01("#27272A"),
   },
 };
 
@@ -1428,7 +1430,7 @@ export const SceneC: React.FC<{ t: number; leadIn?: number }> = ({
 
   const tiles = buildMosaicTiles();
   const rel = t - T0 + (leadIn ?? 0);
-  const sy = sceneCScroll(rel) - SCROLL_FROM; // 0 .. 1235px continuous linear travel
+  const sy = (sceneCScroll(rel) - SCROLL_FROM) * VISUAL_SCROLL_SCALE;
 
   return (
     <div

@@ -132,6 +132,7 @@ function lerpRgb(
 const RGB_RAW = hexToRgb01(TOKENS.raw);
 const RGB_CHARCOAL = hexToRgb01(CHARCOAL_INK_HEX);
 const RGB_ACCENT = hexToRgb01(TOKENS.accent);
+const RGB_COBALT = hexToRgb01(TOKENS.secondary);
 
 // ---- pure geometric helpers for real hidden interior vertices ----------------
 
@@ -253,6 +254,7 @@ interface SceneBPack {
   hiddenVertices: [number, number][];
   insetFocus: [number, number];
   verticalIndex: number;
+  s05Index: number;
   targetRgbList: [number, number, number][];
   resolvedStrokes: StrokeItem[];
   strokeMotions: StrokeMotionSpec[];
@@ -303,6 +305,10 @@ function buildPack(): SceneBPack {
   if (verticalIndex < 0) {
     throw new Error("SceneB: central vertical stroke not found");
   }
+  const s05Index = strokes.indexOf(s05);
+  if (s05Index < 0) {
+    throw new Error("SceneB: FUDE S05 index not found");
+  }
 
   const s05Rings = strokeRings(comp, s05, POSE_T);
   const s06Rings = strokeRings(comp, s06, POSE_T);
@@ -321,10 +327,13 @@ function buildPack(): SceneBPack {
 
   // Crisp architectural ink hierarchy for the 13 independent strokes:
   //   - #E51515: central vertical hero stroke (`FUDE S13`)
+  //   - #1D4ED8: bamboo-crown diagonal (`FUDE S05`) — preserves exact visual continuity
+  //              with the hidden-tip estimation & inset so the revealed tip stays traceable!
   //   - #0A0A0A: primary structural bars & major sweeps (fold-bar, widest bars, crown sweeps)
   //   - #27272A: secondary bars, fold-stem, and crown bars/dots
   const targetRgbList: [number, number, number][] = strokes.map((_s, i) => {
     if (i === verticalIndex) return RGB_ACCENT;
+    if (i === s05Index) return RGB_COBALT;
     const info = roles[i];
     if (
       info.role === "fold-bar" ||
@@ -371,7 +380,14 @@ function buildPack(): SceneBPack {
         stagger: 0.08,
       };
     }
-    // Right bamboo radical (orders 4..6): fans outward up-right & splits S05/S06
+    // Right bamboo radical (orders 4..6): fans outward up-right & cleanly lifts S05 out of S06
+    if (i === s05Index) {
+      return {
+        offset: screenToCompOffset(32, -56),
+        rotateDeg: 8.5,
+        stagger: 0.02,
+      };
+    }
     if (info.order === 4) {
       return {
         offset: screenToCompOffset(18, -52),
@@ -453,6 +469,7 @@ function buildPack(): SceneBPack {
     hiddenVertices,
     insetFocus,
     verticalIndex,
+    s05Index,
     targetRgbList,
     resolvedStrokes,
     strokeMotions,
@@ -522,6 +539,7 @@ export const SceneB: React.FC<{ t: number }> = ({ t }) => {
     hiddenVertices,
     insetFocus,
     verticalIndex,
+    s05Index,
     targetRgbList,
     resolvedStrokes,
     strokeMotions,
@@ -843,19 +861,21 @@ export const SceneB: React.FC<{ t: number }> = ({ t }) => {
                   <PathGroup
                     paths={s06Contours}
                     fill={BLUEPRINT_S06_FILL}
-                    fillOpacity={0.42}
+                    fillOpacity={0.28}
                     stroke={BLUEPRINT_S06_STROKE}
-                    strokeWidth={3.4}
+                    strokeWidth={3.0}
                   />
                   <PathGroup
                     paths={s05Contours}
-                    fill={TOKENS.paper}
-                    fillOpacity={0.14}
-                    stroke={TOKENS.paper}
-                    strokeWidth={3.4}
+                    fill={BLUEPRINT_EXT_CORE}
+                    fillOpacity={0.34}
+                    stroke={BLUEPRINT_EXT_CORE}
+                    strokeWidth={3.6}
                   />
                   <PathGroup
                     paths={s05Contours}
+                    fill={TOKENS.accent}
+                    fillOpacity={0.62}
                     stroke={TOKENS.accent}
                     strokeWidth={4.8}
                     clipPath={`url(#${S06_INTERIOR_CLIP_ID})`}
@@ -998,23 +1018,25 @@ export const SceneB: React.FC<{ t: number }> = ({ t }) => {
                 <PathGroup
                   paths={s06Contours}
                   fill={BLUEPRINT_S06_FILL}
-                  fillOpacity={0.44}
+                  fillOpacity={0.28}
                   stroke={BLUEPRINT_S06_STROKE}
                   strokeWidth={2.0}
                 />
 
                 <PathGroup
                   paths={s05Contours}
-                  fill={TOKENS.paper}
-                  fillOpacity={0.14}
-                  stroke={TOKENS.paper}
-                  strokeWidth={2.0}
+                  fill={BLUEPRINT_EXT_CORE}
+                  fillOpacity={0.36}
+                  stroke={BLUEPRINT_EXT_CORE}
+                  strokeWidth={2.4}
                 />
 
                 <PathGroup
                   paths={s05Contours}
+                  fill={TOKENS.accent}
+                  fillOpacity={0.65}
                   stroke={TOKENS.accent}
-                  strokeWidth={3.1}
+                  strokeWidth={3.2}
                   clipPath={`url(#${S06_INSET_CLIP_ID})`}
                 />
 
@@ -1134,6 +1156,7 @@ export const SceneB: React.FC<{ t: number }> = ({ t }) => {
               comp={comp}
               strokes={activeStrokes}
               poseT={POSE_T}
+              zIndex={(_item, i) => (i === s05Index ? 8 : 1)}
               strokeOpacity={(_item, i) => (i === verticalIndex ? 0 : 1)}
               strokeTransform={(item, i) => {
                 if (i === verticalIndex) return undefined;

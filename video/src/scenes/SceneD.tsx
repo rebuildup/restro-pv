@@ -119,60 +119,52 @@ interface WindowSpec {
 // Source timings calibrated so Panel 13 (f307, local +17f) shows the active
 // pre-op/launching state and Panel 14 (f348, local +58f) shows peak proof
 // (merge collapse, refine bezier eruption + 22 rows, live flying Restro strokes).
-const MERGE_FEED: FeedSpec = {
-  src: "assets/rec/merge-ui.mp4",
-  srcW: 2576,
-  srcH: 1456,
-  from: 40, // f40 (13 STROKE_* rows) -> @+58f = f110 (1 Ae_Restro merged shape)
-  rate: 1.2,
+const STROKE_ANIM_FEED: FeedSpec = {
+  src: "assets/rec/stroke-animate.mp4",
+  srcW: 1920,
+  srcH: 1080,
+  from: 520, // f520 (CTI 00:00f, Rotation 0deg) -> f664 (CTI 01:19f, Rotation +9deg)
+  rate: 2.0,
 };
 
-const REFINE_FEED: FeedSpec = {
-  src: "assets/rec/refine-ui.mp4",
-  srcW: 2576,
-  srcH: 1456,
-  from: 86, // f86 (13 rows) -> @+58f = f158 (erupting red bezier handles + 22 rows)
-  rate: 1.25,
-};
-
-// Staggered 3-tier whip exit finishing cleanly before f378 so zero stuck card
-// or dark gray wall lingers into Cut E1:
-//   Tier 2 (Front):    f358..f368
-//   Tier 1 (Mid-Hero): f362..f372
-//   Tier 0 (Back-Top): f366..f377
+// Staggered 3-tier whip exit finishing right on f379 so f378 shows the final
+// layer streaking off-right (zero dead empty grid frame before Cut E1 at f379):
+//   Tier 2 (Timeline, Front):  f360..f370
+//   Tier 1 (Properties, Mid):   f364..f374
+//   Tier 0 (Viewer, Back-Top):  f368..f379
 const TIER_MOTION: Record<DepthTier, TierMotion> = {
   0: {
     zIndex: 10,
-    baseScale: 0.96,
+    baseScale: 0.97,
     surface: TOKENS.aeBack,
     border: `1.5px solid ${TOKENS.aeLine}`,
-    shadow: "0 14px 32px rgba(0, 0, 0, 0.40)",
+    shadow: "0 14px 32px rgba(0, 0, 0, 0.42)",
     settleFrames: 7,
-    parallax: { dx: -3, dy: -5, dScale: 0.005 },
+    parallax: { dx: -3, dy: -4, dScale: 0.005 },
     whip: {
-      startFrame: 366,
-      endFrame: 377,
-      dx: 740,
-      dy: 24,
+      startFrame: 368,
+      endFrame: 379,
+      dx: 720,
+      dy: -16,
       dScale: 0.06,
-      rotateDeg: 1.0,
+      rotateDeg: 1.2,
     },
   },
   1: {
     zIndex: 20,
     baseScale: 1.0,
     surface: TOKENS.aeMid,
-    border: "1.5px solid rgba(255, 255, 255, 0.20)",
-    shadow: "0 24px 52px rgba(0, 0, 0, 0.54)",
+    border: "1.5px solid rgba(255, 255, 255, 0.22)",
+    shadow: "0 24px 52px rgba(0, 0, 0, 0.56)",
     settleFrames: 9,
-    parallax: { dx: -6, dy: -10, dScale: 0.01 },
+    parallax: { dx: -6, dy: -8, dScale: 0.01 },
     whip: {
-      startFrame: 362,
-      endFrame: 372,
+      startFrame: 364,
+      endFrame: 374,
       dx: 740,
-      dy: -20,
+      dy: 8,
       dScale: 0.08,
-      rotateDeg: 1.6,
+      rotateDeg: 1.8,
     },
   },
   2: {
@@ -182,12 +174,12 @@ const TIER_MOTION: Record<DepthTier, TierMotion> = {
     border: "2px solid rgba(255, 255, 255, 0.28)",
     shadow: "0 32px 68px rgba(0, 0, 0, 0.66)",
     settleFrames: 11,
-    parallax: { dx: -10, dy: -14, dScale: 0.015 },
+    parallax: { dx: -10, dy: -12, dScale: 0.015 },
     whip: {
-      startFrame: 358,
-      endFrame: 368,
+      startFrame: 360,
+      endFrame: 370,
       dx: 740,
-      dy: -56,
+      dy: 32,
       dScale: 0.1,
       rotateDeg: 2.4,
     },
@@ -195,64 +187,82 @@ const TIER_MOTION: Record<DepthTier, TierMotion> = {
 };
 
 const WINDOWS: readonly WindowSpec[] = [
-  // Tier 1 (Commanding Hero AE Workspace): Single crisp luminance-tamed "筆"
-  // Comp Viewer with erupting vivid red AE bezier handles directly above its
-  // own expanding 13 -> 22 row dark AE Timeline — 100% cohesive causal proof,
-  // zero redundant duplicate timelines, zero unrelated checkerboard logo, zero
-  // Restro plugin buttons/tabs exposed.
+  // Tier 0 (Back-Top): Full-width Comp Viewer from stroke-animate.mp4 —
+  // frames 100% of "Restro" (R, e, s, t, r, o) unclipped with generous margins,
+  // showing ONLY the 4 selected STROKE_* layers rotating/lifting along red Bezier paths.
   {
-    id: "REFINE",
-    tier: 1,
+    id: "VIEWER",
+    tier: 0,
     hero: true,
     x: 492,
-    y: 88,
-    w: 568,
-    h: 598,
-    topH: 374,
-    feed: REFINE_FEED,
+    y: 44,
+    w: 566,
+    h: 342,
+    topH: 342,
+    feed: STROKE_ANIM_FEED,
     top: {
       kind: "single",
       pane: {
-        // Single clean full-width hero "筆" Comp Viewer strictly inside [448..1278, 148..748]
-        roi: { x: 448, y: 148, w: 830, h: 600 },
+        roi: { x: 472, y: 164, w: 636, h: 346 },
         anchor: "center",
-        filter: "brightness(0.94) contrast(1.06)",
+        filter: "brightness(0.70) contrast(1.65) saturate(2.0)",
       },
     },
     bottom: {
-      // Dark AE Timeline strictly below y=788: expanding 13 -> 22 STROKE_* rows
-      roi: { x: 20, y: 788, w: 1560, h: 525 },
-      anchor: "topleft",
+      roi: { x: 472, y: 164, w: 636, h: 346 },
+      anchor: "center",
     },
-    op: [28, 78],
-    settle: { dx: 30, dy: -10, dScale: 0.025 },
+    op: [12, 74],
+    settle: { dx: 26, dy: -12, dScale: 0.02 },
   },
-  // Tier 2 (Overlapping Foreground Inset): Clean dark AE Timeline proof from
-  // merge-ui.mp4 showing 13 STROKE_* layers collapsing into 1 merged shape
-  // layer (zero empty black void, zero mismatched zebra Properties stripes).
+  // Tier 1 (Mid-Right): AE Properties (Layer Transform Rotation 0° -> +9° + selected
+  // Layer Contents STROKE_009/007/005/003), strictly above y=475 (zero Restro buttons).
   {
-    id: "MERGE",
-    tier: 2,
-    x: 516,
-    y: 710,
-    w: 544,
-    h: 274,
-    topH: 0,
-    feed: MERGE_FEED,
+    id: "PROPERTIES",
+    tier: 1,
+    x: 786,
+    y: 346,
+    w: 272,
+    h: 304,
+    topH: 304,
+    feed: STROKE_ANIM_FEED,
     top: {
       kind: "single",
       pane: {
-        roi: { x: 20, y: 805, w: 1520, h: 380 },
+        roi: { x: 1345, y: 80, w: 270, h: 302 },
         anchor: "topleft",
       },
     },
     bottom: {
-      // AE Timeline strictly below y=800: 13 STROKE_* rows -> 1 Ae_Restro merged shape
-      roi: { x: 20, y: 800, w: 1480, h: 380 },
+      roi: { x: 1345, y: 80, w: 270, h: 302 },
       anchor: "topleft",
     },
-    op: [30, 76],
-    settle: { dx: 42, dy: 16, dScale: 0.032 },
+    op: [12, 74],
+    settle: { dx: 36, dy: 0, dScale: 0.025 },
+  },
+  // Tier 2 (Front-Bottom): AE Timeline (STROKE_009..000 + sweeping blue CTI playhead).
+  {
+    id: "TIMELINE",
+    tier: 2,
+    x: 498,
+    y: 626,
+    w: 560,
+    h: 348,
+    topH: 0,
+    feed: STROKE_ANIM_FEED,
+    top: {
+      kind: "single",
+      pane: {
+        roi: { x: 10, y: 648, w: 1180, h: 372 },
+        anchor: "topleft",
+      },
+    },
+    bottom: {
+      roi: { x: 10, y: 648, w: 1180, h: 372 },
+      anchor: "topleft",
+    },
+    op: [12, 74],
+    settle: { dx: 44, dy: 14, dScale: 0.03 },
   },
 ];
 
@@ -348,7 +358,9 @@ const DepthWindow: React.FC<{
     seg(localFrame, win.op[0], win.op[0] + 4) *
     (1 - seg(localFrame, win.op[1] - 4, win.op[1]));
 
-  const bottomH = win.topH > 0 ? win.h - win.topH - PANE_DIVIDER : win.h;
+  const showTop = win.topH > 0;
+  const showBottom = win.topH < win.h;
+  const bottomH = showTop ? Math.max(0, win.h - win.topH - PANE_DIVIDER) : win.h;
 
   return (
     <div
@@ -371,7 +383,7 @@ const DepthWindow: React.FC<{
       }}
     >
       {/* Top band: only rendered when topH > 0 */}
-      {win.topH > 0 &&
+      {showTop &&
         (win.top.kind === "split" ? (
           <>
             <div
@@ -447,7 +459,7 @@ const DepthWindow: React.FC<{
         ))}
 
       {/* Horizontal pane divider */}
-      {win.topH > 0 && (
+      {showTop && showBottom && (
         <div
           style={{
             position: "absolute",
@@ -462,19 +474,21 @@ const DepthWindow: React.FC<{
       )}
 
       {/* Bottom: Full-width dark AE Timeline pane (Layer Names + Bars) */}
-      <div
-        style={{
-          position: "absolute",
-          left: 0,
-          top: win.topH > 0 ? win.topH + PANE_DIVIDER : 0,
-          width: win.w,
-          height: bottomH,
-          overflow: "hidden",
-          background: tier.surface,
-        }}
-      >
-        <CropFeed feed={win.feed} pane={win.bottom} w={win.w} h={bottomH} />
-      </div>
+      {showBottom && (
+        <div
+          style={{
+            position: "absolute",
+            left: 0,
+            top: showTop ? win.topH + PANE_DIVIDER : 0,
+            width: win.w,
+            height: bottomH,
+            overflow: "hidden",
+            background: tier.surface,
+          }}
+        >
+          <CropFeed feed={win.feed} pane={win.bottom} w={win.w} h={bottomH} />
+        </div>
+      )}
 
       {/* Subtle 2px brand-red active edge signal on the Hero window during execution */}
       {win.hero && opRamp > 0 && (
