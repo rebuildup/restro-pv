@@ -3,12 +3,12 @@
 > **参照・履歴資料（現行の制作仕様ではない）**：回収したグリッド・親子関係・投影の実測資料。旧左領域の画素固定は Description のタイポ改善を制約しない。現行の配置・変更範囲は SPEC §2・4。
 > 以下は改訂前の記録。旧本文中の「正本」「確定」「必須」は記録時点の位置づけであり、上記の現行仕様に従う。
 
-> ← [設計パッケージ目次へ戻る](./README.md)
-> 参照図版: [layout-kg-grid-overlay.png](./assets/layout-kg-grid-overlay.png) ／ [02-layout-parent-rig.png](./diagrams/02-layout-parent-rig.png) ／ [background-grid-plane.png](./assets/background-grid-plane.png) ／ [3d-projection-check.png](./verification/3d-projection-check.png)
+> ← [設計パッケージ目次へ戻る](./index.md)
+> 参照図版: layout-kg-grid-overlay.png (`./assets/layout-kg-grid-overlay.png`) ／ 02-layout-parent-rig.png (`./diagrams/02-layout-parent-rig.png`) ／ background-grid-plane.png (`./assets/background-grid-plane.png`) ／ 3d-projection-check.png (`./verification/3d-projection-check.png`)
 
 | グリッド＆`P`ノード実測オーバレイ | 親子変換リグ＆空間構造図 |
 |---|---|
-| ![kg_LayoutGrid Overlay](./assets/layout-kg-grid-overlay.png) | ![Layout Parent Rig](./diagrams/02-layout-parent-rig.png) |
+| `kg_LayoutGrid Overlay` (`./assets/layout-kg-grid-overlay.png`) | `Layout Parent Rig` (`./diagrams/02-layout-parent-rig.png`) |
 
 ---
 
@@ -44,15 +44,15 @@
 
 1. **`LeftCopy.tsx` の固定座標と無関係な二重コピー**: 現行 `video/src/layout/LeftCopy.tsx` は Scene D/E の文言を `top: 648` / `706` へ静的表示しており、元 AEP の `P 5..12` × `Linked Quad 3` による「`Logo` と `Heading` が上下に開いて中央に `description` を迎える」構造的な伸縮と無関係に重なる。
 2. **`masterPatch.ts` による `Heading` 早期消去**: 現行 `masterPatch.ts` は `t ≥ 15.44s` で `[15] Heading` を無効化し、`LeftCopy.tsx` の `hideBrandLockupForEndCard` は `t ≥ 17.35s` で左ブランド群を消去している。元 AEP (`05-master.ts`) では `Ae.png`・`AFTER EFFECTS PLUGIN`・`Logo`・`Heading` は全編 `20.00s` 通して維持され、`15.50..16.167s` で中央タイトル位置へ美しく再収束するのが正構造である。
-3. **`Heading` 本文のバージョン差（`pv-8495026` vs `pv-2dc99e1`）**: 参照画像 [verification/beats/](../../verification/beats/) (`pv-8495026.aep`) では `Heading` がシーンごとに切り替わっていたが、最新 AEP ダンプ（`43-Heading.ts`, `pv-2dc99e1.aep`）では固定キャッチ文「文字の輪郭から、筆画ごとのシェイプへ。」1本へ整理されている（詳細は [04-structural-timesheet.md](./04-structural-timesheet.md) で扱い、A1保護は `43-Heading.ts` 準拠）。
+3. **`Heading` 本文のバージョン差（`pv-8495026` vs `pv-2dc99e1`）**: 参照画像 verification/beats/ (`../../verification/beats/`) (`pv-8495026.aep`) では `Heading` がシーンごとに切り替わっていたが、最新 AEP ダンプ（`43-Heading.ts`, `pv-2dc99e1.aep`）では固定キャッチ文「文字の輪郭から、筆画ごとのシェイプへ。」1本へ整理されている（詳細は [04-structural-timesheet.md](./04-structural-timesheet.md) で扱い、A1保護は `43-Heading.ts` 準拠）。
 
 ---
 
 ## 3. 背景 3D 空間 vs 2D 平面の分離構造
 
-![3D Perspective Grid Plane](./assets/background-grid-plane.png)
+`3D Perspective Grid Plane` (`./assets/background-grid-plane.png`)
 
-> **`[回収事実 / 実測値]`（2026-11 訂正・サムネ実照合済）** `background-grid-plane.svg/.png` は旧版の手描き遠近図（左右反転）を廃止し、`05-master.ts [257]` の実パラメータ（`Position=[540,540,+245]`, `Y Rotation=+20°`, Grid `Anchor=[540,540]`, `Width=54`, `Border=2`, `#303030`）を `worldMatrix`＋ピンホールカメラ行列（`video/src/ae/layer.tsx` と同一：eye `[540,540,-1500]`, `fov=39.59725°`（＝AE 既定の50mm/36mm・焦点距離1500px）, `up=[0,-1,0]`）で全格子線を解析投影した実幾何書き出しへ置き換えた。検証：画面上の縦格子線間隔は左→右へ `32.9px→54.2px` と単調増加し、**右側が手前**（確定サムネイル・元AEPと整合）。[`tools/design/verify-3d-space.ts`](../../tools/design/verify-3d-space.ts) で確定サムネイル（`assets/images/samune-v1-master.png`）へ同一カメラ行列を重畳照合した結果は [`verification/3d-projection-check.png`](./verification/3d-projection-check.png) に保存済み（`runs4EdgeHitRateOnInk = 0.618`, `gridIntersectionHitRate = 0.3582`）。再生成：`bun tools/design/render-grid.ts`。
+> **`[回収事実 / 実測値]`（2026-11 訂正・サムネ実照合済）** `background-grid-plane.svg/.png` は旧版の手描き遠近図（左右反転）を廃止し、`05-master.ts [257]` の実パラメータ（`Position=[540,540,+245]`, `Y Rotation=+20°`, Grid `Anchor=[540,540]`, `Width=54`, `Border=2`, `#303030`）を `worldMatrix`＋ピンホールカメラ行列（`video/src/ae/layer.tsx` と同一：eye `[540,540,-1500]`, `fov=39.59725°`（＝AE 既定の50mm/36mm・焦点距離1500px）, `up=[0,-1,0]`）で全格子線を解析投影した実幾何書き出しへ置き換えた。検証：画面上の縦格子線間隔は左→右へ `32.9px→54.2px` と単調増加し、**右側が手前**（確定サムネイル・元AEPと整合）。`tools/design/verify-3d-space.ts` (`../../tools/design/verify-3d-space.ts`) で確定サムネイル（`assets/images/samune-v1-master.png`）へ同一カメラ行列を重畳照合した結果は `verification/3d-projection-check.png` (`./verification/3d-projection-check.png`) に保存済み（`runs4EdgeHitRateOnInk = 0.618`, `gridIntersectionHitRate = 0.3582`）。再生成：`bun tools/design/render-grid.ts`。
 
 `[回収事実 / 実測値]`＋`[導出・推定]` 右側コンテンツ設計で絶対に混同してはならない空間規則：
 
@@ -92,11 +92,11 @@
 
 > **重要境界**: Issue #32 現段階では `video/src/*` のコード編集には着手しない。本節は、次期実装フェーズで **Issue #30 確定レイアウト＋元 AEP の動的開閉構造を復元する際の正確な修正範囲と根拠** を整理したものである。
 
-![Chrome 復元範囲図](./diagrams/07-chrome-reconciliation.png)
+`Chrome 復元範囲図` (`./diagrams/07-chrome-reconciliation.png`)
 
 ### 5.1 維持すべき Remotion 基盤（壊してはならないガード）
 
-- [`video/src/layout/Chrome.tsx`](../../video/src/layout/Chrome.tsx): **`PvChromeBase` → `PvStage` → `PvLeftGuard` → `PvChromeOverlay`** の3平面合成構造と `PROTECTED_MASTER_LAYERS = {8, 10, 15, 16, 17, 18}`・`BACKGROUND_MASTER_LAYERS = {257, 258, 260, 261, 262}` による左カラムピクセル保護機構（および [`tests/pv-layout-contract.test.ts`](../../tests/pv-layout-contract.test.ts) の不変契約）。
+- [`video/src/layout/Chrome.tsx`](../../video/src/layout/Chrome.tsx): **`PvChromeBase` → `PvStage` → `PvLeftGuard` → `PvChromeOverlay`** の3平面合成構造と `PROTECTED_MASTER_LAYERS = {8, 10, 15, 16, 17, 18}`・`BACKGROUND_MASTER_LAYERS = {257, 258, 260, 261, 262}` による左カラムピクセル保護機構（および `tests/pv-layout-contract.test.ts` (`../../tests/pv-layout-contract.test.ts`) の不変契約）。
 - [`video/src/layout/Stage.tsx`](../../video/src/layout/Stage.tsx) ＋ [`zones.ts`](../../video/src/layout/zones.ts): 右ステージ演出が `Stage.tsx` 経由でのみ供給され、Scene コンポーネントが左カラム・背景・ブランドを直書きしない責務分離。
 
 ### 5.2 確定レイアウト復元に向けた修正スコープ一覧
@@ -115,7 +115,7 @@
 
 ## 6. 4層分離リグ再設計（元 AEP `P 12%` 結合からの構造刷新）`[理想的表現構想]`
 
-元 AEP の `P n (Scale=12%)` × `833.33%` 相殺ハックおよび `Linked Quad` の密結合をそのまま次期 Remotion 実装へ持ち込まず、表現設計上の自由度（例：左開閉カーブ変更、Scene B 660px アコーディオン、Scene A2 安全境界付き交差抜け）を壊さずに上位→下位へ導出できるよう、リグ構造を次の4層へ分離定義する（[02-layout-parent-rig.png](./diagrams/02-layout-parent-rig.png) 下段参照）。
+元 AEP の `P n (Scale=12%)` × `833.33%` 相殺ハックおよび `Linked Quad` の密結合をそのまま次期 Remotion 実装へ持ち込まず、表現設計上の自由度（例：左開閉カーブ変更、Scene B 660px アコーディオン、Scene A2 安全境界付き交差抜け）を壊さずに上位→下位へ導出できるよう、リグ構造を次の4層へ分離定義する（02-layout-parent-rig.png (`./diagrams/02-layout-parent-rig.png`) 下段参照）。
 
 | 階層 | 責務（単一関心事） | 入出力・契約 | 元 AEP からの分離・刷新点 |
 |---|---|---|---|
@@ -124,7 +124,7 @@
 | **L3. `LocalStageSpace`（場面別局所空間）** | 右ステージ内の各シーン固有空間変換・投影制約を担う | A: 3D(`Z=-96, Y=+20°`) / B・D: 2D(`w=502`) / C: 3作例独立空間 | `1:4` 曲線や `55.6%` 縮小など単一場面定数が隣接場面へ漏洩するのを防止 |
 | **L4. `SemanticDeps`（意味的依存関係）** | 表現因果に基づく「原因要素→追従要素」制約を宣言的に解決 | A2: `015↑/017↓` 開門窓→赤 `016` 露出 / B: `activeTab`→`660px` 不変 / D: 主窓→副図解 | 無意味な階層ペアレントに頼らず、意図の1箇所変更が全従属へ一貫伝播 |
 
-- **局所運動とリグ不変量の定量検証（[`tools/design/verify-local-motion.ts`](../../tools/design/verify-local-motion.ts) → [`verification/local-motion-check.json`](./verification/local-motion-check.json)）**:
+- **局所運動とリグ不変量の定量検証（`tools/design/verify-local-motion.ts` (`../../tools/design/verify-local-motion.ts`) → `verification/local-motion-check.json` (`./verification/local-motion-check.json`)）**:
   - **左カラム開閉掃引（`openProgress ∈ {0, 0.25, 0.5, 0.75, 1.0}`）**: 全5点で `allRigStatesValid: true`（`gapBetweenLogoAndHeading = 51..361px`、`matteVisibleHeight = 27..337px`、上下衝突ゼロ）。
   - **Scene A2 本番経路検証（`sceneA2ProductionCheck`、2026-11 改訂）**: 旧設計モデル（`SCENE_A2_DESIGN` の `Δx=-28` クランプ等）は廃止し、`compStrokes → createA2Choreo → toScreen` の本番評価経路で `crossingFullyVisible` / `holdUnionInsideFrame` / `leftColumnClear` / `peelMonotonic` / `fadeComplete` / `postFitHoldStable` の6項目を検証（全て `true`）。ホールド後の上方ブリッジは Scene B へのハンドオフとして `masterPatch` 側で扱う。
   - **グリッド伝播の実証（`gridPropagationProof`）**: `gutter 12→16` 摂動で Scene B ステージ幅が `502→500px` とグリッド差分と厳密一致（`widthPropagated: true`）、`marginX 32→48` 摂動で左カラム子孫の world rect が **全てちょうど `+16px`** 平行移動（`childWorldRectsTrackGrid: true`）。座標が `GridRef` 出力の純粋関数であり固定 pixel 補間でないことを、実親子 Mat4 木の評価結果で確認済み。

@@ -332,12 +332,51 @@ export function applyMasterPatches(): void {
     }
   }
 
-  // Confirmed common layout restoration (Issue #32):
+  // Confirmed common layout restoration (Issue #32 + Round 2 QA):
   // Original AEP (05-master.ts) keeps persistent Heading (`43-Heading.ts`)
   // and brand lockup [15..18] visible across 0..20s, and keeps `grid-solid`
   // [257] continuous without global window dimming or 17.35s fade-out.
-  // Heading smoothly returns via P 5..12 to y=746..812 during 15.50..16.167s;
-  // LeftCopy yields its E-scene overlay so Heading [15] never collides.
+  // In the open state (t=4.5..15.5), P 5 (layer 136, parent of Logo 18)
+  // originally rose to y=268 -> Logo top y=280, touching Ae.png bottom (280)
+  // with 0px gap. Lowering ONLY the open-state keys 268 -> 292 gives Ae.png
+  // and Restro a clean 24px gap during B..D while leaving t=0 and t>=16.17
+  // (y=423) untouched so f000 and f479 stay pixel-identical to the thumbnail.
+  {
+    const p5 = m.layers.find((l) => l.index === 136);
+    const posY = p5 ? child(p5.transform, "ADBE Position_1") : undefined;
+    if (posY && Array.isArray(posY.keys)) {
+      for (const key of posY.keys) {
+        if (typeof key.v === "number" && Math.abs(key.v - 268) < 1) {
+          key.v = 292;
+        }
+      }
+      if (typeof posY.value === "number" && Math.abs(posY.value - 268) < 1) {
+        posY.value = 292;
+      }
+    }
+    // Pull AFTER EFFECTS PLUGIN (layer 16) slightly inward during the open
+    // state (t=4.5..15.5) so its trailing 'S' keeps generous clearance from
+    // the right stage seam (x=460/480) in Cuts B, C, and D, while keeping
+    // f000 and f479 100% pixel-identical to samune-master.png.
+    const l16 = m.layers.find((l) => l.index === 16);
+    const l16Scale = l16 ? child(l16.transform, "ADBE Scale") : undefined;
+    if (l16Scale && Array.isArray(l16Scale.value)) {
+      const [sx, sy, sz] = l16Scale.value as number[];
+      const k = (t: number, f: number) => ({
+        t,
+        v: [sx * f, sy * f, sz ?? 100],
+        inT: 6612,
+        outT: 6612,
+      });
+      l16Scale.keys = [
+        k(3.875, 1.0),
+        k(4.5, 0.86),
+        k(15.5, 0.86),
+        k(16.1666666666667, 1.0),
+      ];
+      l16Scale.numKeys = 4;
+    }
+  }
 
   // The A1 hero group (master layers 239..254) is the giant 「解」 that
   // opens the film.

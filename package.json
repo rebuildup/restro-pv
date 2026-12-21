@@ -17,7 +17,7 @@
     "verify": "bun tools/verify.ts",
     "release-verify": "bun tools/verify/release.ts",
     "jsx:check": "bun tools/check-jsx.ts",
-    "test:ae": "ae-test",
+    "test:ae": "ae-test --config .config/ae-test.json --spec \"tests/**/*.spec.mjs\" --results-dir .ae-test-results --baseline-dir __snapshots__ --projects-dir fixtures",
     "build:jsx": "bun tools/build-jsx.ts",
     "dump:tree": "bun tools/ae/dump-tree.ts",
     "compare": "bun tools/compare-aep.ts",
@@ -52,5 +52,28 @@
   },
   "overrides": {
     "@ido-bata/ae-a8n": "0.4.0"
+  },
+  "knip": {
+    "entry": [
+      "tools/**/*.ts",
+      "pv/smoke.ts"
+    ],
+    "ignore": [
+      "pv/generated/**",
+      "dist/**",
+      ".tmp/**",
+      "legacy/**",
+      "verification/**",
+      "specs/**",
+      "tools/analysis/**",
+      ".agents/**",
+      ".claude/**"
+    ],
+    "ignoreDependencies": [
+      "@ido-bata/ae-devtools-cli",
+      "@ido-bata/ae-test",
+      "acorn",
+      "types-for-adobe"
+    ]
   }
 }

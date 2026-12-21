@@ -1,6 +1,6 @@
 // Runner-contract spec: proves the ae-test harness launches a session and
 // the ae-a8n capability handshake answers. Runs against the FAKE host by
-// default (ae-test.config.json); --real-host is macOS-only today and is
+// default (.config/ae-test.json); --real-host is macOS-only today and is
 // exercised by the generate/verify pipeline instead on Windows.
 import { test, expect } from "@ido-bata/ae-test";
 

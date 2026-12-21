@@ -2,7 +2,7 @@
 
 状態: 現行の制作・表現仕様。r37 および r50 のオーナー視覚受入は不合格。対象は PR #27 / branch 23 の PV-Master。
 
-達成目標・Proof・停止境界は [GOAL.md](GOAL.md)。本書は表現要求の唯一の上位正本であり、旧候補や実装、レビューの判定、素材の標本を仕様と同一視しない。具体的な時間・空間設計は [10-time-and-space-score.md](design/10-time-and-space-score.md)、共通テーマ・モーション基準は [01-theme-tokens.md](design/01-theme-tokens.md) を本書の下位仕様として管理する。[設計資料の索引](design/README.md) で現行仕様と参照資料を区別する。
+達成目標・Proof・停止境界は [GOAL.md](GOAL.md)。本書は表現要求の唯一の上位正本であり、旧候補や実装、レビューの判定、素材の標本を仕様と同一視しない。具体的な時間・空間設計は [10-time-and-space-score.md](design/10-time-and-space-score.md)、共通テーマ・モーション基準は [01-theme-tokens.md](design/01-theme-tokens.md) を本書の下位仕様として管理する。[設計資料の索引](design/index.md) で現行仕様と参照資料を区別する。
 
 ## 1. 目的
 

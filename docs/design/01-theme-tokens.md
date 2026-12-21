@@ -95,7 +95,7 @@ r50 の `easing.ts` は未検証の近似を含む。関数名や元キーの時
 | `brand.accent` | `[0.8902, 0.0419, 0.0419]`（FX `ADBE Fill`） | **`#e51515`**（サムネ・`beat-001` 実測） | `Logo` 内の赤6層（`R` の弧・`元` 等）、A2 復元強調候補 | ブランド赤。**注**: Remotion `SceneA2`/`SceneB` 側で使用している `#d64520`（朱色系）とは異なるため統一・是正が必要 |
 | `surface.card` | `[1, 1, 1]` @ `100%` | `#ffffff` | `tab backgrounds`、`PV work A/B/C`、`window bg` | 明確な紙面・カード・ウィンドウの白面（背景 `#f7f7f7` から浮く面） |
 | `stroke.frame` | `[0, 0, 0]` @ `100%`（`2px` / `1.5px`） | `#000000` | `STEP 1..4 border`（`2px`）、`Divider`（`1.5px`）、`LENS frame`（`3px/2px`） | 製図・UI 枠線の明快な境界線 |
-| `ae.badge` | Raster (`assets/images/Ae.png`, `240×234`) | `#00005b`（地） / `#9999ff`（文字） | 左ブランド最上部 [Ae.png](./assets/ae-app-icon.png) | Adobe After Effects 対応プラグインを示すアプリバッジ専用（製品アイコンではない） |
+| `ae.badge` | Raster (`assets/images/Ae.png`, `240×234`) | `#00005b`（地） / `#9999ff`（文字） | 左ブランド最上部 Ae.png (`./assets/ae-app-icon.png`) | Adobe After Effects 対応プラグインを示すアプリバッジ専用（製品アイコンではない） |
 
 ### 1.2 場面限定例外トークン（Local Exceptions — 他場面へ持ち込まない）
 

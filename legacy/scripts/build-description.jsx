@@ -79,6 +79,6 @@
     }
   }
 
-  var f = new File('C:/Users/rebui/Desktop/Ae_Restro/.tmp/rec-eval/desc-pass.txt');
+  var f = new File(File($.fileName).parent.parent.parent.fsName + '/.tmp/rec-eval/desc-pass.txt');
   f.encoding = 'UTF-8'; f.open('w'); f.write('description pass done'); f.close();
 })();

@@ -52,7 +52,7 @@ ES5/ES3 変換 + 静的解析）を参考にしたもので、変換器ではな
   - `doctor` の `aeInstalls` 検出は macOS `/Applications` のみ → Windows では常に 0 件（既知のプラットフォーム差）
   - `verify`/`execute` は `--consent grant` が必要。session 既定は `fake`
 - `@ido-bata/ae-test@1.1.0`
-  - Playwright 風 runner。fake ホストで CI 可能（`ae-test.config.json` 済）
+  - Playwright 風 runner。fake ホストで CI 可能（`.config/ae-test.json` 済）
   - **real-host は現バージョンで Windows 非対応**: ae-a8n が Windows で「自分が起動した AE」を証明できず、ae-test は非所有セッションを拒否する（README 明記）。実機検証は generate/verify/render-pv-beats 経路を使う
 
 ## 依存の単一化

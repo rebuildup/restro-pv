@@ -3,17 +3,17 @@
 > **参照・履歴資料（現行の制作仕様ではない）**：§1–2 は元 AEP の運動・アンカー・曲線の回収分析。§3–4 の旧場面別案・閾値は参照例であり、旧十字・揺れ・作品単位の区間・終盤の独自案を採用条件にしない。現行のモーション仕様は 01-theme-tokens.md §3 と 10-time-and-space-score.md。
 > 以下は改訂前の記録。旧本文中の「正本」「確定」「必須」は記録時点の位置づけであり、上記の現行仕様に従う。
 
-> ← [設計パッケージ目次へ戻る](./README.md)
-> 参照図版: [06-motion-curves-and-vectors.png](./diagrams/06-motion-curves-and-vectors.png) ／ [08-per-stroke-choreography.png](./diagrams/08-per-stroke-choreography.png)
-> 状態基準オニオンスキン: [「解」runs4 実測](./diagrams/motion-kai-runs4-onion.png) ／ [「筆」STEP 4 実測](./diagrams/motion-fude-onion.png) ／ [Scene A2 新設計](./diagrams/motion-kai-designed-a2-onion.png)
+> ← [設計パッケージ目次へ戻る](./index.md)
+> 参照図版: 06-motion-curves-and-vectors.png (`./diagrams/06-motion-curves-and-vectors.png`) ／ 08-per-stroke-choreography.png (`./diagrams/08-per-stroke-choreography.png`)
+> 状態基準オニオンスキン: 「解」runs4 実測 (`./diagrams/motion-kai-runs4-onion.png`) ／ 「筆」STEP 4 実測 (`./diagrams/motion-fude-onion.png`) ／ Scene A2 新設計 (`./diagrams/motion-kai-designed-a2-onion.png`)
 
 | モーション解析基礎（AEP実測データ） | 場面別モーション文法・筆画間相互作用図 |
 |---|---|
-| ![モーション設計根拠図](./diagrams/06-motion-curves-and-vectors.png) | ![場面別筆画インタラクション図](./diagrams/08-per-stroke-choreography.png) |
+| `モーション設計根拠図` (`./diagrams/06-motion-curves-and-vectors.png`) | `場面別筆画インタラクション図` (`./diagrams/08-per-stroke-choreography.png`) |
 
 | 「解」runs4 状態基準オニオンスキン | 「筆」STEP 4 式駆動オニオンスキン | Scene A2 新設計（開門ホールド→流出） |
 |---|---|---|
-| ![runs4 状態基準オニオンスキン](./diagrams/motion-kai-runs4-onion.png) | ![筆 状態基準オニオンスキン](./diagrams/motion-fude-onion.png) | ![Scene A2 新設計オニオンスキン](./diagrams/motion-kai-designed-a2-onion.png) |
+| `runs4 状態基準オニオンスキン` (`./diagrams/motion-kai-runs4-onion.png`) | `筆 状態基準オニオンスキン` (`./diagrams/motion-fude-onion.png`) | `Scene A2 新設計オニオンスキン` (`./diagrams/motion-kai-designed-a2-onion.png`) |
 
 ---
 
@@ -32,7 +32,7 @@
 
 ### 1.2 `runs4` の運動軸拘束と個別ピボット実測値
 
-> **`[回収事実 / 実測値]`（2026-11 再検証訂正）** `runs4` 16層は**全層が「解」グリフに属する実 Restro 分解要素**（直線4頂点画9本＋3次ベジェ曲線画5本＋未分解 `merged shape` 2層）である（旧「プロキシ図形」記載を撤回、詳細は [03-assets-catalog.md §3](./03-assets-catalog.md)）。機械可読データ：[`data/kai-stroke-runs-2d.composition.json`](./data/kai-stroke-runs-2d.composition.json) 他。状態基準オニオンスキン：[`diagrams/motion-kai-runs4-onion.png`](./diagrams/motion-kai-runs4-onion.png)（[SVG](./diagrams/motion-kai-runs4-onion.svg)）— 均等サンプリングを廃止し、`f0 (0.000s 初発)`・`f3 (0.125s 最大加速付近)`・`f9 (0.375s ピーク停止, influence=0.01%)`・`f21 (0.875s 長余韻収束中)`・`f45 (1.875s 完全定着)` の5状態を重ねて形状と時間の対応を可視化。
+> **`[回収事実 / 実測値]`（2026-11 再検証訂正）** `runs4` 16層は**全層が「解」グリフに属する実 Restro 分解要素**（直線4頂点画9本＋3次ベジェ曲線画5本＋未分解 `merged shape` 2層）である（旧「プロキシ図形」記載を撤回、詳細は [03-assets-catalog.md §3](./03-assets-catalog.md)）。機械可読データ：`data/kai-stroke-runs-2d.composition.json` (`./data/kai-stroke-runs-2d.composition.json`) 他。状態基準オニオンスキン：`diagrams/motion-kai-runs4-onion.png` (`./diagrams/motion-kai-runs4-onion.png`)（SVG (`./diagrams/motion-kai-runs4-onion.svg`)）— 均等サンプリングを廃止し、`f0 (0.000s 初発)`・`f3 (0.125s 最大加速付近)`・`f9 (0.375s ピーク停止, influence=0.01%)`・`f21 (0.875s 長余韻収束中)`・`f45 (1.875s 完全定着)` の5状態を重ねて形状と時間の対応を可視化。
 
 `[回収事実 / 実測値]` `runs4` 16層（`14 STROKE_*` + `2 merged`）は一律の放射拡散ではなく、形状から割り当てられた役割で動いている：
 - **アンカー静止基準**: **`STROKE_016_runs4` (`[239]`, `Δ=(0,0), rot=0°`)** は微動だにしない中心軸（不動の基準画）として固定。
@@ -67,18 +67,18 @@
   4. **未分解残存層 (`merged shape 2/3`)**: `JOLT_D`/`JOLT_ROT` に実測値を持ち、他画と同じ一斉アタックに参加するが過大な分離演出は掛けない。
 - **A3 連続接続（`rel 1.85..2.33`）**: フェード（`SCENE_FADE 1.85..1.97`）で退場し、`DRIFT_UP`/`SETTLE_IN` のズームアウトが Scene B ハンドオフへ橋渡しする。元AEP同様「モーションカット」ではなくフェード退場を維持（ブリッジ層の重ね順は `masterPatch` が管理）。
 - **制作経路の単一ソース化（2026-11 改訂 v2）**: A2 の振付は `video/src/design/choreography.ts` の `SCENE_A2` + `createA2Choreo(strokes)` が唯一の正本であり、`SceneA2.tsx`（Remotion 本番描画）・`tools/design/verify-local-motion.ts`（数値検証）・`tools/design/motion-figures.ts`（オニオンスキン図版）・`tools/design/render-scene-a2-prototype.ts`（ラスタ試作→mp4）の4系統が同一評価経路を共有する。ストローク変換は `strokePoint(name, p, rel)`（重心回転→フロア付き平行移動）に一本化され、検証・図版・試作・本番のいずれも独自の変換式を持たない。幾何は `glyph.tsx compStrokes("master")` が `comp_05` 実レイヤーから生成する。旧 `SCENE_A2_DESIGN` / `evalSceneA2StrokePose` は廃止済み。
-- **状態基準図（本番経路版 v2）**：[`diagrams/motion-kai-designed-a2-onion.png`](./diagrams/motion-kai-designed-a2-onion.png)（[SVG](./diagrams/motion-kai-designed-a2-onion.svg)）— `compStrokes` 実形状ポリゴンを画面空間で位相別に重ね、ストローク重心の軌跡（破線）・ホールド時の全画群 union bbox（シアン破線）・復元縦画の交差点（赤丸）・`x=460` 左カラムクリップ境界を同一データから描画。`f45 (エントリー)` → `f~56 (一斉ジョルト・ピーク)` → `f~83 (ブリード・ホールド)` → `f~98 (フェード)`。
-- **数値検証（[`verification/local-motion-check.json`](./verification/local-motion-check.json) の `sceneA2ProductionCheck`）**: 本番と同じ `compStrokes → createA2Choreo → strokePoint/toScreen` 経路で評価し、`crossingFullyVisible`（交差点が画内＋交差三連の bbox が重なりを維持）・`bleedHoldExpected`（左列クリア＋右/下ブリード＋縦中心が画内）・`leftColumnClear`・`joltAttackSimultaneous`（全画が攻撃窓内に env≥0.9）・`nonCrossSettled`・`crossResidHeld`・`bleedHoldStable`（ホールド中フィールド不変）・`fadeComplete` の8項目が全て `true`。
-- **局所試作・実動画**: [`prototypes/scene-a2-kai/scene-a2-kai.mp4`](./prototypes/scene-a2-kai/scene-a2-kai.mp4)（comp `f45..f100`、56f、24fps）と静止画3枚（[`prototype-manifest.json`](./prototypes/scene-a2-kai/prototype-manifest.json)）を本番経路で再生成した。塗りつぶし＋復元縦画アクセント輪郭のみの近似で、ゴースト輪郭・ガイドエコー・交差マーカー等のプレゼンテーション層は `SceneA2.tsx` 側に残る（manifest に明記）。
+- **状態基準図（本番経路版 v2）**：`diagrams/motion-kai-designed-a2-onion.png` (`./diagrams/motion-kai-designed-a2-onion.png`)（SVG (`./diagrams/motion-kai-designed-a2-onion.svg`)）— `compStrokes` 実形状ポリゴンを画面空間で位相別に重ね、ストローク重心の軌跡（破線）・ホールド時の全画群 union bbox（シアン破線）・復元縦画の交差点（赤丸）・`x=460` 左カラムクリップ境界を同一データから描画。`f45 (エントリー)` → `f~56 (一斉ジョルト・ピーク)` → `f~83 (ブリード・ホールド)` → `f~98 (フェード)`。
+- **数値検証（`verification/local-motion-check.json` (`./verification/local-motion-check.json`) の `sceneA2ProductionCheck`）**: 本番と同じ `compStrokes → createA2Choreo → strokePoint/toScreen` 経路で評価し、`crossingFullyVisible`（交差点が画内＋交差三連の bbox が重なりを維持）・`bleedHoldExpected`（左列クリア＋右/下ブリード＋縦中心が画内）・`leftColumnClear`・`joltAttackSimultaneous`（全画が攻撃窓内に env≥0.9）・`nonCrossSettled`・`crossResidHeld`・`bleedHoldStable`（ホールド中フィールド不変）・`fadeComplete` の8項目が全て `true`。
+- **局所試作・実動画**: `prototypes/scene-a2-kai/scene-a2-kai.mp4` (`./prototypes/scene-a2-kai/scene-a2-kai.mp4`)（comp `f45..f100`、56f、24fps）と静止画3枚（`prototype-manifest.json` (`./prototypes/scene-a2-kai/prototype-manifest.json`)）を本番経路で再生成した。塗りつぶし＋復元縦画アクセント輪郭のみの近似で、ゴースト輪郭・ガイドエコー・交差マーカー等のプレゼンテーション層は `SceneA2.tsx` 側に残る（manifest に明記）。
 
 ### 3.2 Scene B（`f101..f191`）：工程蓄積（静）→ 13画解放（動）の落差
 
 - **運動文法**: **「階段蓄積（STEP 1..3）→ 拍点一斉解放（STEP 4）」**。
 - **筆画・要素間インタラクション**:
   - `STEP 1..3`（`4.25..7.00s`）では主文字「筆」そのものは **移動させず静止台座として保持** し、走査線 (`scanline`)・延長線 (`extend A/B`)・推定頂点 `29点` と `12緑面`・`300%` 拡大鏡の**解析レイヤーだけが累積加算**される。
-  - `t = 7.142s`（`STEP 4` 開示直後）に、それまで静止して解析されていた「筆」13画が **初めて立体的に 13個のベクトルへ分離移動** し（[fude-strokes-exploded.png](./assets/fude-strokes-exploded.png)）、`S09..S12` 横画群が等差間隔 `dy={-5, +2, +8, +14}` で美しく開くことで、「推定結果＝独立編集できる 13 の筆画」を身体的に理解させる。
-  - **アコーディオン構造図（リグ実評価版・2026-11 追加）**: [`diagrams/motion-scene-b-accordion.png`](./diagrams/motion-scene-b-accordion.png)（[SVG](./diagrams/motion-scene-b-accordion.svg)）— `buildSceneBAccordionRig`（`video/src/design/rig.ts`）を `activeStep = 0..3` で実評価し、4状態のタブスタック配置・`660px` 展開スロット・`140→420px(300%)` レンズ鎖（ソース円・焦点点）を comp 座標から縮尺描画したもの。`verify-local-motion.ts` の `accordionChecks` と同一リグが生成するため、図版・数値検証・本番実装が同一構造を共有する。**2026-11 収斂済**: `SceneB.tsx` はこのリグを `evalSceneBActiveStep(t)` 経由で本番消費し、タブ・スロット・レンズの全矩形を `worldRect` から取得する（[05-cards-and-sheets.md §1.2](./05-cards-and-sheets.md) 参照）。
-- **状態基準実測オニオンスキン（2026-11 刷新）**: [`diagrams/motion-fude-onion.png`](./diagrams/motion-fude-onion.png)（[SVG](./diagrams/motion-fude-onion.svg)）— 旧版が参照していた `01-Baseline`（CTI 焼き込みにより `t=0` でも `IoU = 0.7310` で静止凍結していたコンポ）から無変位正本 **`06-PV glyph`（[`data/pv-glyph-fude.composition.json`](./data/pv-glyph-fude.composition.json), rest `IoU = 0.9998`）**＋実式 `easeOut(7.142..7.611s)` へ切り替え、`7.142s (u=0.00 解放開始)`・`7.200s (easeOut≈0.52 立ち上がり)`・`7.350s (easeOut≈0.87 減速展開)`・`7.611s (u=1.00 ピーク完了)` の4状態をベクトル注釈付きで検証。[`verification/assembly-metrics.json`](./verification/assembly-metrics.json) 参照。
+  - `t = 7.142s`（`STEP 4` 開示直後）に、それまで静止して解析されていた「筆」13画が **初めて立体的に 13個のベクトルへ分離移動** し（fude-strokes-exploded.png (`./assets/fude-strokes-exploded.png`)）、`S09..S12` 横画群が等差間隔 `dy={-5, +2, +8, +14}` で美しく開くことで、「推定結果＝独立編集できる 13 の筆画」を身体的に理解させる。
+  - **アコーディオン構造図（リグ実評価版・2026-11 追加）**: `diagrams/motion-scene-b-accordion.png` (`./diagrams/motion-scene-b-accordion.png`)（SVG (`./diagrams/motion-scene-b-accordion.svg`)）— `buildSceneBAccordionRig`（`video/src/design/rig.ts`）を `activeStep = 0..3` で実評価し、4状態のタブスタック配置・`660px` 展開スロット・`140→420px(300%)` レンズ鎖（ソース円・焦点点）を comp 座標から縮尺描画したもの。`verify-local-motion.ts` の `accordionChecks` と同一リグが生成するため、図版・数値検証・本番実装が同一構造を共有する。**2026-11 収斂済**: `SceneB.tsx` はこのリグを `evalSceneBActiveStep(t)` 経由で本番消費し、タブ・スロット・レンズの全矩形を `worldRect` から取得する（[05-cards-and-sheets.md §1.2](./05-cards-and-sheets.md) 参照）。
+- **状態基準実測オニオンスキン（2026-11 刷新）**: `diagrams/motion-fude-onion.png` (`./diagrams/motion-fude-onion.png`)（SVG (`./diagrams/motion-fude-onion.svg`)）— 旧版が参照していた `01-Baseline`（CTI 焼き込みにより `t=0` でも `IoU = 0.7310` で静止凍結していたコンポ）から無変位正本 **`06-PV glyph`（`data/pv-glyph-fude.composition.json` (`./data/pv-glyph-fude.composition.json`), rest `IoU = 0.9998`）**＋実式 `easeOut(7.142..7.611s)` へ切り替え、`7.142s (u=0.00 解放開始)`・`7.200s (easeOut≈0.52 立ち上がり)`・`7.350s (easeOut≈0.87 減速展開)`・`7.611s (u=1.00 ピーク完了)` の4状態をベクトル注釈付きで検証。`verification/assembly-metrics.json` (`./verification/assembly-metrics.json`) 参照。
 
 ### 3.3 Scene C（`f191..f281`）：3作例の独立運動文法（差別化設計）
 
@@ -90,13 +90,13 @@
 > 2. **作例03は実機 After Effects で分解した第三の漢字**を使う（`verification/rec-newmat/`）。既存ダンプに実在する独立した復元作品は「筆」「解」**2点のみ**（[03-assets-catalog.md §4](./03-assets-catalog.md) の棚卸し実測）であり、筆/解のステージング変種（`PV glyph A/B/C/WA/WB/WC`、`STEP1..4`、`41-BG decomposed strokes`、`53-PV probe char`）は**同一作品の一時配置**であって別作品ではない。
 > 3. **書き順は実物的順序に一致させる。** AEP の `FUDE S01..S13` は**抽出インデックスであって書き順ではない**（13片中9片が不一致）。真の書き順（筆＝12画、竹6＋聿6、聿の縦は最終画）は**実ジオメトリから導出**し（`video/src/design/strokeSemantics.ts` `deriveFudeRoles`）、テストで固定した（`tests/scene-c-stroke-semantics.test.ts`）。13片＝12画である理由は**聿の横折が横と折れ縦の2片に分割されている**ため。
 >
-> ソース比較図: [`diagrams/motion-scene-c-works.png`](./diagrams/motion-scene-c-works.png)（[SVG](./diagrams/motion-scene-c-works.svg)）— `SceneC.tsx` の `WORK_SOURCES` と同一データから生成。
+> ソース比較図: `diagrams/motion-scene-c-works.png` (`./diagrams/motion-scene-c-works.png`)（SVG (`./diagrams/motion-scene-c-works.svg`)）— `SceneC.tsx` の `WORK_SOURCES` と同一データから生成。
 
 - **作例 01「墨帖」（筆・写経帖 sheet）**: 構成＝**罫線つきの写経用紙**（`#fbfaf6`、縦罫 `x=88 / 512`）に「筆」を `fitW 404 / center (300,420)` で据え、左マージン `x=44` に**書き順目盛**（各画の起筆高度に番号 tick。番号は導出した真の書き順 01..12 で、15px 間隔へ押し離して重なりを排除）。完成後は字の右下に**朱の印**（28px）が捺される。運動＝**書き順のドローオン**：真の書き順の順に、各画を**筆の進行方向に沿って**現す（`brushRevealMask` — 画の主軸方向に沿った CSS マスクの境界が筆先として進む）。描画速度は一定（`BRUSH_SPEED = 2700 px/s`）で、長い画ほど長くかかる＝**等間隔の機械的 stagger ではなく、文字そのものが定めるリズム**。横折（S07横→S08縦）は1画として連続して現れる。
 - **作例 02「深解」（解・構造分離）**: 構成＝**ダーク面 `#14161c`**（3作例中唯一の暗セル）。`bunkai` の16片は半径三分位ではなく**解自身の構造（角／刀／牛）**で3分割し（`splitKaiParts` — 文字の中央線より左＝角、右上＝刀、右下＝牛）、**書き順の順序がそのまま奥行きになる**（角＝far, 刀＝mid, 牛＝near）。値は空気遠近で far `#6b7078` → mid `#a9abb5` → near `#f2eee4`。運動＝**構造分離**：書かれる順に角が退き、刀が中間を保ち、牛が前に出る（`perspective 1400px` ＋ `translateZ -95/0/+95`、各部品は自身の放射方向へ僅かにドリフト）。任意の色分けではなく、**文字の部品が分離する**ことが読影できる。
 - **作例 03「飛白」（第三の漢字・自由運動）**: 構成＝**生成り `#efe9db`** の地に、実機分解した第三の漢字を `fitW 452 / center (300,400)` で置く。運動＝**自由運動**：各画が3グループ（均等な機械 stagger ではなく部品単位）で順に飛び込み着地し、成立後**1画だけが字形から外へ弧を描いて浮遊**する（＝左コピーの「分解した筆画は、それぞれ自由に動かせる」の実証）。第二作が「構造の分離」なら第三作は「運動の自由」で、3作例の運動文法が重ならない。
 - **撤去した要素**: 旧実装の**虹色プローフラッシュ**（色分解の装飾）は全廃。デバッグ表示的な絵画的装飾であり、単調さの温床でもあった。
-- **作例別検証**: [`verification/scene-c-works-assembly.json`](./verification/scene-c-works-assembly.json)（`tools/design/verify-scene-c-works.ts`）、書き順の固定は `tests/scene-c-stroke-semantics.test.ts`、描画証拠は [`prototypes/scene-c/`](./prototypes/scene-c/) と [`verification/scene-c-stills.json`](./verification/scene-c-stills.json)。
+- **作例別検証**: `verification/scene-c-works-assembly.json` (`./verification/scene-c-works-assembly.json`)（`tools/design/verify-scene-c-works.ts`）、書き順の固定は `tests/scene-c-stroke-semantics.test.ts`、描画証拠は `prototypes/scene-c/` (`./prototypes/scene-c/`) と `verification/scene-c-stills.json` (`./verification/scene-c-stills.json`)。
 
 ### 3.4 Scene E（`f371..f480`）：作品の帰還と購入導線（2026-11-28 作り直し）
 

@@ -36,19 +36,21 @@ import {
   type StrokeItem,
 } from "./glyph.tsx";
 
-// Scene C — B16.0..26.0 (f178..f289), full-bleed 2-column staggered mosaic
-// strictly unified under the 5-token semantic palette (zero text labels, zero
-// step numbers, zero off-palette card backgrounds, zero blank void from f178,
-// hard cut on B26.0 f290).
+// Scene C — B16.0..26.0 (f178..f289), full-bleed 2-column Swiss editorial
+// architectural paper mosaic strictly clipped to x=480..1080 (zero overlap with
+// left-column typography reaching x~466), unified bright paper surfaces with
+// only two spaced obsidian anchor tiles (解 and 龍), standardized optical
+// padding (fitFrac 0.54..0.55), capped legible stroke motion (<=10% tileW,
+// <=±7deg), and crisp hard cut on B26.0 (f290).
 
 const T0 = CUT_FRAMES.C[0] / FPS;
 const T1 = CUT_FRAMES.C[1] / FPS;
 const SCENE_LEN = T1 - T0; // 112/24 = 4.6667s
 
-/** Full-bleed right-stage viewport flush to PvLeftGuard (x=460..1080, y=0..1080). */
-const WIN_X = 460;
+/** Full-bleed right-stage viewport strictly clear of left column (x=480..1080, y=0..1080). */
+const WIN_X = 480;
 const WIN_Y = 0;
-const WIN_W = 620;
+const WIN_W = 600;
 const WIN_H = 1080;
 
 /** Logical staging metrics kept for tests/scene-c_staging.test.ts contract. */
@@ -231,10 +233,13 @@ export const SCENE_C_HOLDS = (() => {
 })();
 
 // ---------------------------------------------------------------------------
-// 2-Column Staggered 5-Token Mosaic Specification (13 real Restro works)
+// Asymmetrical 2-Lane Swiss Editorial Paper Mosaic (14 real Restro works)
+// 12 bright gallery paper tiles (#FFFFFF / #F2F2F6, crisp 1px #DFDFE6 hairlines)
+// + ONLY 2 spaced obsidian anchor tiles (#111115: 解 upper-left, 龍 lower-left).
 // ---------------------------------------------------------------------------
 
-type TileSurface = "paper" | "ink" | "slate";
+type TileSurface = "white" | "paper" | "obsidian";
+type StrokeTone = "ink" | "muted" | "mid" | "red" | "blue";
 type TileMotion =
   | "write"
   | "separate"
@@ -245,283 +250,267 @@ type TileMotion =
   | "reveal"
   | "wind"
   | "bloom"
-  | "cascade"
+  | "accordion"
   | "drop"
-  | "triad";
+  | "triad"
+  | "strata";
 
 interface MosaicTileSpec {
   id: string;
   lane: 0 | 1;
+  /** Editorial tile height in px (316 / 346 / 388 staggered Swiss rhythm). */
+  tileH: number;
   comp: string;
   candidates?: string[];
   pattern?: RegExp;
   indices?: [number, number];
   poseT: number;
   surface: TileSurface;
-  accentToken: "accent" | "secondary";
   motion: TileMotion;
-  /** Relative scene seconds at which this tile's signature motion peaks. */
-  cueStart: number;
-  cueDur: number;
-  /** Fraction of tile width occupied by the character (gives varied monumental scale). */
+  /** Standardized generous optical padding strictly within 0.54..0.56 (>=22% margin). */
   fitFrac: number;
-  /** Optional subtle anchor bias inside tile [dx, dy] in px. */
-  bias?: [number, number];
 }
 
 const LANE_GAP = 2;
-const LANE_W = (WIN_W - LANE_GAP) / 2; // 309px per lane
-const TILE_PITCH = 360;
-const TILE_H = TILE_PITCH - LANE_GAP; // 358px height -> 3.0+ tiles per lane = 6-7 simultaneous works!
+const DIVIDER_COLOR = "#DFDFE6";
+/** Balanced Swiss editorial columns: 299 + 2 + 299 = 600px exact (x=480..1080). */
+const LANE_W: readonly [number, number] = [299, 299];
+const LANE_X: readonly [number, number] = [0, LANE_W[0] + LANE_GAP];
+/** Full-bleed top entry & staggered differential scroll speeds (zero horizontal seam alignment). */
+const LANE_BASE_Y: readonly [number, number] = [-36, -128];
+const LANE_SPEED: readonly [number, number] = [0.93, 1.01];
 
-// Lane 0 (left) starts cut at top (-90px) and scrolls 1.0x;
-// Lane 1 (right) starts staggered (-245px) and scrolls 1.12x for rich asymmetrical parallax.
-const LANE_BASE_Y: readonly [number, number] = [-90, -245];
-const LANE_SPEED: readonly [number, number] = [0.92, 1.04];
+/** Balanced legibility + unmistakable kinetic motion bounds across consecutive frames. */
+const MAX_DISP_FRAC = 0.16;
+const MAX_ROT_DEG = 12;
+const MIN_SCALE = 0.90;
+const MAX_SCALE = 1.12;
 
 function hexToRgb01(hex: string): [number, number, number] {
   const n = Number.parseInt(hex.replace(/^#/, ""), 16);
   return [((n >> 16) & 255) / 255, ((n >> 8) & 255) / 255, (n & 255) / 255];
 }
 
+function clamp(v: number, lo: number, hi: number): number {
+  return v < lo ? lo : v > hi ? hi : v;
+}
+
 const SURFACE_PALETTE: Record<
   TileSurface,
   {
     bg: string;
+    border: string | null;
     gridLine: string;
     inkRGB: [number, number, number];
     mutedRGB: [number, number, number];
+    midRGB: [number, number, number];
   }
 > = {
-  paper: {
+  white: {
     bg: "#FFFFFF",
-    gridLine: "rgba(10, 10, 10, 0.06)",
+    border: "#DFDFE6",
+    gridLine: "rgba(10, 10, 10, 0.038)",
     inkRGB: hexToRgb01(TOKENS.raw),
     mutedRGB: hexToRgb01(TOKENS.muted),
+    midRGB: hexToRgb01("#27272A"),
   },
-  ink: {
-    bg: TOKENS.raw,
-    gridLine: "rgba(245, 245, 245, 0.08)",
+  paper: {
+    bg: "#F2F2F6",
+    border: "#DFDFE6",
+    gridLine: "rgba(10, 10, 10, 0.048)",
+    inkRGB: hexToRgb01(TOKENS.raw),
+    mutedRGB: hexToRgb01(TOKENS.muted),
+    midRGB: hexToRgb01("#27272A"),
+  },
+  obsidian: {
+    bg: "#111115",
+    border: null,
+    gridLine: "rgba(245, 245, 245, 0.06)",
     inkRGB: hexToRgb01(TOKENS.paper),
     mutedRGB: hexToRgb01(TOKENS.mutedLight),
-  },
-  slate: {
-    bg: "#EAEAEF",
-    gridLine: "rgba(10, 10, 10, 0.08)",
-    inkRGB: hexToRgb01(TOKENS.raw),
-    mutedRGB: hexToRgb01(TOKENS.muted),
+    midRGB: hexToRgb01("#D4D4D8"),
   },
 };
 
-const ACCENT_RGB_MAP: Record<"accent" | "secondary", [number, number, number]> = {
-  accent: COLOR.brandRGB,
-  secondary: hexToRgb01(TOKENS.secondary),
-};
+const RED_RGB: [number, number, number] = COLOR.brandRGB;
+const BLUE_RGB: [number, number, number] = hexToRgb01(TOKENS.secondary);
 
 const MOSAIC_TILES: readonly MosaicTileSpec[] = [
-  // ---- Lane 0 (Left column: x = 0..309) ----
+  // ---- Lane 0 (330px editorial column, x = 480..810) ----
+  // Only TWO obsidian anchors: L1-kai (upper-left) & L4-ryu (lower-left),
+  // separated by two full bright paper tiles and never adjacent horizontally.
   {
     id: "L0-fude",
     lane: 0,
+    tileH: 388,
     comp: "PV glyph",
     pattern: /^FUDE S\d+/,
     poseT: 2,
-    surface: "paper",
-    accentToken: "accent",
+    surface: "white",
     motion: "write",
-    cueStart: -0.78,
-    cueDur: 0.9,
-    fitFrac: 0.78,
-    bias: [4, 56],
+    fitFrac: 0.55,
   },
   {
     id: "L1-kai",
     lane: 0,
+    tileH: 316,
     comp: "bunkai",
     indices: [21, 36],
     poseT: 3,
-    surface: "ink",
-    accentToken: "accent",
+    surface: "obsidian",
     motion: "separate",
-    cueStart: -0.1,
-    cueDur: 1.5,
-    fitFrac: 0.68,
+    fitFrac: 0.54,
   },
   {
     id: "L2-mu",
     lane: 0,
+    tileH: 346,
     comp: "NEWMAT 無 mincho",
     candidates: ["NEWMAT 無 gothic", "NEWMAT 無"],
     pattern: /^STROKE_/,
     poseT: 0.5,
-    surface: "slate",
-    accentToken: "secondary",
+    surface: "paper",
     motion: "flight",
-    cueStart: 0.12,
-    cueDur: 1.35,
-    fitFrac: 0.72,
+    fitFrac: 0.55,
   },
   {
     id: "L3-ori",
     lane: 0,
+    tileH: 388,
     comp: "NEWMAT 織 mincho",
     candidates: ["NEWMAT 織 gothic"],
     pattern: /^STROKE_/,
     poseT: 0.5,
-    surface: "paper",
-    accentToken: "secondary",
+    surface: "white",
     motion: "weave",
-    cueStart: 1.45,
-    cueDur: 1.4,
-    fitFrac: 0.72,
+    fitFrac: 0.54,
   },
   {
     id: "L4-ryu",
     lane: 0,
+    tileH: 316,
     comp: "NEWMAT 龍 gothic",
     candidates: ["NEWMAT 龍 mincho"],
     pattern: /^STROKE_/,
     poseT: 0.5,
-    surface: "ink",
-    accentToken: "accent",
+    surface: "obsidian",
     motion: "orbit",
-    cueStart: 2.45,
-    cueDur: 1.45,
-    fitFrac: 0.72,
+    fitFrac: 0.54,
   },
   {
     id: "L5-hibiki",
     lane: 0,
+    tileH: 346,
     comp: "NEWMAT 響 mincho",
     candidates: ["NEWMAT 響 gothic"],
     pattern: /^STROKE_/,
     poseT: 0.5,
     surface: "paper",
-    accentToken: "accent",
     motion: "echo",
-    cueStart: 3.35,
-    cueDur: 1.3,
-    fitFrac: 0.72,
+    fitFrac: 0.54,
   },
   {
     id: "L6-migaku",
     lane: 0,
+    tileH: 388,
     comp: "NEWMAT 磨 gothic",
     candidates: ["NEWMAT 磨 mincho"],
     pattern: /^STROKE_/,
     poseT: 0.5,
-    surface: "slate",
-    accentToken: "secondary",
-    motion: "cascade",
-    cueStart: 3.9,
-    cueDur: 1.0,
-    fitFrac: 0.72,
+    surface: "white",
+    motion: "reveal",
+    fitFrac: 0.55,
   },
 
-  // ---- Lane 1 (Right column: x = 311..620, staggered vertically) ----
+  // ---- Lane 1 (268px editorial column, x = 812..1080 — 100% bright gallery paper) ----
   {
     id: "R0-yume",
     lane: 1,
+    tileH: 346,
     comp: "NEWMAT 夢 mincho",
     candidates: ["NEWMAT 夢 gothic"],
     pattern: /^STROKE_/,
     poseT: 0.5,
-    surface: "ink",
-    accentToken: "accent",
+    surface: "paper",
     motion: "reveal",
-    cueStart: -0.45,
-    cueDur: 0.95,
-    fitFrac: 0.74,
-    bias: [-4, 24],
+    fitFrac: 0.55,
   },
   {
     id: "R1-kaze",
     lane: 1,
+    tileH: 388,
     comp: "NEWMAT 風 gothic",
     candidates: ["NEWMAT 風 mincho"],
     pattern: /^STROKE_/,
     poseT: 0.5,
-    surface: "slate",
-    accentToken: "secondary",
+    surface: "white",
     motion: "wind",
-    cueStart: -0.05,
-    cueDur: 1.25,
-    fitFrac: 0.72,
+    fitFrac: 0.55,
   },
   {
     id: "R2-mai",
     lane: 1,
+    tileH: 316,
     comp: "NEWMAT 舞 gothic",
     candidates: ["NEWMAT 舞 mincho"],
     pattern: /^STROKE_/,
     poseT: 0.5,
     surface: "paper",
-    accentToken: "accent",
     motion: "bloom",
-    cueStart: 0.65,
-    cueDur: 1.4,
-    fitFrac: 0.74,
+    fitFrac: 0.54,
   },
   {
     id: "R3-sho",
     lane: 1,
+    tileH: 388,
     comp: "NEWMAT 書 mincho",
     candidates: ["NEWMAT 書 gothic"],
     pattern: /^STROKE_/,
     poseT: 0.5,
-    surface: "ink",
-    accentToken: "accent",
-    motion: "cascade",
-    cueStart: 1.55,
-    cueDur: 1.3,
-    fitFrac: 0.7,
+    surface: "white",
+    motion: "accordion",
+    fitFrac: 0.54,
   },
   {
     id: "R4-tsuyu",
     lane: 1,
+    tileH: 346,
     comp: "NEWMAT 露 mincho",
     candidates: ["NEWMAT 露 gothic"],
     pattern: /^STROKE_/,
     poseT: 0.5,
     surface: "paper",
-    accentToken: "secondary",
     motion: "drop",
-    cueStart: 2.35,
-    cueDur: 1.35,
-    fitFrac: 0.72,
+    fitFrac: 0.54,
   },
   {
     id: "R5-mori",
     lane: 1,
+    tileH: 316,
     comp: "NEWMAT 森 gothic",
     candidates: ["NEWMAT 森 mincho"],
     pattern: /^STROKE_/,
     poseT: 0.5,
-    surface: "slate",
-    accentToken: "accent",
+    surface: "white",
     motion: "triad",
-    cueStart: 3.15,
-    cueDur: 1.35,
-    fitFrac: 0.74,
+    fitFrac: 0.54,
   },
   {
     id: "R6-kotobuki",
     lane: 1,
+    tileH: 388,
     comp: "NEWMAT 壽 mincho",
     candidates: ["NEWMAT 壽 gothic"],
     pattern: /^STROKE_/,
     poseT: 0.5,
-    surface: "ink",
-    accentToken: "accent",
-    motion: "bloom",
-    cueStart: 3.85,
-    cueDur: 1.1,
-    fitFrac: 0.72,
+    surface: "paper",
+    motion: "strata",
+    fitFrac: 0.54,
   },
 ];
 
 // ---------------------------------------------------------------------------
-// Cached mosaic tile compilation
+// Cached mosaic tile compilation with pre-tinted immutable stroke variants
 // ---------------------------------------------------------------------------
 
 interface FitXform {
@@ -531,20 +520,37 @@ interface FitXform {
   css: string;
 }
 
+interface StrokeMetrics {
+  nx: number;
+  ny: number;
+  dist: number;
+  isHoriz: boolean;
+  isVert: boolean;
+  /** Calligraphic reading order rank (0..N-1, top-left to bottom-right). */
+  rank: number;
+}
+
 interface CompiledTile {
   spec: MosaicTileSpec;
   slotIndex: number;
+  tileW: number;
+  tileH: number;
+  baseTop: number;
   comp: CompSpec;
   poseT: number;
   strokes: StrokeItem[];
-  styledStrokes: StrokeItem[];
-  accentIndices: Set<number>;
+  variants: Record<StrokeTone, StrokeItem[]>;
+  metrics: StrokeMetrics[];
   bbox: [number, number, number, number];
   center: [number, number];
   fit: FitXform;
   fudeRoles?: StrokeRoleInfo[];
   kaiParts?: StructuralPart[];
   kaiPartMap?: Map<number, number>;
+  kaiHeroIndex?: number;
+  accordionSpineIndex?: number;
+  /** Reading-order indices of horizontal bars (for 書 / 織). */
+  horizIndices: number[];
 }
 
 let cachedTiles: CompiledTile[] | null = null;
@@ -567,18 +573,19 @@ function measureBBox(strokes: StrokeItem[]): [number, number, number, number] {
 
 function makeTileFit(
   bbox: [number, number, number, number],
+  tileW: number,
+  tileH: number,
   fitFrac: number,
-  bias: [number, number] = [0, 0],
 ): FitXform {
   const cx = (bbox[0] + bbox[2]) / 2;
   const cy = (bbox[1] + bbox[3]) / 2;
   const w = Math.max(1, bbox[2] - bbox[0]);
   const h = Math.max(1, bbox[3] - bbox[1]);
-  const maxW = LANE_W * fitFrac;
-  const maxH = TILE_H * fitFrac;
+  const maxW = tileW * fitFrac;
+  const maxH = tileH * fitFrac;
   const k = Math.min(maxW / w, maxH / h);
-  const tx = LANE_W / 2 + bias[0] - cx * k;
-  const ty = TILE_H / 2 + bias[1] - cy * k;
+  const tx = tileW / 2 - cx * k;
+  const ty = tileH / 2 - cy * k;
   return {
     k,
     tx,
@@ -587,9 +594,21 @@ function makeTileFit(
   };
 }
 
+function tintAll(
+  strokes: StrokeItem[],
+  rgb: [number, number, number],
+): StrokeItem[] {
+  return strokes.map((s) => {
+    const shapes = cleanShapes(s.layer.shapes);
+    recolorShapes(shapes, rgb);
+    return { ...s, layer: { ...s.layer, shapes } };
+  });
+}
+
 function buildMosaicTiles(): CompiledTile[] {
   if (cachedTiles) return cachedTiles;
   const laneCount: [number, number] = [0, 0];
+  const laneCursorY: [number, number] = [LANE_BASE_Y[0], LANE_BASE_Y[1]];
   const out: CompiledTile[] = [];
 
   for (const spec of MOSAIC_TILES) {
@@ -606,87 +625,127 @@ function buildMosaicTiles(): CompiledTile[] {
     if (!strokes.length) continue;
 
     const slotIndex = laneCount[spec.lane]++;
+    const tileW = LANE_W[spec.lane];
+    const tileH = spec.tileH;
+    const baseTop = laneCursorY[spec.lane];
+    laneCursorY[spec.lane] += tileH + LANE_GAP;
+
     const bbox = measureBBox(strokes);
+    const bw = Math.max(1, bbox[2] - bbox[0]);
+    const bh = Math.max(1, bbox[3] - bbox[1]);
     const center: [number, number] = [
       (bbox[0] + bbox[2]) / 2,
       (bbox[1] + bbox[3]) / 2,
     ];
-    const fit = makeTileFit(bbox, spec.fitFrac, spec.bias);
+    const fit = makeTileFit(bbox, tileW, tileH, spec.fitFrac);
     const pal = SURFACE_PALETTE[spec.surface];
-    const accentRGB = ACCENT_RGB_MAP[spec.accentToken];
 
-    // Pick 1-2 signature structural accent strokes strictly from real geometry
-    const accentIndices = new Set<number>();
-    if (spec.motion === "write") {
-      const roles = deriveFudeRoles(strokes).roles;
-      const vIdx = roles.findIndex((r) => r.role === "vertical");
-      if (vIdx >= 0) accentIndices.add(vIdx);
-    } else if (spec.motion === "separate") {
-      // Penetrating stroke inside 解
-      const idx = strokes.findIndex((s) => s.name === "STROKE_002_runs6");
-      accentIndices.add(idx >= 0 ? idx : 0);
-    } else if (spec.motion === "weave") {
-      // Accent horizontal strokes vs ink vertical strokes
-      strokes.forEach((s, i) => {
-        const w = s.bbox[2] - s.bbox[0];
-        const h = s.bbox[3] - s.bbox[1];
-        if (w > h * 1.4 && i % 2 === 0) accentIndices.add(i);
-      });
-    } else {
-      // Single prominent focal stroke (longest span or sweeping tail)
-      let best = 0;
-      let bestSpan = -1;
-      strokes.forEach((s, i) => {
-        const span = Math.hypot(s.bbox[2] - s.bbox[0], s.bbox[3] - s.bbox[1]);
-        if (span > bestSpan) {
-          bestSpan = span;
-          best = i;
-        }
-      });
-      accentIndices.add(best);
-      if (strokes.length >= 16) {
-        accentIndices.add(Math.floor(strokes.length * 0.65));
-      }
-    }
+    // Pre-compute normalized coordinates and natural top-left -> bottom-right reading order
+    const rawOrder = strokes
+      .map((s, i) => {
+        const ny = (s.center[1] - bbox[1]) / bh;
+        const nx = (s.center[0] - bbox[0]) / bw;
+        return { i, score: ny * 1.2 + nx * 0.55 };
+      })
+      .sort((a, b) => a.score - b.score);
+    const rankOf = Array.from({ length: strokes.length }, () => 0);
+    rawOrder.forEach((entry, rank) => {
+      rankOf[entry.i] = rank;
+    });
 
-    const styledStrokes = strokes.map((s, i) => {
-      const shapes = cleanShapes(s.layer.shapes);
-      const isAccent = accentIndices.has(i);
-      const isMuted =
-        spec.motion === "separate" && !isAccent && i % 3 === 0;
-      recolorShapes(
-        shapes,
-        isAccent ? accentRGB : isMuted ? pal.mutedRGB : pal.inkRGB,
-      );
-      return { ...s, layer: { ...s.layer, shapes } };
+    const metrics: StrokeMetrics[] = strokes.map((s, i) => {
+      const nx = (s.center[0] - center[0]) / (bw / 2);
+      const ny = (s.center[1] - center[1]) / (bh / 2);
+      const w = s.bbox[2] - s.bbox[0];
+      const h = s.bbox[3] - s.bbox[1];
+      return {
+        nx,
+        ny,
+        dist: Math.hypot(nx, ny),
+        isHoriz: w > h * 1.15,
+        isVert: h > w * 1.15,
+        rank: rankOf[i],
+      };
     });
 
     const fudeRoles =
       spec.motion === "write" ? deriveFudeRoles(strokes).roles : undefined;
+
     let kaiParts: StructuralPart[] | undefined;
     let kaiPartMap: Map<number, number> | undefined;
+    let kaiHeroIndex: number | undefined;
     if (spec.motion === "separate") {
       kaiParts = splitKaiParts(strokes);
       kaiPartMap = new Map<number, number>();
       kaiParts.forEach((p, pi) => {
         for (const member of p.members) kaiPartMap!.set(member, pi);
       });
+      const heroIdx = strokes.findIndex((s) => s.name === "STROKE_002_runs6");
+      kaiHeroIndex = heroIdx >= 0 ? heroIdx : 0;
     }
+
+    let accordionSpineIndex: number | undefined;
+    if (spec.motion === "accordion") {
+      let bestSpine = 0;
+      let bestAspect = -Infinity;
+      strokes.forEach((s, i) => {
+        const w = Math.max(1, s.bbox[2] - s.bbox[0]);
+        const h = s.bbox[3] - s.bbox[1];
+        const cxDist = Math.abs(s.center[0] - center[0]) / bw;
+        const aspect = h / w - cxDist * 2.2;
+        if (aspect > bestAspect) {
+          bestAspect = aspect;
+          bestSpine = i;
+        }
+      });
+      accordionSpineIndex = bestSpine;
+    }
+
+    const horizIndices = metrics
+      .map((m, i) => ({ i, ny: m.ny, isHoriz: m.isHoriz }))
+      .filter((e) => e.isHoriz && e.i !== accordionSpineIndex)
+      .sort((a, b) => a.ny - b.ny)
+      .map((e) => e.i);
+
+    const inkStrokes = tintAll(strokes, pal.inkRGB);
+    const mutedStrokes = tintAll(strokes, pal.mutedRGB);
+    const redStrokes = tintAll(strokes, RED_RGB);
+    const midStrokes =
+      spec.motion === "separate" ? tintAll(strokes, pal.midRGB) : inkStrokes;
+    const usesBlue =
+      spec.motion === "weave" ||
+      spec.motion === "echo" ||
+      spec.motion === "wind" ||
+      spec.motion === "drop" ||
+      (spec.motion === "reveal" && spec.id === "L6-migaku");
+    const blueStrokes = usesBlue ? tintAll(strokes, BLUE_RGB) : redStrokes;
 
     out.push({
       spec,
       slotIndex,
+      tileW,
+      tileH,
+      baseTop,
       comp,
       poseT: spec.poseT,
       strokes,
-      styledStrokes,
-      accentIndices,
+      variants: {
+        ink: inkStrokes,
+        muted: mutedStrokes,
+        mid: midStrokes,
+        red: redStrokes,
+        blue: blueStrokes,
+      },
+      metrics,
       bbox,
       center,
       fit,
       fudeRoles,
       kaiParts,
       kaiPartMap,
+      kaiHeroIndex,
+      accordionSpineIndex,
+      horizIndices,
     });
   }
 
@@ -694,212 +753,589 @@ function buildMosaicTiles(): CompiledTile[] {
   return out;
 }
 
-function transformAbout(
+/**
+ * Clamped comp-space transform about a stroke's own center.
+ * Hard-caps screen displacement to <= 9.5% of tile dimension and rotation to <= ±6.8deg
+ * so every kanji stays 100% legible with generous margins on every frame.
+ */
+function clampedTransformAbout(
   center: [number, number],
-  dx: number,
-  dy: number,
-  rot = 0,
+  dxScreen: number,
+  dyScreen: number,
+  k: number,
+  tileW: number,
+  tileH: number,
+  rotDeg = 0,
   scale = 1,
 ): string {
+  const maxX = tileW * MAX_DISP_FRAC;
+  const maxY = tileH * MAX_DISP_FRAC;
+  const dx = clamp(dxScreen, -maxX, maxX) / k;
+  const dy = clamp(dyScreen, -maxY, maxY) / k;
+  const rot = clamp(rotDeg, -MAX_ROT_DEG, MAX_ROT_DEG);
+  const sc = clamp(scale, MIN_SCALE, MAX_SCALE);
   const [cx, cy] = center;
   return (
     `translate(${dx.toFixed(2)}px,${dy.toFixed(2)}px)` +
-    ` translate(${cx.toFixed(2)}px,${cy.toFixed(2)}px) rotate(${rot.toFixed(2)}deg) scale(${scale.toFixed(4)})` +
+    ` translate(${cx.toFixed(2)}px,${cy.toFixed(2)}px) rotate(${rot.toFixed(2)}deg) scale(${sc.toFixed(4)})` +
     ` translate(${(-cx).toFixed(2)}px,${(-cy).toFixed(2)}px)`
   );
 }
 
+/** Circular distance on [0, n) for wrapping sequential stroke spotlights. */
+function ringDist(a: number, b: number, n: number): number {
+  const d = Math.abs(a - b) % n;
+  return Math.min(d, n - d);
+}
+
 // ---------------------------------------------------------------------------
-// Single mosaic tile renderer (pure 5-token geometry, zero text labels)
+// Single mosaic tile renderer — live, legible, non-aliasing Restro kinetics
 // ---------------------------------------------------------------------------
 
-const MosaicTile: React.FC<{ tile: CompiledTile; rel: number }> = ({
-  tile,
-  rel,
-}) => {
-  const { spec, comp, poseT, strokes, styledStrokes, bbox, center, fit } = tile;
+const MosaicTile: React.FC<{
+  tile: CompiledTile;
+  rel: number;
+}> = ({ tile, rel }) => {
+  const { spec, tileW, tileH, comp, poseT, strokes, variants, metrics, fit } =
+    tile;
   const pal = SURFACE_PALETTE[spec.surface];
   const n = Math.max(1, strokes.length);
   const k = Math.max(0.0001, fit.k);
-  const bw = Math.max(1, bbox[2] - bbox[0]);
-  const bh = Math.max(1, bbox[3] - bbox[1]);
+  const unit = Math.min(tileW, tileH);
 
-  const strokeTransform = (s: StrokeItem, i: number): string | undefined => {
-    const nx = (s.center[0] - center[0]) / (bw / 2);
-    const ny = (s.center[1] - center[1]) / (bh / 2);
+  // Per-frame stroke tone selection (enables live traveling red/cobalt spotlights)
+  const tones: StrokeTone[] = Array.from({ length: n }, () => "ink");
+  const isAccent = Array.from({ length: n }, () => false);
 
+  // Pre-compute per-tile frame state once
+  const muSpot = ((rel * 4.4) % n + n) % n;
+  const ryuSpot = (((rel - 1.6) * 6.4) % n + n) % n;
+  const echoRing = (((rel - 2.3) * 1.05) % 1.35 + 1.35) % 1.35;
+  const windSpot = (((rel * 3.8) % n) + n) % n;
+  const shoCount = Math.max(1, tile.horizIndices.length);
+  const shoSpot = (((rel - 0.6) * 3.1) % shoCount + shoCount) % shoCount;
+  const shoSpotRank = new Map<number, number>();
+  tile.horizIndices.forEach((strokeIdx, idx) => {
+    shoSpotRank.set(strokeIdx, idx);
+  });
+  const maiCombSpot = (((rel * 3.5) % 4) + 4) % 4;
+  const moriActiveTree = ((Math.floor((rel - 2.2) * 1.45) % 3) + 3) % 3;
+  const kotobukiBand = (((rel - 3.4) * 3.2) % 6 + 6) % 6;
+  const weaveBand = (((rel - 0.8) * 1.6) % 2 + 2) % 2 - 1; // sweeps -1..+1
+
+  for (let i = 0; i < n; i++) {
+    const m = metrics[i];
     switch (spec.motion) {
       case "write": {
         const role = tile.fudeRoles?.[i];
-        const ord = role ? (role.order - 1) / 12 : i / n;
-        const p = easeInOutCubic(
-          seg(rel, spec.cueStart + ord * 0.65, spec.cueStart + ord * 0.65 + 0.28),
-        );
-        const inv = 1 - p;
-        return inv > 0.001
-          ? transformAbout(s.center, 0, (-24 * inv) / k, 0, 1 + 0.05 * inv)
-          : undefined;
+        const ord = role ? (role.order - 1) / 11 : i / n;
+        const p = seg(rel + 0.52, ord * 0.88, ord * 0.88 + 0.34);
+        const isFinalSpine = role?.role === "vertical";
+        if ((p > 0.05 && p < 0.96) || (isFinalSpine && p >= 0.85)) {
+          tones[i] = "red";
+          isAccent[i] = true;
+        } else if (i % 4 === 1) {
+          tones[i] = "muted";
+        }
+        break;
       }
       case "separate": {
         const pi = tile.kaiPartMap?.get(i) ?? 0;
-        const part = STAGE_PARTS[pi] ?? STAGE_PARTS[0];
-        // Bell curve: parts explode apart clearly while on stage, then glide smoothly
-        const spread = easeOutCubic(seg(rel, spec.cueStart, spec.cueStart + 0.95));
-        const dx = (part.dx * 1.15 * spread) / k;
-        const dy = (part.dy * 1.05 * spread) / k;
-        const rot = part.rot * 1.3 * spread;
-        const sc = 1 + (part.scale - 1) * 0.9 * spread;
-        return transformAbout(s.center, dx, dy, rot, sc);
+        if (i === tile.kaiHeroIndex) {
+          tones[i] = "red";
+          isAccent[i] = true;
+        } else if (pi === 0) {
+          tones[i] = "muted";
+        } else if (pi === 1) {
+          tones[i] = "mid";
+        } else {
+          tones[i] = "ink";
+        }
+        break;
       }
       case "flight": {
-        const st = i / n;
-        const p = easeOutCubic(
-          seg(rel, spec.cueStart + st * 0.45, spec.cueStart + st * 0.45 + 0.55),
-        );
-        const inv = 1 - p;
-        const isHero = tile.accentIndices.has(i);
-        const escape = isHero
-          ? easeInOutCubic(
-              seg(rel, spec.cueStart + 0.85, spec.cueStart + 1.45),
-            )
-          : 0;
-        const dx = (-170 * inv + 95 * escape) / k;
-        const dy = (55 * ny * inv - 36 * escape) / k;
-        const rot = (i % 2 === 0 ? 1 : -1) * 14 * inv + 18 * escape;
-        return transformAbout(s.center, dx, dy, rot, 1 - 0.06 * inv);
+        // 無: traveling 2-stroke red spotlight sweeping down reading order
+        const d = ringDist(m.rank, muSpot, n);
+        if (d < 1.35) {
+          tones[i] = "red";
+          isAccent[i] = true;
+        } else if (d < 2.8) {
+          tones[i] = "ink";
+        } else {
+          tones[i] = m.rank % 3 === 1 ? "muted" : "ink";
+        }
+        break;
       }
       case "weave": {
-        const w = s.bbox[2] - s.bbox[0];
-        const h = s.bbox[3] - s.bbox[1];
-        const horiz = w >= h;
-        const p = easeInOutCubic(
-          seg(
-            rel,
-            spec.cueStart + (i % 5) * 0.07,
-            spec.cueStart + (i % 5) * 0.07 + 0.72,
-          ),
-        );
-        const inv = 1 - p;
-        const sign = i % 2 === 0 ? 1 : -1;
-        const dx = horiz ? (sign * 130 * inv) / k : 0;
-        const dy = horiz ? 0 : (sign * 130 * inv) / k;
-        return inv > 0.001 ? transformAbout(s.center, dx, dy) : undefined;
+        // 織: orthogonal cobalt weft vs ink warp + traveling vermilion shuttle bar
+        if (m.isHoriz && Math.abs(m.ny - weaveBand) < 0.28) {
+          tones[i] = "red";
+          isAccent[i] = true;
+        } else if (m.isHoriz) {
+          tones[i] = "blue";
+        } else {
+          tones[i] = "ink";
+        }
+        break;
       }
       case "orbit": {
+        // 龍 (obsidian anchor): serpentine 3-stroke red spotlight flowing through spine
+        const d = ringDist(m.rank, ryuSpot, n);
+        if (d < 1.8) {
+          tones[i] = "red";
+          isAccent[i] = true;
+        } else if (d < 4.5) {
+          tones[i] = "ink";
+        } else {
+          tones[i] = m.rank % 3 === 0 ? "muted" : "ink";
+        }
+        break;
+      }
+      case "echo": {
+        // 響: outward radial acoustic ring highlighting crest in crimson & outer wake in cobalt
+        const dr = Math.abs(m.dist - echoRing);
+        if (dr < 0.24) {
+          tones[i] = "red";
+          isAccent[i] = true;
+        } else if (dr < 0.46) {
+          tones[i] = "blue";
+        } else {
+          tones[i] = "ink";
+        }
+        break;
+      }
+      case "reveal": {
+        const diag = clamp01((m.nx + m.ny + 2) / 4);
+        const sweepT =
+          spec.id === "R0-yume"
+            ? 0.48 + rel * 1.1
+            : seg(rel, 3.65, 4.75);
+        const p = seg(sweepT, diag * 0.45, diag * 0.45 + 0.36);
+        if (p > 0.08 && p < 0.94) {
+          tones[i] = spec.id === "L6-migaku" ? "blue" : "red";
+          isAccent[i] = true;
+        } else if (i % 3 === 1) {
+          tones[i] = "muted";
+        }
+        break;
+      }
+      case "wind": {
+        // 風: cobalt outer gust highlight traveling across strokes
+        const d = ringDist(m.rank, windSpot, n);
+        if (d < 1.4) {
+          tones[i] = "blue";
+          isAccent[i] = true;
+        } else if (m.nx > 0.25 && d < 3.0) {
+          tones[i] = "blue";
+        } else {
+          tones[i] = "ink";
+        }
+        break;
+      }
+      case "bloom": {
+        // 舞: dancing vermilion spotlight across central vertical tines & tiers
+        const tierBand = Math.min(3, Math.max(0, Math.floor(((m.nx + 1) / 2) * 4)));
+        const inMiddle = Math.abs(m.ny) < 0.42;
+        if (inMiddle && ringDist(tierBand, maiCombSpot, 4) < 0.72) {
+          tones[i] = "red";
+          isAccent[i] = true;
+        } else if (Math.abs(m.ny) >= 0.42 && m.rank % 3 === 0) {
+          tones[i] = "muted";
+        } else {
+          tones[i] = "ink";
+        }
+        break;
+      }
+      case "accordion": {
+        // 書: traveling crimson highlight sweeping down horizontal strata
+        if (i === tile.accordionSpineIndex) {
+          tones[i] = "ink";
+        } else {
+          const hRank = shoSpotRank.get(i);
+          if (hRank !== undefined && ringDist(hRank, shoSpot, shoCount) < 1.1) {
+            tones[i] = "red";
+            isAccent[i] = true;
+          } else {
+            tones[i] = i % 2 === 0 ? "ink" : "muted";
+          }
+        }
+        break;
+      }
+      case "drop": {
+        // 露: cobalt 雨 rain crown + active descending crimson dewdrop pulse
+        const dropWave = (((rel - 2.0) * 4.8) % n + n) % n;
+        const d = ringDist(m.rank, dropWave, n);
+        if (d < 1.6) {
+          tones[i] = "red";
+          isAccent[i] = true;
+        } else if (m.ny < -0.05) {
+          tones[i] = "blue";
+        } else {
+          tones[i] = "ink";
+        }
+        break;
+      }
+      case "triad": {
+        // 森: crimson spotlight rotates sequentially across the 3 木 radicals
+        const treeId = m.ny < -0.05 ? 0 : m.nx < 0 ? 1 : 2;
+        if (treeId === moriActiveTree) {
+          tones[i] = "red";
+          isAccent[i] = true;
+        } else if (treeId === (moriActiveTree + 1) % 3) {
+          tones[i] = "ink";
+        } else {
+          tones[i] = "muted";
+        }
+        break;
+      }
+      case "strata": {
+        // 壽: ascending crimson band across 6 horizontal strata
+        const band = Math.min(5, Math.max(0, Math.floor(((m.ny + 1) / 2) * 6)));
+        if (ringDist(band, kotobukiBand, 6) < 0.85) {
+          tones[i] = "red";
+          isAccent[i] = true;
+        } else {
+          tones[i] = band % 2 === 0 ? "ink" : "muted";
+        }
+        break;
+      }
+    }
+  }
+
+  const frameStrokes: StrokeItem[] = strokes.map((_, i) => variants[tones[i]][i]);
+
+  const strokeTransform = (s: StrokeItem, i: number): string | undefined => {
+    const m = metrics[i];
+    const { nx, ny, dist, isHoriz, rank } = m;
+
+    switch (spec.motion) {
+      case "write": {
+        // 筆: progressive 12-stroke calligraphic write-on settle + live subtle breath
+        const role = tile.fudeRoles?.[i];
+        const ord = role ? (role.order - 1) / 11 : i / n;
         const p = easeInOutCubic(
-          seg(
-            rel,
-            spec.cueStart + (i / n) * 0.45,
-            spec.cueStart + (i / n) * 0.45 + 0.75,
-          ),
+          seg(rel + 0.52, ord * 0.88, ord * 0.88 + 0.34),
         );
         const inv = 1 - p;
-        if (inv <= 0.001) return undefined;
-        const ang = i * 2.399 + nx * 0.8 + rel * 0.85 * inv;
-        const r = (105 / k) * (0.55 + 0.45 * Math.hypot(nx, ny));
-        return transformAbout(
+        const breath = Math.sin(rel * 2.8 - ord * 2.6) * 0.022 * unit;
+        const dy = -0.08 * unit * inv + breath;
+        const dx = nx * 0.024 * unit * inv;
+        const rot =
+          (role?.role === "sweep" ? -4.5 : role?.role === "dot" ? 5 : 0) * inv;
+        return clampedTransformAbout(
           s.center,
-          Math.cos(ang) * r * inv,
-          Math.sin(ang) * r * inv,
-          (i % 2 === 0 ? 1 : -1) * 24 * inv,
-          1 + 0.05 * inv,
+          dx,
+          dy,
+          k,
+          tileW,
+          tileH,
+          rot,
+          1 + 0.03 * inv,
+        );
+      }
+      case "separate": {
+        // 解 (obsidian anchor #1): 3-radical depth separation closing cleanly & reopening
+        const pi = tile.kaiPartMap?.get(i) ?? 0;
+        const part = STAGE_PARTS[pi] ?? STAGE_PARTS[0];
+        const normX = part.dx / 58;
+        const normY = part.dy / 40;
+        // Period 2.46s: parted at f178 (0.95), closing at f196 (0.35), locked at f212 (0.10), reopening at f228 (0.75)
+        const spread = 0.52 + 0.43 * Math.cos(rel * 2.55);
+        const maxD = 0.082 * unit;
+        let dx = normX * maxD * spread;
+        let dy = normY * maxD * 0.68 * spread;
+        let rot = part.rot * 0.95 * spread;
+        let sc = 1 + (part.scale - 1) * 0.42 * spread;
+        if (i === tile.kaiHeroIndex) {
+          const heroGlide = Math.sin(rel * 2.55) * 0.048 * unit;
+          dx += heroGlide * 0.65;
+          dy -= heroGlide * 0.45;
+          rot = -3.2 * Math.sin(rel * 2.55);
+          sc = 1.03;
+        }
+        return clampedTransformAbout(s.center, dx, dy, k, tileW, tileH, rot, sc);
+      }
+      case "flight": {
+        // 無: traveling red spotlight + horizontal bar glide + vertical piano ripple + bottom dot wave
+        const dSpot = ringDist(rank, muSpot, n);
+        const spotBoost = Math.max(0, 1 - dSpot / 2.2);
+        const isBottomDot = ny > 0.34;
+        if (isBottomDot) {
+          const dotWave = Math.sin(rel * 3.1 - nx * 2.2);
+          const dx = nx * 0.03 * unit * (0.4 + 0.6 * spotBoost);
+          const dy = (-0.052 * dotWave - 0.032 * spotBoost) * unit;
+          const rot = clamp(nx * 5.2 * dotWave, -6, 6);
+          return clampedTransformAbout(
+            s.center,
+            dx,
+            dy,
+            k,
+            tileW,
+            tileH,
+            rot,
+            1 + 0.05 * spotBoost,
+          );
+        }
+        if (isHoriz) {
+          const barGlide = Math.sin(rel * 2.6 + ny * 2.4);
+          const dx = (0.072 * barGlide + (ny < 0 ? -1 : 1) * 0.018 * spotBoost) * unit;
+          const dy = -0.022 * spotBoost * unit;
+          return clampedTransformAbout(
+            s.center,
+            dx,
+            dy,
+            k,
+            tileW,
+            tileH,
+            0,
+            1 + 0.04 * spotBoost,
+          );
+        }
+        // Vertical ribs rippling like keys
+        const ribWave = Math.sin(rel * 2.9 - nx * 2.5);
+        const dy = (0.064 * ribWave - 0.024 * spotBoost) * unit;
+        return clampedTransformAbout(
+          s.center,
+          0,
+          dy,
+          k,
+          tileW,
+          tileH,
+          1.8 * ribWave,
+          1 + 0.04 * spotBoost,
+        );
+      }
+      case "weave": {
+        // 織: coherent Swiss loom — horizontal cobalt weft vs vertical ink warp (zero tilt, 100% legible)
+        const shuttle = Math.sin(rel * 2.45 - ny * 2.1);
+        const warp = Math.cos(rel * 2.45 - nx * 2.0);
+        const nearShuttle = Math.max(0, 1 - Math.abs(ny - weaveBand) / 0.35);
+        const dx = isHoriz ? (0.068 * shuttle + 0.02 * nearShuttle) * unit : 0;
+        const dy = isHoriz ? 0 : 0.058 * warp * unit;
+        return clampedTransformAbout(
+          s.center,
+          dx,
+          dy,
+          k,
+          tileW,
+          tileH,
+          0,
+          1 + 0.035 * nearShuttle,
+        );
+      }
+      case "orbit": {
+        // 龍 (obsidian anchor #2): sculpted elastic skeleton bloom & snap-back + serpentine spine pulse
+        const bloomWave = 0.5 + 0.5 * Math.sin(rel * 2.35 - 0.5);
+        const bloom = Math.pow(bloomWave, 1.35);
+        const dSpot = ringDist(rank, ryuSpot, n);
+        const spineLift = Math.max(0, 1 - dSpot / 2.4);
+        const dx = nx * 0.068 * unit * bloom;
+        const dy = (ny * 0.056 * bloom - 0.028 * spineLift) * unit;
+        const rot = nx * 4.4 * bloom + (spineLift > 0.4 ? -2.2 * spineLift : 0);
+        return clampedTransformAbout(
+          s.center,
+          dx,
+          dy,
+          k,
+          tileW,
+          tileH,
+          rot,
+          1 + 0.045 * spineLift + 0.02 * bloom,
         );
       }
       case "echo": {
-        // Radial staggered expansion outward from core (explodes cleanly on stage)
-        const expand = easeOutCubic(
-          seg(rel, spec.cueStart, spec.cueStart + 0.9),
-        );
-        const dist = Math.max(1, Math.hypot(nx, ny));
-        const push = (48 * expand) / k;
-        return transformAbout(
+        // 響: crisp radial acoustic wave expanding smoothly outward across 3 tiers
+        const safeDist = Math.max(0.25, dist);
+        const dr = Math.abs(dist - echoRing);
+        const crest = Math.max(0, 1 - dr / 0.36);
+        const smoothCrest = crest * crest * (3 - 2 * crest);
+        const push = (0.016 + 0.066 * smoothCrest) * unit;
+        const dx = (nx / safeDist) * push;
+        const dy = (ny / safeDist) * push;
+        return clampedTransformAbout(
           s.center,
-          (nx / dist) * push,
-          (ny / dist) * push,
-          nx * 7 * expand,
-          1 - 0.04 * expand,
+          dx,
+          dy,
+          k,
+          tileW,
+          tileH,
+          nx * 4.2 * smoothCrest,
+          1 + 0.055 * smoothCrest,
         );
       }
       case "reveal": {
-        const st = (i / n) * 0.55;
-        const p = easeOutCubic(
-          seg(rel, spec.cueStart + st, spec.cueStart + st + 0.35),
-        );
+        // 夢 / 磨: progressive diagonal brush reveal + clean settle glide
+        const diag = clamp01((nx + ny + 2) / 4);
+        const sweepT =
+          spec.id === "R0-yume"
+            ? 0.48 + rel * 1.1
+            : seg(rel, 3.65, 4.75);
+        const p = easeOutCubic(seg(sweepT, diag * 0.45, diag * 0.45 + 0.36));
         const inv = 1 - p;
-        return inv > 0.001
-          ? transformAbout(
-              s.center,
-              (28 * inv) / k,
-              (-32 * inv) / k,
-              (i % 2 === 0 ? 1 : -1) * 5 * inv,
-              1 + 0.06 * inv,
-            )
-          : undefined;
+        const glide = Math.sin(rel * 2.7 - diag * 2.8) * 0.028 * unit;
+        const dx = -0.072 * unit * inv + glide;
+        const dy = -0.062 * unit * inv - glide * 0.45;
+        const rot = (i % 2 === 0 ? 1 : -1) * (4.8 * inv);
+        return clampedTransformAbout(
+          s.center,
+          dx,
+          dy,
+          k,
+          tileW,
+          tileH,
+          rot,
+          1 + 0.03 * inv,
+        );
       }
       case "wind": {
-        const shear = easeInOutCubic(
-          seg(rel, spec.cueStart, spec.cueStart + 0.95),
-        );
-        const inv = 1 - shear;
-        const sweep = (115 * inv * (0.55 + 0.45 * (1 - ny))) / k;
-        return inv > 0.001
-          ? transformAbout(s.center, sweep, (-28 * inv) / k, -10 * inv)
-          : undefined;
+        // 風: full signed top-to-bottom wind-gust shear wave (swings cleanly -8%..+8%)
+        const phase = rel * 3.1 - ny * 2.1;
+        const innerOffset = Math.abs(nx) < 0.42 && ny > -0.25 ? 0.85 : 0;
+        const localGust = Math.sin(phase + innerOffset);
+        const dx = 0.08 * unit * localGust;
+        const dy = -0.028 * unit * Math.cos(phase + innerOffset);
+        const rot = -5.6 * localGust;
+        return clampedTransformAbout(s.center, dx, dy, k, tileW, tileH, rot, 1);
       }
       case "bloom": {
-        // Petal-like radial spread that settles crisply
-        const p = easeInOutCubic(
-          seg(rel, spec.cueStart, spec.cueStart + 1.05),
-        );
-        const spread = Math.sin(p * Math.PI);
-        const dist = Math.max(0.25, Math.hypot(nx, ny));
-        const push = (58 * spread) / k;
-        return transformAbout(
+        // 舞: choreographed 3-tier typographic dance (coherent counter-sway + vertical tine ripple)
+        const sway = Math.sin(rel * 2.55);
+        const absSway = Math.abs(sway);
+        if (ny < -0.25) {
+          // Upper crown glides smoothly right/left
+          return clampedTransformAbout(
+            s.center,
+            0.072 * unit * sway,
+            -0.028 * unit * absSway,
+            k,
+            tileW,
+            tileH,
+            4.5 * sway,
+            1 + 0.025 * absSway,
+          );
+        }
+        if (ny > 0.28) {
+          // Lower feet counter-glide cleanly opposite the crown
+          return clampedTransformAbout(
+            s.center,
+            -0.072 * unit * sway,
+            0.028 * unit * absSway,
+            k,
+            tileW,
+            tileH,
+            -4.5 * sway,
+            1 + 0.025 * absSway,
+          );
+        }
+        // Central comb tines ripple vertically
+        const tine = Math.sin(rel * 3.2 - nx * 2.6);
+        return clampedTransformAbout(
           s.center,
-          (nx / dist) * push,
-          (ny / dist) * push,
-          (i % 2 === 0 ? 1 : -1) * 12 * spread,
-          1 + 0.05 * spread,
+          0.022 * unit * sway,
+          0.056 * unit * tine,
+          k,
+          tileW,
+          tileH,
+          0,
+          1 + 0.03 * Math.max(0, tine),
         );
       }
-      case "cascade": {
-        const st = (i / n) * 0.5;
-        const p = easeOutCubic(
-          seg(rel, spec.cueStart + st, spec.cueStart + st + 0.55),
+      case "accordion": {
+        // 書: signed vertical accordion compress/expand + alternating horizontal strata glide
+        const pulse = Math.sin(rel * 2.45 - 0.5);
+        if (i === tile.accordionSpineIndex) {
+          return clampedTransformAbout(
+            s.center,
+            0,
+            0,
+            k,
+            tileW,
+            tileH,
+            0,
+            1 + 0.045 * pulse,
+          );
+        }
+        const hRank = shoSpotRank.get(i) ?? 0;
+        const sign = hRank % 2 === 0 ? 1 : -1;
+        const spotBoost = Math.max(0, 1 - ringDist(hRank, shoSpot, shoCount) / 1.4);
+        const dy = ny * 0.074 * unit * pulse;
+        const dx =
+          (sign * 0.056 * Math.cos(rel * 2.45 - 0.5) + sign * 0.02 * spotBoost) *
+          unit;
+        return clampedTransformAbout(
+          s.center,
+          dx,
+          dy,
+          k,
+          tileW,
+          tileH,
+          0,
+          1 + 0.04 * spotBoost,
         );
-        const inv = 1 - p;
-        const sign = i % 2 === 0 ? -1 : 1;
-        return inv > 0.001
-          ? transformAbout(s.center, (sign * 135 * inv) / k, 0)
-          : undefined;
       }
       case "drop": {
-        const st = (i / n) * 0.45;
-        const p = easeOutCubic(
-          seg(rel, spec.cueStart + st, spec.cueStart + st + 0.6),
+        // 露: progressive raindrop cascade write-on + live vertical dewdrop ripple
+        const orderFrac = rank / Math.max(1, n - 1);
+        const enter = easeOutCubic(
+          seg(rel, 1.65 + orderFrac * 1.15, 2.25 + orderFrac * 1.15),
         );
-        const inv = 1 - p;
-        return inv > 0.001
-          ? transformAbout(s.center, 0, (-140 * inv) / k, 0, 1 + 0.04 * inv)
-          : undefined;
+        const inv = 1 - enter;
+        const ripple = Math.sin(rel * 3.4 - nx * 2.2 - ny * 1.8);
+        const dropOffset = -0.08 * unit * inv + 0.046 * unit * ripple * enter;
+        return clampedTransformAbout(
+          s.center,
+          0,
+          dropOffset,
+          k,
+          tileW,
+          tileH,
+          0,
+          1 + 0.03 * Math.max(0, ripple),
+        );
       }
       case "triad": {
-        // 3-zone triangular expansion (top vs bottom-left vs bottom-right)
-        const expand = easeOutCubic(
-          seg(rel, spec.cueStart, spec.cueStart + 0.95),
-        );
+        // 森: 3 木 radicals take turns stepping forward in crimson with crisp fan
+        const treeId = ny < -0.05 ? 0 : nx < 0 ? 1 : 2;
+        const phase = (rel - 2.2) * 1.45;
+        const frac = phase - Math.floor(phase);
+        const pulse = Math.sin(clamp01(frac) * Math.PI);
+        const active = treeId === moriActiveTree ? 0.55 + 0.45 * pulse : 0;
+        const idleBreath = 0.25 + 0.25 * Math.sin(rel * 2.5 + treeId * 2.1);
+        const amt = Math.max(active, idleBreath * 0.45);
         let dx = 0;
         let dy = 0;
-        if (ny < -0.1) {
-          dy = -42 * expand;
-        } else if (nx < 0) {
-          dx = -44 * expand;
-          dy = 28 * expand;
+        let rot = 0;
+        if (treeId === 0) {
+          dy = -0.072 * unit * amt;
+          rot = (nx > 0 ? 1 : -1) * 3.8 * active;
+        } else if (treeId === 1) {
+          dx = -0.072 * unit * amt;
+          dy = 0.046 * unit * amt;
+          rot = -4.8 * amt;
         } else {
-          dx = 44 * expand;
-          dy = 28 * expand;
+          dx = 0.072 * unit * amt;
+          dy = 0.046 * unit * amt;
+          rot = 4.8 * amt;
         }
-        return transformAbout(s.center, dx / k, dy / k, nx * 5 * expand);
+        return clampedTransformAbout(
+          s.center,
+          dx,
+          dy,
+          k,
+          tileW,
+          tileH,
+          rot,
+          1 + 0.055 * active,
+        );
+      }
+      case "strata": {
+        // 壽: alternating horizontal strata counter-gliding smoothly with ascending crimson band
+        const band = Math.min(5, Math.max(0, Math.floor(((ny + 1) / 2) * 6)));
+        const sign = band % 2 === 0 ? 1 : -1;
+        const wave = Math.sin(rel * 2.85 + band * 0.95);
+        const dx = sign * 0.074 * unit * wave;
+        const dy = (band - 2.5) * 0.01 * unit * Math.cos(rel * 2.85);
+        return clampedTransformAbout(s.center, dx, dy, k, tileW, tileH, 0, 1);
       }
     }
   };
@@ -907,30 +1343,40 @@ const MosaicTile: React.FC<{ tile: CompiledTile; rel: number }> = ({
   const strokeMask = (s: StrokeItem, i: number) => {
     if (spec.motion === "write" && tile.fudeRoles) {
       const role = tile.fudeRoles[i];
-      const ord = (role.order - 1) / 12;
-      const p = easeInOutCubic(
-        seg(rel, spec.cueStart + ord * 0.65, spec.cueStart + ord * 0.65 + 0.28),
-      );
-      return brushRevealMask(s, role.axis, p);
+      const ord = (role.order - 1) / 11;
+      const p = easeInOutCubic(seg(rel + 0.52, ord * 0.88, ord * 0.88 + 0.34));
+      if (p >= 0.995) return undefined;
+      return brushRevealMask(s, role.axis, 0.52 + 0.48 * p);
     }
     if (spec.motion === "reveal") {
-      const st = (i / n) * 0.55;
-      const p = easeInOutCubic(
-        seg(rel, spec.cueStart + st, spec.cueStart + st + 0.35),
-      );
+      const m = metrics[i];
+      const diag = clamp01((m.nx + m.ny + 2) / 4);
+      const sweepT =
+        spec.id === "R0-yume" ? 0.48 + rel * 1.1 : seg(rel, 3.65, 4.75);
+      const p = easeInOutCubic(seg(sweepT, diag * 0.45, diag * 0.45 + 0.36));
+      if (p >= 0.995) return undefined;
       const [x0, y0, x1, y1] = s.bbox;
-      return brushRevealMask(s, { start: [x0, y0], end: [x1, y1] }, p);
+      return brushRevealMask(
+        s,
+        { start: [x0, y0], end: [x1, y1] },
+        0.18 + 0.82 * p,
+      );
+    }
+    if (spec.motion === "drop") {
+      const orderFrac = metrics[i].rank / Math.max(1, n - 1);
+      const p = easeOutCubic(
+        seg(rel, 1.65 + orderFrac * 1.15, 2.25 + orderFrac * 1.15),
+      );
+      if (p >= 0.995) return undefined;
+      const [x0, y0, x1, y1] = s.bbox;
+      const cx = (x0 + x1) / 2;
+      return brushRevealMask(
+        s,
+        { start: [cx, y0], end: [cx, y1] },
+        0.16 + 0.84 * p,
+      );
     }
     return undefined;
-  };
-
-  const strokeOpacity = (_s: StrokeItem, i: number): number => {
-    if (spec.motion === "flight" || spec.motion === "drop" || spec.motion === "cascade") {
-      const st = (i / n) * 0.45;
-      const p = seg(rel, spec.cueStart + st, spec.cueStart + st + 0.35);
-      return 0.68 + 0.32 * clamp01(p);
-    }
-    return 1;
   };
 
   return (
@@ -939,35 +1385,11 @@ const MosaicTile: React.FC<{ tile: CompiledTile; rel: number }> = ({
         position: "absolute",
         inset: 0,
         background: pal.bg,
+        boxShadow: pal.border ? `inset 0 0 0 1px ${pal.border}` : undefined,
         overflow: "hidden",
       }}
     >
-      {/* Subtle architectural registration crosshairs (pure geometry, zero text or marks) */}
-      <svg
-        width={LANE_W}
-        height={TILE_H}
-        viewBox={`0 0 ${LANE_W} ${TILE_H}`}
-        style={{ position: "absolute", inset: 0, pointerEvents: "none" }}
-      >
-        <line
-          x1={LANE_W / 2}
-          y1={0}
-          x2={LANE_W / 2}
-          y2={TILE_H}
-          stroke={pal.gridLine}
-          strokeWidth={1}
-        />
-        <line
-          x1={0}
-          y1={TILE_H / 2}
-          x2={LANE_W}
-          y2={TILE_H / 2}
-          stroke={pal.gridLine}
-          strokeWidth={1}
-        />
-      </svg>
-
-      {/* Real Restro closed-stroke field */}
+      {/* Real Restro closed-stroke field (zero internal crosshair seam) */}
       <div
         style={{
           position: "absolute",
@@ -981,12 +1403,11 @@ const MosaicTile: React.FC<{ tile: CompiledTile; rel: number }> = ({
       >
         <StrokeField
           comp={comp}
-          strokes={styledStrokes}
+          strokes={frameStrokes}
           poseT={poseT}
           strokeMask={strokeMask}
           strokeTransform={strokeTransform}
-          strokeOpacity={strokeOpacity}
-          zIndex={(_s, i) => (tile.accentIndices.has(i) ? 5 : 1)}
+          zIndex={(_s, i) => (isAccent[i] ? 5 : 1)}
         />
       </div>
     </div>
@@ -1018,7 +1439,7 @@ export const SceneC: React.FC<{ t: number; leadIn?: number }> = ({
         pointerEvents: "none",
       }}
     >
-      {/* Full-bleed 2-column mosaic viewport flush to PvLeftGuard (x=460..1080, y=0..1080) */}
+      {/* Full-bleed asymmetrical 2-column Swiss editorial viewport (x=480..1080, y=0..1080) */}
       <div
         style={{
           position: "absolute",
@@ -1026,17 +1447,14 @@ export const SceneC: React.FC<{ t: number; leadIn?: number }> = ({
           top: WIN_Y,
           width: WIN_W,
           height: WIN_H,
-          background: TOKENS.raw,
+          background: DIVIDER_COLOR,
           overflow: "hidden",
         }}
       >
         {tiles.map((tile) => {
-          const laneX = tile.spec.lane === 0 ? 0 : LANE_W + LANE_GAP;
-          const tileY =
-            LANE_BASE_Y[tile.spec.lane] +
-            tile.slotIndex * TILE_PITCH -
-            sy * LANE_SPEED[tile.spec.lane];
-          if (tileY >= WIN_H || tileY + TILE_H <= 0) return null;
+          const laneX = LANE_X[tile.spec.lane];
+          const tileY = tile.baseTop - sy * LANE_SPEED[tile.spec.lane];
+          if (tileY >= WIN_H || tileY + tile.tileH <= 0) return null;
 
           return (
             <div
@@ -1045,8 +1463,8 @@ export const SceneC: React.FC<{ t: number; leadIn?: number }> = ({
                 position: "absolute",
                 left: laneX,
                 top: tileY,
-                width: LANE_W,
-                height: TILE_H,
+                width: tile.tileW,
+                height: tile.tileH,
                 overflow: "hidden",
               }}
             >

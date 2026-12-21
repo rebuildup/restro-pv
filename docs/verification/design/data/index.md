@@ -26,10 +26,10 @@
 ## 再構成・検証結果（クロップ／拡大補正なしの同一空間厳密評価）
 
 1. **構成データのみからの再構成**: `verify-assembly.ts` は元 TS ダンプを直接読まず、`docs/design/data/*.composition.json` と `docs/design/assets/individual/**/*.svg` のみから同一非クリップ座標系（`1800×1400`）で組み上がり IoU を検証する。
-2. **検証値（[`../verification/assembly-metrics.json`](../verification/assembly-metrics.json)）**:
-   - **「筆」rest 正本（`06-PV glyph` vs `FUDE outline base`）**: 同一空間非クリップ **`IoU = 0.9998`**（`interPx = 250434`, `onlyAssembledPx = 26`, `onlyOutlinePx = 32`）→ [`fude-rest-diff.png`](../verification/fude-rest-diff.png)。
+2. **検証値（`../verification/assembly-metrics.json` (`../verification/assembly-metrics.json`)）**:
+   - **「筆」rest 正本（`06-PV glyph` vs `FUDE outline base`）**: 同一空間非クリップ **`IoU = 0.9998`**（`interPx = 250434`, `onlyAssembledPx = 26`, `onlyOutlinePx = 32`）→ `fude-rest-diff.png` (`../verification/fude-rest-diff.png`)。
    - **「筆」`01-Baseline`（`t=0`）**: `IoU = 0.7310`（1080クリップ `0.7423`）— ダンプ時 CTI での式変位 `~0.7278×m[k]` が `Position.value` に焼き込まれていた未解消事象として原因特定済。
-   - **「解」`runs4` 全16層 vs `kai-zoom [20]`**: 全16層 `recallOfOutline = 0.9999` (`IoU = 0.8865`)、左上「ク」3画（`STROKE_000/001/002`）除外 13層で **`IoU = 0.9999`** → [`kai-runs4-vs-zoom-diff.png`](../verification/kai-runs4-vs-zoom-diff.png)。
+   - **「解」`runs4` 全16層 vs `kai-zoom [20]`**: 全16層 `recallOfOutline = 0.9999` (`IoU = 0.8865`)、左上「ク」3画（`STROKE_000/001/002`）除外 13層で **`IoU = 0.9999`** → `kai-runs4-vs-zoom-diff.png` (`../verification/kai-runs4-vs-zoom-diff.png`)。
 
 ## 再生成
 

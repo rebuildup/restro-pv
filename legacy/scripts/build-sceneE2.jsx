@@ -120,6 +120,6 @@
   addText(e, '361do.booth.pm/items/9029239', 22, FONT, [124, 690], GREY, 1.80);
   addText(e, 'Stroke Reconstruction for After Effects', 20, FONT, [124, 736], GREY, 2.00);
 
-  var f = new File('C:/Users/rebui/Desktop/Ae_Restro/.tmp/rec-eval/scene-e2.txt');
+  var f = new File(File($.fileName).parent.parent.parent.fsName + '/.tmp/rec-eval/scene-e2.txt');
   f.encoding = 'UTF-8'; f.open('w'); f.write('PV end rebuilt dur=' + DUR); f.close();
 })();

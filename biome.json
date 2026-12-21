@@ -10,7 +10,6 @@
       "package.json",
       "tsconfig.json",
       "biome.json",
-      "knip.json",
       "skills-lock.json",
       "!pv/generated",
       "!tools/analysis"

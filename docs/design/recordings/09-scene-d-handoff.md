@@ -6,8 +6,8 @@
 > 本書は設計フェーズで完結する半分（素材調査・因果構造設計・収録仕様）を正本化する。
 > 実機 After Effects を要する収録本体は後続の本制作へ引き渡す単位として分離する。
 > §3 は収録オペレータ（または AE アクセスを持つエージェント）が**追加の設計判断なしに実行できる runbook** として記述する。
-> 関連: [06-recordings-audit.md](./06-recordings-audit.md)（既存6素材の実フレーム監査）、
-> [03-assets-catalog.md](./03-assets-catalog.md)、[05-cards-and-sheets.md §3](./05-cards-and-sheets.md)（2窓モデル）、SPEC §5 D。
+> 関連: 06-recordings-audit.md (`./06-recordings-audit.md`)（既存6素材の実フレーム監査）、
+> 03-assets-catalog.md (`./03-assets-catalog.md`)、05-cards-and-sheets.md §3 (`./05-cards-and-sheets.md`)（2窓モデル）、SPEC §5 D。
 
 ## 1. 現行 SceneD.tsx が使用する素材
 

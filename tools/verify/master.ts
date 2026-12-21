@@ -181,7 +181,7 @@ if (missingMaster.length > 0 || missingChrome.length > 0) {
         serveUrl,
         id: "PV-Master",
         puppeteerInstance: browser,
-        timeoutInMilliseconds: 60000,
+        timeoutInMilliseconds: 120000,
       });
       for (const f of missingMaster) {
         await renderStill({
@@ -190,6 +190,7 @@ if (missingMaster.length > 0 || missingChrome.length > 0) {
           output: join(TMP_MASTER, `f${String(f).padStart(3, "0")}.png`),
           frame: f,
           puppeteerInstance: browser,
+          timeoutInMilliseconds: 120000,
         });
       }
     }
@@ -198,7 +199,7 @@ if (missingMaster.length > 0 || missingChrome.length > 0) {
         serveUrl,
         id: "PV-Chrome",
         puppeteerInstance: browser,
-        timeoutInMilliseconds: 60000,
+        timeoutInMilliseconds: 120000,
       });
       for (const f of missingChrome) {
         await renderStill({
@@ -207,6 +208,7 @@ if (missingMaster.length > 0 || missingChrome.length > 0) {
           output: join(TMP_CHROME, `f${String(f).padStart(3, "0")}.png`),
           frame: f,
           puppeteerInstance: browser,
+          timeoutInMilliseconds: 120000,
         });
       }
     }

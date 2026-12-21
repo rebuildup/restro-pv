@@ -261,11 +261,15 @@ export function buildLeftChromeRig(
   const closedLogoY = 435;
   const closedHeadingY = 746;
 
-  // L4 SemanticDeps: Heading/Logo move inversely around center; matte opens inside clear margin
-  const logoY = closedLogoY - shift * p;
+  // L4 SemanticDeps: Heading/Logo move inversely around center; Logo stops 24px
+  // lower in the open state (matching patched P 5 open y=292) so Ae.png (y=187..280)
+  // and Restro (y=304..564) keep 24px breathing clearance while closed state stays
+  // pixel-identical to samune-master.png.
+  const logoShift = Math.max(0, shift - 24);
+  const logoY = closedLogoY - logoShift * p;
   const headingY = closedHeadingY + shift * p;
   const logoBottom = logoY + logoH;
-  const matteTop = logoBottom + 6; // 6px clearance below Logo bottom (540 -> 546)
+  const matteTop = logoBottom + 8; // 8px clearance below Logo bottom (564 -> 572)
   const matteBottom = headingY - 18; // 18px clearance above Heading top (901 -> 883)
   const matteH = Math.max(27, matteBottom - matteTop);
 

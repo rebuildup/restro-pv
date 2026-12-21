@@ -157,7 +157,7 @@
     op.setValueAtTime(DUR, 100);
   }
 
-  var f = new File('C:/Users/rebui/Desktop/Ae_Restro/.tmp/rec-eval/scene-e.txt');
+  var f = new File(File($.fileName).parent.parent.parent.fsName + '/.tmp/rec-eval/scene-e.txt');
   f.encoding = 'UTF-8';
   f.open('w');
   f.write('layers=' + comp.numLayers + ' dur=' + comp.duration);

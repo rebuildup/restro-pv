@@ -57,6 +57,13 @@
       "computedHash": "7f1dc15b94555e82ab451f3403408499c283ee98f5a24cc58cd8f4a828e4f94e",
       "installMode": "copy"
     },
+    "host-editing": {
+      "source": "rebuildup/restro-pv",
+      "sourceType": "local",
+      "skillPath": ".agents/skills/host-editing/SKILL.md",
+      "computedHash": "371331a0d74725ca2b799e68a1d9a0c920e1f0265b8cc69e6b904b4b0fbfebfd",
+      "installMode": "copy"
+    },
     "interaction-discipline": {
       "source": "rebuildup/aude-skills",
       "commit": "80d7a93f20bf97d66d658c014e076a19c40047c8",

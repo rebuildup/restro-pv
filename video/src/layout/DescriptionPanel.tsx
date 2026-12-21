@@ -85,6 +85,10 @@ const C_COPY = {
 /** The measure of the block: the aperture's own width, minus its inset. */
 const INSET = 6;
 
+/** Soft paper halo so body copy stays crisp across drafting grid lines. */
+const GRID_HALO =
+  "0 0 6px #f7f7f7, 0 0 12px #f7f7f7, 0 0 2px #f7f7f7";
+
 const Label: React.FC<{ children: string }> = ({ children }) => (
   <div
     style={{
@@ -93,8 +97,9 @@ const Label: React.FC<{ children: string }> = ({ children }) => (
       letterSpacing: TYPE.tracking.meta * 12,
       lineHeight: TYPE.leading.meta,
       color: COLOR.ink,
-      opacity: 0.72,
-      marginBottom: 12,
+      opacity: 0.82,
+      marginBottom: 10,
+      textShadow: GRID_HALO,
     }}
   >
     {children}
@@ -112,6 +117,7 @@ const Heading: React.FC<{ lines: string[] }> = ({ lines }) => (
           lineHeight: TYPE.leading.heading,
           letterSpacing: TYPE.tracking.heading,
           color: COLOR.ink,
+          textShadow: GRID_HALO,
         }}
       >
         {l}
@@ -123,13 +129,14 @@ const Heading: React.FC<{ lines: string[] }> = ({ lines }) => (
 const BodyLines: React.FC<{ lines: string[] }> = ({ lines }) => (
   <div
     style={{
-      marginTop: 18,
+      marginTop: 16,
       fontSize: TYPE.scale.body,
-      fontWeight: TYPE.uiRegular,
+      fontWeight: 500,
       color: COLOR.ink,
-      opacity: 0.88,
+      opacity: 0.96,
       lineHeight: TYPE.leading.body,
       letterSpacing: TYPE.tracking.body,
+      textShadow: GRID_HALO,
     }}
   >
     {lines.map((line) => (
@@ -164,9 +171,9 @@ export const DescriptionCopy: React.FC<{ t: number }> = ({ t }) => {
       style={{
         position: "absolute",
         left: matte.x + INSET,
-        top: matte.y + 22,
+        top: matte.y + 18,
         width: matte.w - INSET * 2,
-        height: Math.max(0, matte.h - 32),
+        height: Math.max(0, matte.h - 26),
         overflow: "hidden",
         pointerEvents: "none",
         fontFamily: TYPE.uiFont,

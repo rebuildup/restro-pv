@@ -150,6 +150,6 @@
     }
   }
 
-  var f = new File('C:/Users/rebui/Desktop/Ae_Restro/.tmp/rec-eval/a2b.txt');
+  var f = new File(File($.fileName).parent.parent.parent.fsName + '/.tmp/rec-eval/a2b.txt');
   f.encoding = 'UTF-8'; f.open('w'); f.write('PV A2 rig built'); f.close();
 })();

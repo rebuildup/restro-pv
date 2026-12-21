@@ -18,7 +18,12 @@ import { CUT_FRAMES, FPS } from "../design/timeScore.ts";
 
 const JP = TYPE.uiFont;
 const T0_D = CUT_FRAMES.D[0] / FPS; // f290 (B26.0)
-const T1_D = CUT_FRAMES.D[1] / FPS; // f379 (B34.0)
+// Fade out cleanly across f364..f372 (15.17..15.50s) BEFORE the left matte
+// begins closing at 15.50s so D->E (f378->f379) never shows a 1-frame snap.
+const T_OUT_START = 358 / FPS;
+const T_OUT_END = 365 / FPS;
+const GRID_HALO =
+  "0 0 6px #f7f7f7, 0 0 12px #f7f7f7, 0 0 2px #f7f7f7";
 
 const grid = new GridRef(MASTER_GRID);
 
@@ -27,11 +32,13 @@ const ramp = (t: number, a: number, b: number) =>
 const smooth = (x: number) => x * x * (3 - 2 * x);
 
 export const LeftCopy: React.FC<{ t: number }> = ({ t }) => {
-  const dActive = t >= T0_D && t < T1_D;
+  const dActive = t >= T0_D && t < T_OUT_END;
   if (!dActive) return null;
 
   const dIn = smooth(ramp(t, T0_D - 0.04, T0_D + 0.16));
-  if (dIn <= 0) return null;
+  const dOut = 1 - smooth(ramp(t, T_OUT_START, T_OUT_END));
+  const alpha = dIn * dOut;
+  if (alpha <= 0.001) return null;
 
   const { nodes } = buildLeftChromeRig(grid, { openProgress: leftChromeOpenProgress(t) });
   const matte = nodes.get("descMatteSlot")!.worldRect!;
@@ -52,12 +59,13 @@ export const LeftCopy: React.FC<{ t: number }> = ({ t }) => {
         style={{
           position: "absolute",
           left: 6,
-          top: 22,
+          top: 18,
           width: matte.w - 12,
-          opacity: dIn,
-          transform: `translateY(${(1 - dIn) * 10}px)`,
+          opacity: alpha,
+          transform: `translateY(${((1 - dIn) * 10 - (1 - dOut) * 6).toFixed(2)}px)`,
           fontFamily: JP,
           color: COLOR.ink,
+          textShadow: GRID_HALO,
         }}
       >
         <div
@@ -66,9 +74,9 @@ export const LeftCopy: React.FC<{ t: number }> = ({ t }) => {
             fontWeight: TYPE.uiBold,
             letterSpacing: TYPE.tracking.meta * 12,
             lineHeight: TYPE.leading.meta,
-            marginBottom: 12,
+            marginBottom: 10,
             color: COLOR.ink,
-            opacity: 0.72,
+            opacity: 0.82,
           }}
         >
           AE WORKFLOW
@@ -97,11 +105,11 @@ export const LeftCopy: React.FC<{ t: number }> = ({ t }) => {
         </div>
         <div
           style={{
-            marginTop: 18,
+            marginTop: 16,
             fontSize: TYPE.scale.body,
-            fontWeight: TYPE.uiRegular,
+            fontWeight: 500,
             color: COLOR.ink,
-            opacity: 0.88,
+            opacity: 0.96,
             lineHeight: TYPE.leading.body,
             letterSpacing: TYPE.tracking.body,
           }}

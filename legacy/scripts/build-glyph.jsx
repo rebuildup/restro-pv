@@ -66,7 +66,7 @@
     setFills(L, INK);
   }
 
-  var f = new File('C:/Users/rebui/Desktop/Ae_Restro/.tmp/rec-eval/glyph.txt');
+  var f = new File(File($.fileName).parent.parent.parent.fsName + '/.tmp/rec-eval/glyph.txt');
   f.encoding = 'UTF-8';
   f.open('w');
   f.write('PV glyph ' + g.width + 'x' + g.height + ' layers=' + g.numLayers);

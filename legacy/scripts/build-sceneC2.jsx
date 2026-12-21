@@ -244,7 +244,7 @@
   prop(sh, 'ADBE Position').setValue([WIN.x, WIN.y, 0]);
   sh.startTime = 0; sh.inPoint = 0; sh.outPoint = DUR;
 
-  var f = new File('C:/Users/rebui/Desktop/Ae_Restro/.tmp/rec-eval/scene-c2.txt');
+  var f = new File(File($.fileName).parent.parent.parent.fsName + '/.tmp/rec-eval/scene-c2.txt');
   f.encoding = 'UTF-8'; f.open('w');
   f.write('works rebuilt; glyphs=' + SPECS.map(function (x) { return x.glyph; }).join(','));
   f.close();

@@ -116,7 +116,7 @@
   }
   if (anchorLayer) L.moveAfter(anchorLayer);
 
-  var f = new File('C:/Users/rebui/Desktop/Ae_Restro/.tmp/rec-eval/a2.txt');
+  var f = new File(File($.fileName).parent.parent.parent.fsName + '/.tmp/rec-eval/a2.txt');
   f.encoding = 'UTF-8'; f.open('w');
   f.write('PV A2 built dur=' + DUR);
   f.close();
