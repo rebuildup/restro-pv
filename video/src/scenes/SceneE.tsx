@@ -69,7 +69,8 @@ const T_E1 = CUT_FRAMES.E1[0] / FPS; // f379 (B34.0)
 const T_HOLD = beatToFrame(36.2) / FPS; // f403 (B36.2)
 const T_SWEEP = beatToFrame(38.4) / FPS; // f428 (B38.4)
 const T_E2 = CUT_FRAMES.E2[0] / FPS; // f446 (B40.0)
-const T_LAND = beatToFrame(41.2) / FPS; // f459 (B41.2)
+const T_E2_ENTER = 444.5 / FPS; // Starts off-screen right (x >= 1080) as `中` clears top at f445
+const T_LAND = 461 / FPS; // Smooth quartic arrival -> exact static hold f461..f479 (f479 == f000)
 
 const T_PULSE_START = T_HOLD + 2 / FPS; // f405
 const T_PULSE_PEAK_IN = T_HOLD + 11 / FPS; // f414
@@ -351,30 +352,86 @@ const heroReturnCtx: RenderCtx = {
 
 export const SceneE: React.FC<{ t: number }> = ({ t }) => {
   const e1Live = t >= T_E1 && t < T_E2;
-  const e2Live = t >= T_E2;
+  const e2Live = t >= T_E2_ENTER;
 
   if (!e1Live && !e2Live) return null;
 
-  // Act E1 (B34.0–40.0, f379..f445): solid closed-stroke calligraphic assembly,
-  // seated hero-spine micro-pulse hold, and 100% opaque top-right whip-out.
-  if (e1Live) {
-    const groups = loadE1Groups();
-    // Subtle monotonic forward settle locking cleanly to exact 1.00 by T_HOLD
-    const push = 0.985 + 0.015 * easeOutCubic(seg(t, T_E1, T_HOLD));
+  // Act E2 (f445..f479): continuous off-right whip-in from x >= 1080 (zero mid-screen
+  // pop-in at f446!) -> unwrapped exact static hold f461..f479 (f479 == f000, diffPixels = 0).
+  const renderE2 = () => {
+    if (!e2Live) return null;
+    if (t >= T_LAND) {
+      return (
+        <div
+          style={{
+            position: "absolute",
+            left: 0,
+            top: 0,
+            width: 1080,
+            height: 1080,
+          }}
+        >
+          <CompView comp={masterComp()} ctx={heroReturnCtx} t={0} />
+        </div>
+      );
+    }
 
-    // Restrained center-anchored elastic emphasis pulse ONLY on `中`'s seated
-    // brand-red vertical spine across Hold (f405..f427, peaking across Panel 17 @ f418).
-    const pulseIn = easeOutCubic(seg(t, T_PULSE_START, T_PULSE_PEAK_IN));
-    const pulseOut = easeInOutCubic(seg(t, T_PULSE_PEAK_OUT, T_PULSE_END));
-    const pulse = clamp01(pulseIn * (1 - pulseOut));
-
-    // Crisp 1.5px `#F5F5F5` hair-separation behind `中`'s red spine across the
-    // horizontal box crossings while seated in Hold (zero outline during flight/exit).
-    const hairIn = easeOutCubic(seg(t, T_HOLD - 1 / FPS, T_HOLD + 1 / FPS));
-    const hairOut = easeInCubic(seg(t, T_SWEEP - 1 / FPS, T_SWEEP));
-    const hairSep = clamp01(hairIn * (1 - hairOut));
+    const u = clamp01((t - T_E2_ENTER) / (T_LAND - T_E2_ENTER));
+    const rem = (1 - u) ** 4;
+    const dx = 640 * rem;
+    const scale = 1 + 0.04 * rem;
 
     return (
+      <div
+        style={{
+          position: "absolute",
+          left: 0,
+          top: 0,
+          width: 1080,
+          height: 1080,
+          overflow: "hidden",
+          clipPath: `inset(0 0 0 ${E2_CLIP_LEFT}px)`,
+        }}
+      >
+        <div
+          style={{
+            position: "absolute",
+            left: 0,
+            top: 0,
+            width: 1080,
+            height: 1080,
+            transform: `translate(${dx.toFixed(2)}px, 0px) scale(${scale.toFixed(5)})`,
+            transformOrigin: "780px 540px",
+          }}
+        >
+          <CompView comp={masterComp()} ctx={heroReturnCtx} t={0} />
+        </div>
+      </div>
+    );
+  };
+
+  if (!e1Live) return renderE2();
+
+  // Act E1 (B34.0–40.0, f379..f445): solid closed-stroke calligraphic assembly,
+  // seated hero-spine micro-pulse hold, and 100% opaque top-right whip-out.
+  const groups = loadE1Groups();
+  // Subtle monotonic forward settle locking cleanly to exact 1.00 by T_HOLD
+  const push = 0.985 + 0.015 * easeOutCubic(seg(t, T_E1, T_HOLD));
+
+  // Restrained center-anchored elastic emphasis pulse ONLY on `中`'s seated
+  // brand-red vertical spine across Hold (f405..f427, peaking across Panel 17 @ f418).
+  const pulseIn = easeOutCubic(seg(t, T_PULSE_START, T_PULSE_PEAK_IN));
+  const pulseOut = easeInOutCubic(seg(t, T_PULSE_PEAK_OUT, T_PULSE_END));
+  const pulse = clamp01(pulseIn * (1 - pulseOut));
+
+  // Crisp 1.5px `#F5F5F5` hair-separation behind `中`'s red spine across the
+  // horizontal box crossings while seated in Hold (zero outline during flight/exit).
+  const hairIn = easeOutCubic(seg(t, T_HOLD - 1 / FPS, T_HOLD + 1 / FPS));
+  const hairOut = easeInCubic(seg(t, T_SWEEP - 1 / FPS, T_SWEEP));
+  const hairSep = clamp01(hairIn * (1 - hairOut));
+
+  return (
+    <>
       <div
         style={{
           position: "absolute",
@@ -524,58 +581,7 @@ export const SceneE: React.FC<{ t: number }> = ({ t }) => {
           );
         })}
       </div>
-    );
-  }
-
-  // Act E2 (B40.0–43.0, f446..f479): 100% thumbnail loop return (samune-v1-master.png).
-  // B41.2–43.0 (f459..f479): exact static hold with ZERO transform/clip/opacity wrapper
-  // differences so f479 matches f000 pixel-for-pixel (diffPixels = 0).
-  if (t >= T_LAND) {
-    return (
-      <div
-        style={{
-          position: "absolute",
-          left: 0,
-          top: 0,
-          width: 1080,
-          height: 1080,
-        }}
-      >
-        <CompView comp={masterComp()} ctx={heroReturnCtx} t={0} />
-      </div>
-    );
-  }
-
-  const p = easeOutCubic(clamp01((t - T_E2) / (T_LAND - T_E2)));
-  const dx = 220 * (1 - p);
-  const dy = 68 * (1 - p);
-  const scale = 1 + 0.05 * (1 - p);
-
-  return (
-    <div
-      style={{
-        position: "absolute",
-        left: 0,
-        top: 0,
-        width: 1080,
-        height: 1080,
-        overflow: "hidden",
-        clipPath: `inset(0 0 0 ${E2_CLIP_LEFT}px)`,
-      }}
-    >
-      <div
-        style={{
-          position: "absolute",
-          left: 0,
-          top: 0,
-          width: 1080,
-          height: 1080,
-          transform: `translate(${dx.toFixed(2)}px, ${dy.toFixed(2)}px) scale(${scale.toFixed(5)})`,
-          transformOrigin: "780px 540px",
-        }}
-      >
-        <CompView comp={masterComp()} ctx={heroReturnCtx} t={0} />
-      </div>
-    </div>
+      {renderE2()}
+    </>
   );
 };

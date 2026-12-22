@@ -16,4 +16,4 @@ Left column guard (x < 455, threshold >= 0.999): PASS
   - B->C (B16.0) (177f->178f): delta=77.15, changed=96.6% [PASS]
   - C->D (B26.0) (289f->290f): delta=132.56, changed=97.1% [PASS]
   - D->E (B34.0) (378f->379f): delta=7.51, changed=7.7% [PASS]
-  - E1->E2 (B40.0) (445f->446f): delta=59.85, changed=27.7% [PASS]
+  - E1->E2 (B40.0) (445f->446f): delta=28.92, changed=14.8% [PASS]
