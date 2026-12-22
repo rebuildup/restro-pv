@@ -57,3 +57,14 @@
 | Stage 2 初回 | **REJECT (Cut D のみ)** | Layer 1 / Cut A1→A2 / Cut B / Cut C / Cut E1→E2 は **PASS**。Cut D で ①AE ビューアの `R` 左端切れと `o` パネル被り、②静止白文字と市松のコントラスト不足、③単一ブロック退場＋`f378` 空コマを指摘。→ `SceneD.tsx` を **3 層独立ウィンドウ（Comp Viewer 全幅 `roi: {x:472, y:164, w:636, h:346}`＋Properties＋Timeline）× 暗調グレーディング × `f360..f379` 3 層ウィップ退場** へ再構成して再レンダリング。 |
 | Stage 2 再判定 | **ALL PASS (7/7)** | 更新 `preview.mp4`・`contact-sheet.webp`・`strip-d.webp` にて **`R..o` 非見切れ、静止文字と移動赤筆画の対比、3 層ウィップ退場（`f378` 空コマなし）** を含む全 7 領域で **ALL PASS（REJECT 0 件）**。 |
 
+
+---
+
+## Checkpoint（独立レビュー未完了・未受入）
+
+- 位置づけ: 監督決定 #issuecomment-7939740296 に基づく **未受入 checkpoint**。動画対応レビュアーが個人クォータ上限（429）で使えないため、この候補に対する独立 2 段階レビューは **未完了**。上記の過去ラウンドの PASS はこの候補には引き継がない。
+- 候補 MP4 SHA-256: `d33fdb2009143c56fb3c65ef1d8b26e6555ae6a0d9c5b5db62539efd72d0a51d`
+- contact-sheet.webp SHA-256: `157de3ddbae27c6743a2cf102c2e0d08845ef7adf360c0b1a1f3ae28c8da77f9`
+- 直前の独立 Stage 2（別候補）で指摘された 3 件を修正済み: Cut D の 3 窓退場の画面内残存とハードポップ（移動量拡大・スクリム先行退場）、Cut D 中段 Merge 窓の黒空白（窓縮小・録画位置調整・Properties 初期表示）、Cut C 終盤のスクロール失速と 4 作例同時静止（末尾ランプ縮小・作例の動作区間を入場時刻へ移動）。
+- 実施済み検証: `master.ts`（ループ `diffPixels=0`・左カラム 8/8・6 境界 PASS）、`layout.ts` 9/9、`typecheck`、`oxlint` 0/0、`build:jsx`、`jsx:check`、`test:ae` 2/2、`bun test tests` 57/57。
+- 未確認: 修正後候補に対する独立 Stage 1（初見自由記述）・Stage 2（SPEC / GOAL / QA 照合）、音声評価、実時間再生評価。

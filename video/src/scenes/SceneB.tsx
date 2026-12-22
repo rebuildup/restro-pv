@@ -61,9 +61,9 @@ const POSE_T = 6.0;
 const B_START_SEC = CUT_FRAMES.B[0] / FPS;
 const B_END_SEC = CUT_FRAMES.B[1] / FPS;
 
-// Frame 154: hard boundary where darkroom band, mask, scanline & inset are
-// 100% unmounted and the 13-stroke separation begins smoothly from sep = 0.
-const F_SEP_START = 154;
+// Frame 148: smooth handoff boundary where the 13-stroke separation begins
+// directly out of the darkroom analysis with ZERO plain-black reset frame.
+const F_SEP_START = 148;
 const B_SEP_START = frameToBeat(F_SEP_START);
 
 // Fixed `筆` framing matching Cut A2's f110 -> f111 handoff 1:1:
@@ -115,18 +115,6 @@ const S06_INSET_CLIP_ID = "scene-b-s06-inset-clip";
 function hexToRgb01(hex: string): [number, number, number] {
   const n = Number.parseInt(hex.slice(1), 16);
   return [(n >> 16) / 255, ((n >> 8) & 255) / 255, (n & 255) / 255];
-}
-
-function lerpRgb(
-  a: [number, number, number],
-  b: [number, number, number],
-  u: number,
-): [number, number, number] {
-  return [
-    a[0] + (b[0] - a[0]) * u,
-    a[1] + (b[1] - a[1]) * u,
-    a[2] + (b[2] - a[2]) * u,
-  ];
 }
 
 const RGB_RAW = hexToRgb01(TOKENS.raw);
@@ -255,7 +243,6 @@ interface SceneBPack {
   insetFocus: [number, number];
   verticalIndex: number;
   s05Index: number;
-  targetRgbList: [number, number, number][];
   resolvedStrokes: StrokeItem[];
   strokeMotions: StrokeMotionSpec[];
 }
@@ -380,48 +367,52 @@ function buildPack(): SceneBPack {
         stagger: 0.08,
       };
     }
-    // Right bamboo radical (orders 4..6): fans outward up-right & cleanly lifts S05 out of S06
+    // Right bamboo radical (orders 4..6):
+    // S06 (horizontal bar, order 5) lifts decisively UP-RIGHT (dy=-68 screen -> -106 comp)
+    // while S05 (estimated diagonal) slides decisively DOWN-RIGHT (dy=+22 screen -> +34 comp),
+    // opening >=52px of pure open #F5F5F5 daylight so 100% of S05's newly-estimated
+    // hidden top tip stands completely unobstructed by S06 or any other stroke!
     if (i === s05Index) {
       return {
-        offset: screenToCompOffset(32, -56),
-        rotateDeg: 8.5,
-        stagger: 0.02,
+        offset: screenToCompOffset(52, 22),
+        rotateDeg: 11.0,
+        stagger: 0.0,
       };
     }
     if (info.order === 4) {
       return {
-        offset: screenToCompOffset(18, -52),
-        rotateDeg: 9.5,
-        stagger: 0.03,
+        offset: screenToCompOffset(16, -62),
+        rotateDeg: -8.0,
+        stagger: 0.02,
       };
     }
     if (info.order === 5) {
       return {
-        offset: screenToCompOffset(42, -42),
-        rotateDeg: 6.5,
-        stagger: 0.07,
+        offset: screenToCompOffset(44, -68),
+        rotateDeg: -6.5,
+        stagger: 0.01,
       };
     }
     if (info.order === 6) {
       return {
-        offset: screenToCompOffset(40, 4),
+        offset: screenToCompOffset(48, 28),
         rotateDeg: -10.5,
-        stagger: 0.1,
+        stagger: 0.08,
       };
     }
-    // Body fold-bar & fold-stem: opens wide daylight channel at the corner fold
+    // Body fold-bar & fold-stem: opens wide daylight channel clear of S05's bottom
     if (info.role === "fold-bar") {
       return {
-        offset: screenToCompOffset(-42, -4),
+        offset: screenToCompOffset(-44, 6),
         rotateDeg: -5.5,
-        stagger: 0.12,
+        stagger: 0.1,
       };
     }
     if (info.role === "fold-stem") {
       return {
-        offset: screenToCompOffset(52, 12),
+        offset: screenToCompOffset(52, 34),
         rotateDeg: 8.0,
-        stagger: 0.15,
+        stagger: 0.12,
       };
     }
     // Remaining 4 horizontal bars (orders 8..11): alternating left/right cascade
@@ -470,7 +461,6 @@ function buildPack(): SceneBPack {
     insetFocus,
     verticalIndex,
     s05Index,
-    targetRgbList,
     resolvedStrokes,
     strokeMotions,
   };
@@ -540,7 +530,6 @@ export const SceneB: React.FC<{ t: number }> = ({ t }) => {
     insetFocus,
     verticalIndex,
     s05Index,
-    targetRgbList,
     resolvedStrokes,
     strokeMotions,
   } = pack;
@@ -577,8 +566,8 @@ export const SceneB: React.FC<{ t: number }> = ({ t }) => {
   //   to BAND_SWEEP_EXIT_Y (678), collapsing to 0 height & 0 opacity by f153.
   // - f154..f177: preSepWindow === false -> 100% unmounted (ZERO residue).
   const phase2Sweep = easeInOutCubic(seg(b, 11.4, 12.8));
-  const sweepBottom = easeInOutCubic(seg(b, 12.92, 13.38));
-  const sweepTop = easeInOutCubic(seg(b, 13.02, 13.68));
+  const sweepBottom = easeInOutCubic(seg(b, 12.86, 13.12));
+  const sweepTop = easeInOutCubic(seg(b, 12.9, 13.26));
   const bandStartY = glyphTopY - 22; // ~149.9
   const bandTop =
     bandStartY +
@@ -589,29 +578,24 @@ export const SceneB: React.FC<{ t: number }> = ({ t }) => {
     250 * bandEntry +
     44 * phase2Sweep +
     (BAND_SWEEP_EXIT_Y - (bandStartY + 294)) * sweepBottom;
-  const bandActiveOp = preSepWindow ? 1 - seg(b, 13.62, 13.78) : 0;
+  const bandActiveOp = preSepWindow ? 1 - seg(b, 13.18, 13.28) : 0;
   const bandVisible =
     preSepWindow && bandActiveOp > 0.001 && bandBottom > bandTop + 2;
 
-  // Phase 3 (f129..f151): Borderless darkroom auxiliary slab strictly below `筆`
-  // (x = 480..1080, y = 706..1016). Crisp vertical clip-wipe reveal (opacity: 1,
-  // zero muddy semi-transparent gray fade!).
-  const insetIn = expoOut(seg(b, 11.4, 12.0));
-  const insetOut = easeInOutCubic(seg(b, 13.0, 13.52));
+  // Phase 3 (f128..f146): Borderless darkroom auxiliary slab strictly below `筆`
+  // (x = 480..1080, y = 706..1016). Crisp vertical clip-wipe reveal and clean
+  // retraction BEFORE the darkroom band exits (zero dangling callout line).
+  const insetIn = expoOut(seg(b, 11.4, 11.95));
+  const insetOut = easeInOutCubic(seg(b, 12.86, 13.12));
   const insetReveal = preSepWindow ? clamp01(insetIn * (1 - insetOut)) : 0;
   const insetOp = insetReveal > 0.01 ? 1 : 0;
   const insetDy = (1 - insetIn) * 10 + insetOut * 10;
 
-  // Phase 4 (f154..f177): Smooth 13-stroke elastic separation starting strictly
-  // from sep = 0 at f154 at exact scale = 0.64 and centroid = (780, 395).
+  // Phase 4 (f148..f177): Smooth 13-stroke elastic separation starting IMMEDIATELY
+  // at f148 with S05 (cobalt blue) & S13 (brand red) already unveiled directly
+  // above the exiting darkroom band across f144..f147 (ZERO plain-black reset!).
   const showResolved = !preSepWindow;
-  const colorMix = easeInOutCubic(seg(b, B_SEP_START, B_SEP_START + 0.3));
-  const activeStrokes =
-    !showResolved || colorMix >= 0.999
-      ? resolvedStrokes
-      : tintedStrokes(strokes, (_item, i) =>
-          lerpRgb(RGB_RAW, targetRgbList[i], colorMix),
-        );
+  const activeStrokes = resolvedStrokes;
 
   const strokeSep = (i: number) => {
     const st = strokeMotions[i].stagger;
@@ -700,6 +684,39 @@ export const SceneB: React.FC<{ t: number }> = ({ t }) => {
     </div>
   );
 
+  const renderResolvedStaticGlyph = (clipCss: string, key: string) => (
+    <div
+      key={key}
+      style={{
+        position: "absolute",
+        inset: 0,
+        clipPath: clipCss,
+        pointerEvents: "none",
+      }}
+    >
+      <div
+        style={{
+          position: "absolute",
+          left: 0,
+          top: 0,
+          transform: glyphTransform,
+          transformOrigin: "0 0",
+        }}
+      >
+        <StrokeField
+          comp={comp}
+          strokes={resolvedStrokes}
+          poseT={POSE_T}
+          zIndex={(_item, i) =>
+            i === verticalIndex ? 10 : i === s05Index ? 8 : 1
+          }
+        />
+      </div>
+    </div>
+  );
+
+  const unveilResolvedAbove = sweepTop > 0.001;
+
   return (
     <div
       style={{
@@ -710,19 +727,29 @@ export const SceneB: React.FC<{ t: number }> = ({ t }) => {
         pointerEvents: "none",
       }}
     >
-      {/* 1. FIXED MONUMENTAL `筆` — 100% RAW SOLID #0A0A0A BLACK STRICTLY OUTSIDE DARKROOM BAND */}
+      {/* 1. FIXED MONUMENTAL `筆` — RAW BLACK BEFORE SWEEP-OUT; UNVEILS RESOLVED COLOR STROKES DIRECTLY ABOVE THE EXITING BAND */}
       {preSepWindow &&
         (bandVisible ? (
           <>
-            {renderRawBlackGlyph(
-              `inset(0px 0px ${(1080 - clampedBandTop).toFixed(2)}px 0px)`,
-              "raw-above",
-            )}
+            {unveilResolvedAbove
+              ? renderResolvedStaticGlyph(
+                  `inset(0px 0px ${(1080 - clampedBandTop).toFixed(2)}px 0px)`,
+                  "resolved-above",
+                )
+              : renderRawBlackGlyph(
+                  `inset(0px 0px ${(1080 - clampedBandTop).toFixed(2)}px 0px)`,
+                  "raw-above",
+                )}
             {renderRawBlackGlyph(
               `inset(${clampedBandBottom.toFixed(2)}px 0px 0px 0px)`,
               "raw-below",
             )}
           </>
+        ) : unveilResolvedAbove ? (
+          renderResolvedStaticGlyph(
+            "inset(0px 0px 0px 0px)",
+            "resolved-full",
+          )
         ) : (
           renderRawBlackGlyph("inset(0px 0px 0px 0px)", "raw-full")
         ))}
@@ -965,7 +992,7 @@ export const SceneB: React.FC<{ t: number }> = ({ t }) => {
               position: "absolute",
               left: 0,
               top: 0,
-              opacity: insetOp,
+              opacity: insetReveal,
             }}
           >
             <polyline

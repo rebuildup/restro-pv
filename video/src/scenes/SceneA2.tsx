@@ -75,7 +75,7 @@ const T_PROOF_START = 54 / FPS; // f54 = 2.250s (smoked-glass reveal + spine gli
 const T_REVEAL_END = 61 / FPS; // f61 = 2.542s (crisp smoked-glass locked by f62)
 const T_ANTICIPATE_END = 58 / FPS; // f58 = 2.417s (tactile downward press)
 const T_WHIP_START = 94 / FPS; // f94 = 3.917s (解 upward whip-exit begins)
-const T_FUDE_ENTER = 103 / FPS; // f103 = 4.292s (zero collision with exiting 解)
+const T_FUDE_ENTER = 100 / FPS; // f100 = 4.167s (zero blank frames, zero collision)
 const T_HANDOFF_BATON = 102 / FPS; // f102 = 4.250s (解 & dark bar 100% cleared above y=0)
 const T_A2_END = CUT_FRAMES.A2[1] / FPS; // f111 = 4.625s (B10.0 Cut B)
 
@@ -103,7 +103,7 @@ const A2_SCALE_END = 1.545;
 
 // Outgoing whip-exit distance: lowest bunkai vertex at f93 sits at y ≈ 1279px,
 // so -1520px guarantees 100% clearance (incl. darkroom bar) above y = 0 by f102.
-const WHIP_EXIT_DY = -1520;
+const WHIP_EXIT_DY = -1580;
 
 // Real Restro 「筆」 silhouette for the overlapping f98..f110 baton handoff
 // into Cut B (exact same screen framing as SceneB: cx=780, cy=395, scale=0.64).

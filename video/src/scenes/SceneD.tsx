@@ -5,35 +5,24 @@ import { CUT_FRAMES, FPS, beatToSec, expoOut } from "../design/timeScore.ts";
 import { TOKENS } from "../design/tokens.ts";
 import { STAGE_MIN_X } from "../layout/zones.ts";
 
-// Scene D — Dark-studio 3-window, 3-tier depth composition of real After Effects
-// proof surfaces (Issue #43, SPEC §5 D, 08-quality-assurance.md Layer 1+2).
+// Scene D — Vertically stacked 3-tier full-width real After Effects proof
+// workspace (Issue #43, SPEC §5 D, GOAL G2/G3, 08-quality-assurance.md Layer 1+2).
 //
 // Strict Layer 1+2 compliance:
 //   - ZERO Restro plugin UI buttons, panel titles, or tabs ("Decompose / Merge /
-//     Refine") anywhere — all right-panel Properties crops stay strictly above
-//     y = 540 (merge-ui / refine-ui) or y = 355 (stroke-animate), and all
-//     Timeline crops start strictly below the panel divider.
-//   - ZERO duplicate white "筆" canvases — only Tier 1 (Mid-Hero) shows the
-//     luminance-tamed "筆" Comp Viewer where vivid red AE bezier handles erupt.
-//   - ZERO washed-out white transparency checkerboard — Tier 2 applies a dark
-//     AE studio tone treatment on stroke-animate.mp4 cropped strictly above
-//     y = 520 (zero expression-error banner).
-//   - Strictly clipped to [478, 1080] x [0, 1080] so shadows and whip blur
-//     never bleed into x < 455 (f290 left-guard diffPixels = 0).
-//
-//   Tier 0 (Back-Top, z=10, scale=0.96, ~x:492..1056 y:36..304):
-//     merge-ui.mp4       — Pure dark AE Properties Layer Contents + Timeline
-//                          collapsing 13 STROKE_* rows into 1 merged shape
-//   Tier 1 (Mid-Hero, z=20, scale=1.00, ~x:496..1060 y:266..684):
-//     refine-ui.mp4      — Single luminance-tamed hero "筆" Comp Viewer with
-//                          erupting red bezier handles + Properties + 13->22 row Timeline
-//   Tier 2 (Front-Bottom, z=30, scale=1.02, ~x:504..1066 y:632..1040):
-//     stroke-animate.mp4 — Dark-studio-graded rotating & flying "Restro" strokes
-//                          along vivid red bezier paths + Properties + Timeline
-//
-// Staggered exponential whip exit directly on the 3 real windows (no detached
-// trail boxes), finishing right on the f379 cut boundary (zero empty f378):
-//   Tier 2: f362..f371  |  Tier 1: f366..f375  |  Tier 0: f370..f379
+//     Refine") anywhere — all Properties crops stay strictly above y = 577
+//     (merge-ui Restro bar starts at y = 630) or y = 382 (stroke-animate bar
+//     starts at y = 480), and all Comp Viewer crops exclude expression banners.
+//   - ZERO duplicate white "筆" canvases — ONLY Tier 2 (Top) displays the crisp
+//     white "筆" Comp Viewer; Tier 1 (Middle) is pure dark AE Merge Timeline +
+//     Properties; Tier 0 (Bottom) is dark-studio "Restro" wordmark keyframe
+//     animation + live Position/Rotation keyframes + Timeline.
+//   - ZERO dead solid-black voids — every pane across all 3 tiers is populated
+//     and active from f290 (00:12.083).
+//   - ZERO window-on-window collision on exit — all 3 full-width (w = 566)
+//     windows occupy disjoint vertical bands and whip off-right cleanly by f378
+//     alongside the backdrop scrim (zero stranded window, zero hard-pop cutoff).
+//   - Strictly clipped to [478, 1080] x [0, 1080] (f290 left-guard diffPixels = 0).
 
 const F_IN = CUT_FRAMES.D[0]; // f290 (B26.0)
 const F_OUT = CUT_FRAMES.D[1]; // f379 (B34.0)
@@ -56,10 +45,19 @@ interface Roi {
   h: number;
 }
 
+interface FeedSpec {
+  src: string;
+  srcW: number;
+  srcH: number;
+  from: number;
+  rate: number;
+}
+
 interface PaneSpec {
   roi: Roi;
   anchor?: "center" | "topleft";
   filter?: string;
+  feed?: FeedSpec;
 }
 
 type TopPaneLayout =
@@ -73,14 +71,6 @@ type TopPaneLayout =
       kind: "single";
       pane: PaneSpec;
     };
-
-interface FeedSpec {
-  src: string;
-  srcW: number;
-  srcH: number;
-  from: number;
-  rate: number;
-}
 
 interface TierMotion {
   zIndex: number;
@@ -111,42 +101,72 @@ interface WindowSpec {
   topH: number;
   feed: FeedSpec;
   top: TopPaneLayout;
-  bottom: PaneSpec;
+  bottom?: PaneSpec;
   op: readonly [number, number];
   settle: { dx: number; dy: number; dScale: number };
 }
 
-// Source timings calibrated so Panel 13 (f307, local +17f) shows the active
-// pre-op/launching state and Panel 14 (f348, local +58f) shows peak proof
-// (merge collapse, refine bezier eruption + 22 rows, live flying Restro strokes).
+// Three genuinely distinct real After Effects function recordings (SPEC §5 D, GOAL G2):
+//   1. DECOMPOSE_DRAG (decompose-drag.mp4, 2560x1440): SOURCE 筆 -> 13 STROKE_* layers
+//      -> real AE cursor shift-selects 4 bamboo-crown strokes & physically drags them
+//      up-left on crisp #F7F7F7 while the remaining 9 strokes stay 100% stationary.
+//   2. MERGE (merge-ui.mp4, 2576x1456): 13 STROKE_* layers collapse live into 1 unified
+//      Ae_Restro merged shape + Properties transitions from "13 layers selected"
+//      (STROKE_012..009) into "Ae_Restro merged shape / merged geometry" (ZERO black void).
+//   3. STROKE_ANIM (stroke-animate.mp4, 1920x1080): Dark-studio "Restro" wordmark where
+//      a selected decomposed stroke rotates & flies along its vivid red AE Bezier motion
+//      curve with live Position/Rotation keyframes + scrubbing Timeline playhead.
+const DECOMPOSE_DRAG_FEED: FeedSpec = {
+  src: "assets/rec/decompose-drag.mp4",
+  srcW: 2560,
+  srcH: 1440,
+  from: 112, // f112 (4.67s: SOURCE 筆) -> @+70f*3.1 = f329 (13.7s: 4 strokes dragged out)
+  rate: 3.1,
+};
+
+const MERGE_TIMELINE_FEED: FeedSpec = {
+  src: "assets/rec/merge-ui.mp4",
+  srcW: 2576,
+  srcH: 1456,
+  from: 30, // f30 (1.25s: 14 rows) -> collapses live into 1 Ae_Restro merged shape near local +50f
+  rate: 1.0,
+};
+
+const MERGE_PROPS_FEED: FeedSpec = {
+  src: "assets/rec/merge-ui.mp4",
+  srcW: 2576,
+  srcH: 1456,
+  from: 80, // f80 (3.33s: populated "13 layers selected") -> flips live into "Ae_Restro merged shape / merged geometry"
+  rate: 1.0,
+};
+
 const STROKE_ANIM_FEED: FeedSpec = {
   src: "assets/rec/stroke-animate.mp4",
   srcW: 1920,
   srcH: 1080,
-  from: 520, // f520 (CTI 00:00f, Rotation 0deg) -> f664 (CTI 01:19f, Rotation +9deg)
+  from: 520, // f520 (CTI 00:00f, Rotation 0deg) -> f664+ (flying stroke along red Bezier + Rotation +9deg)
   rate: 2.0,
 };
 
-// Staggered 3-tier whip exit finishing right on f379 so f378 shows the final
-// layer streaking off-right (zero dead empty grid frame before Cut E1 at f379):
-//   Tier 2 (Timeline, Front):  f360..f370
-//   Tier 1 (Properties, Mid):   f364..f374
-//   Tier 0 (Viewer, Back-Top):  f368..f379
+// Disjoint vertically stacked 3-tier whip exit finishing cleanly by f378:
+// Because all 3 windows occupy separate vertical bands (y: 36..460, 476..690,
+// 706..1036), horizontal rightward exit has ZERO window-on-window collision,
+// ZERO stranded window, and ZERO hard-pop cutoff on f378->f379.
 const TIER_MOTION: Record<DepthTier, TierMotion> = {
   0: {
     zIndex: 10,
-    baseScale: 0.97,
+    baseScale: 1.0,
     surface: TOKENS.aeBack,
     border: `1.5px solid ${TOKENS.aeLine}`,
-    shadow: "0 14px 32px rgba(0, 0, 0, 0.42)",
-    settleFrames: 7,
-    parallax: { dx: -3, dy: -4, dScale: 0.005 },
+    shadow: "0 16px 36px rgba(0, 0, 0, 0.46)",
+    settleFrames: 8,
+    parallax: { dx: -4, dy: -5, dScale: 0.005 },
     whip: {
-      startFrame: 368,
+      startFrame: 369,
       endFrame: 379,
-      dx: 720,
-      dy: -16,
-      dScale: 0.06,
+      dx: 900,
+      dy: 14,
+      dScale: 0.05,
       rotateDeg: 1.2,
     },
   },
@@ -155,105 +175,128 @@ const TIER_MOTION: Record<DepthTier, TierMotion> = {
     baseScale: 1.0,
     surface: TOKENS.aeMid,
     border: "1.5px solid rgba(255, 255, 255, 0.22)",
-    shadow: "0 24px 52px rgba(0, 0, 0, 0.56)",
+    shadow: "0 22px 46px rgba(0, 0, 0, 0.54)",
     settleFrames: 9,
-    parallax: { dx: -6, dy: -8, dScale: 0.01 },
+    parallax: { dx: -6, dy: -7, dScale: 0.008 },
     whip: {
-      startFrame: 364,
-      endFrame: 374,
-      dx: 740,
-      dy: 8,
-      dScale: 0.08,
-      rotateDeg: 1.8,
+      startFrame: 365,
+      endFrame: 376,
+      dx: 900,
+      dy: 0,
+      dScale: 0.06,
+      rotateDeg: 1.4,
     },
   },
   2: {
     zIndex: 30,
-    baseScale: 1.02,
+    baseScale: 1.01,
     surface: TOKENS.aeFront,
     border: "2px solid rgba(255, 255, 255, 0.28)",
-    shadow: "0 32px 68px rgba(0, 0, 0, 0.66)",
+    shadow: "0 28px 60px rgba(0, 0, 0, 0.64)",
     settleFrames: 11,
-    parallax: { dx: -10, dy: -12, dScale: 0.015 },
+    parallax: { dx: -8, dy: -10, dScale: 0.011 },
     whip: {
-      startFrame: 360,
-      endFrame: 370,
-      dx: 740,
-      dy: 32,
-      dScale: 0.1,
-      rotateDeg: 2.4,
+      startFrame: 361,
+      endFrame: 373,
+      dx: 900,
+      dy: -16,
+      dScale: 0.07,
+      rotateDeg: 1.8,
     },
   },
 };
 
 const WINDOWS: readonly WindowSpec[] = [
-  // Tier 0 (Back-Top): Full-width Comp Viewer from stroke-animate.mp4 —
-  // frames 100% of "Restro" (R, e, s, t, r, o) unclipped with generous margins,
-  // showing ONLY the 4 selected STROKE_* layers rotating/lifting along red Bezier paths.
+  // Tier 2 (Top Full-Width Hero Workspace, y: 36..460):
+  // Function 1 — Decompose + Direct Cursor Stroke Drag (decompose-drag.mp4):
+  //   Top (264px):    THE SINGLE white "筆" Comp Viewer — 4 bamboo strokes dragged
+  //                   up-left by real AE cursor while remaining 9 stay stationary.
+  //   Bottom (158px): Full-width synced AE Timeline (SOURCE 筆 -> 13 STROKE_*).
   {
-    id: "VIEWER",
-    tier: 0,
+    id: "DECOMPOSE_DRAG",
+    tier: 2,
     hero: true,
     x: 492,
-    y: 44,
+    y: 36,
     w: 566,
-    h: 342,
-    topH: 342,
-    feed: STROKE_ANIM_FEED,
+    h: 424,
+    topH: 264,
+    feed: DECOMPOSE_DRAG_FEED,
     top: {
       kind: "single",
       pane: {
+        // Full unclipped #F7F7F7 canvas (x=525..1890, y=185..820) matching 566x264 1:1
+        roi: { x: 525, y: 185, w: 1365, h: 635 },
+        anchor: "center",
+        filter: "brightness(0.95) contrast(1.06)",
+      },
+    },
+    bottom: {
+      // Exact synced dark AE Timeline: SOURCE 筆 -> 13 STROKE_* -> 4 selected rows (all 14 rows visible)
+      roi: { x: 20, y: 942, w: 1120, h: 312 },
+      anchor: "topleft",
+    },
+    op: [10, 72],
+    settle: { dx: 34, dy: -10, dScale: 0.022 },
+  },
+
+  // Tier 1 (Middle Full-Width Dark AE Workspace, y: 476..690):
+  // Function 2 — Merge (merge-ui.mp4):
+  //   Left (300px):  Timeline collapsing 13 STROKE_* layers into 1 Ae_Restro merged shape.
+  //   Right (264px): Populated Properties ("13 layers selected" -> "Ae_Restro merged shape
+  //                  / merged geometry", strictly y <= 577 so Restro buttons at y=630 never appear).
+  {
+    id: "MERGE",
+    tier: 1,
+    x: 492,
+    y: 476,
+    w: 566,
+    h: 170,
+    topH: 170,
+    feed: MERGE_TIMELINE_FEED,
+    top: {
+      kind: "split",
+      leftW: 250,
+      left: {
+        feed: MERGE_TIMELINE_FEED,
+        roi: { x: 20, y: 845, w: 400, h: 280 },
+        anchor: "topleft",
+      },
+      right: {
+        feed: MERGE_PROPS_FEED,
+        roi: { x: 1365, y: 82, w: 620, h: 495 },
+        anchor: "topleft",
+      },
+    },
+    op: [16, 70],
+    settle: { dx: 26, dy: 4, dScale: 0.016 },
+  },
+
+  // Tier 0 (Bottom Full-Width Dark-Studio Workspace, y: 706..1036):
+  // Function 3 — Keyframed Motion on Decomposed Strokes (stroke-animate.mp4):
+  //   Top-Left (376px):  Dark-studio "Restro" wordmark (distinct non-筆 subject) with
+  //                      decomposed stroke flying & rotating along vivid red Bezier path.
+  //   Top-Right (188px): Live ticking Position & Rotation (0° -> +9°) keyframes.
+  //   Bottom (566px):    Full-width AE Timeline with moving CTI playhead & keyframes.
+  {
+    id: "STROKE_ANIM",
+    tier: 0,
+    x: 492,
+    y: 662,
+    w: 566,
+    h: 374,
+    topH: 240,
+    feed: STROKE_ANIM_FEED,
+    top: {
+      kind: "split",
+      leftW: 376,
+      left: {
         roi: { x: 472, y: 164, w: 636, h: 346 },
         anchor: "center",
         filter: "brightness(0.70) contrast(1.65) saturate(2.0)",
       },
-    },
-    bottom: {
-      roi: { x: 472, y: 164, w: 636, h: 346 },
-      anchor: "center",
-    },
-    op: [12, 74],
-    settle: { dx: 26, dy: -12, dScale: 0.02 },
-  },
-  // Tier 1 (Mid-Right): AE Properties (Layer Transform Rotation 0° -> +9° + selected
-  // Layer Contents STROKE_009/007/005/003), strictly above y=475 (zero Restro buttons).
-  {
-    id: "PROPERTIES",
-    tier: 1,
-    x: 786,
-    y: 346,
-    w: 272,
-    h: 304,
-    topH: 304,
-    feed: STROKE_ANIM_FEED,
-    top: {
-      kind: "single",
-      pane: {
+      right: {
         roi: { x: 1345, y: 80, w: 270, h: 302 },
-        anchor: "topleft",
-      },
-    },
-    bottom: {
-      roi: { x: 1345, y: 80, w: 270, h: 302 },
-      anchor: "topleft",
-    },
-    op: [12, 74],
-    settle: { dx: 36, dy: 0, dScale: 0.025 },
-  },
-  // Tier 2 (Front-Bottom): AE Timeline (STROKE_009..000 + sweeping blue CTI playhead).
-  {
-    id: "TIMELINE",
-    tier: 2,
-    x: 498,
-    y: 626,
-    w: 560,
-    h: 348,
-    topH: 0,
-    feed: STROKE_ANIM_FEED,
-    top: {
-      kind: "single",
-      pane: {
-        roi: { x: 10, y: 648, w: 1180, h: 372 },
         anchor: "topleft",
       },
     },
@@ -261,8 +304,8 @@ const WINDOWS: readonly WindowSpec[] = [
       roi: { x: 10, y: 648, w: 1180, h: 372 },
       anchor: "topleft",
     },
-    op: [12, 74],
-    settle: { dx: 44, dy: 14, dScale: 0.03 },
+    op: [14, 72],
+    settle: { dx: 20, dy: 14, dScale: 0.014 },
   },
 ];
 
@@ -298,7 +341,8 @@ const CropFeed: React.FC<{
   w: number;
   h: number;
 }> = ({ feed, pane, w, h }) => {
-  const vb = coverBox(feed, pane.roi, w, h, pane.anchor ?? "center");
+  const activeFeed = pane.feed ?? feed;
+  const vb = coverBox(activeFeed, pane.roi, w, h, pane.anchor ?? "center");
   return (
     <div
       style={{
@@ -312,9 +356,9 @@ const CropFeed: React.FC<{
     >
       <Sequence from={F_IN} durationInFrames={SEQ_DURATION} layout="none">
         <OffthreadVideo
-          src={staticFile(feed.src)}
-          trimBefore={feed.from}
-          playbackRate={feed.rate}
+          src={staticFile(activeFeed.src)}
+          trimBefore={activeFeed.from}
+          playbackRate={activeFeed.rate}
           muted
           style={{ width: "100%", height: "100%", display: "block" }}
         />
@@ -349,7 +393,7 @@ const DepthWindow: React.FC<{
     win.settle.dScale * settleRem +
     tier.parallax.dScale * travel +
     tier.whip.dScale * whip;
-  const stretchX = 1 + 0.3 * whipSpeed;
+  const stretchX = 1 + 0.28 * whipSpeed;
   const rotateDeg = tier.whip.rotateDeg * whip;
   const blurFilter =
     whipSpeed > 0.01 ? `blur(${(whipSpeed * 2.8).toFixed(1)}px)` : undefined;
@@ -359,7 +403,7 @@ const DepthWindow: React.FC<{
     (1 - seg(localFrame, win.op[1] - 4, win.op[1]));
 
   const showTop = win.topH > 0;
-  const showBottom = win.topH < win.h;
+  const showBottom = Boolean(win.bottom) && win.topH < win.h;
   const bottomH = showTop ? Math.max(0, win.h - win.topH - PANE_DIVIDER) : win.h;
 
   return (
@@ -382,7 +426,7 @@ const DepthWindow: React.FC<{
         transform: `translate3d(${dx.toFixed(2)}px, ${dy.toFixed(2)}px, 0) scale(${scale.toFixed(4)}) scaleX(${stretchX.toFixed(4)}) rotate(${rotateDeg.toFixed(3)}deg)`,
       }}
     >
-      {/* Top band: only rendered when topH > 0 */}
+      {/* Top band */}
       {showTop &&
         (win.top.kind === "split" ? (
           <>
@@ -473,8 +517,8 @@ const DepthWindow: React.FC<{
         />
       )}
 
-      {/* Bottom: Full-width dark AE Timeline pane (Layer Names + Bars) */}
-      {showBottom && (
+      {/* Bottom pane */}
+      {showBottom && win.bottom && (
         <div
           style={{
             position: "absolute",
@@ -515,9 +559,10 @@ export const SceneD: React.FC<{ t: number }> = ({ t }) => {
   const globalFrame = Math.round(t * FPS);
   const localFrame = globalFrame - F_IN;
 
-  // Stage scrim retracts cleanly across f362..f377 so f378 is 100% cleared.
-  const scrimU = seg(globalFrame, 362, 377);
-  const scrimWhip = expWhip(scrimU);
+  // Stage scrim retracts cleanly across f364..f378 in lockstep with the 3-tier
+  // whip exit so f378 is 100% cleared (zero stranded window, zero hard-pop vanish).
+  const scrimU = seg(globalFrame, 364, 377);
+  const scrimWhip = Math.min(1, expWhip(scrimU) * 1.45);
 
   const travel = aepTravel(seg(t, T0, beatToSec(32.3)), {
     head: 0.25,

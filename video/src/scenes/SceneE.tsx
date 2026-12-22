@@ -17,7 +17,6 @@ import {
   easeInCubic,
   easeInOutCubic,
   easeOutCubic,
-  expoOut,
   FPS,
   seg,
 } from "../design/timeScore.ts";
@@ -314,9 +313,9 @@ function loadE1Groups(): E1StrokeGroup[] {
       assembleDelaySec: -1 / FPS,
       assembleStaggerSec: 0.16,
       assembleDurSec: ENTER_DUR_SEC,
-      sweepDelaySec: 0,
-      sweepStaggerSec: 0.06,
-      sweepDurSec: 0.46,
+      sweepDelaySec: 0.04,
+      sweepStaggerSec: 0.08,
+      sweepDurSec: 0.54,
     },
   );
   const salesGroup = buildNewmatGroup(
@@ -332,9 +331,9 @@ function loadE1Groups(): E1StrokeGroup[] {
       assembleDelaySec: 0.06,
       assembleStaggerSec: 0.26,
       assembleDurSec: ENTER_DUR_SEC,
-      sweepDelaySec: 0.04,
-      sweepStaggerSec: 0.09,
-      sweepDurSec: 0.46,
+      sweepDelaySec: 0.1,
+      sweepStaggerSec: 0.11,
+      sweepDurSec: 0.54,
     },
   );
 
@@ -547,10 +546,10 @@ export const SceneE: React.FC<{ t: number }> = ({ t }) => {
     );
   }
 
-  const p = expoOut(clamp01((t - T_E2) / (T_LAND - T_E2)));
-  const dx = 90 * (1 - p);
-  const dy = 56 * (1 - p);
-  const scale = 1 + 0.04 * (1 - p);
+  const p = easeOutCubic(clamp01((t - T_E2) / (T_LAND - T_E2)));
+  const dx = 220 * (1 - p);
+  const dy = 68 * (1 - p);
+  const scale = 1 + 0.05 * (1 - p);
 
   return (
     <div

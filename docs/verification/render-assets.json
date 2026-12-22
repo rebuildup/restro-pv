@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-21T01:14:13.803Z",
+  "syncedAt": "2026-12-22T00:50:54.523Z",
   "source": "assets/",
   "renderTarget": "public/assets/",
   "files": [
@@ -27,6 +27,11 @@
       "path": "media/grunge.mp4",
       "bytes": 33229276,
       "sha256_16": "defcd9cdd19354c8"
+    },
+    {
+      "path": "rec/decompose-drag.mp4",
+      "bytes": 699822,
+      "sha256_16": "0e4107b472920691"
     },
     {
       "path": "rec/decompose-ops.mp4",

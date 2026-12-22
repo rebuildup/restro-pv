@@ -12,8 +12,8 @@ Left column guard (x < 455, threshold >= 0.999): PASS
   - f479: SSIM=1.000000, diffPixels=0 [PASS]
 6 Boundaries (right stage x >= 460): PASS
   - A1->A2 (B4.0) (44f->45f): delta=19.75, changed=41.8% [PASS]
-  - A2->B (B10.0) (110f->111f): delta=2.69, changed=1.9% [PASS]
-  - B->C (B16.0) (177f->178f): delta=55.49, changed=96.2% [PASS]
-  - C->D (B26.0) (289f->290f): delta=134.16, changed=96.9% [PASS]
-  - D->E (B34.0) (378f->379f): delta=12.3, changed=13.6% [PASS]
-  - E1->E2 (B40.0) (445f->446f): delta=76.31, changed=35.1% [PASS]
+  - A2->B (B10.0) (110f->111f): delta=1.04, changed=1.2% [PASS]
+  - B->C (B16.0) (177f->178f): delta=77.15, changed=96.6% [PASS]
+  - C->D (B26.0) (289f->290f): delta=132.56, changed=97.1% [PASS]
+  - D->E (B34.0) (378f->379f): delta=7.51, changed=7.7% [PASS]
+  - E1->E2 (B40.0) (445f->446f): delta=59.85, changed=27.7% [PASS]
