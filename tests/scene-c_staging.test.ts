@@ -21,9 +21,9 @@ import {
   STAGE_WORK,
 } from "../video/src/design/sceneCworks.ts";
 import {
-  SCENE_C_HOLDS,
   SCENE_C_SLOTS,
   sceneCScroll,
+  sceneCStageBoxes,
   sceneCWorkSources,
   WORK_SOURCES,
 } from "../video/src/scenes/SceneC.tsx";
@@ -73,7 +73,7 @@ test("the ribbon scrolls as one continuous linear travel, not on the beat grid",
   const total = scrollTo - scrollFrom;
   assert.ok(total > 0, "the ribbon does not travel");
   assert.equal(sceneCScroll(0), scrollFrom);
-  assert.equal(sceneCScroll(sceneLen), scrollTo);
+  assert.ok(Math.abs(sceneCScroll(sceneLen) - scrollTo) < 1e-6);
   const mid = sceneCScroll(sceneLen / 2);
   assert.ok(Math.abs(mid - (scrollFrom + total / 2)) < total * 0.05);
   let prev = -Infinity;
@@ -91,20 +91,57 @@ test("the ribbon scrolls as one continuous linear travel, not on the beat grid",
   );
 });
 
-test("several works are on screen at the same time", () => {
-  const { sceneLen, cellTops, cellH } = SCENE_C_SLOTS;
-  for (let i = 0; i <= 24; i++) {
-    const rel = (sceneLen * i) / 24;
-    const s = sceneCScroll(rel);
-    const onStage = cellTops.filter((top) => top - s < 960 && top + cellH - s > 0).length;
-    assert.ok(onStage >= 2, `only ${onStage} work(s) on stage at ${rel}s`);
+test("several works are on screen at the same time, and no lane leaves a gap", () => {
+  const { sceneLen } = SCENE_C_SLOTS;
+  for (let i = 0; i <= 96; i++) {
+    const rel = (sceneLen * i) / 96;
+    const boxes = sceneCStageBoxes(rel);
+    const onStage = boxes.filter((b) => b.top < 1080 && b.bottom > 0);
+    assert.ok(onStage.length >= 4, `only ${onStage.length} work(s) on stage at ${rel}s`);
+    for (const lane of [0, 1] as const) {
+      const tiles = boxes.filter((b) => b.lane === lane).sort((a, b) => a.top - b.top);
+      assert.ok(tiles[0].top <= 0, `lane ${lane} starts below the stage top at ${rel}s`);
+      let reach = tiles[0].bottom;
+      for (const t of tiles.slice(1)) {
+        assert.ok(t.top <= reach + 2 + 1e-6, `lane ${lane} has a gap above ${t.id} at ${rel}s`);
+        reach = Math.max(reach, t.bottom);
+      }
+      assert.ok(
+        reach >= 1080,
+        `lane ${lane} ends at ${reach}px, above the stage bottom at ${rel}s`,
+      );
+    }
   }
 });
 
-test("every work's finished form is held long enough to be read", () => {
-  assert.equal(Object.keys(SCENE_C_HOLDS).length, WORK_SOURCES.length);
-  for (const [work, hold] of Object.entries(SCENE_C_HOLDS)) {
-    assert.ok(hold >= 0.35, `${work} is only held for ${hold}s`);
+test("the last second of the scene still has works moving", () => {
+  const { sceneLen } = SCENE_C_SLOTS;
+  const before = sceneCStageBoxes(sceneLen - 1 / 24);
+  const after = sceneCStageBoxes(sceneLen);
+  for (const lane of [0, 1] as const) {
+    const a = before.filter((b) => b.lane === lane).map((b) => b.top);
+    const b = after.filter((x) => x.lane === lane).map((x) => x.top);
+    assert.notDeepEqual(a, b, `lane ${lane} is frozen in the last frame`);
+  }
+});
+
+test("every work is on stage when its finished form is reached, and stays readable", () => {
+  const { sceneLen } = SCENE_C_SLOTS;
+  const shareOnStage = (rel: number, id: string): number => {
+    const b = sceneCStageBoxes(rel).find((x) => x.id === id);
+    assert.ok(b, `${id} is missing from the stage`);
+    return (Math.min(1080, b.bottom) - Math.max(0, b.top)) / (b.bottom - b.top);
+  };
+  for (const { id, act } of sceneCStageBoxes(0)) {
+    const done = Math.min(sceneLen, act[1]);
+    assert.ok(shareOnStage(done, id) >= 0.5, `${id} is not on stage when it finishes`);
+    let heldUntil = done;
+    for (let i = 0; i <= 96; i++) {
+      const rel = (sceneLen * i) / 96;
+      if (rel >= done && shareOnStage(rel, id) >= 0.5) heldUntil = rel;
+    }
+    const need = Math.min(0.35, sceneLen - done);
+    assert.ok(heldUntil - done >= need - 1e-9, `${id} is only held for ${heldUntil - done}s`);
   }
 });
 
@@ -113,34 +150,12 @@ test("the scene opens on a sheet that is already being written", () => {
   assert.ok(SCENE_C_SLOTS.writeEnd < SCENE_C_SLOTS.sepStart);
 });
 
-test("each work's motion is timed to when that work is on stage", () => {
-  const {
-    revealStart,
-    sepStart,
-    sepEnd,
-    flyStart,
-    flyEnd,
-    flourishFrom,
-    flourishTo,
-    orbitStart,
-    orbitEnd,
-    sceneLen,
-  } = SCENE_C_SLOTS;
-  assert.ok(revealStart < sepStart);
-  assert.ok(sepStart < sepEnd);
-  assert.ok(sepEnd < flyStart);
-  assert.ok(flyStart < flyEnd);
-  assert.ok(flyEnd < flourishFrom);
-  assert.ok(flourishFrom < flourishTo);
-  assert.ok(orbitStart < orbitEnd);
-  assert.ok(orbitEnd <= sceneLen);
-
-  const sAtArrival = sceneCScroll(flyStart);
-  const top = SCENE_C_SLOTS.cellTops[3];
-  const subjectTop = top + FIELD_WORK.anchor[1] - FIELD_WORK.fitW / 2 - sAtArrival;
-  const subjectBottom = top + FIELD_WORK.anchor[1] + FIELD_WORK.fitW / 2 - sAtArrival;
-  assert.ok(subjectTop >= 0, "飛白's subject is not on stage when it arrives");
-  assert.ok(subjectBottom <= 960, "飛白's subject is cut off when it arrives");
+test("each work's action is timed inside the scene", () => {
+  const { sceneLen } = SCENE_C_SLOTS;
+  for (const { id, act } of sceneCStageBoxes(0)) {
+    assert.ok(act[0] < act[1], `${id} has an empty action window`);
+    assert.ok(act[1] <= sceneLen + 1e-9, `${id} acts after the cut`);
+  }
 });
 
 test("the strip falls back to real material and never to the brand Logo comp", () => {

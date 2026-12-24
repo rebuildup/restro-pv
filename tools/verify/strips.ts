@@ -12,8 +12,8 @@ import { PNG } from "pngjs";
 //   docs/verification/master/strip-a.webp   (A1->A2 match-cut & crossing proof)
 //   docs/verification/master/strip-ab.webp  (A2->B directional transition)
 //   docs/verification/master/strip-b.webp   (B optical plane, inset & 13-stroke burst)
-//   docs/verification/master/strip-c.webp   (C full-bleed entry, scroll & stroke motion)
-//   docs/verification/master/strip-d.webp   (D AE workflow & 3-layer whip exit)
+//   docs/verification/master/strip-c1.webp .. strip-c3.webp  (C ribbon stage, f178..f289, 4f step)
+//   docs/verification/master/strip-d1.webp .. strip-d3.webp  (D two AE windows & exit, f290..f378, 4f step)
 //   docs/verification/master/strip-e.webp   (E1 assembly, hold relief, sweep-out & E2 loop)
 //
 // Also caches full 1080x1080 PNGs in .tmp/strip-verify/frames/ for close inspection.
@@ -62,18 +62,47 @@ export const STRIP_SPECS: readonly StripSpec[] = [
     frames: [115, 121, 130, 138, 143, 152, 157, 162, 167, 174],
   },
   {
-    id: "C",
-    file: "strip-c.webp",
-    title: "Cut C full-bleed mosaic scroll, per-work stroke motion & B26.0 hard cut",
+    id: "C1",
+    file: "strip-c1.webp",
+    title: "Cut C ribbon stage f178-f214, 4f step: 10 works on stage, tiles filled with glyphs",
     cols: 5,
-    frames: [178, 184, 196, 212, 228, 244, 260, 276, 288, 290],
+    frames: [178, 182, 186, 190, 194, 198, 202, 206, 210, 214],
   },
   {
-    id: "D",
-    file: "strip-d.webp",
-    title: "Cut D real AE workflow & 3-layer staggered whip exit (2-3f step)",
+    id: "C2",
+    file: "strip-c2.webp",
+    title: "Cut C ribbon stage f218-f254, 4f step: per-work actions and camera push",
     cols: 5,
-    frames: [294, 312, 336, 352, 362, 365, 368, 371, 374, 378],
+    frames: [218, 222, 226, 230, 234, 238, 242, 246, 250, 254],
+  },
+  {
+    id: "C3",
+    file: "strip-c3.webp",
+    title: "Cut C ribbon stage f258-f289, 4f step: constant-speed tail into the B26.0 cut",
+    cols: 5,
+    frames: [258, 262, 266, 270, 274, 278, 282, 286, 289],
+  },
+  {
+    id: "D1",
+    file: "strip-d1.webp",
+    title: "Cut D f290-f326, 4f step: decompose layers appear, crown strokes dragged, merge begins",
+    cols: 5,
+    frames: [290, 294, 298, 302, 306, 310, 314, 318, 322, 326],
+  },
+  {
+    id: "D2",
+    file: "strip-d2.webp",
+    title:
+      "Cut D f330-f358, 4f step: merged shape held in Layer Contents, lower window whips first",
+    cols: 4,
+    frames: [330, 334, 338, 342, 346, 350, 354, 358],
+  },
+  {
+    id: "D3",
+    file: "strip-d3.webp",
+    title: "Cut D exit f362-f378, 4f step: upper window, then scrim; clear by f378",
+    cols: 5,
+    frames: [362, 366, 370, 374, 378],
   },
   {
     id: "E",

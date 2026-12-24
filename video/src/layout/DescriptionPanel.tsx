@@ -58,28 +58,13 @@ const B_COPY = {
 };
 
 /**
- * The C act's copy — consistent 3-tier hierarchy synced to the mosaic showcase.
+ * The C act's copy — one line of explanation for the whole showcase, so the
+ * reader can finish it while the works move.
  */
 const C_COPY = {
   label: "SHOWCASE",
   heading: ["分解した筆画で作れる", "アニメーション"],
-  variants: [
-    {
-      from: 0.0,
-      to: 1.55,
-      lines: ["書き順どおりに一画ずつ描き、", "筆画ごとに動きを与える。"],
-    },
-    {
-      from: 1.55,
-      to: 3.1,
-      lines: ["パーツの奥行きや軌道を分け、", "文字そのものを自在に変形。"],
-    },
-    {
-      from: 3.1,
-      to: 4.8,
-      lines: ["同じ筆画データから、", "多彩なモーションが生まれる。"],
-    },
-  ],
+  lines: ["筆画ごとに、順序・軌道・奥行きを", "自由に設計できる。"],
 };
 
 /** The measure of the block: the aperture's own width, minus its inset. */
@@ -161,11 +146,6 @@ export const DescriptionCopy: React.FC<{ t: number }> = ({ t }) => {
   });
   const matte = nodes.get("descMatteSlot")!.worldRect!;
 
-  const variant = inC
-    ? (C_COPY.variants.find((v) => t - C_START >= v.from && t - C_START < v.to) ??
-      C_COPY.variants[C_COPY.variants.length - 1])
-    : undefined;
-
   return (
     <div
       style={{
@@ -191,7 +171,7 @@ export const DescriptionCopy: React.FC<{ t: number }> = ({ t }) => {
         <>
           <Label>{C_COPY.label}</Label>
           <Heading lines={C_COPY.heading} />
-          {variant && <BodyLines lines={variant.lines} />}
+          <BodyLines lines={C_COPY.lines} />
         </>
       )}
     </div>

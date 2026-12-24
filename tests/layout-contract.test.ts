@@ -183,7 +183,8 @@ test("left-column copy uses decoupled AnchorRig matte slot without Scene E colli
     "LeftCopy must derive coordinates from decoupled AnchorRig",
   );
   assert.ok(src.includes("そのまま動かせる。"), "missing recovered D left copy");
-  assert.ok(src.includes("分解した筆画がレイヤーとして動く"), "missing D sub-line");
+  assert.ok(src.includes("分解：字形を筆画ごとのレイヤーへ"), "missing D sub-line: 分解");
+  assert.ok(src.includes("統合：選んだ筆画を1つの形に戻す"), "missing D sub-line: 統合");
   assert.ok(
     !src.includes("輪郭から筆画へ。"),
     "Scene E LeftCopy must yield to restored Heading [15]",

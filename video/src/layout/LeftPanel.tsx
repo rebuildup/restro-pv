@@ -114,7 +114,8 @@ export const LeftCopy: React.FC<{ t: number }> = ({ t }) => {
             letterSpacing: TYPE.tracking.body,
           }}
         >
-          分解した筆画がレイヤーとして動く
+          <div>分解：字形を筆画ごとのレイヤーへ</div>
+          <div>統合：選んだ筆画を1つの形に戻す</div>
         </div>
       </div>
     </div>
