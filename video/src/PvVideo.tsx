@@ -130,7 +130,7 @@ export const CompOnly: React.FC<{ compName?: string; raw?: boolean; unpatched?: 
           : chromeCtx;
   return (
     <div style={{ position: "relative", width: comp.width, height: comp.height, background: bg }}>
-      <CompView comp={comp} ctx={ctx} t={t} isRoot />
+      <CompView comp={comp} ctx={ctx} t={t} isRoot={bg === undefined} />
     </div>
   );
 };

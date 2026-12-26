@@ -171,10 +171,7 @@ function temporalEaseValue(
   const hx0 = f0 * dt;
   const hx1 = f1 * dt;
   const x1 = hx0;
-  let x2 = dt - hx1;
-  // AE never lets the two handles cross: the incoming handle is pushed
-  // forward to meet the outgoing one.
-  if (x2 < x1) x2 = x1;
+  const x2 = dt - hx1;
   // the handles' value offsets, from the keys' own speeds
   const y1 = v0 + o.speed * x1;
   const y2 = v1 - i.speed * (dt - x2);
@@ -183,7 +180,7 @@ function temporalEaseValue(
   const hi0 = 1;
   const cx = 3 * x1;
   const bx = 3 * (x2 - x1) - cx;
-  const ax = 1 - cx - bx;
+  const ax = dt - cx - bx;
   const sx = (t: number) => ((ax * t + bx) * t + cx) * t;
   let lo = lo0;
   let hi = hi0;

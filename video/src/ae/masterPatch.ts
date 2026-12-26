@@ -49,8 +49,40 @@ export function unpatchedMasterComp(): CompSpec | null {
   return pristineMaster;
 }
 
+// The dump captured post-expression positions at f178. AE expressions read
+// the unmodified input instead. Values from Position.valueAtTime(0, true)
+// on the 13 unkeyed Baseline layers in legacy/pv-2dc99e1.aep.
+const baselinePositions: Record<string, [number, number, number]> = {
+  "FUDE S13 (Ae_Restro merged shape)": [950.385192871094, 725.337036132812, 0],
+  "FUDE S04 (Ae_Restro part 1)": [1004.62176513672, 386.317230224609, 0],
+  "FUDE S10 (Ae_Restro part 4)": [958.077270507812, 701.119750976562, 0],
+  "FUDE S07 (Ae_Restro part 3)": [958.78125, 526.222351074219, 0],
+  "FUDE S03 (Ae_Restro part 1)": [816.614196777344, 386.820922851562, 0],
+  "FUDE S08 (Ae_Restro part 5)": [1170.6650390625, 613.496032714844, 0],
+  "FUDE S06 (Ae_Restro part 1)": [1136.19372558594, 386.462036132812, 0],
+  "FUDE S12 (STROKE_008_runs2)": [953.811157226562, 878.734741210938, 0],
+  "FUDE S11 (STROKE_007_runs2)": [954.561218261719, 788.876953125, 0],
+  "FUDE S09 (STROKE_004_runs6)": [953.254028320312, 614.045288085938, 0],
+  "FUDE S05 (STROKE_002_runs2)": [1120.18676757812, 418.055999755859, 0],
+  "FUDE S02 (STROKE_001_runs2)": [819.507446289062, 417.082305908203, 0],
+  "FUDE S01 (STROKE_000_runs5)": [699.242614746094, 403.287231445312, 0],
+};
+
+function restoreBaselinePositions(): void {
+  const baseline = GENERATED_COMPS.find((c) => c.name === "Baseline");
+  for (const [name, position] of Object.entries(baselinePositions)) {
+    const layer = baseline?.layers.find((l) => l.name === name);
+    const node = child(layer?.transform, "ADBE Position");
+    if (!node?.expression || node.keys?.length) {
+      throw new Error(`Expected an unkeyed Baseline position expression on ${name}`);
+    }
+    node.value = [...position];
+  }
+}
+
 export function applyMasterPatches(): void {
   if (applied) return;
+  restoreBaselinePositions();
   applied = true;
   const m = masterComp();
   pristineMaster = structuredClone(m);

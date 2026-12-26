@@ -32,9 +32,14 @@ const fns: Record<string, (...a: number[]) => number> = {
   },
   easeOut: (t, t1, t2, v1, v2) => {
     const u = clamp01((t - t1) / (t2 - t1));
-    return v1 + (v2 - v1) * (1 - (1 - u) * (1 - u));
+    return v1 + (v2 - v1) * easeOutProgress(u);
   },
 };
+
+// Unit start slope and zero end slope, measured on the AE Baseline release.
+export function easeOutProgress(u: number): number {
+  return u + u * u * (1 - u);
+}
 
 function clamp01(x: number) {
   return Math.min(1, Math.max(0, x));

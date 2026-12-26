@@ -17,10 +17,11 @@
 // with a velocity step (the attack ended at slope 0 and the tail began
 // at slope 1.6 — a visible kink at the join). Both faults are fixed
 // here: the recovery is measured (see aepImpulse / aepRelease and the
-// verification report in verification/goal/), and the joins are built to
+// verification report in docs/verification/master/motion.json), and the joins are built to
 // match by construction and checked by tests/easing.test.ts.
 
 import { sampleKeys } from "../ae/eval.ts";
+import { easeOutProgress } from "../ae/expr.ts";
 import type { KeySpec } from "../../../pv/types.ts";
 
 // ---------------------------------------------------------------------------
@@ -228,7 +229,7 @@ export function curveSlope(segments: CurveSegment[], u: number): number {
  * template and the dumped motion cannot drift apart.
  *
  * The evaluation is verified against After Effects' own values, frame by
- * frame, in `verification/goal/` (see the easing-parity report).
+ * frame, in `docs/verification/master/motion.json`.
  */
 const AEP_RUNS4_KEYS: KeySpec[] = [
   {
@@ -355,10 +356,7 @@ export const aepRelease = (
   if (t <= a) return 0;
   if (t >= b) return 1;
   const u = (t - a) / (b - a);
-  // AE's built-in `easeOut` — the scripting guide's preset, whose cubic
-  // Bezier control points are (0, 0) and (0.58, 1). It is verified
-  // against AE's own evaluation in verification/goal/.
-  return cubicBezierY(0, 0, u, 0.58, 1);
+  return easeOutProgress(u);
 };
 
 /** A cubic Bezier's value at the parameter whose x is `x`. */
