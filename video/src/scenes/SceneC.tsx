@@ -310,8 +310,8 @@ const MOSAIC_TILES: readonly MosaicTileSpec[] = [
     poseT: 2,
     surface: "white",
     motion: "write",
-    fitFrac: 0.8,
-    lead: 0.8,
+    fitFrac: 0.71,
+    lead: 1.45,
   },
   {
     id: "L1-kai",
@@ -335,7 +335,7 @@ const MOSAIC_TILES: readonly MosaicTileSpec[] = [
     poseT: 0.5,
     surface: "paper",
     motion: "louvers",
-    fitFrac: 0.8,
+    fitFrac: 0.71,
     lead: 2.25,
   },
   {
@@ -348,7 +348,7 @@ const MOSAIC_TILES: readonly MosaicTileSpec[] = [
     poseT: 0.5,
     surface: "white",
     motion: "loom",
-    fitFrac: 0.8,
+    fitFrac: 0.71,
     lead: 2.25,
   },
   {
@@ -361,7 +361,7 @@ const MOSAIC_TILES: readonly MosaicTileSpec[] = [
     poseT: 0.5,
     surface: "tint",
     motion: "serpentine",
-    fitFrac: 0.8,
+    fitFrac: 0.71,
     lead: 1.16,
   },
 
@@ -376,7 +376,7 @@ const MOSAIC_TILES: readonly MosaicTileSpec[] = [
     poseT: 0.5,
     surface: "paper",
     motion: "cascade",
-    fitFrac: 0.8,
+    fitFrac: 0.71,
     lead: 1.05,
   },
   {
@@ -389,7 +389,7 @@ const MOSAIC_TILES: readonly MosaicTileSpec[] = [
     poseT: 0.5,
     surface: "white",
     motion: "windEntry",
-    fitFrac: 0.8,
+    fitFrac: 0.71,
     lead: 1.3,
   },
   {
@@ -428,7 +428,7 @@ const MOSAIC_TILES: readonly MosaicTileSpec[] = [
     poseT: 0.5,
     surface: "paper",
     motion: "triad",
-    fitFrac: 0.8,
+    fitFrac: 0.71,
     lead: 1.36,
   },
 ];
@@ -773,13 +773,13 @@ const MosaicTile: React.FC<{
           tones[i] = "red";
           isAccent[i] = true;
           const wave = Math.sin(Math.PI * seg(rel, 1.36 + dotRank * 0.62, 2.14 + dotRank * 0.62));
-          transforms[i] = transformAbout(s.center, 0, -56 * (1 - p) + 38 * wave, k, (dotRank - 0.5) * 96 * wave, 1 + 0.32 * wave);
+          transforms[i] = transformAbout(s.center, 0, -56 * (1 - p) + 22 * wave, k, (dotRank - 0.5) * 96 * wave, 1 + 0.18 * wave);
         } else if (m.isHoriz) {
           const sign = m.ny < 0 ? -1 : 1;
           const p = expoOut(seg(uAct, 0.0, 0.52));
           const fold = Math.sin(Math.PI * seg(rel, 0.76 + m.ny * 0.3, 1.74 + m.ny * 0.3));
           const [cx, cy] = s.center;
-          transforms[i] = `translate(${cx}px,${cy}px) perspective(${480 / k}px) rotateY(${sign * 68 * fold}deg) translate(${-cx + sign * 48 * (1 - p) / k}px,${-cy}px)`;
+          transforms[i] = `translate(${cx}px,${cy}px) perspective(${480 / k}px) rotateY(${sign * 68 * fold}deg) translate(${-cx + sign * 19 * (1 - p) / k}px,${-cy}px)`;
         } else {
           const ribOrd = clamp01((m.nx + 1) / 2);
           const p = expoOut(seg(uAct, 0.2 + ribOrd * 0.22, 0.56 + ribOrd * 0.22));
@@ -798,12 +798,12 @@ const MosaicTile: React.FC<{
           isAccent[i] = true;
           const shuttle = Math.sin(Math.PI * seg(rel, 3.04 + rowFrac * 0.64, 3.9 + rowFrac * 0.64));
           const side = i % 2 === 0 ? 1 : -1;
-          transforms[i] = transformAbout(s.center, -84 * (1 - p) + side * 55 * shuttle, 0, k, side * 32 * shuttle, 1 + 0.4 * shuttle);
+          transforms[i] = transformAbout(s.center, -20 * (1 - p) + side * 23 * shuttle, 0, k, side * 32 * shuttle, 1 + 0.16 * shuttle);
         } else {
           const colFrac = clamp01((m.nx + 1) / 2);
           const p = expoOut(seg(uAct, colFrac * 0.32, 0.44 + colFrac * 0.32));
           tones[i] = "ink";
-          transforms[i] = transformAbout(s.center, 0, -108 * (1 - p), k);
+          transforms[i] = transformAbout(s.center, 0, -44 * (1 - p), k);
         }
         break;
       }
@@ -839,7 +839,7 @@ const MosaicTile: React.FC<{
           tones[i] = "blue";
           isAccent[i] = true;
         }
-        transforms[i] = transformAbout(s.center, -76 * (1 - p), -68 * (1 - p), k);
+        transforms[i] = transformAbout(s.center, -20 * (1 - p), -68 * (1 - p), k);
         break;
       }
       case "windEntry": {
@@ -896,15 +896,15 @@ const MosaicTile: React.FC<{
         const treeId = m.ny < -0.05 ? 0 : m.nx < 0 ? 1 : 2;
         const t0 = treeId * 0.24;
         const p = expoOut(seg(uAct, t0, t0 + 0.44));
-        const depth = 1 + 0.5 * (1 - p);
+        const depth = 1 + 0.12 * (1 - p);
         if (treeId === 0) {
           tones[i] = "red";
           isAccent[i] = true;
-          transforms[i] = transformAbout(s.center, 0, -76 * (1 - p), k, 0, depth);
+          transforms[i] = transformAbout(s.center, 0, -20 * (1 - p), k, 0, depth);
         } else if (treeId === 1) {
-          transforms[i] = transformAbout(s.center, -78 * (1 - p), 24 * (1 - p), k, -16 * (1 - p), depth);
+          transforms[i] = transformAbout(s.center, -15 * (1 - p), 24 * (1 - p), k, -16 * (1 - p), depth);
         } else {
-          transforms[i] = transformAbout(s.center, 78 * (1 - p), 24 * (1 - p), k, 16 * (1 - p), depth);
+          transforms[i] = transformAbout(s.center, 15 * (1 - p), 24 * (1 - p), k, 16 * (1 - p), depth);
         }
         break;
       }
@@ -939,7 +939,7 @@ const MosaicTile: React.FC<{
       const ord = (role.order - 1) / 11;
       const p = easeInOutCubic(seg(uAct, ord * 0.65, ord * 0.65 + 0.35));
       if (p >= 0.995) return undefined;
-      return brushRevealMask(s, role.axis, 0.06 + 0.94 * p);
+      return brushRevealMask(s, role.axis, 0.68 + 0.32 * p);
     }
     if (spec.motion === "spineStrata" && i === tile.spineIndex) {
       const p = easeOutCubic(seg(uAct, 0.0, 0.42));
@@ -1093,7 +1093,7 @@ export const SceneC: React.FC<{ t: number; leadIn?: number }> = ({
           const laneX = LANE_X[tile.spec.lane];
           const tileY = tileScreenTop(tile, rel);
           if (tileY >= WIN_H || tileY + tile.tileH <= 0) return null;
-          const push = 1 + 0.07 * clamp01(1 - (tileY + tile.tileH / 2) / WIN_H);
+          const push = 1 + 0.035 * clamp01(1 - (tileY + tile.tileH / 2) / WIN_H);
 
           return (
             <div

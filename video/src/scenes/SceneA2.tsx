@@ -125,8 +125,8 @@ const CROSSED_BARS = new Set<string>([CROSSED_BAR_TOP, CROSSED_BAR_BOT]);
 // PCA principal upward axis of STROKE_002_runs6 in bunkai comp space.
 // Kept tight and seated inside 「角」 so the red spine never floats detached.
 const HERO_AXIS: readonly [number, number] = [0.2441, -0.9698];
-const HERO_PRESS_PX = -4;
-const HERO_GLIDE_MAX_PX = 20;
+const HERO_PRESS_PX = -12;
+const HERO_GLIDE_MAX_PX = 10;
 
 // C1-smooth anticipation press (0 -> -8) and unbroken upward glide (-8 -> +36).
 const heroPressEase = hermite(0, 1, 0, 0);
@@ -138,12 +138,10 @@ const heroGlideEase = joinCurve([
 // Material palette for the darkroom architectural cutaway crossing proof
 // (matches Cut B's darkroom visual language — ZERO blue Web selection boxes).
 const DARKROOM_BG = "#0D0F14";
-const DARKROOM_BAND_TOP_COMP = 250;
-const DARKROOM_BAND_H_COMP = 225;
+const DARKROOM_BAND_TOP_COMP = 192;
+const DARKROOM_BAND_H_COMP = 284;
 const DARKROOM_BAND_LINE = "rgba(245, 245, 245, 0.24)";
 const CONTEXT_UNION_HEX = "#0A0A0A";
-const CUTAWAY_BAR_STROKE = "#F5F5F5";
-const CUTAWAY_BAR_STROKE_WIDTH = 2.6;
 
 function parseHexRgb(hex: string): [number, number, number] {
   const n = Number.parseInt(hex.replace(/^#/, ""), 16);
@@ -389,7 +387,7 @@ export const SceneA2: React.FC<{ t: number }> = ({ t }) => {
   // 「角」's crossing zone (f54..f93) — zero static 36-frame freeze.
   const scanProgress = easeOutCubic(seg(t, T_PROOF_START, T_WHIP_START));
   const bandHalfH = (DARKROOM_BAND_H_COMP / 2) * reveal;
-  const bandCenterY = DARKROOM_BAND_TOP_COMP + DARKROOM_BAND_H_COMP / 2 - 22 + 54 * scanProgress;
+  const bandCenterY = DARKROOM_BAND_TOP_COMP + DARKROOM_BAND_H_COMP / 2 - 12 + 22 * scanProgress;
   const bandTopY = bandCenterY - bandHalfH;
   const bandBotY = bandCenterY + bandHalfH;
 
@@ -502,27 +500,12 @@ export const SceneA2: React.FC<{ t: number }> = ({ t }) => {
                     strokeWidth={1.6}
                     strokeOpacity={0.42}
                   />
-                  {/* Unbroken solid #E51515 penetrating spine gliding behind/through BOTH crossing bars */}
+                  {/* Reveal both underlying bars first, then lift the complete stroke through the intersection. */}
+                  <ContourGroup paths={barTopContours} fill={TOKENS.paper} fillOpacity={0.62} />
+                  <ContourGroup paths={barBotContours} fill={TOKENS.paper} fillOpacity={0.62} />
                   <g transform={`translate(${heroDx.toFixed(2)}, ${heroDy.toFixed(2)})`}>
-                    <ContourGroup paths={heroContours} fill={TOKENS.accent} fillOpacity={1} />
+                    <ContourGroup paths={heroContours} fill={TOKENS.accent} fillOpacity={0.96} />
                   </g>
-                  {/* Crisp hollow #F5F5F5 contour bars revealing the continuous red stroke passing cleanly underneath */}
-                  <ContourGroup
-                    paths={barTopContours}
-                    fill={DARKROOM_BG}
-                    fillOpacity={0.18}
-                    stroke={CUTAWAY_BAR_STROKE}
-                    strokeWidth={CUTAWAY_BAR_STROKE_WIDTH}
-                    strokeOpacity={0.94}
-                  />
-                  <ContourGroup
-                    paths={barBotContours}
-                    fill={DARKROOM_BG}
-                    fillOpacity={0.18}
-                    stroke={CUTAWAY_BAR_STROKE}
-                    strokeWidth={CUTAWAY_BAR_STROKE_WIDTH}
-                    strokeOpacity={0.94}
-                  />
                 </svg>
               </div>
             </div>

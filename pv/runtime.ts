@@ -125,9 +125,9 @@ function __toTextDoc(p, v) {
       try {
         var jv = v[k];
         if (typeof jv === "number" && JUST[jv] !== undefined) {
-          d.justification = eval("ParagraphJustification." + JUST[jv] + "_JUSTIFY");
+          d.justification = ParagraphJustification[JUST[jv] + "_JUSTIFY"];
         } else if (typeof jv === "string") {
-          d.justification = eval("ParagraphJustification." + jv);
+          d.justification = ParagraphJustification[jv];
         } else {
           d.justification = jv;
         }
@@ -470,7 +470,7 @@ function __applyLayer(L, ls, compLayers) {
     if (ls.trackMatteType !== undefined && ls.trackMatteType !== null) {
       try {
         var tn = __TRACK_MATTE[ls.trackMatteType];
-        if (tn) L.trackMatteType = eval("TrackMatteType." + tn);
+        if (tn) L.trackMatteType = TrackMatteType[tn];
       } catch (te) { __warn("trackMatteType " + ls.trackMatteType + " on " + ls.name + ": " + __estr(te)); }
     }
     if (ls.parentIndex) {
