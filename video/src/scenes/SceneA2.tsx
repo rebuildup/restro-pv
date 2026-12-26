@@ -19,7 +19,6 @@ import {
   CUT_FRAMES,
   FPS,
   beatToSec,
-  expoOut,
 } from "../design/timeScore.ts";
 import { TOKENS } from "../design/tokens.ts";
 import { STAGE_MIN_X } from "../layout/zones.ts";
@@ -350,7 +349,9 @@ export const SceneA2: React.FC<{ t: number }> = ({ t }) => {
     A2_FOCUS_START[1] + (A2_FOCUS_END[1] - A2_FOCUS_START[1]) * zoomProgress;
 
   // Darkroom architectural cutaway band reveal (f54..f61).
-  const reveal = expoOut(seg(t, T_PROOF_START, T_REVEAL_END));
+  const reveal = easeOutCubic(seg(t, T_PROOF_START, T_REVEAL_END));
+  const uncoverTop = heroPressEase(seg(t * FPS, 60, 73));
+  const uncoverBottom = heroPressEase(seg(t * FPS, 66, 82));
 
   // Continuous living spine glide along STROKE_002_runs6's PCA curved axis
   // across f54..f93 (snappy punchy glide, zero sluggish dead hold).
@@ -500,11 +501,19 @@ export const SceneA2: React.FC<{ t: number }> = ({ t }) => {
                     strokeWidth={1.6}
                     strokeOpacity={0.42}
                   />
-                  {/* Reveal both underlying bars first, then lift the complete stroke through the intersection. */}
+                  {/* Let the two real horizontal strokes occlude the tips before lifting them away. */}
+                  <defs>
+                    <clipPath id="exposed-curve">
+                      <rect x="0" y={310 - 160 * uncoverTop} width={comp.width}
+                        height={60 + 160 * uncoverTop + 100 * uncoverBottom} />
+                    </clipPath>
+                  </defs>
                   <ContourGroup paths={barTopContours} fill={TOKENS.paper} fillOpacity={0.62} />
                   <ContourGroup paths={barBotContours} fill={TOKENS.paper} fillOpacity={0.62} />
-                  <g transform={`translate(${heroDx.toFixed(2)}, ${heroDy.toFixed(2)})`}>
-                    <ContourGroup paths={heroContours} fill={TOKENS.accent} fillOpacity={0.96} />
+                  <g clipPath="url(#exposed-curve)">
+                    <g transform={`translate(${heroDx.toFixed(2)}, ${heroDy.toFixed(2)})`}>
+                      <ContourGroup paths={heroContours} fill={TOKENS.accent} fillOpacity={0.96} />
+                    </g>
                   </g>
                 </svg>
               </div>

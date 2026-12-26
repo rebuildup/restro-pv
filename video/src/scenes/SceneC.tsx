@@ -773,7 +773,7 @@ const MosaicTile: React.FC<{
           tones[i] = "red";
           isAccent[i] = true;
           const wave = Math.sin(Math.PI * seg(rel, 1.36 + dotRank * 0.62, 2.14 + dotRank * 0.62));
-          transforms[i] = transformAbout(s.center, 0, -56 * (1 - p) + 22 * wave, k, (dotRank - 0.5) * 96 * wave, 1 + 0.18 * wave);
+          transforms[i] = transformAbout(s.center, 0, -19 * (1 - p) + 22 * wave, k, (dotRank - 0.5) * 96 * wave, 1 + 0.18 * wave);
         } else if (m.isHoriz) {
           const sign = m.ny < 0 ? -1 : 1;
           const p = expoOut(seg(uAct, 0.0, 0.52));
@@ -784,7 +784,7 @@ const MosaicTile: React.FC<{
           const ribOrd = clamp01((m.nx + 1) / 2);
           const p = expoOut(seg(uAct, 0.2 + ribOrd * 0.22, 0.56 + ribOrd * 0.22));
           tones[i] = "mid";
-          transforms[i] = transformAbout(s.center, 0, -96 * (1 - p), k);
+          transforms[i] = transformAbout(s.center, 0, -23 * (1 - p), k);
         }
         break;
       }
@@ -863,7 +863,8 @@ const MosaicTile: React.FC<{
           transforms[i] = transformAbout(s.center, 0, -28 * (1 - p), k);
         } else if (m.ny > 0.28) {
           const p = expoOut(seg(uAct, 0.14, 0.62));
-          transforms[i] = transformAbout(s.center, 0, 28 * (1 - p), k);
+          const kick = Math.sin(Math.PI * seg(rel, 1.7 + rankFrac * 0.48, 2.54 + rankFrac * 0.48));
+          transforms[i] = transformAbout(s.center, 16 * kick, 18 * (1 - p) - 20 * kick, k, 34 * kick);
         } else {
           const col = clamp01((m.nx + 1) / 2);
           const p = expoOut(seg(uAct, 0.34 + col * 0.3, 0.68 + col * 0.3));
@@ -887,7 +888,8 @@ const MosaicTile: React.FC<{
             pullback: 0,
             overshoot: 0.08,
           });
-          transforms[i] = transformAbout(s.center, sign * 14 * (1 - p), 0, k);
+          const fan = Math.sin(Math.PI * seg(rel, 2.52 + hFrac * 0.56, 3.65 + hFrac * 0.56));
+          transforms[i] = transformAbout(s.center, sign * 15 * (1 - p), 0, k, sign * 21 * fan, 1 - 0.15 * fan);
         }
         break;
       }
