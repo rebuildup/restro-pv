@@ -1,0 +1,4 @@
+schema_version: 1
+lanes:
+  fast: "bun run typecheck && bun run lint && oxlint"
+  integration: "bun run typecheck && bun run lint && oxlint && bun test tests && bun run build:jsx && bun run jsx:check && bun run test:ae"
