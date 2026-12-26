@@ -286,7 +286,7 @@ const loopStats = regionStats(png0, png479, 0, 0, 1080, 1080);
 const guardChecks = GUARD_FRAMES.map((f) => {
   const m = readPng(join(TMP_MASTER, `f${String(f).padStart(3, "0")}.png`));
   const c = readPng(join(TMP_CHROME, `f${String(f).padStart(3, "0")}.png`));
-  const st = regionStats(m, c, 0, 0, 455, 1080);
+  const st = regionStats(m, c, 0, 0, 460, 1080);
   return {
     frame: f,
     ssim: Number(st.ssim.toFixed(6)),
@@ -324,7 +324,7 @@ const proof = {
     pass: loopStats.diffPixels === 0,
   },
   leftColumnGuard: {
-    crop: "x in [0, 455), y in [0, 1080)",
+    crop: "x in [0, 460), y in [0, 1080)",
     threshold: 0.999,
     checks: guardChecks,
     pass: guardChecks.every((c) => c.pass),
@@ -341,7 +341,7 @@ const lines = [
   "=== PV-Master Integration Proof (#45) ===",
   `Contact sheet: ${proof.contactSheet} (18 frames, 6x3, 43-beat SSOT)`,
   `Loop check (f000 vs f479): SSIM=${proof.loopCheck.ssim.toFixed(6)}, diffPixels=${proof.loopCheck.diffPixels}, meanDelta=${proof.loopCheck.meanDelta.toFixed(4)} [${proof.loopCheck.pass ? "PASS" : "FAIL"}]`,
-  `Left column guard (x < 455, threshold >= 0.999): ${proof.leftColumnGuard.pass ? "PASS" : "FAIL"}`,
+  `Left column guard (x < 460, threshold >= 0.999): ${proof.leftColumnGuard.pass ? "PASS" : "FAIL"}`,
   ...guardChecks.map(
     (c) =>
       `  - f${String(c.frame).padStart(3, "0")}: SSIM=${c.ssim.toFixed(6)}, diffPixels=${c.diffPixels} [${c.pass ? "PASS" : "FAIL"}]`,

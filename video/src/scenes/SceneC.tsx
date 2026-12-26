@@ -6,7 +6,6 @@ import {
   clamp01,
   easeInOutCubic,
   easeOutCubic,
-  rampQuadratic,
   seg,
 } from "../design/easing.ts";
 import {
@@ -69,20 +68,10 @@ const cellTops = (count: number): number[] =>
 
 const SCROLL_FROM = 85;
 const SCROLL_TO = 985;
-const RAMP_HEAD = 0.12;
-
-function ribbonRamp(u: number): number {
-  const x = clamp01(u);
-  const h = RAMP_HEAD;
-  const v = 1 / (1 - h / 2);
-  if (x < h) return (v * rampQuadratic(x)) / h;
-  return v * (h / 2 + (x - h));
-}
-
 /** Continuous linear vertical travel (screen px) — exact 1:1 authority for render & holds. */
 export function sceneCScroll(rel: number): number {
   const u = clamp01(rel / SCENE_LEN);
-  return SCROLL_FROM + (SCROLL_TO - SCROLL_FROM) * ribbonRamp(u);
+  return SCROLL_FROM + (SCROLL_TO - SCROLL_FROM) * u;
 }
 
 // ---------------------------------------------------------------------------
@@ -230,8 +219,8 @@ interface MosaicTileSpec {
   surface: TileSurface;
   motion: TileMotion;
   fitFrac: number;
-  /** Active choreography start & end times (rel seconds in 0..4.67s). */
-  actWindow: readonly [number, number];
+  /** Choreography length in seconds, ending at the tile's centre-band climax. */
+  lead: number;
 }
 
 const LANE_GAP = 2;
@@ -242,6 +231,24 @@ const LANE_X: readonly [number, number] = [0, LANE_W[0] + LANE_GAP];
 /** Staggered starts so horizontal seams never align across lanes; 1:1 with sceneCScroll. */
 const LANE_BASE_Y: readonly [number, number] = [-20, -24];
 const LANE_SPEED: readonly [number, number] = [1.0, 0.5];
+/** Centre band: |tile midline - CENTRE_LINE| <= BAND_HALF keeps strokes on their final pose. */
+const CENTRE_LINE = 540;
+const BAND_HALF = 105;
+const BAND_OUT = 520;
+/** Choreography keeps running this long past the centre-band crossing. */
+const ACT_POST = 0.5;
+/** Unit directions of the depth-plane drift, cycled over the strokes. */
+const FOCUS_DIRS: readonly (readonly [number, number])[] = [
+  [-0.8, -0.6],
+  [0.9, -0.4],
+  [-0.5, 0.85],
+  [0.7, 0.7],
+  [0.2, -1],
+  [-1, 0.2],
+  [1, 0.1],
+  [-0.3, 0.95],
+];
+const FOCUS_ROT = 6;
 
 function hexToRgb01(hex: string): [number, number, number] {
   const n = Number.parseInt(hex.replace(/^#/, ""), 16);
@@ -304,7 +311,7 @@ const MOSAIC_TILES: readonly MosaicTileSpec[] = [
     surface: "white",
     motion: "write",
     fitFrac: 0.8,
-    actWindow: [-0.35, 0.45],
+    lead: 0.8,
   },
   {
     id: "L1-kai",
@@ -315,8 +322,8 @@ const MOSAIC_TILES: readonly MosaicTileSpec[] = [
     poseT: 3,
     surface: "obsidian",
     motion: "depthLock",
-    fitFrac: 0.8,
-    actWindow: [0.35, 1.7],
+    fitFrac: 0.75,
+    lead: 1.35,
   },
   {
     id: "L2-mu",
@@ -329,7 +336,7 @@ const MOSAIC_TILES: readonly MosaicTileSpec[] = [
     surface: "paper",
     motion: "louvers",
     fitFrac: 0.8,
-    actWindow: [1.3, 2.65],
+    lead: 2.25,
   },
   {
     id: "L3-ori",
@@ -342,7 +349,7 @@ const MOSAIC_TILES: readonly MosaicTileSpec[] = [
     surface: "white",
     motion: "loom",
     fitFrac: 0.8,
-    actWindow: [2.8, 4.1],
+    lead: 2.25,
   },
   {
     id: "L4-ryu",
@@ -355,7 +362,7 @@ const MOSAIC_TILES: readonly MosaicTileSpec[] = [
     surface: "tint",
     motion: "serpentine",
     fitFrac: 0.8,
-    actWindow: [3.5, 4.66],
+    lead: 1.16,
   },
 
   // ---- Lane 1: 242px Companion Plates (5 distinct works) ----
@@ -370,7 +377,7 @@ const MOSAIC_TILES: readonly MosaicTileSpec[] = [
     surface: "paper",
     motion: "cascade",
     fitFrac: 0.8,
-    actWindow: [-0.2, 0.85],
+    lead: 1.05,
   },
   {
     id: "R1-kaze",
@@ -383,7 +390,7 @@ const MOSAIC_TILES: readonly MosaicTileSpec[] = [
     surface: "white",
     motion: "windEntry",
     fitFrac: 0.8,
-    actWindow: [0.05, 1.35],
+    lead: 1.3,
   },
   {
     id: "R2-mai",
@@ -395,8 +402,8 @@ const MOSAIC_TILES: readonly MosaicTileSpec[] = [
     poseT: 0.5,
     surface: "tint",
     motion: "tierStack",
-    fitFrac: 0.78,
-    actWindow: [1.35, 2.55],
+    fitFrac: 0.73,
+    lead: 1.9,
   },
   {
     id: "R3-sho",
@@ -408,8 +415,8 @@ const MOSAIC_TILES: readonly MosaicTileSpec[] = [
     poseT: 0.5,
     surface: "white",
     motion: "spineStrata",
-    fitFrac: 0.78,
-    actWindow: [2.7, 3.95],
+    fitFrac: 0.73,
+    lead: 1.9,
   },
   {
     id: "R4-mori",
@@ -422,7 +429,7 @@ const MOSAIC_TILES: readonly MosaicTileSpec[] = [
     surface: "paper",
     motion: "triad",
     fitFrac: 0.8,
-    actWindow: [3.3, 4.66],
+    lead: 1.36,
   },
 ];
 
@@ -450,6 +457,9 @@ interface CompiledTile {
   tileW: number;
   tileH: number;
   baseTop: number;
+  act: readonly [number, number];
+  /** stage y at which the tile reaches its finished pose: the centre, or its resting place if it never gets there */
+  focusLine: number;
   comp: CompSpec;
   poseT: number;
   strokes: StrokeItem[];
@@ -625,6 +635,8 @@ function buildMosaicTiles(): CompiledTile[] {
       tileW,
       tileH,
       baseTop,
+      act: actWindowOf(baseTop, spec.lane, tileH, spec.lead),
+      focusLine: Math.max(CENTRE_LINE, stageTopAt(baseTop, spec.lane, SCENE_LEN) + tileH / 2),
       comp,
       poseT: spec.poseT,
       strokes,
@@ -688,7 +700,7 @@ const MosaicTile: React.FC<{
   const pal = SURFACE_PALETTE[spec.surface];
   const n = Math.max(1, strokes.length);
   const k = Math.max(0.0001, fit.k);
-  const [actStart, actEnd] = spec.actWindow;
+  const [actStart, actEnd] = tile.act;
   const uAct = seg(rel, actStart, actEnd);
 
   const tones: StrokeTone[] = Array.from({ length: n }, () => "ink");
@@ -727,7 +739,7 @@ const MosaicTile: React.FC<{
           pullback: 0.02,
           overshoot: 0.05,
         });
-        const inv = 1 - p;
+        const inv = 0.32 * (1 - p);
         const dx = part.dx * 1.15 * inv;
         const dy = part.dy * 1.15 * inv;
         const rot = part.rot * 0.9 * inv;
@@ -735,14 +747,15 @@ const MosaicTile: React.FC<{
         if (i === tile.kaiHeroIndex) {
           tones[i] = "red";
           isAccent[i] = true;
-          const hp = expoOut(seg(uAct, 0.38, 0.92));
+          const hp = easeInOutCubic(seg(rel, 0.06, 1.04));
+          const arc = Math.sin(Math.PI * hp);
           transforms[i] = transformAbout(
             s.center,
-            dx + 22 * (1 - hp),
-            dy - 46 * (1 - hp),
+            dx + 86 * (1 - hp) + 44 * arc,
+            dy + 148 * (1 - hp) - 38 * arc,
             k,
-            rot,
-            sc,
+            rot + 122 * (1 - hp),
+            sc + 1.65 * arc,
           );
         } else {
           tones[i] = pi === 0 ? "ink" : pi === 1 ? "mid" : "muted";
@@ -759,11 +772,14 @@ const MosaicTile: React.FC<{
           const p = expoOut(seg(uAct, 0.48 + dotRank * 0.28, 0.72 + dotRank * 0.28));
           tones[i] = "red";
           isAccent[i] = true;
-          transforms[i] = transformAbout(s.center, 0, -56 * (1 - p), k, 0, 1 + 0.14 * (1 - p));
+          const wave = Math.sin(Math.PI * seg(rel, 1.36 + dotRank * 0.62, 2.14 + dotRank * 0.62));
+          transforms[i] = transformAbout(s.center, 0, -56 * (1 - p) + 38 * wave, k, (dotRank - 0.5) * 96 * wave, 1 + 0.32 * wave);
         } else if (m.isHoriz) {
           const sign = m.ny < 0 ? -1 : 1;
           const p = expoOut(seg(uAct, 0.0, 0.52));
-          transforms[i] = transformAbout(s.center, sign * 118 * (1 - p), 0, k);
+          const fold = Math.sin(Math.PI * seg(rel, 0.76 + m.ny * 0.3, 1.74 + m.ny * 0.3));
+          const [cx, cy] = s.center;
+          transforms[i] = `translate(${cx}px,${cy}px) perspective(${480 / k}px) rotateY(${sign * 68 * fold}deg) translate(${-cx + sign * 48 * (1 - p) / k}px,${-cy}px)`;
         } else {
           const ribOrd = clamp01((m.nx + 1) / 2);
           const p = expoOut(seg(uAct, 0.2 + ribOrd * 0.22, 0.56 + ribOrd * 0.22));
@@ -780,7 +796,9 @@ const MosaicTile: React.FC<{
           const p = expoOut(seg(uAct, 0.18 + rowFrac * 0.34, 0.58 + rowFrac * 0.34));
           tones[i] = "blue";
           isAccent[i] = true;
-          transforms[i] = transformAbout(s.center, -124 * (1 - p), 0, k);
+          const shuttle = Math.sin(Math.PI * seg(rel, 3.04 + rowFrac * 0.64, 3.9 + rowFrac * 0.64));
+          const side = i % 2 === 0 ? 1 : -1;
+          transforms[i] = transformAbout(s.center, -84 * (1 - p) + side * 55 * shuttle, 0, k, side * 32 * shuttle, 1 + 0.4 * shuttle);
         } else {
           const colFrac = clamp01((m.nx + 1) / 2);
           const p = expoOut(seg(uAct, colFrac * 0.32, 0.44 + colFrac * 0.32));
@@ -834,7 +852,7 @@ const MosaicTile: React.FC<{
           const p = expoOut(seg(uAct, 0.28 + rankFrac * 0.25, 0.68 + rankFrac * 0.25));
           tones[i] = "blue";
           isAccent[i] = true;
-          transforms[i] = transformAbout(s.center, 112 * (1 - p), -12 * (1 - p), k, -9 * (1 - p));
+          transforms[i] = transformAbout(s.center, 24 * (1 - p), -12 * (1 - p), k, -9 * (1 - p));
         }
         break;
       }
@@ -842,10 +860,10 @@ const MosaicTile: React.FC<{
         // 舞 (Companion 3): 3-tier assembly — crown drops, feet rise, central comb stamps in red.
         if (m.ny < -0.25) {
           const p = expoOut(seg(uAct, 0.0, 0.46));
-          transforms[i] = transformAbout(s.center, 0, -82 * (1 - p), k);
+          transforms[i] = transformAbout(s.center, 0, -28 * (1 - p), k);
         } else if (m.ny > 0.28) {
           const p = expoOut(seg(uAct, 0.14, 0.62));
-          transforms[i] = transformAbout(s.center, 0, 82 * (1 - p), k);
+          transforms[i] = transformAbout(s.center, 0, 28 * (1 - p), k);
         } else {
           const col = clamp01((m.nx + 1) / 2);
           const p = expoOut(seg(uAct, 0.34 + col * 0.3, 0.68 + col * 0.3));
@@ -869,7 +887,7 @@ const MosaicTile: React.FC<{
             pullback: 0,
             overshoot: 0.08,
           });
-          transforms[i] = transformAbout(s.center, sign * 120 * (1 - p), 0, k);
+          transforms[i] = transformAbout(s.center, sign * 14 * (1 - p), 0, k);
         }
         break;
       }
@@ -893,6 +911,26 @@ const MosaicTile: React.FC<{
     }
   }
 
+  // Focus assembly: strokes sit on parallax depth planes while the tile is away from
+  // the stage centre and click onto the finished glyph as it crosses the centre band.
+  const focus = focusAmount(centreDyAt(tile.baseTop, spec.lane, tile.tileH, rel, tile.focusLine));
+  if (focus > 0.002) {
+    for (let i = 0; i < n; i++) {
+      const plane = ((i * 5) % n) / Math.max(1, n - 1);
+      const [ux, uy] = FOCUS_DIRS[i % FOCUS_DIRS.length];
+      const mag = focus * (spec.lane === 1 ? 6 * plane : 7 + 14 * plane);
+      const dx = (ux * mag) / k;
+      const dy = (uy * mag) / k;
+      const rot = focus * FOCUS_ROT * (i % 2 === 0 ? 1 : -1) * plane;
+      const [cx, cy] = strokes[i].center;
+      const outer =
+        `translate(${dx.toFixed(2)}px,${dy.toFixed(2)}px)` +
+        ` translate(${cx.toFixed(2)}px,${cy.toFixed(2)}px) rotate(${rot.toFixed(2)}deg)` +
+        ` translate(${(-cx).toFixed(2)}px,${(-cy).toFixed(2)}px)`;
+      transforms[i] = transforms[i] ? `${outer} ${transforms[i]}` : outer;
+    }
+  }
+
   const frameStrokes: StrokeItem[] = strokes.map((_, i) => variants[tones[i]][i]);
 
   const strokeMask = (s: StrokeItem, i: number) => {
@@ -908,7 +946,7 @@ const MosaicTile: React.FC<{
       if (p >= 0.995) return undefined;
       const [x0, y0, x1, y1] = s.bbox;
       const cx = (x0 + x1) / 2;
-      return brushRevealMask(s, { start: [cx, y0], end: [cx, y1] }, 0.06 + 0.94 * p);
+      return brushRevealMask(s, { start: [cx, y0], end: [cx, y1] }, 0.55 + 0.45 * p);
     }
     return undefined;
   };
@@ -952,10 +990,54 @@ const MosaicTile: React.FC<{
 // Scene C entry component
 // ---------------------------------------------------------------------------
 
-/** Each tile's top edge in stage px at scene time `rel`: the one placement authority for render and staging checks. */
-function tileScreenTop(tile: CompiledTile, rel: number): number {
+/** A lane tile's top edge in stage px at scene time `rel`: the one placement authority for render and staging checks. */
+function stageTopAt(baseTop: number, lane: 0 | 1, rel: number): number {
   const sy = sceneCScroll(rel) - SCROLL_FROM;
-  return tile.baseTop - sy * LANE_SPEED[tile.spec.lane];
+  return baseTop - sy * LANE_SPEED[lane];
+}
+
+function tileScreenTop(tile: CompiledTile, rel: number): number {
+  return stageTopAt(tile.baseTop, tile.spec.lane, rel);
+}
+
+/** Signed offset of a tile's midline from the centre band line at `rel`. */
+function centreDyAt(
+  baseTop: number,
+  lane: 0 | 1,
+  tileH: number,
+  rel: number,
+  line = CENTRE_LINE,
+): number {
+  return stageTopAt(baseTop, lane, rel) + tileH / 2 - line;
+}
+
+/** Scene time at which a tile's midline crosses the centre line, clamped to the scene. */
+function climaxRel(baseTop: number, lane: 0 | 1, tileH: number): number {
+  let lo = -2;
+  let hi = SCENE_LEN + 2;
+  for (let i = 0; i < 60; i++) {
+    const mid = (lo + hi) / 2;
+    if (centreDyAt(baseTop, lane, tileH, mid) > 0) lo = mid;
+    else hi = mid;
+  }
+  return Math.min(SCENE_LEN, Math.max(0, (lo + hi) / 2));
+}
+
+/** The choreography window of a tile: it ends at its centre-band climax. */
+function actWindowOf(
+  baseTop: number,
+  lane: 0 | 1,
+  tileH: number,
+  lead: number,
+): readonly [number, number] {
+  const end = Math.min(SCENE_LEN, climaxRel(baseTop, lane, tileH) + ACT_POST);
+  return [Math.max(-0.5, end - lead), end];
+}
+
+/** Focus assembly: 0 inside the centre band (strokes on their final pose), 1 far off-centre. */
+export function focusAmount(dy: number): number {
+  const x = clamp01((Math.abs(dy) - BAND_HALF) / (BAND_OUT - BAND_HALF));
+  return x * x * (3 - 2 * x);
 }
 
 /** The stage box of every work at scene time `rel` (stage px). */
@@ -973,7 +1055,7 @@ export function sceneCStageBoxes(rel: number): {
       lane: tile.spec.lane,
       top,
       bottom: top + tile.tileH,
-      act: tile.spec.actWindow,
+      act: tile.act,
     };
   });
 }

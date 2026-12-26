@@ -4,7 +4,7 @@
 // Renders representative frames of PV-Master (full comp: base + stage +
 // left guard + chrome overlay) and PV-Chrome (chrome only, no stage) and
 // asserts that the confirmed left column is pixel-identical between them.
-// Any scene content that reaches x < 455 must be invisible in the final
+// Any scene content that reaches x < 460 must be invisible in the final
 // composite — the guard/overlay planes repaint it.
 //
 //   bun tools/verify-layout.ts [--frames 12,60,...] [--out .tmp/layout-verify]
@@ -38,7 +38,7 @@ const COMPS = ["PV-Master", "PV-Chrome"] as const;
 const SSIM_THRESHOLD = 0.999;
 // Left-column crop: ends inside the 460-480 safety gap so intentional
 // bleed near the boundary is not flagged.
-const CROP = "crop=455:1080:0:0";
+const CROP = "crop=460:1080:0:0";
 
 mkdirSync(outDir, { recursive: true });
 
@@ -92,10 +92,10 @@ function leftSsim(pa: string, pb: string): number {
   const m = /All:([\d.]+)/.exec(String(r.stderr ?? ""));
   if (m) return Number(m[1]);
 
-  // Fallback when ffmpeg (or its ssim filter) is unavailable: exact pngjs SSIM over x in [0, 455).
+  // Fallback when ffmpeg (or its ssim filter) is unavailable: exact pngjs SSIM over x in [0, 460).
   const a = PNG.sync.read(readFileSync(pa));
   const b = PNG.sync.read(readFileSync(pb));
-  const w = Math.min(455, a.width, b.width);
+  const w = Math.min(460, a.width, b.width);
   const h = Math.min(a.height, b.height);
   let diff = 0;
   let sumA = 0;

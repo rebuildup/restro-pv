@@ -12,8 +12,21 @@
   - `severity`: `error` | `warning`
   - `file`: Repo-relative POSIX path
   - `line`: 1-based line number (or `null` when file/repo-scoped)
-  - `message`: Concise, deterministic failure reason
+  - `message`: Concise, deterministic failure reason (MUST NOT suggest waivers or bypasses)
+  - `action`: Concrete, imperative remediation step for `error` findings, or self-contained verification/fix hint for `warning` findings
   - `remediation_ref`: Canonical pointer into `aude-skills` (ADR / Skill / reference path)
+
+## Agent Harness Protocol (Mandatory)
+
+A `guard` block (a blocking non-zero exit; `guard check` reports rule violations and invalid/unreadable rule or waiver config with exit code `1`) is **proof of unretired technical debt** in the repository, never an external obstacle or an optional warning. `guard` acts as an execution harness that directs agents to follow `aude-skills` autonomously:
+
+1. **Follow the rule when in doubt**: Never rationalize a block as a "possible rule bug" or conservative false positive; lean toward satisfying the rule.
+2. **Fix autonomously, never punt to the user**: On `exit 1`, the agent MUST fix every blocking violation immediately (including pre-existing files), stage the fixes, and re-run `guard check` with the same target/flags until `exit 0`. Do NOT return the decision to the user, pause to wait for another agent, or defer to a follow-up PR. Only if fixing a violation itself triggers `AG-GATE-002` (protected gate-defining surface without authorization), keep the gate blocked and request explicit authorization for that specific surface edit rather than bypassing the gate. When the blocking violation is on a committed diff (e.g. AG-GATE-001 over `base..HEAD`), staging the fix does not change that diff: commit (or amend) the fixes into a new candidate containing them, then re-run `guard check` with the same target/flags against the updated candidate. Exception — frozen release candidates: when the candidate's scope/SHA is frozen by the release procedure ([adaptive-release-batching.md](https://github.com/rebuildup/aude-skills/blob/main/skills/github-delivery/references/adaptive-release-batching.md), ADR-0032), do not refresh the candidate unilaterally: report the blocking violation and obtain an explicit unfreeze or re-scope from the release coordinator first, then create the replacement candidate and re-run **all** required release gates on the changed SHA — evidence gathered for the previous SHA does not validate the replacement. Repairs to malformed or unreadable guard rule / waiver configuration are NOT escape hatches: fixing such config to restore the documented fail-closed behavior is required (see the fail-closed clause above), as long as the repair preserves rule semantics and does not weaken any rule; edits to AG-GATE-002-protected surfaces still require explicit authorization.
+3. **Forbidden escape hatches**: `--no-verify`, `--emit-baseline` / baseline recording, adding `waivers:` to `quality-profile.yaml` without an explicit user-approved Issue, or editing/weakening guard rules (semantics-preserving repairs of malformed or unreadable rule / waiver configuration are not rule edits; see item 2).
+4. **Warning / Hint (`required: false`) handling**: Warnings keep `exit 0`. Inspect findings in touched files, fix genuine defects autonomously, and proceed without asking the user if intentional.
+5. **Required CLI harness output**:
+   - On any blocking failure (every blocking non-zero exit — `guard check` emits `1` for rule violations and invalid/unreadable rule or waiver config): emit an `[AGENT HARNESS — ACTION REQUIRED]` directive block in text output and a `"harness"` object (`action: "fix_and_rerun"`, `forbidden: [...]`) in `--format json`.
+   - On warning-only runs (`exit 0` with warnings): emit an `[AGENT HINT]` directive block in text output and `"harness"` (`action: "inspect_and_proceed"`) in `--format json`.
 
 ## Waiver contract (`AG-WAIVER-001`)
 

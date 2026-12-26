@@ -106,10 +106,10 @@
     },
     "quality-gate": {
       "source": "rebuildup/aude-skills",
-      "commit": "80d7a93f20bf97d66d658c014e076a19c40047c8",
+      "commit": "73b28b946ac59269363df1d1716f982e2b8a8e41",
       "sourceType": "github",
       "skillPath": "skills/quality-gate/SKILL.md",
-      "computedHash": "9b833abb213ebfa14e12e7e2d438fa46f030ea2e0b5d400bed66af1f5fea0d37",
+      "computedHash": "02e41f03dc0bb1911912adb5178c7b4ff0cd6b3bfb2c615819c794dc0d8f6162",
       "installMode": "copy"
     },
     "security-maintenance": {

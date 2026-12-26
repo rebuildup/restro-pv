@@ -21,6 +21,7 @@ import {
   STAGE_WORK,
 } from "../video/src/design/sceneCworks.ts";
 import {
+  focusAmount,
   SCENE_C_SLOTS,
   sceneCScroll,
   sceneCStageBoxes,
@@ -183,4 +184,45 @@ test("the work sources keep their real material", () => {
   assert.deepEqual(WORK_SOURCES[2].indices, [21, 36]);
   assert.equal(WORK_SOURCES[3].comp, "NEWMAT 無 mincho");
   assert.equal(WORK_SOURCES[4].comp, "NEWMAT 龍 gothic");
+});
+
+test("strokes sit on their finished pose in the centre band and drift apart away from it", () => {
+  assert.equal(focusAmount(0), 0);
+  assert.equal(focusAmount(105), 0);
+  assert.equal(focusAmount(-105), 0);
+  assert.ok(focusAmount(300) > 0 && focusAmount(300) < 1);
+  assert.equal(focusAmount(520), 1);
+  assert.equal(focusAmount(-900), 1);
+});
+
+test("a work that crosses the stage centre finishes its action just after the crossing", () => {
+  const { sceneLen } = SCENE_C_SLOTS;
+  const steps = 960;
+  for (const { id, act } of sceneCStageBoxes(0)) {
+    let cross = -1;
+    for (let i = 0; i <= steps; i++) {
+      const rel = (sceneLen * i) / steps;
+      const b = sceneCStageBoxes(rel).find((x) => x.id === id);
+      if (b && (b.top + b.bottom) / 2 <= 540) {
+        cross = rel;
+        break;
+      }
+    }
+    if (cross <= 0) continue;
+    assert.ok(
+      act[1] >= cross - 0.05 && act[1] <= cross + 0.6,
+      `${id} ends at ${act[1]}s, crosses at ${cross}s`,
+    );
+  }
+});
+
+test("some work is mid-action on stage at every moment of the scene", () => {
+  const { sceneLen } = SCENE_C_SLOTS;
+  for (let i = 0; i <= 96; i++) {
+    const rel = (sceneLen * i) / 96;
+    const live = sceneCStageBoxes(rel).filter(
+      (b) => b.top < 1080 && b.bottom > 0 && rel >= b.act[0] && rel <= b.act[1],
+    );
+    assert.ok(live.length >= 1, `nothing is acting on stage at ${rel}s`);
+  }
 });
