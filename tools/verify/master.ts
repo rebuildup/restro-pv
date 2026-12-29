@@ -8,11 +8,13 @@ import { beatToFrame, CUT_FRAMES, STORYBOARD_BOARDS } from "../../video/src/desi
 const ROOT = join(import.meta.dirname, "..", "..");
 const VIDEO_DIR = join(ROOT, "video");
 const OUT_DIR = join(ROOT, "docs", "verification", "master");
-const TMP_MASTER = join(ROOT, ".tmp", "master-verify", "master");
-const TMP_CHROME = join(ROOT, ".tmp", "master-verify", "chrome");
+const TMP = process.env.PV_PROOF_DIR ?? join(ROOT, ".tmp", "master-verify");
+const TMP_MASTER = join(TMP, "master");
+const TMP_CHROME = join(TMP, "chrome");
 const FRESH = process.argv.includes("--fresh");
 
 if (FRESH) {
+  if (process.env.PV_PROOF_DIR) throw new Error("Use a new proof directory instead of --fresh");
   rmSync(TMP_MASTER, { recursive: true, force: true });
   rmSync(TMP_CHROME, { recursive: true, force: true });
 }
@@ -173,8 +175,9 @@ if (missingMaster.length > 0 || missingChrome.length > 0) {
   const serveUrl = await bundle({
     entryPoint: join(VIDEO_DIR, "src", "index.ts"),
     publicDir: join(ROOT, "public"),
+    enableCaching: false,
   });
-  const browser = await openBrowser("chrome");
+  const browser = await openBrowser("chrome", { chromeMode: "chrome-for-testing" });
   try {
     if (missingMaster.length > 0) {
       const comp = await selectComposition({
@@ -220,13 +223,13 @@ if (missingMaster.length > 0 || missingChrome.length > 0) {
 const sheetPaths = SHEET_FRAMES.map((s) =>
   join(TMP_MASTER, `f${String(s.frame).padStart(3, "0")}.png`),
 );
-const sheetPngTmp = join(ROOT, ".tmp", "master-verify", "contact-sheet.png");
+const sheetPngTmp = join(TMP, "contact-sheet.png");
 buildContactSheet(sheetPaths, sheetPngTmp);
 const sheetOut = join(OUT_DIR, "contact-sheet.webp");
 
 async function pngToWebpViaChrome(pngPath: string, webpPath: string): Promise<number> {
   const b64 = readFileSync(pngPath).toString("base64");
-  const browser = await openBrowser("chrome");
+  const browser = await openBrowser("chrome", { chromeMode: "chrome-for-testing" });
   try {
     const page = await (
       browser as unknown as {

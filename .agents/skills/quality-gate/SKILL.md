@@ -19,6 +19,9 @@ metadata:
 
 # Quality Gate
 
+[正本選択](https://github.com/rebuildup/aude-skills/blob/main/skills/github-delivery/references/forge.md) を先に確認する。
+
+
 ## 全体品質との接続
 
 [system-quality](https://github.com/rebuildup/aude-skills/blob/main/skills/system-quality/SKILL.md) が扱う要求保存、アンチケース排除、改善比較をproject-local gateへ接続する。必要解析と自前コード・script・設定・Skillの適用範囲を照合し、無分類・未実行を成功にしない。違反混入は固有診断による拒否を確認し、crashやtimeoutは検出成功にしない。検査・抑制・対象除外・期待値の変更は信頼された比較元と照合する。候補自身がgateを変更・迂回できるなら独立強制は未成立である。

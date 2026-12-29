@@ -4,7 +4,7 @@
 
 ## 1. Provider 非依存の原則
 
-Skill 本体が所有するのは「何が強制されていなければならないか」という不変条件であり、特定ハーネスの設定形式ではない。Claude Code 固有の `settings.json` や Stop hook 実装は adapter / template 層（[claude-stop-hook](https://github.com/rebuildup/aude-skills/blob/main/templates/quality/claude-stop-hook/README.md)）へ分離する。
+Skill 本体が所有するのは「何が強制されていなければならないか」という不変条件であり、特定ハーネスの設定形式ではない。Claude Code 固有の `settings.json` や Stop hook 実装は adapter / template 層（[claude-stop-hook](https://github.com/rebuildup/aude-skills/blob/main/templates/quality/claude-hooks/README.md)）へ分離する。
 
 ## 2. Gate 改ざん防止と多層強制
 
@@ -35,7 +35,7 @@ Skill 本体が所有するのは「何が強制されていなければなら�
 
 ## 4. Stop Hook 契約（Claude Code Adapter）
 
-Claude Code の `Stop` hook で検証スクリプトを差し戻しゲートとして使う場合は、以下の仕様差に注意する。参照実装は [claude-stop-hook](https://github.com/rebuildup/aude-skills/blob/main/templates/quality/claude-stop-hook/README.md) に置く。
+Claude Code の `Stop` hook で検証スクリプトを差し戻しゲートとして使う場合は、以下の仕様差に注意する。参照実装は [claude-stop-hook](https://github.com/rebuildup/aude-skills/blob/main/templates/quality/claude-hooks/README.md) に置く。
 
 | 終了コード | ハーネス側の挙動 |
 | --- | --- |

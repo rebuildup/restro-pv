@@ -71,12 +71,12 @@ Waivers are accepted **only** for rules marked Waiver-eligible below, and only w
 | `AG-SEC-001` | Tracked files & `.gitignore` | Committed plaintext secret files (`.env`, `.env.local`, `.env.*.local`, `*.pem`, `*.key`, `id_rsa`, `credentials.json`; excluding `.env.example` / `.env.schema`) or missing `.env` ignore rules in `.gitignore` | Not allowed | [secrets-management](https://github.com/rebuildup/aude-skills/blob/main/skills/secrets-management/SKILL.md) |
 | `AG-SEC-002` | Staged diff / tracked files | High-confidence hardcoded secret tokens, API keys, or private-key headers detected in staged changes | Not allowed | [secrets-management](https://github.com/rebuildup/aude-skills/blob/main/skills/secrets-management/SKILL.md) |
 
-### 5. Skill Lock & GitHub-only Source of Truth ([`skill-selection`](https://github.com/rebuildup/aude-skills/blob/main/skills/skill-selection/SKILL.md), [`github-delivery`](https://github.com/rebuildup/aude-skills/blob/main/skills/github-delivery/SKILL.md))
+### 5. Skill Lock & single-forge Source of Truth ([`skill-selection`](https://github.com/rebuildup/aude-skills/blob/main/skills/skill-selection/SKILL.md), [`github-delivery`](https://github.com/rebuildup/aude-skills/blob/main/skills/github-delivery/SKILL.md))
 
 | Rule ID | Target | Violation (Fail) condition | Waiver | Canonical ref |
 | --- | --- | --- | --- | --- |
 | `AG-SKILL-001` | `skills-lock.json`, `.agents/skills/`, `.gitignore` | Malformed `skills-lock.json`, unrecorded vendoring of external skill files/scripts outside declared lock/ignore boundaries, or missing `.gitignore` alignment for `--gitignore`-installed external skills | Allowed (issue + expiry) | [skill-selection](https://github.com/rebuildup/aude-skills/blob/main/skills/skill-selection/SKILL.md) |
-| `AG-SOT-001` | Repo files & Markdown | Reintroduction of deprecated non-GitHub tracker SoT configs (per [GitHub-only source of truth](https://github.com/rebuildup/aude-skills/blob/main/docs/specs/github-only-source-of-truth.md)) or broken local relative Markdown links | Allowed (issue + expiry for intentional fixture files) | [github-delivery](https://github.com/rebuildup/aude-skills/blob/main/skills/github-delivery/SKILL.md), ADR-0037 |
+| `AG-SOT-001` | Repo files & Markdown | Reintroduction of retired tracker SoT configs (per [single-forge source of truth](https://github.com/rebuildup/aude-skills/blob/main/docs/specs/github-only-source-of-truth.md)) or broken local relative Markdown links | Allowed (issue + expiry for intentional fixture files) | [github-delivery](https://github.com/rebuildup/aude-skills/blob/main/skills/github-delivery/SKILL.md), ADR-0037 |
 
 ### 6. Worktree & Build-Cache Hygiene ([`worktree-workflow`](https://github.com/rebuildup/aude-skills/blob/main/skills/worktree-workflow/SKILL.md), [`resource-efficiency`](https://github.com/rebuildup/aude-skills/blob/main/skills/resource-efficiency/SKILL.md))
 
@@ -96,7 +96,7 @@ Waivers are accepted **only** for rules marked Waiver-eligible below, and only w
 | Rule ID | Severity (`required`) | Target | Violation / Hint condition | Waiver | Canonical ref |
 | --- | --- | --- | --- | --- | --- |
 | `AG-DOC-001` | `warning` (`false`, hint) | `AGENTS.md`, `CLAUDE.md`, `.github/copilot-instructions.md` | Pre-commit hint when always-on root contract files exceed recommended context-budget threshold or contain hand-maintained full-repo file indexes | N/A (warning) | [policy-evaluation](https://github.com/rebuildup/aude-skills/blob/main/skills/policy-evaluation/SKILL.md), [onboarding](https://github.com/rebuildup/aude-skills/blob/main/skills/onboarding/SKILL.md) §2–3 |
-| `AG-DOC-002` | `error` (`true`) | `docs/adr/`, root docs & configs | Violation of canonical placement: malformed ADR filename outside `docs/adr/ADR-<number>.md`, duplicated root docs (`README.md`/`AGENTS.md` copies), or ad-hoc root config files outside `.config/<capability>.json` | Allowed (issue + expiry) | [onboarding](https://github.com/rebuildup/aude-skills/blob/main/skills/onboarding/SKILL.md) §2 |
+| `AG-DOC-002` | `error` (`true`) | `docs/adr/`, root docs & configs | Violation of canonical placement: malformed ADR filename outside `docs/adr/ADR-<number>[-<slug>].md` (optional slug: lowercase ASCII kebab-case; one canonical ADR per number — the slug is not an identifier for a distinct decision), duplicated root docs (`README.md`/`AGENTS.md` copies), or ad-hoc root config files outside `.config/<capability>.json` | Allowed (issue + expiry) | [onboarding](https://github.com/rebuildup/aude-skills/blob/main/skills/onboarding/SKILL.md) §2 |
 | `AG-PORT-001` | `error` (`true`) | Tracked source, configs, workflows, tests | Hardcoded machine/user-specific absolute paths (`/Users/<user>/`, `/home/<user>/`, `C:\Users\<user>\`) leaking local environment state | Allowed (issue + expiry for fixture strings) | [onboarding](https://github.com/rebuildup/aude-skills/blob/main/skills/onboarding/SKILL.md) §1, [sandbox-runtime](https://github.com/rebuildup/aude-skills/blob/main/skills/sandbox-runtime/SKILL.md) |
 
 ### 9. Harness Enforcement, Supervisor Boundary & Non-Interference ([`supervisor-boundary`](https://github.com/rebuildup/aude-skills/blob/main/skills/supervisor-boundary/SKILL.md), [`debug-execution`](https://github.com/rebuildup/aude-skills/blob/main/skills/debug-execution/SKILL.md), [`non-interference-execution`](https://github.com/rebuildup/aude-skills/blob/main/skills/non-interference-execution/SKILL.md), [`herdr-runtime`](https://github.com/rebuildup/aude-skills/blob/main/skills/herdr-runtime/SKILL.md))
@@ -112,3 +112,29 @@ Waivers are accepted **only** for rules marked Waiver-eligible below, and only w
 | --- | --- | --- | --- | --- | --- |
 | `AG-DEP-001` | `warning` (`false`, hint) | `mise.toml`, lockfiles, `.github/workflows/*.yml` | Pre-commit hint for unpinned tool versions (`"latest"` in `mise.toml`), missing lockfile alongside manifest, third-party GitHub Actions pinned to mutable branch (`@main`/`@master`), or missing workflow `permissions:` | N/A (warning) | [security-maintenance](https://github.com/rebuildup/aude-skills/blob/main/skills/security-maintenance/SKILL.md), [quality-gate](../SKILL.md) §8 |
 | `AG-SEC-003` | `warning` (`false`, hint) | Staged source & scripts | Pre-commit security hint for high-risk patterns (`eval(`, unsanitized shell interpolation, `dangerouslySetInnerHTML`, `chmod 777`, `--no-verify`, plaintext `http://` external endpoints) pointing to [`security-audit`](https://github.com/rebuildup/aude-skills/blob/main/skills/security-audit/SKILL.md) | N/A (warning) | [security-audit](https://github.com/rebuildup/aude-skills/blob/main/skills/security-audit/SKILL.md) |
+
+## Source native CI enforcement (#375, guard #184)
+
+For an explicitly adopted native project use the [locked delivery contract](https://github.com/rebuildup/aude-skills/blob/20c129cdf6ae4eab706b3de3d99819e18e7dfff0/skills/github-delivery/references/native-ci.md).
+GitHub YAML requirements and diagnostics continue unchanged on GitHub.
+Apply the following controls cumulatively. No waiver, severity reduction or new baseline.
+
+- AG-CI-001 requires both tracked ticket and freeze lanes. Bind verify/ticket to the
+  exact release and reviewed scope, freeze/quality to main with full suite and smoke.
+  Unknown scope requires full verification or refusal. Never omit tests to get green.
+- AG-CI-004 accepts only the supported static pull request declarations with a single
+  pinned shared producer and matching lock. Reject dynamic code, alternate triggers,
+  wrong job or base, inline success, missing or stale imports and malformed bindings.
+  The scanner reads index blobs without executing the workflow. The reviewed plan,
+  verified module bytes, allowed producer, extra checkout, immutable tool hashes and
+  actual service protection remain separate runtime requirements.
+- AG-GATE-001 and AG-GATE-002 protect deletion and changes of tracked Source gate
+  inputs relative to the comparison base. Treat gate, scope, tests and authority
+  changes as review boundaries. Never accept skipped, swallowed, stale or absent
+  checks. Inspect exit status as well as diagnostics. Never cache a verdict.
+- The trusted runner matches event head to checkout, clean index tree and reachable
+  exact base. The coordinator independently rechecks base, head, review, required
+  jobs, conversations, freeze, permissions and branch rules. Invalidate evidence
+  on any change including stack sync, rerun or pin drift. Require a new review
+  and evaluation for the new tuple. Service approvals are additional to independent
+  review. A main integration always requires a current explicit decision.

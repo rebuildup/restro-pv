@@ -9,8 +9,9 @@ import { STAGE_MIN_X } from "../layout/zones.ts";
 //   Upper window (decompose-drag.mp4): the whole 筆 in the viewer; the 13 stroke
 //     layers appear in the list, then the crown strokes are dragged out while
 //     the lower strokes stay put.
-//   Lower window (merge-ui.mp4): the 13 layers are selected, then merged into one
-//     Ae_Restro merged shape; the same list pane shows 14 rows collapse to 2.
+//   Lower window (merge-selection.mp4): the 4 selected STROKE names highlight in
+//     the layer list, then Restro: Merge collapses them into one Ae_Restro
+//     merged shape while the other 9 strokes stay unchanged.
 // Each feed is remapped piecewise-linearly from output frames to source frames,
 // so the key action lands before the exit at f359.
 // Exit order: lower window, upper window, backdrop scrim; all gone by f378.
@@ -80,7 +81,6 @@ interface WindowSpec {
   feed: FeedSpec;
   top: PaneSpec;
   bottom: PaneSpec;
-  zoomResult?: boolean;
   op: readonly [number, number];
   settle: { dx: number; dy: number; dScale: number };
 }
@@ -105,21 +105,22 @@ const DECOMPOSE_FEED: FeedSpec = {
 };
 
 const MERGE_FEED: FeedSpec = {
-  src: "assets/rec/merge-ui.mp4",
-  srcW: 2576,
-  srcH: 1456,
-  // The take holds 13 selected stroke rows from src f0 to f83, then the
-  // Restro Merge collapses them to the merged shape + [BG] in a single
-  // step at src f84, and holds the result to the end. The pre-merge
-  // hold is long enough to read the selection; the collapse lands near
-  // output f46 and the result holds until the window's exit fade.
+  src: "assets/rec/merge-selection.mp4",
+  srcW: 2560,
+  srcH: 1352,
+  // The take shows the unselected layer list, then 4 contiguous STROKE names
+  // highlight in the name column at src f25, Restro: Merge collapses them
+  // through intermediate states at src f369 to one Ae_Restro merged shape at
+  // src f372, and the result holds to the end.
   keys: [
     [0, 0],
-    [14, 20],
-    [44, 80],
-    [48, 88],
-    [72, 120],
-    [89, 131],
+    [24, 24],
+    [25, 25],
+    [46, 358],
+    [49, 367],
+    [50, 369],
+    [52, 372],
+    [89, 409],
   ],
 };
 
@@ -163,14 +164,11 @@ const TIER_MOTION: Record<DepthTier, TierMotion> = {
 // Keep room for both the lifted crown and the base of the central stroke.
 const UPPER_VIEWER: Roi = { x: 640, y: 154, w: 1120, h: 693 };
 const UPPER_LIST: Roi = { x: 40, y: 918, w: 620, h: 292 };
-const LOWER_VIEWER: Roi = { x: 374, y: 158, w: 970, h: 580 };
-// The selection evidence lives in the timeline's layer-bar column: the
-// 13 selected strokes render as red bars (src x~1050-2180, y~860-1100)
-// that collapse to the merged layer at src f84. The name column
-// (x~140-950) is cropped out because the bar highlight is the readable
-// signal; this ROI frames the time ruler plus the left part of the bar
-// block so each row stays countable at pane scale.
-const LOWER_LIST: Roi = { x: 980, y: 780, w: 760, h: 400 };
+const LOWER_VIEWER: Roi = { x: 557, y: 244, w: 1456, h: 592 };
+// The name column carries the evidence now: 4 selected STROKE names highlight
+// in place, then collapse to the single merged row while the other strokes
+// stay put.
+const LOWER_LIST: Roi = { x: 65, y: 1026, w: 320, h: 160 };
 
 const WINDOWS: readonly WindowSpec[] = [
   {
@@ -195,11 +193,11 @@ const WINDOWS: readonly WindowSpec[] = [
     y: 540,
     w: 566,
     h: 480,
-    topH: 200,
+    topH: 228,
     feed: MERGE_FEED,
     top: { roi: LOWER_VIEWER, filter: "saturate(3) contrast(1.12)" },
     bottom: { roi: LOWER_LIST, anchor: "topleft" },
-    zoomResult: true, op: [16, 70],
+    op: [16, 70],
     settle: { dx: 26, dy: 4, dScale: 0.016 },
   },
 ];
@@ -311,13 +309,11 @@ const DepthWindow: React.FC<{
     seg(localFrame, win.op[0], win.op[0] + 4) *
     (1 - seg(localFrame, win.op[1] - 4, win.op[1]));
 
-  // Move into the actual selection, keeping the corresponding layer name in view.
-  const zoom = win.zoomResult ? easeInOutCubic(seg(globalFrame, 344, 356)) : 0;
-  const topH = win.topH + 154 * zoom;
+  const topH = win.topH;
   const bottomH = win.h - topH - PANE_DIVIDER;
   const follow = easeInOutCubic(seg(globalFrame, 318, 330));
-  const list = win.hero ? { ...win.bottom, roi: { ...UPPER_LIST, y: UPPER_LIST.y + 48 * follow } } : zoom ? { ...win.bottom, roi: { ...win.bottom.roi, w: LOWER_LIST.w - 220 * zoom } } : win.bottom;
-  const viewer = win.zoomResult ? { ...win.top, roi: { ...LOWER_VIEWER, x: 859 - 290 * win.w / topH, w: 580 * win.w / topH } } : win.top;
+  const list = win.hero ? { ...win.bottom, roi: { ...UPPER_LIST, y: UPPER_LIST.y + 48 * follow } } : win.bottom;
+  const viewer = win.top;
 
   return (
     <div

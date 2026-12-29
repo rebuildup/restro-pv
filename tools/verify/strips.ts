@@ -21,11 +21,12 @@ import { PNG } from "pngjs";
 const ROOT = join(import.meta.dirname, "..", "..");
 const VIDEO_DIR = join(ROOT, "video");
 const OUT_DIR = join(ROOT, "docs", "verification", "master");
-const TMP_DIR = join(ROOT, ".tmp", "strip-verify");
+const TMP_DIR = process.env.PV_PROOF_DIR ?? join(ROOT, ".tmp", "strip-verify");
 const FRAMES_DIR = join(TMP_DIR, "frames");
 const FRESH = process.argv.includes("--fresh");
 
 if (FRESH) {
+  if (process.env.PV_PROOF_DIR) throw new Error("Use a new proof directory instead of --fresh");
   rmSync(FRAMES_DIR, { recursive: true, force: true });
 }
 mkdirSync(OUT_DIR, { recursive: true });
@@ -100,7 +101,7 @@ export const STRIP_SPECS: readonly StripSpec[] = [
     id: "D2",
     file: "strip-d2.webp",
     title:
-      "Cut D f330-f358, 4f step: merged shape held in Layer Contents, lower window whips first",
+      "Cut D f330-f358, 4f step: four selected layers become one while adjacent strokes remain",
     cols: 4,
     frames: [330, 334, 338, 342, 346, 350, 354, 358],
   },
@@ -241,7 +242,7 @@ const needed = [
 // Reuse existing fresh master-verify stills if not --fresh
 const missing = needed.filter((f) => !existsSync(framePath(f)));
 
-const browser = await openBrowser("chrome");
+const browser = await openBrowser("chrome", { chromeMode: "chrome-for-testing" });
 try {
   if (missing.length > 0) {
     console.log(`Bundling PV-Master for ${missing.length} strip/rep frames...`);

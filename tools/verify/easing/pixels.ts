@@ -49,6 +49,14 @@ const portDir = resolve(ROOT, opt("--port-dir", "verification/easing/port-raw-ma
 const portGlob = opt("--port-glob", "f*.png");
 const outPath = resolve(ROOT, opt("--out", "verification/easing/pixel-parity.json"));
 const INK_LUMA = 128;
+const nativeSet = opt("--native-set", "");
+const nativeRanges = new Map([
+  ["hero", [0, 35]],
+  ["position", [160, 191]],
+  ["ink", [160, 191]],
+]);
+const nativeRange = nativeRanges.get(nativeSet);
+if (nativeSet && !nativeRange) throw new Error(`Unknown native set: ${nativeSet}`);
 
 interface FrameStat {
   frame: number;
@@ -95,6 +103,13 @@ function loadGray(path: string): { data: Float64Array; w: number; h: number } {
       b = b * a + 255 * (1 - a);
     }
     g[i] = 0.299 * r + 0.587 * gg + 0.114 * b;
+  }
+  if (nativeRange) {
+    if (w !== DRAW_PX || h !== DRAW_PX) throw new Error(`Expected native 1080 square: ${path}`);
+    // Check the visible image, not RGB under transparent AE pixels.
+    if (!g.some((v) => v < INK_LUMA) || !g.some((v) => v >= 254)) {
+      throw new Error(`Expected ink on a white field: ${path}`);
+    }
   }
   return { data: g, w, h };
 }
@@ -304,8 +319,27 @@ function contourDistance(
 } {
   const aeEdge = contourMask(ae, w, h);
   const portEdge = contourMask(port, w, h);
-  const dtPort = distanceTransform(portEdge, w, h);
-  const dtAe = distanceTransform(aeEdge, w, h);
+  // Most edges coincide. Resolve the nearest lattice neighbours exactly
+  // and fall back to the full transform for any larger displacement.
+  function distanceTo(edge: Uint8Array) {
+    let dt: Float64Array | undefined;
+    return (i: number) => {
+      if (edge[i]) return 0;
+      if (dt) return dt[i];
+      const left = i % w > 0;
+      const right = i % w < w - 1;
+      if ((left && edge[i - 1]) || (right && edge[i + 1]) || edge[i - w] || edge[i + w]) return 1;
+      if (
+        (left && (edge[i - w - 1] || edge[i + w - 1])) ||
+        (right && (edge[i - w + 1] || edge[i + w + 1]))
+      )
+        return Math.SQRT2;
+      dt = distanceTransform(edge, w, h);
+      return dt[i];
+    };
+  }
+  const toPort = distanceTo(portEdge);
+  const toAe = distanceTo(aeEdge);
   const samples: number[] = [];
   let aeCount = 0;
   let portCount = 0;
@@ -315,7 +349,7 @@ function contourDistance(
   for (let i = 0; i < w * h; i++) {
     if (aeEdge[i]) {
       aeCount++;
-      const d = dtPort[i];
+      const d = toPort(i);
       samples.push(d);
       if (d > maxPx) {
         maxPx = d;
@@ -325,7 +359,7 @@ function contourDistance(
     }
     if (portEdge[i]) {
       portCount++;
-      const d = dtAe[i];
+      const d = toAe(i);
       samples.push(d);
       if (d > maxPx) {
         maxPx = d;
@@ -416,11 +450,13 @@ const portRe = /f(\d+)/;
 const aeByFrame = new Map<number, string>();
 for (const f of aeFiles) {
   const n = frameNum(f, aeRe);
+  if (nativeRange && aeByFrame.has(n)) throw new Error(`Duplicate AE frame ${n}`);
   if (!Number.isNaN(n)) aeByFrame.set(n, join(aeDir, f));
 }
 const portByFrame = new Map<number, string>();
 for (const f of portFiles) {
   const n = frameNum(f, portRe);
+  if (nativeRange && portByFrame.has(n)) throw new Error(`Duplicate port frame ${n}`);
   if (!Number.isNaN(n)) portByFrame.set(n, join(portDir, f));
 }
 
@@ -432,6 +468,12 @@ let frames = [...aeByFrame.keys()].filter((n) => portByFrame.has(n)).sort((a, b)
 const fMin = Number(opt("--frame-min", "-1"));
 const fMax = Number(opt("--frame-max", "999999"));
 if (fMin >= 0 || fMax < 999999) frames = frames.filter((n) => n >= fMin && n <= fMax);
+if (nativeRange) {
+  const [start, end] = nativeRange;
+  if (frames.length !== end - start + 1 || frames.some((f, i) => f !== start + i)) {
+    throw new Error(`Expected every ${nativeSet} frame ${start}-${end} on both sides`);
+  }
+}
 if (!frames.length) {
   console.error("no overlapping frame numbers between AE and port sets");
   process.exit(1);
@@ -718,11 +760,30 @@ if (frameFailureCount > 0)
 const verdict = failures.length ? "FAIL" : "PASS";
 
 mkdirSync(dirname(outPath), { recursive: true });
+if (nativeRange) {
+  const worst = finite.reduce((a, b) => (a.contour.maxDrawPx >= b.contour.maxDrawPx ? a : b));
+  const ae = loadGray(aeByFrame.get(worst.frame)!);
+  const port = loadGray(portByFrame.get(worst.frame)!);
+  // Full-size triptych: AE on white, port on white, absolute difference (no gain).
+  const image = new PNG({ width: ae.w * 3, height: ae.h });
+  for (let i = 0; i < ae.data.length; i++) {
+    const offset = 4 * (Math.floor(i / ae.w) * image.width + (i % ae.w));
+    const a = ae.data[i];
+    const b = port.data[i];
+    for (const [panel, gray] of [a, b, Math.abs(a - b)].entries()) {
+      const p = offset + panel * ae.w * 4;
+      image.data.fill(Math.round(gray), p, p + 3);
+      image.data[p + 3] = 255;
+    }
+  }
+  writeFileSync(join(dirname(outPath), `${nativeSet}-difference.png`), PNG.sync.write(image));
+}
 writeFileSync(
   outPath,
   JSON.stringify(
     {
       tolerances: TOL,
+      ...(nativeRange && { nativeSet, fps: 24, width: DRAW_PX, height: DRAW_PX, backing: "white" }),
       verdict,
       failures,
       frameFailures: frameFailures.slice(0, 200),

@@ -40,7 +40,7 @@
   - 動画: **5 MiB** 以下
   - 上限を超えるメディアは Git 履歴を肥大化させるため、圧縮・解像度調整を行うか、GitHub Release Asset または外部オブジェクトストレージへ逃がす。
 - **機械的強制**:
-  - ルールを文書だけに留めず、[`checks/gates/check-media-assets.mts`](https://github.com/rebuildup/aude-skills/blob/main/checks/gates/check-media-assets.mts)（または同等の project-local ゲート）を CI / PR チェックへ組み込み、許可外の `.png` 追加やサイズ超過メディアを fail-closed で拒否する。
+  - ルールを文書だけに留めず、[`checks/gates/media-assets.mts`](https://github.com/rebuildup/aude-skills/blob/main/checks/gates/media-assets.mts)（または同等の project-local ゲート）を CI / PR チェックへ組み込み、許可外の `.png` 追加やサイズ超過メディアを fail-closed で拒否する。
   - 例外設定ファイル `.config/media-exceptions.json` の最小スキーマ：
 
 ```json

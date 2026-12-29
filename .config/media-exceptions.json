@@ -3,6 +3,14 @@
   "maxVideoBytes": 5242880,
   "exceptions": [
     {
+      "prefix": "assets/motion/",
+      "reason": "The 1080px AE stroke plates preserve original RGBA coverage for the 0.5px contour test and production compositing."
+    },
+    {
+      "prefix": "docs/verification/easing/native/",
+      "reason": "Native reference, browser and absolute difference triptychs must retain exact PNG pixel values for contour regression review."
+    },
+    {
       "prefix": "assets/images/",
       "reason": "Lossless After Effects footage and pixel-exact thumbnail master (Ae.png, samune-master.png) require PNG"
     },

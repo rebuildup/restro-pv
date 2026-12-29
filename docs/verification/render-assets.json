@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-29T03:36:09.914Z",
+  "syncedAt": "2026-12-29T12:38:46.173Z",
   "source": "assets/",
   "renderTarget": "public/assets/",
   "files": [
@@ -29,6 +29,506 @@
       "sha256_16": "defcd9cdd19354c8"
     },
     {
+      "path": "motion/hero/g0/f0.png",
+      "bytes": 39465,
+      "sha256_16": "5b40e9d1b93afb49"
+    },
+    {
+      "path": "motion/hero/g0/f1.png",
+      "bytes": 39517,
+      "sha256_16": "2af048d6f4c3ce08"
+    },
+    {
+      "path": "motion/hero/g0/f2.png",
+      "bytes": 39583,
+      "sha256_16": "75f16d9c415d9416"
+    },
+    {
+      "path": "motion/hero/g0/f3.png",
+      "bytes": 40227,
+      "sha256_16": "868322e2abec8920"
+    },
+    {
+      "path": "motion/hero/g0/f4.png",
+      "bytes": 40488,
+      "sha256_16": "45e4299911641704"
+    },
+    {
+      "path": "motion/hero/g0/f5.png",
+      "bytes": 40971,
+      "sha256_16": "e6b7d340b9d73a6e"
+    },
+    {
+      "path": "motion/hero/g0/f6.png",
+      "bytes": 41279,
+      "sha256_16": "8ce02e57ebff63a8"
+    },
+    {
+      "path": "motion/hero/g0/f7.png",
+      "bytes": 43698,
+      "sha256_16": "b79c5229c7d34560"
+    },
+    {
+      "path": "motion/hero/g1/f10.png",
+      "bytes": 41187,
+      "sha256_16": "d5039d73300ea725"
+    },
+    {
+      "path": "motion/hero/g1/f11.png",
+      "bytes": 41232,
+      "sha256_16": "830ee6edb60dd504"
+    },
+    {
+      "path": "motion/hero/g1/f12.png",
+      "bytes": 41052,
+      "sha256_16": "fb462e36e6b7323c"
+    },
+    {
+      "path": "motion/hero/g1/f13.png",
+      "bytes": 41165,
+      "sha256_16": "7d32339ef3898842"
+    },
+    {
+      "path": "motion/hero/g1/f14.png",
+      "bytes": 40267,
+      "sha256_16": "b1509bd1aef27b83"
+    },
+    {
+      "path": "motion/hero/g1/f15.png",
+      "bytes": 40307,
+      "sha256_16": "da8c8747fde40eed"
+    },
+    {
+      "path": "motion/hero/g1/f8.png",
+      "bytes": 42443,
+      "sha256_16": "b03f8e658180ca75"
+    },
+    {
+      "path": "motion/hero/g1/f9.png",
+      "bytes": 41617,
+      "sha256_16": "e129e2dee2d2f3ad"
+    },
+    {
+      "path": "motion/hero/g2/f16.png",
+      "bytes": 40187,
+      "sha256_16": "80b86449c808f6f5"
+    },
+    {
+      "path": "motion/hero/g2/f17.png",
+      "bytes": 39852,
+      "sha256_16": "9143ff5a051b0ec6"
+    },
+    {
+      "path": "motion/hero/g2/f18.png",
+      "bytes": 39616,
+      "sha256_16": "e749f14e63a0e9a8"
+    },
+    {
+      "path": "motion/hero/g2/f19.png",
+      "bytes": 39315,
+      "sha256_16": "d018f1d010be4b75"
+    },
+    {
+      "path": "motion/hero/g2/f20.png",
+      "bytes": 39059,
+      "sha256_16": "36d6be773b7c8786"
+    },
+    {
+      "path": "motion/hero/g2/f21.png",
+      "bytes": 38755,
+      "sha256_16": "057bf785f482e44b"
+    },
+    {
+      "path": "motion/hero/g2/f22.png",
+      "bytes": 38606,
+      "sha256_16": "283ba3037bf344ba"
+    },
+    {
+      "path": "motion/hero/g2/f23.png",
+      "bytes": 38385,
+      "sha256_16": "579e253f80817381"
+    },
+    {
+      "path": "motion/hero/g3/f24.png",
+      "bytes": 38115,
+      "sha256_16": "559e3693aa0d6b75"
+    },
+    {
+      "path": "motion/hero/g3/f25.png",
+      "bytes": 37941,
+      "sha256_16": "617b004046834d13"
+    },
+    {
+      "path": "motion/hero/g3/f26.png",
+      "bytes": 37420,
+      "sha256_16": "465d7db81b054f02"
+    },
+    {
+      "path": "motion/hero/g3/f27.png",
+      "bytes": 37162,
+      "sha256_16": "8f7110a077af9794"
+    },
+    {
+      "path": "motion/hero/g3/f28.png",
+      "bytes": 36911,
+      "sha256_16": "7c85250f470b5539"
+    },
+    {
+      "path": "motion/hero/g3/f29.png",
+      "bytes": 36802,
+      "sha256_16": "2cbcaf3394e5fbdc"
+    },
+    {
+      "path": "motion/hero/g3/f30.png",
+      "bytes": 36507,
+      "sha256_16": "31ecfc44b8b0ba79"
+    },
+    {
+      "path": "motion/hero/g3/f31.png",
+      "bytes": 36439,
+      "sha256_16": "ab85ec88a4e4034b"
+    },
+    {
+      "path": "motion/hero/g4/f32.png",
+      "bytes": 36264,
+      "sha256_16": "da238c5f6efb879e"
+    },
+    {
+      "path": "motion/hero/g4/f33.png",
+      "bytes": 36138,
+      "sha256_16": "67d82a7d0437669c"
+    },
+    {
+      "path": "motion/hero/g4/f34.png",
+      "bytes": 35824,
+      "sha256_16": "53260ec761bc1e35"
+    },
+    {
+      "path": "motion/hero/g4/f35.png",
+      "bytes": 35591,
+      "sha256_16": "6eeed45a817cde59"
+    },
+    {
+      "path": "motion/ink/g20/f160.png",
+      "bytes": 5466,
+      "sha256_16": "37c3d23138e27723"
+    },
+    {
+      "path": "motion/ink/g20/f161.png",
+      "bytes": 6065,
+      "sha256_16": "5ab108013fec786c"
+    },
+    {
+      "path": "motion/ink/g20/f162.png",
+      "bytes": 6694,
+      "sha256_16": "327b8208d3b16f53"
+    },
+    {
+      "path": "motion/ink/g20/f163.png",
+      "bytes": 7276,
+      "sha256_16": "179bbbacc009e033"
+    },
+    {
+      "path": "motion/ink/g20/f164.png",
+      "bytes": 7942,
+      "sha256_16": "ae1f942ae89e7dba"
+    },
+    {
+      "path": "motion/ink/g20/f165.png",
+      "bytes": 12566,
+      "sha256_16": "9880577932d0a243"
+    },
+    {
+      "path": "motion/ink/g20/f166.png",
+      "bytes": 15840,
+      "sha256_16": "022247ab1762ad69"
+    },
+    {
+      "path": "motion/ink/g20/f167.png",
+      "bytes": 15840,
+      "sha256_16": "022247ab1762ad69"
+    },
+    {
+      "path": "motion/ink/g21/f168.png",
+      "bytes": 15840,
+      "sha256_16": "022247ab1762ad69"
+    },
+    {
+      "path": "motion/ink/g21/f169.png",
+      "bytes": 15840,
+      "sha256_16": "022247ab1762ad69"
+    },
+    {
+      "path": "motion/ink/g21/f170.png",
+      "bytes": 15840,
+      "sha256_16": "022247ab1762ad69"
+    },
+    {
+      "path": "motion/ink/g21/f171.png",
+      "bytes": 15840,
+      "sha256_16": "022247ab1762ad69"
+    },
+    {
+      "path": "motion/ink/g21/f172.png",
+      "bytes": 16049,
+      "sha256_16": "f24819b18e7c2d96"
+    },
+    {
+      "path": "motion/ink/g21/f173.png",
+      "bytes": 16014,
+      "sha256_16": "c27e72300ab153d1"
+    },
+    {
+      "path": "motion/ink/g21/f174.png",
+      "bytes": 16248,
+      "sha256_16": "dcde332cc6965f92"
+    },
+    {
+      "path": "motion/ink/g21/f175.png",
+      "bytes": 16472,
+      "sha256_16": "5fe418bcb28dd47e"
+    },
+    {
+      "path": "motion/ink/g22/f176.png",
+      "bytes": 16566,
+      "sha256_16": "adea95637f4db7d3"
+    },
+    {
+      "path": "motion/ink/g22/f177.png",
+      "bytes": 16653,
+      "sha256_16": "e253d60ca593dfe2"
+    },
+    {
+      "path": "motion/ink/g22/f178.png",
+      "bytes": 16657,
+      "sha256_16": "2801608f71ad153b"
+    },
+    {
+      "path": "motion/ink/g22/f179.png",
+      "bytes": 16503,
+      "sha256_16": "671c0790535c7c02"
+    },
+    {
+      "path": "motion/ink/g22/f180.png",
+      "bytes": 16328,
+      "sha256_16": "438f099fba2db954"
+    },
+    {
+      "path": "motion/ink/g22/f181.png",
+      "bytes": 16205,
+      "sha256_16": "c05f4729d039653e"
+    },
+    {
+      "path": "motion/ink/g22/f182.png",
+      "bytes": 16159,
+      "sha256_16": "b130cc6daa30e03d"
+    },
+    {
+      "path": "motion/ink/g22/f183.png",
+      "bytes": 16155,
+      "sha256_16": "c3f6b54e5e09bc4e"
+    },
+    {
+      "path": "motion/ink/g23/f184.png",
+      "bytes": 16155,
+      "sha256_16": "c3f6b54e5e09bc4e"
+    },
+    {
+      "path": "motion/ink/g23/f185.png",
+      "bytes": 16155,
+      "sha256_16": "c3f6b54e5e09bc4e"
+    },
+    {
+      "path": "motion/ink/g23/f186.png",
+      "bytes": 16155,
+      "sha256_16": "c3f6b54e5e09bc4e"
+    },
+    {
+      "path": "motion/ink/g23/f187.png",
+      "bytes": 16155,
+      "sha256_16": "c3f6b54e5e09bc4e"
+    },
+    {
+      "path": "motion/ink/g23/f188.png",
+      "bytes": 16155,
+      "sha256_16": "c3f6b54e5e09bc4e"
+    },
+    {
+      "path": "motion/ink/g23/f189.png",
+      "bytes": 16155,
+      "sha256_16": "c3f6b54e5e09bc4e"
+    },
+    {
+      "path": "motion/ink/g23/f190.png",
+      "bytes": 16155,
+      "sha256_16": "c3f6b54e5e09bc4e"
+    },
+    {
+      "path": "motion/ink/g23/f191.png",
+      "bytes": 16155,
+      "sha256_16": "c3f6b54e5e09bc4e"
+    },
+    {
+      "path": "motion/position/g20/f160.png",
+      "bytes": 18568,
+      "sha256_16": "fda05d78b38220ad"
+    },
+    {
+      "path": "motion/position/g20/f161.png",
+      "bytes": 18568,
+      "sha256_16": "fda05d78b38220ad"
+    },
+    {
+      "path": "motion/position/g20/f162.png",
+      "bytes": 18568,
+      "sha256_16": "fda05d78b38220ad"
+    },
+    {
+      "path": "motion/position/g20/f163.png",
+      "bytes": 18568,
+      "sha256_16": "fda05d78b38220ad"
+    },
+    {
+      "path": "motion/position/g20/f164.png",
+      "bytes": 18568,
+      "sha256_16": "fda05d78b38220ad"
+    },
+    {
+      "path": "motion/position/g20/f165.png",
+      "bytes": 18568,
+      "sha256_16": "fda05d78b38220ad"
+    },
+    {
+      "path": "motion/position/g20/f166.png",
+      "bytes": 18568,
+      "sha256_16": "fda05d78b38220ad"
+    },
+    {
+      "path": "motion/position/g20/f167.png",
+      "bytes": 18568,
+      "sha256_16": "fda05d78b38220ad"
+    },
+    {
+      "path": "motion/position/g21/f168.png",
+      "bytes": 18568,
+      "sha256_16": "fda05d78b38220ad"
+    },
+    {
+      "path": "motion/position/g21/f169.png",
+      "bytes": 18568,
+      "sha256_16": "fda05d78b38220ad"
+    },
+    {
+      "path": "motion/position/g21/f170.png",
+      "bytes": 18568,
+      "sha256_16": "fda05d78b38220ad"
+    },
+    {
+      "path": "motion/position/g21/f171.png",
+      "bytes": 18568,
+      "sha256_16": "fda05d78b38220ad"
+    },
+    {
+      "path": "motion/position/g21/f172.png",
+      "bytes": 18844,
+      "sha256_16": "909b8350ffe6efc4"
+    },
+    {
+      "path": "motion/position/g21/f173.png",
+      "bytes": 18750,
+      "sha256_16": "61f6047e31e51dd8"
+    },
+    {
+      "path": "motion/position/g21/f174.png",
+      "bytes": 19137,
+      "sha256_16": "29d06066b3030770"
+    },
+    {
+      "path": "motion/position/g21/f175.png",
+      "bytes": 19225,
+      "sha256_16": "588f059530f99571"
+    },
+    {
+      "path": "motion/position/g22/f176.png",
+      "bytes": 19306,
+      "sha256_16": "d31b8c69d178c386"
+    },
+    {
+      "path": "motion/position/g22/f177.png",
+      "bytes": 19361,
+      "sha256_16": "ab892685e677513e"
+    },
+    {
+      "path": "motion/position/g22/f178.png",
+      "bytes": 19364,
+      "sha256_16": "6232126bc0111eb1"
+    },
+    {
+      "path": "motion/position/g22/f179.png",
+      "bytes": 19243,
+      "sha256_16": "afd6e8e92e8b3596"
+    },
+    {
+      "path": "motion/position/g22/f180.png",
+      "bytes": 19040,
+      "sha256_16": "476cfb80fd51625f"
+    },
+    {
+      "path": "motion/position/g22/f181.png",
+      "bytes": 19040,
+      "sha256_16": "782ef615f153af19"
+    },
+    {
+      "path": "motion/position/g22/f182.png",
+      "bytes": 19058,
+      "sha256_16": "aecc51b2a9549f50"
+    },
+    {
+      "path": "motion/position/g22/f183.png",
+      "bytes": 19093,
+      "sha256_16": "106568455295d147"
+    },
+    {
+      "path": "motion/position/g23/f184.png",
+      "bytes": 19093,
+      "sha256_16": "106568455295d147"
+    },
+    {
+      "path": "motion/position/g23/f185.png",
+      "bytes": 19093,
+      "sha256_16": "106568455295d147"
+    },
+    {
+      "path": "motion/position/g23/f186.png",
+      "bytes": 19093,
+      "sha256_16": "106568455295d147"
+    },
+    {
+      "path": "motion/position/g23/f187.png",
+      "bytes": 19093,
+      "sha256_16": "106568455295d147"
+    },
+    {
+      "path": "motion/position/g23/f188.png",
+      "bytes": 19093,
+      "sha256_16": "106568455295d147"
+    },
+    {
+      "path": "motion/position/g23/f189.png",
+      "bytes": 19093,
+      "sha256_16": "106568455295d147"
+    },
+    {
+      "path": "motion/position/g23/f190.png",
+      "bytes": 19093,
+      "sha256_16": "106568455295d147"
+    },
+    {
+      "path": "motion/position/g23/f191.png",
+      "bytes": 19093,
+      "sha256_16": "106568455295d147"
+    },
+    {
       "path": "rec/decompose-drag.mp4",
       "bytes": 699822,
       "sha256_16": "0e4107b472920691"
@@ -42,6 +542,11 @@
       "path": "rec/decompose-take2.mp4",
       "bytes": 458072,
       "sha256_16": "fbf9e00ad711d585"
+    },
+    {
+      "path": "rec/merge-selection.mp4",
+      "bytes": 637689,
+      "sha256_16": "1d98334cc6517a8b"
     },
     {
       "path": "rec/merge-ui.mp4",

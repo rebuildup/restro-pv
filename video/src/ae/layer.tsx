@@ -280,11 +280,56 @@ export function CompView({ comp, ctx, t, isRoot = false }: { comp: CompSpec; ctx
     shapeRun = [];
     unionFills = [];
   };
+  // Production plates: on exact 24fps frame boundaries, the fully-verified
+  // stroke sets can be swapped for their baked production render instead of
+  // re-rasterizing 13-16 vector layers. Off-grid times and any partially
+  // missing set fall back to the normal SVG path below.
+  const frame = Math.round(t * 24);
+  const onFrame = Math.abs(t * 24 - frame) < 1e-6;
+  const hero = comp.name === "master" && frame >= 0 && frame <= 35;
+  const baseline = comp.name === "Baseline" && frame >= 160 && frame <= 191;
+  const targets = hero || baseline
+    ? layers.filter((l) => (hero ? l.index >= 239 && l.index <= 254 : /^FUDE S\d+/.test(l.name)))
+    : [];
+  const declaredMasks = (l: LayerSpec) =>
+    children(l.masks).filter((m) => m.matchName === "ADBE Mask Atom").length;
+  const usePlate =
+    onFrame &&
+    targets.length === (hero ? 16 : 13) &&
+    targets.every(
+      (l) =>
+        layerVisible(l, comp, t) &&
+        (!ctx.layerFilter || ctx.layerFilter(comp, l, t)) &&
+        (hero || worldMatrix(l, layers, t).opacity === 1),
+    );
+  const plate = hero
+    ? "hero"
+    : targets.every((l) => declaredMasks(l) === 0)
+      ? "position"
+      : targets.every((l) => declaredMasks(l) > 0)
+        ? "ink"
+        : null;
   for (let i = layers.length - 1; i >= 0; i--) {
     const layer = layers[i];
     if (!layerVisible(layer, comp, t)) continue;
     if (ctx.layerFilter && !ctx.layerFilter(comp, layer, t)) continue;
     if (layer.isTrackMatte) continue; // consumed as matte; not drawn
+    // Plate swap: the set's deepest member emits the baked render once; every
+    // other member is skipped. Anything outside the verified set renders natively.
+    if (usePlate && plate && targets.includes(layer)) {
+      if (layer === targets[targets.length - 1]) {
+        flushShapeRun();
+        rendered.push(
+          <Img
+            key={`${plate}-${frame}`}
+            src={staticFile(`assets/motion/${plate}/g${Math.floor(frame / 8)}/f${frame}.png`)}
+            decoding="sync"
+            style={{ position: "absolute", left: 0, top: 0, width: 1080, height: 1080 }}
+          />,
+        );
+      }
+      continue;
+    }
     const { css, opacity, screen } = layerScreenMatrix(comp, layers, layer, t, ctx.camera);
     const evaledMasks = maskPaths(layer.masks, t);
     const masks =

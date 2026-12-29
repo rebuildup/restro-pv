@@ -23,7 +23,7 @@
 //
 // An excess is recorded as a MISS and is never called a reproduction.
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
-import { dirname, resolve } from "node:path";
+import { dirname, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { GENERATED_COMPS } from "../../../pv/generated/index.ts";
 import { child, evalNum, evalVec } from "../../../video/src/ae/eval.ts";
@@ -82,6 +82,23 @@ if (!existsSync(referencePath)) {
 }
 
 const ref = JSON.parse(readFileSync(referencePath, "utf8")) as Ref;
+const motionPath = opt("--motion", "");
+const motion = motionPath
+  ? (JSON.parse(readFileSync(resolve(ROOT, motionPath), "utf8")) as {
+      fps: number;
+      firstFrame: number;
+      sha256: string;
+      series: { layer: string; field: string; ae: number[] }[];
+    })
+  : null;
+if (
+  motion &&
+  (motion.fps !== 24 ||
+    motion.firstFrame !== 0 ||
+    motion.sha256 !== "d562a9c85bb4a6558095025f6988cd05b805f9ede30e796151e61a0f9e168c7b")
+) {
+  throw new Error("Motion samples must match the 24fps source project");
+}
 applyMasterPatches();
 const comp = masterComp();
 
@@ -165,8 +182,9 @@ for (const f of ref.frames ?? []) {
   for (const [name, want] of Object.entries(f.layers ?? {})) {
     const m = /^STROKE_(\d+)_runs[456]$/.exec(name);
     if (!m) continue;
-    const index = 239 + Number(m[1]);
-    const got = portLayer(index, f.t);
+    const layer = comp.layers.find((l) => l.index >= 239 && l.index <= 254 && l.name === name);
+    if (!layer) continue;
+    const got = portLayer(layer.index, f.t);
     if (!got) continue;
     if (want.pos0 !== undefined && want.pos0 !== null && got.pos0 !== null) {
       record(f.f, f.t, name, "pos0", want.pos0, got.pos0, TOL.positionPx);
@@ -184,8 +202,21 @@ for (const f of ref.frames ?? []) {
   if (f.null) {
     const got = portNull("Null 3 (runs4)", f.t);
     if (got) {
-      record(f.f, f.t, "Null 3 (runs4)", "rotY", f.null.rotY as number, got.rotY, TOL.rotationDeg);
-      record(f.f, f.t, "Null 3 (runs4)", "rotX", f.null.rotX as number, got.rotX, TOL.rotationDeg);
+      for (const field of ["rotY", "rotX"] as const) {
+        const sample = motion?.series.find(
+          (s) => s.layer === "Null 3 (runs4)" && s.field === field,
+        );
+        const value = f.null[field] ?? sample?.ae[f.f];
+        record(
+          f.f,
+          f.t,
+          "Null 3 (runs4)",
+          field,
+          typeof value === "number" ? value : null,
+          got[field],
+          TOL.rotationDeg,
+        );
+      }
     }
   }
 }
@@ -193,7 +224,7 @@ for (const f of ref.frames ?? []) {
 // ---- the Baseline release --------------------------------------------------
 for (const f of ref.baselineFrames ?? []) {
   for (const [name, want] of Object.entries(f.layers ?? {})) {
-    const m = /^FUDE S(\d+)$/.exec(name);
+    const m = /^FUDE S(\d+)\b/.exec(name);
     if (!m) continue;
     // The Baseline comp is a separate comp in the dump; its layers are
     // reached through the comp map.
@@ -214,14 +245,16 @@ for (const f of ref.baselineFrames ?? []) {
 // ---- the report ------------------------------------------------------------
 const over = series.filter((s) => s.over);
 const diffs = series.map((s) => s.diff).filter((d): d is number => d !== null);
-const maxDiff = diffs.length ? Math.max(...diffs) : 0;
-const maxAt = series.find((s) => s.diff === maxDiff) ?? null;
+const maxDiff = diffs.length ? Math.max(...diffs) : null;
+const maxAt = maxDiff === null ? null : series.find((s) => s.diff === maxDiff);
 
 const report = {
   schema: "restro-pv.easing-parity.v1",
-  reference: referencePath.replace(ROOT + "/", ""),
+  reference: relative(ROOT, referencePath).replaceAll("\\", "/"),
+  ...(motion && { motion: relative(ROOT, resolve(ROOT, motionPath)).replaceAll("\\", "/") }),
   tolerances: TOL,
-  compared: series.length,
+  compared: diffs.length,
+  missing: series.length - diffs.length,
   overTolerance: over.length,
   maxDifference: maxDiff,
   maxDifferenceAt: maxAt
@@ -241,10 +274,14 @@ const report = {
 mkdirSync(dirname(outPath), { recursive: true });
 writeFileSync(outPath, JSON.stringify(report, null, 2));
 console.log(
-  `compared ${series.length} values; ${over.length} over tolerance; max difference ${maxDiff}` +
+  `compared ${diffs.length} values; ${over.length} over tolerance; max difference ${maxDiff}` +
     (maxAt ? ` at frame ${maxAt.frame} (${maxAt.layer}.${maxAt.field})` : ""),
 );
 console.log("written: " + outPath);
+if (!diffs.length || diffs.length !== series.length) {
+  console.error("Incomplete AE samples; missing values cannot establish parity.");
+  process.exitCode = 1;
+}
 if (over.length) {
   console.log("NOT a reproduction: " + over.length + " values exceed the tolerance.");
   process.exitCode = 1;
