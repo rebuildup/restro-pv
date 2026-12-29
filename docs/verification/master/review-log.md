@@ -2,6 +2,11 @@
 
 現行の [R15〜R12 原文](reviews.md) と [指摘別の検証索引](README.md) を参照。以下はR11以前の履歴。
 
+## R18（監督再監査 `#issuecomment-8109700587` 対応候補）
+
+- 独立初見レビューは**未実施**。実施環境のモデルは画像を解釈できず、補助エージェント経路でも同じ制約を確認した。視覚判定は監督・オーナー側のレビューに委ねる。
+- 機械的証拠は [検証索引](README.md) と [gates.md](gates.md) に記録。AE 連続再現の輪郭判定は [../easing/README.md](../easing/README.md) で FAIL 箇所を全件開示している。
+
 ## R11（C/D 再制作候補、監督再監査 `#issuecomment-7972762160` 対応）
 
 - 対象: `docs/verification/master/preview.mp4`（3,411,464 B, SHA-256 `18d66148f93e241be4741fe40ba4c697879187e8aa35d72eb696d45034f4234b`, 1080x1080 / 24fps / 480f / H.264+AAC）。基点 HEAD `fe19292` に C/D 再制作を重ねた候補。

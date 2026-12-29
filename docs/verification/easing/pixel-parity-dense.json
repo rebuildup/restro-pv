@@ -1,0 +1,1691 @@
+{
+  "tolerances": {
+    "minFrames": 24,
+    "maxCentroidMedPx": 1,
+    "maxCentroidP90Px": 2.5,
+    "minIoUMedian": 0.85,
+    "maxVelMedPx": 0.5,
+    "maxVelP90Px": 1,
+    "maxFrameCentroidPx": 2.5,
+    "minFrameIoU": 0.65,
+    "minAreaRatio": 0.9,
+    "maxAreaRatio": 1.1,
+    "maxFrameThetaDeg": 10,
+    "maxFrameVelPx": 2.5,
+    "maxFrameEdgePx": 25,
+    "maxFrameContourDrawPx": 0.5,
+    "minMotion": 0.005,
+    "allowStatic": false
+  },
+  "verdict": "FAIL",
+  "failures": [
+    "17 frames exceed per-frame tolerances (first: f345 contour 1.118px)"
+  ],
+  "frameFailures": [
+    {
+      "frame": 345,
+      "reasons": [
+        "contour 1.118px"
+      ]
+    },
+    {
+      "frame": 346,
+      "reasons": [
+        "contour 0.75px"
+      ]
+    },
+    {
+      "frame": 347,
+      "reasons": [
+        "contour 0.707px"
+      ]
+    },
+    {
+      "frame": 348,
+      "reasons": [
+        "contour 0.75px"
+      ]
+    },
+    {
+      "frame": 349,
+      "reasons": [
+        "contour 0.559px"
+      ]
+    },
+    {
+      "frame": 350,
+      "reasons": [
+        "contour 0.559px"
+      ]
+    },
+    {
+      "frame": 351,
+      "reasons": [
+        "contour 0.559px"
+      ]
+    },
+    {
+      "frame": 353,
+      "reasons": [
+        "contour 0.707px"
+      ]
+    },
+    {
+      "frame": 355,
+      "reasons": [
+        "contour 0.559px"
+      ]
+    },
+    {
+      "frame": 358,
+      "reasons": [
+        "contour 1.031px"
+      ]
+    },
+    {
+      "frame": 359,
+      "reasons": [
+        "contour 0.707px"
+      ]
+    },
+    {
+      "frame": 360,
+      "reasons": [
+        "contour 0.901px"
+      ]
+    },
+    {
+      "frame": 361,
+      "reasons": [
+        "contour 0.901px"
+      ]
+    },
+    {
+      "frame": 362,
+      "reasons": [
+        "contour 1.521px"
+      ]
+    },
+    {
+      "frame": 363,
+      "reasons": [
+        "contour 1.25px"
+      ]
+    },
+    {
+      "frame": 364,
+      "reasons": [
+        "contour 0.75px"
+      ]
+    },
+    {
+      "frame": 366,
+      "reasons": [
+        "contour 0.559px"
+      ]
+    }
+  ],
+  "frameFailureCount": 17,
+  "aeMotion": 0.02167015140212447,
+  "summary": {
+    "framesCompared": 24,
+    "framesRequested": 24,
+    "framesNotCompared": 0,
+    "blankAgreements": 0,
+    "inkMismatchFrames": 0,
+    "sizeMismatchFrames": 0,
+    "notComparedFrames": [],
+    "aeOnly": [],
+    "portOnly": [],
+    "centroidErrPx": {
+      "median": 0.202,
+      "p90": 0.525,
+      "max": 0.668
+    },
+    "maskIoU": {
+      "median": 0.997,
+      "min": 0.9951
+    },
+    "maskIoUAligned": {
+      "median": 0.997,
+      "min": 0.9711
+    },
+    "velocityVecErrPx": {
+      "pairs": 23,
+      "median": 0.231,
+      "p90": 0.51,
+      "max": 0.608
+    },
+    "contourDrawPx": {
+      "max": 1.521,
+      "p95": 0.25
+    }
+  },
+  "rows": [
+    {
+      "frame": 343,
+      "comparable": true,
+      "reason": null,
+      "aeInk": 180933,
+      "portInk": 180682,
+      "aeCentroid": [
+        872.63,
+        633.13
+      ],
+      "areaRatio": 0.9986127461546539,
+      "dCentroidPx": 0.165,
+      "dThetaDeg": 0.02,
+      "bbox": {
+        "ae": [
+          602,
+          297,
+          1079,
+          993
+        ],
+        "port": [
+          602,
+          297,
+          1079,
+          993
+        ],
+        "edgeErr": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "iou": 0.9985,
+      "iouCentroidAligned": 0.9985,
+      "contour": {
+        "maxComparePx": 2,
+        "p95ComparePx": 1,
+        "maxDrawPx": 0.5,
+        "p95DrawPx": 0.25,
+        "aeCount": 24022,
+        "portCount": 24022,
+        "drawScale": 1,
+        "upsample": 4,
+        "maxAtDrawPx": [
+          1010,
+          297.25
+        ],
+        "maxSide": "ae"
+      }
+    },
+    {
+      "frame": 344,
+      "comparable": true,
+      "reason": null,
+      "aeInk": 180570,
+      "portInk": 180617,
+      "aeCentroid": [
+        871.96,
+        632.64
+      ],
+      "areaRatio": 1.0002602868693582,
+      "dCentroidPx": 0.176,
+      "dThetaDeg": 0.01,
+      "bbox": {
+        "ae": [
+          601,
+          296,
+          1079,
+          993
+        ],
+        "port": [
+          601,
+          296,
+          1079,
+          993
+        ],
+        "edgeErr": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "iou": 0.997,
+      "iouCentroidAligned": 0.997,
+      "contour": {
+        "maxComparePx": 2,
+        "p95ComparePx": 1,
+        "maxDrawPx": 0.5,
+        "p95DrawPx": 0.25,
+        "aeCount": 24118,
+        "portCount": 24123,
+        "drawScale": 1,
+        "upsample": 4,
+        "maxAtDrawPx": [
+          1011.25,
+          296.5
+        ],
+        "maxSide": "ae"
+      }
+    },
+    {
+      "frame": 345,
+      "comparable": true,
+      "reason": null,
+      "aeInk": 181538,
+      "portInk": 181442,
+      "aeCentroid": [
+        871.78,
+        632.84
+      ],
+      "areaRatio": 0.9994711850962333,
+      "dCentroidPx": 0.493,
+      "dThetaDeg": 0.04,
+      "bbox": {
+        "ae": [
+          600,
+          295,
+          1079,
+          993
+        ],
+        "port": [
+          600,
+          295,
+          1079,
+          993
+        ],
+        "edgeErr": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "iou": 0.9968,
+      "iouCentroidAligned": 0.9968,
+      "contour": {
+        "maxComparePx": 4.472,
+        "p95ComparePx": 1,
+        "maxDrawPx": 1.118,
+        "p95DrawPx": 0.25,
+        "aeCount": 24204,
+        "portCount": 24249,
+        "drawScale": 1,
+        "upsample": 4,
+        "maxAtDrawPx": [
+          963.5,
+          459.5
+        ],
+        "maxSide": "port"
+      }
+    },
+    {
+      "frame": 346,
+      "comparable": true,
+      "reason": null,
+      "aeInk": 182064,
+      "portInk": 182014,
+      "aeCentroid": [
+        871.18,
+        633.05
+      ],
+      "areaRatio": 0.9997253712980051,
+      "dCentroidPx": 0.389,
+      "dThetaDeg": 0.04,
+      "bbox": {
+        "ae": [
+          598,
+          294,
+          1079,
+          994
+        ],
+        "port": [
+          598,
+          294,
+          1079,
+          993
+        ],
+        "edgeErr": [
+          0,
+          0,
+          0,
+          -1
+        ]
+      },
+      "iou": 0.997,
+      "iouCentroidAligned": 0.997,
+      "contour": {
+        "maxComparePx": 3,
+        "p95ComparePx": 1,
+        "maxDrawPx": 0.75,
+        "p95DrawPx": 0.25,
+        "aeCount": 24308,
+        "portCount": 24319,
+        "drawScale": 1,
+        "upsample": 4,
+        "maxAtDrawPx": [
+          940,
+          414.5
+        ],
+        "maxSide": "port"
+      }
+    },
+    {
+      "frame": 347,
+      "comparable": true,
+      "reason": null,
+      "aeInk": 183097,
+      "portInk": 182654,
+      "aeCentroid": [
+        870.95,
+        633.16
+      ],
+      "areaRatio": 0.9975805174306515,
+      "dCentroidPx": 0.127,
+      "dThetaDeg": 0.04,
+      "bbox": {
+        "ae": [
+          597,
+          293,
+          1079,
+          994
+        ],
+        "port": [
+          597,
+          293,
+          1079,
+          994
+        ],
+        "edgeErr": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "iou": 0.9952,
+      "iouCentroidAligned": 0.9952,
+      "contour": {
+        "maxComparePx": 2.828,
+        "p95ComparePx": 1,
+        "maxDrawPx": 0.707,
+        "p95DrawPx": 0.25,
+        "aeCount": 24399,
+        "portCount": 24428,
+        "drawScale": 1,
+        "upsample": 4,
+        "maxAtDrawPx": [
+          1052.25,
+          298.5
+        ],
+        "maxSide": "ae"
+      }
+    },
+    {
+      "frame": 348,
+      "comparable": true,
+      "reason": null,
+      "aeInk": 183437,
+      "portInk": 183128,
+      "aeCentroid": [
+        870.58,
+        632.66
+      ],
+      "areaRatio": 0.9983154979638786,
+      "dCentroidPx": 0.318,
+      "dThetaDeg": 0.03,
+      "bbox": {
+        "ae": [
+          595,
+          292,
+          1079,
+          994
+        ],
+        "port": [
+          596,
+          292,
+          1079,
+          994
+        ],
+        "edgeErr": [
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      "iou": 0.9981,
+      "iouCentroidAligned": 0.9981,
+      "contour": {
+        "maxComparePx": 3,
+        "p95ComparePx": 1,
+        "maxDrawPx": 0.75,
+        "p95DrawPx": 0.25,
+        "aeCount": 24537,
+        "portCount": 24548,
+        "drawScale": 1,
+        "upsample": 4,
+        "maxAtDrawPx": [
+          941.5,
+          412.5
+        ],
+        "maxSide": "port"
+      }
+    },
+    {
+      "frame": 349,
+      "comparable": true,
+      "reason": null,
+      "aeInk": 183779,
+      "portInk": 183493,
+      "aeCentroid": [
+        869.86,
+        632.58
+      ],
+      "areaRatio": 0.9984437830219992,
+      "dCentroidPx": 0.239,
+      "dThetaDeg": 0.01,
+      "bbox": {
+        "ae": [
+          594,
+          291,
+          1079,
+          994
+        ],
+        "port": [
+          594,
+          291,
+          1079,
+          994
+        ],
+        "edgeErr": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "iou": 0.9981,
+      "iouCentroidAligned": 0.9981,
+      "contour": {
+        "maxComparePx": 2.236,
+        "p95ComparePx": 1,
+        "maxDrawPx": 0.559,
+        "p95DrawPx": 0.25,
+        "aeCount": 24659,
+        "portCount": 24665,
+        "drawScale": 1,
+        "upsample": 4,
+        "maxAtDrawPx": [
+          1018.5,
+          291.25
+        ],
+        "maxSide": "ae"
+      }
+    },
+    {
+      "frame": 350,
+      "comparable": true,
+      "reason": null,
+      "aeInk": 185118,
+      "portInk": 184925,
+      "aeCentroid": [
+        869.29,
+        633.11
+      ],
+      "areaRatio": 0.9989574217526118,
+      "dCentroidPx": 0.139,
+      "dThetaDeg": 0.02,
+      "bbox": {
+        "ae": [
+          592,
+          290,
+          1079,
+          995
+        ],
+        "port": [
+          592,
+          290,
+          1079,
+          994
+        ],
+        "edgeErr": [
+          0,
+          0,
+          0,
+          -1
+        ]
+      },
+      "iou": 0.9966,
+      "iouCentroidAligned": 0.9966,
+      "contour": {
+        "maxComparePx": 2.236,
+        "p95ComparePx": 1,
+        "maxDrawPx": 0.559,
+        "p95DrawPx": 0.25,
+        "aeCount": 24755,
+        "portCount": 24777,
+        "drawScale": 1,
+        "upsample": 4,
+        "maxAtDrawPx": [
+          1050,
+          294.25
+        ],
+        "maxSide": "ae"
+      }
+    },
+    {
+      "frame": 351,
+      "comparable": true,
+      "reason": null,
+      "aeInk": 185333,
+      "portInk": 185363,
+      "aeCentroid": [
+        868.95,
+        632.96
+      ],
+      "areaRatio": 1.0001618707947317,
+      "dCentroidPx": 0.073,
+      "dThetaDeg": 0.02,
+      "bbox": {
+        "ae": [
+          591,
+          288,
+          1079,
+          995
+        ],
+        "port": [
+          591,
+          288,
+          1079,
+          995
+        ],
+        "edgeErr": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "iou": 0.9964,
+      "iouCentroidAligned": 0.9964,
+      "contour": {
+        "maxComparePx": 2.236,
+        "p95ComparePx": 1,
+        "maxDrawPx": 0.559,
+        "p95DrawPx": 0.25,
+        "aeCount": 24876,
+        "portCount": 24888,
+        "drawScale": 1,
+        "upsample": 4,
+        "maxAtDrawPx": [
+          990.25,
+          461.5
+        ],
+        "maxSide": "port"
+      }
+    },
+    {
+      "frame": 352,
+      "comparable": true,
+      "reason": null,
+      "aeInk": 186464,
+      "portInk": 186207,
+      "aeCentroid": [
+        868.56,
+        633.25
+      ],
+      "areaRatio": 0.9986217178651107,
+      "dCentroidPx": 0.146,
+      "dThetaDeg": 0.02,
+      "bbox": {
+        "ae": [
+          589,
+          287,
+          1079,
+          995
+        ],
+        "port": [
+          589,
+          287,
+          1079,
+          995
+        ],
+        "edgeErr": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "iou": 0.9983,
+      "iouCentroidAligned": 0.9983,
+      "contour": {
+        "maxComparePx": 2,
+        "p95ComparePx": 1,
+        "maxDrawPx": 0.5,
+        "p95DrawPx": 0.25,
+        "aeCount": 25002,
+        "portCount": 25002,
+        "drawScale": 1,
+        "upsample": 4,
+        "maxAtDrawPx": [
+          1018.75,
+          287.5
+        ],
+        "maxSide": "ae"
+      }
+    },
+    {
+      "frame": 353,
+      "comparable": true,
+      "reason": null,
+      "aeInk": 186572,
+      "portInk": 186320,
+      "aeCentroid": [
+        867.99,
+        632.82
+      ],
+      "areaRatio": 0.998649315009755,
+      "dCentroidPx": 0.525,
+      "dThetaDeg": 0.05,
+      "bbox": {
+        "ae": [
+          588,
+          286,
+          1079,
+          995
+        ],
+        "port": [
+          588,
+          286,
+          1079,
+          995
+        ],
+        "edgeErr": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "iou": 0.9951,
+      "iouCentroidAligned": 0.9711,
+      "contour": {
+        "maxComparePx": 2.828,
+        "p95ComparePx": 1,
+        "maxDrawPx": 0.707,
+        "p95DrawPx": 0.25,
+        "aeCount": 25121,
+        "portCount": 25148,
+        "drawScale": 1,
+        "upsample": 4,
+        "maxAtDrawPx": [
+          983.75,
+          461.25
+        ],
+        "maxSide": "port"
+      }
+    },
+    {
+      "frame": 354,
+      "comparable": true,
+      "reason": null,
+      "aeInk": 187835,
+      "portInk": 187528,
+      "aeCentroid": [
+        867.45,
+        632.85
+      ],
+      "areaRatio": 0.9983655868182181,
+      "dCentroidPx": 0.199,
+      "dThetaDeg": 0.01,
+      "bbox": {
+        "ae": [
+          586,
+          285,
+          1079,
+          995
+        ],
+        "port": [
+          586,
+          285,
+          1079,
+          995
+        ],
+        "edgeErr": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "iou": 0.9982,
+      "iouCentroidAligned": 0.9982,
+      "contour": {
+        "maxComparePx": 2,
+        "p95ComparePx": 1,
+        "maxDrawPx": 0.5,
+        "p95DrawPx": 0.25,
+        "aeCount": 25239,
+        "portCount": 25267,
+        "drawScale": 1,
+        "upsample": 4,
+        "maxAtDrawPx": [
+          1021.75,
+          285.25
+        ],
+        "maxSide": "ae"
+      }
+    },
+    {
+      "frame": 355,
+      "comparable": true,
+      "reason": null,
+      "aeInk": 188057,
+      "portInk": 187793,
+      "aeCentroid": [
+        867.12,
+        632.99
+      ],
+      "areaRatio": 0.9985961703100655,
+      "dCentroidPx": 0.241,
+      "dThetaDeg": 0.03,
+      "bbox": {
+        "ae": [
+          585,
+          284,
+          1079,
+          996
+        ],
+        "port": [
+          585,
+          284,
+          1079,
+          995
+        ],
+        "edgeErr": [
+          0,
+          0,
+          0,
+          -1
+        ]
+      },
+      "iou": 0.9981,
+      "iouCentroidAligned": 0.9981,
+      "contour": {
+        "maxComparePx": 2.236,
+        "p95ComparePx": 1,
+        "maxDrawPx": 0.559,
+        "p95DrawPx": 0.25,
+        "aeCount": 25345,
+        "portCount": 25374,
+        "drawScale": 1,
+        "upsample": 4,
+        "maxAtDrawPx": [
+          1059.75,
+          289.25
+        ],
+        "maxSide": "ae"
+      }
+    },
+    {
+      "frame": 356,
+      "comparable": true,
+      "reason": null,
+      "aeInk": 188526,
+      "portInk": 188236,
+      "aeCentroid": [
+        866.45,
+        633.35
+      ],
+      "areaRatio": 0.9984617506338648,
+      "dCentroidPx": 0.045,
+      "dThetaDeg": 0.01,
+      "bbox": {
+        "ae": [
+          583,
+          283,
+          1079,
+          996
+        ],
+        "port": [
+          583,
+          283,
+          1079,
+          996
+        ],
+        "edgeErr": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "iou": 0.9983,
+      "iouCentroidAligned": 0.9983,
+      "contour": {
+        "maxComparePx": 2,
+        "p95ComparePx": 1,
+        "maxDrawPx": 0.5,
+        "p95DrawPx": 0.25,
+        "aeCount": 25359,
+        "portCount": 25384,
+        "drawScale": 1,
+        "upsample": 4,
+        "maxAtDrawPx": [
+          1026,
+          283.5
+        ],
+        "maxSide": "ae"
+      }
+    },
+    {
+      "frame": 357,
+      "comparable": true,
+      "reason": null,
+      "aeInk": 189151,
+      "portInk": 189187,
+      "aeCentroid": [
+        866.25,
+        632.97
+      ],
+      "areaRatio": 1.0001903241325714,
+      "dCentroidPx": 0.121,
+      "dThetaDeg": 0.06,
+      "bbox": {
+        "ae": [
+          582,
+          282,
+          1079,
+          996
+        ],
+        "port": [
+          582,
+          282,
+          1079,
+          996
+        ],
+        "edgeErr": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "iou": 0.9968,
+      "iouCentroidAligned": 0.9968,
+      "contour": {
+        "maxComparePx": 2,
+        "p95ComparePx": 1,
+        "maxDrawPx": 0.5,
+        "p95DrawPx": 0.25,
+        "aeCount": 25321,
+        "portCount": 25335,
+        "drawScale": 1,
+        "upsample": 4,
+        "maxAtDrawPx": [
+          1026.75,
+          282.5
+        ],
+        "maxSide": "ae"
+      }
+    },
+    {
+      "frame": 358,
+      "comparable": true,
+      "reason": null,
+      "aeInk": 189578,
+      "portInk": 189596,
+      "aeCentroid": [
+        865.59,
+        632.93
+      ],
+      "areaRatio": 1.000094947726002,
+      "dCentroidPx": 0.597,
+      "dThetaDeg": 0.02,
+      "bbox": {
+        "ae": [
+          581,
+          281,
+          1079,
+          996
+        ],
+        "port": [
+          581,
+          281,
+          1079,
+          996
+        ],
+        "edgeErr": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "iou": 0.9962,
+      "iouCentroidAligned": 0.975,
+      "contour": {
+        "maxComparePx": 4.123,
+        "p95ComparePx": 1,
+        "maxDrawPx": 1.031,
+        "p95DrawPx": 0.25,
+        "aeCount": 25342,
+        "portCount": 25366,
+        "drawScale": 1,
+        "upsample": 4,
+        "maxAtDrawPx": [
+          838.75,
+          489.5
+        ],
+        "maxSide": "port"
+      }
+    },
+    {
+      "frame": 359,
+      "comparable": true,
+      "reason": null,
+      "aeInk": 190392,
+      "portInk": 189846,
+      "aeCentroid": [
+        865.49,
+        633.8
+      ],
+      "areaRatio": 0.9971322324467414,
+      "dCentroidPx": 0.223,
+      "dThetaDeg": 0.01,
+      "bbox": {
+        "ae": [
+          580,
+          280,
+          1079,
+          996
+        ],
+        "port": [
+          580,
+          280,
+          1079,
+          996
+        ],
+        "edgeErr": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "iou": 0.997,
+      "iouCentroidAligned": 0.997,
+      "contour": {
+        "maxComparePx": 2.828,
+        "p95ComparePx": 1,
+        "maxDrawPx": 0.707,
+        "p95DrawPx": 0.25,
+        "aeCount": 25334,
+        "portCount": 25361,
+        "drawScale": 1,
+        "upsample": 4,
+        "maxAtDrawPx": [
+          1061.25,
+          285.25
+        ],
+        "maxSide": "ae"
+      }
+    },
+    {
+      "frame": 360,
+      "comparable": true,
+      "reason": null,
+      "aeInk": 189950,
+      "portInk": 189896,
+      "aeCentroid": [
+        864.99,
+        633.21
+      ],
+      "areaRatio": 0.9997157146617531,
+      "dCentroidPx": 0.236,
+      "dThetaDeg": 0.03,
+      "bbox": {
+        "ae": [
+          579,
+          279,
+          1079,
+          997
+        ],
+        "port": [
+          579,
+          279,
+          1079,
+          996
+        ],
+        "edgeErr": [
+          0,
+          0,
+          0,
+          -1
+        ]
+      },
+      "iou": 0.9972,
+      "iouCentroidAligned": 0.9972,
+      "contour": {
+        "maxComparePx": 3.606,
+        "p95ComparePx": 1,
+        "maxDrawPx": 0.901,
+        "p95DrawPx": 0.25,
+        "aeCount": 25394,
+        "portCount": 25392,
+        "drawScale": 1,
+        "upsample": 4,
+        "maxAtDrawPx": [
+          773.75,
+          399
+        ],
+        "maxSide": "port"
+      }
+    },
+    {
+      "frame": 361,
+      "comparable": true,
+      "reason": null,
+      "aeInk": 190451,
+      "portInk": 190152,
+      "aeCentroid": [
+        864.74,
+        633.51
+      ],
+      "areaRatio": 0.9984300423731038,
+      "dCentroidPx": 0.202,
+      "dThetaDeg": 0.01,
+      "bbox": {
+        "ae": [
+          578,
+          279,
+          1079,
+          997
+        ],
+        "port": [
+          578,
+          279,
+          1079,
+          996
+        ],
+        "edgeErr": [
+          0,
+          0,
+          0,
+          -1
+        ]
+      },
+      "iou": 0.9981,
+      "iouCentroidAligned": 0.9981,
+      "contour": {
+        "maxComparePx": 3.606,
+        "p95ComparePx": 1,
+        "maxDrawPx": 0.901,
+        "p95DrawPx": 0.25,
+        "aeCount": 25365,
+        "portCount": 25381,
+        "drawScale": 1,
+        "upsample": 4,
+        "maxAtDrawPx": [
+          862.25,
+          488
+        ],
+        "maxSide": "port"
+      }
+    },
+    {
+      "frame": 362,
+      "comparable": true,
+      "reason": null,
+      "aeInk": 190559,
+      "portInk": 190418,
+      "aeCentroid": [
+        864.38,
+        633.8
+      ],
+      "areaRatio": 0.9992600716838355,
+      "dCentroidPx": 0.035,
+      "dThetaDeg": 0.04,
+      "bbox": {
+        "ae": [
+          577,
+          278,
+          1079,
+          997
+        ],
+        "port": [
+          577,
+          278,
+          1079,
+          997
+        ],
+        "edgeErr": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "iou": 0.997,
+      "iouCentroidAligned": 0.997,
+      "contour": {
+        "maxComparePx": 6.083,
+        "p95ComparePx": 1,
+        "maxDrawPx": 1.521,
+        "p95DrawPx": 0.25,
+        "aeCount": 25370,
+        "portCount": 25412,
+        "drawScale": 1,
+        "upsample": 4,
+        "maxAtDrawPx": [
+          779,
+          398.25
+        ],
+        "maxSide": "port"
+      }
+    },
+    {
+      "frame": 363,
+      "comparable": true,
+      "reason": null,
+      "aeInk": 190652,
+      "portInk": 190709,
+      "aeCentroid": [
+        864.32,
+        633.44
+      ],
+      "areaRatio": 1.0002989740469546,
+      "dCentroidPx": 0.378,
+      "dThetaDeg": 0.06,
+      "bbox": {
+        "ae": [
+          577,
+          278,
+          1079,
+          997
+        ],
+        "port": [
+          577,
+          278,
+          1079,
+          997
+        ],
+        "edgeErr": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "iou": 0.9956,
+      "iouCentroidAligned": 0.9956,
+      "contour": {
+        "maxComparePx": 5,
+        "p95ComparePx": 1,
+        "maxDrawPx": 1.25,
+        "p95DrawPx": 0.25,
+        "aeCount": 25397,
+        "portCount": 25426,
+        "drawScale": 1,
+        "upsample": 4,
+        "maxAtDrawPx": [
+          868.75,
+          487.25
+        ],
+        "maxSide": "port"
+      }
+    },
+    {
+      "frame": 364,
+      "comparable": true,
+      "reason": null,
+      "aeInk": 191422,
+      "portInk": 191421,
+      "aeCentroid": [
+        864.22,
+        633.66
+      ],
+      "areaRatio": 0.9999947759400696,
+      "dCentroidPx": 0.668,
+      "dThetaDeg": 0.04,
+      "bbox": {
+        "ae": [
+          577,
+          277,
+          1079,
+          997
+        ],
+        "port": [
+          577,
+          278,
+          1079,
+          997
+        ],
+        "edgeErr": [
+          0,
+          1,
+          0,
+          0
+        ]
+      },
+      "iou": 0.9965,
+      "iouCentroidAligned": 0.9726,
+      "contour": {
+        "maxComparePx": 3,
+        "p95ComparePx": 1,
+        "maxDrawPx": 0.75,
+        "p95DrawPx": 0.25,
+        "aeCount": 25379,
+        "portCount": 25406,
+        "drawScale": 1,
+        "upsample": 4,
+        "maxAtDrawPx": [
+          871.75,
+          487.25
+        ],
+        "maxSide": "port"
+      }
+    },
+    {
+      "frame": 365,
+      "comparable": true,
+      "reason": null,
+      "aeInk": 191757,
+      "portInk": 191539,
+      "aeCentroid": [
+        864.19,
+        634.1
+      ],
+      "areaRatio": 0.9988631445005919,
+      "dCentroidPx": 0.098,
+      "dThetaDeg": 0.02,
+      "bbox": {
+        "ae": [
+          576,
+          277,
+          1079,
+          997
+        ],
+        "port": [
+          577,
+          277,
+          1079,
+          997
+        ],
+        "edgeErr": [
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      "iou": 0.9988,
+      "iouCentroidAligned": 0.9988,
+      "contour": {
+        "maxComparePx": 2,
+        "p95ComparePx": 1,
+        "maxDrawPx": 0.5,
+        "p95DrawPx": 0.25,
+        "aeCount": 25406,
+        "portCount": 25420,
+        "drawScale": 1,
+        "upsample": 4,
+        "maxAtDrawPx": [
+          1033.5,
+          278.5
+        ],
+        "maxSide": "ae"
+      }
+    },
+    {
+      "frame": 366,
+      "comparable": true,
+      "reason": null,
+      "aeInk": 191761,
+      "portInk": 191540,
+      "aeCentroid": [
+        864.19,
+        634.09
+      ],
+      "areaRatio": 0.9988475237404895,
+      "dCentroidPx": 0.104,
+      "dThetaDeg": 0.01,
+      "bbox": {
+        "ae": [
+          576,
+          277,
+          1079,
+          997
+        ],
+        "port": [
+          577,
+          277,
+          1079,
+          997
+        ],
+        "edgeErr": [
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      "iou": 0.9988,
+      "iouCentroidAligned": 0.9988,
+      "contour": {
+        "maxComparePx": 2.236,
+        "p95ComparePx": 1,
+        "maxDrawPx": 0.559,
+        "p95DrawPx": 0.25,
+        "aeCount": 25410,
+        "portCount": 25402,
+        "drawScale": 1,
+        "upsample": 4,
+        "maxAtDrawPx": [
+          1061.5,
+          282.25
+        ],
+        "maxSide": "ae"
+      }
+    }
+  ],
+  "velocity": [
+    {
+      "frame": 344,
+      "aeVel": [
+        -0.67,
+        -0.49
+      ],
+      "portVel": [
+        -0.64,
+        -0.49
+      ],
+      "speedErr": -0.026,
+      "vecErrPx": 0.03
+    },
+    {
+      "frame": 345,
+      "aeVel": [
+        -0.18,
+        0.2
+      ],
+      "portVel": [
+        -0.14,
+        0.52
+      ],
+      "speedErr": 0.264,
+      "vecErrPx": 0.319
+    },
+    {
+      "frame": 346,
+      "aeVel": [
+        -0.59,
+        0.2
+      ],
+      "portVel": [
+        -0.64,
+        0.1
+      ],
+      "speedErr": 0.023,
+      "vecErrPx": 0.108
+    },
+    {
+      "frame": 347,
+      "aeVel": [
+        -0.23,
+        0.11
+      ],
+      "portVel": [
+        -0.35,
+        -0.39
+      ],
+      "speedErr": 0.265,
+      "vecErrPx": 0.51
+    },
+    {
+      "frame": 348,
+      "aeVel": [
+        -0.37,
+        -0.49
+      ],
+      "portVel": [
+        -0.34,
+        -0.06
+      ],
+      "speedErr": -0.272,
+      "vecErrPx": 0.43
+    },
+    {
+      "frame": 349,
+      "aeVel": [
+        -0.72,
+        -0.09
+      ],
+      "portVel": [
+        -0.67,
+        -0.17
+      ],
+      "speedErr": -0.037,
+      "vecErrPx": 0.095
+    },
+    {
+      "frame": 350,
+      "aeVel": [
+        -0.57,
+        0.53
+      ],
+      "portVel": [
+        -0.57,
+        0.43
+      ],
+      "speedErr": -0.062,
+      "vecErrPx": 0.101
+    },
+    {
+      "frame": 351,
+      "aeVel": [
+        -0.34,
+        -0.14
+      ],
+      "portVel": [
+        -0.31,
+        -0.33
+      ],
+      "speedErr": 0.084,
+      "vecErrPx": 0.19
+    },
+    {
+      "frame": 352,
+      "aeVel": [
+        -0.39,
+        0.29
+      ],
+      "portVel": [
+        -0.4,
+        0.48
+      ],
+      "speedErr": 0.141,
+      "vecErrPx": 0.192
+    },
+    {
+      "frame": 353,
+      "aeVel": [
+        -0.57,
+        -0.43
+      ],
+      "portVel": [
+        -0.75,
+        -0.06
+      ],
+      "speedErr": 0.04,
+      "vecErrPx": 0.408
+    },
+    {
+      "frame": 354,
+      "aeVel": [
+        -0.54,
+        0.03
+      ],
+      "portVel": [
+        -0.34,
+        -0.29
+      ],
+      "speedErr": -0.092,
+      "vecErrPx": 0.371
+    },
+    {
+      "frame": 355,
+      "aeVel": [
+        -0.33,
+        0.14
+      ],
+      "portVel": [
+        -0.47,
+        0.18
+      ],
+      "speedErr": 0.146,
+      "vecErrPx": 0.148
+    },
+    {
+      "frame": 356,
+      "aeVel": [
+        -0.67,
+        0.36
+      ],
+      "portVel": [
+        -0.62,
+        0.16
+      ],
+      "speedErr": -0.12,
+      "vecErrPx": 0.208
+    },
+    {
+      "frame": 357,
+      "aeVel": [
+        -0.21,
+        -0.38
+      ],
+      "portVel": [
+        -0.21,
+        -0.29
+      ],
+      "speedErr": -0.073,
+      "vecErrPx": 0.091
+    },
+    {
+      "frame": 358,
+      "aeVel": [
+        -0.66,
+        -0.04
+      ],
+      "portVel": [
+        -0.56,
+        0.44
+      ],
+      "speedErr": 0.054,
+      "vecErrPx": 0.492
+    },
+    {
+      "frame": 359,
+      "aeVel": [
+        -0.09,
+        0.87
+      ],
+      "portVel": [
+        -0.36,
+        0.32
+      ],
+      "speedErr": -0.386,
+      "vecErrPx": 0.608
+    },
+    {
+      "frame": 360,
+      "aeVel": [
+        -0.5,
+        -0.59
+      ],
+      "portVel": [
+        -0.24,
+        -0.41
+      ],
+      "speedErr": -0.299,
+      "vecErrPx": 0.315
+    },
+    {
+      "frame": 361,
+      "aeVel": [
+        -0.25,
+        0.3
+      ],
+      "portVel": [
+        -0.31,
+        0.27
+      ],
+      "speedErr": 0.016,
+      "vecErrPx": 0.064
+    },
+    {
+      "frame": 362,
+      "aeVel": [
+        -0.37,
+        0.29
+      ],
+      "portVel": [
+        -0.33,
+        0.07
+      ],
+      "speedErr": -0.136,
+      "vecErrPx": 0.231
+    },
+    {
+      "frame": 363,
+      "aeVel": [
+        -0.05,
+        -0.36
+      ],
+      "portVel": [
+        -0.01,
+        0.04
+      ],
+      "speedErr": -0.327,
+      "vecErrPx": 0.402
+    },
+    {
+      "frame": 364,
+      "aeVel": [
+        -0.1,
+        0.22
+      ],
+      "portVel": [
+        -0.22,
+        0.51
+      ],
+      "speedErr": 0.316,
+      "vecErrPx": 0.316
+    },
+    {
+      "frame": 365,
+      "aeVel": [
+        -0.03,
+        0.44
+      ],
+      "portVel": [
+        0,
+        -0.13
+      ],
+      "speedErr": -0.307,
+      "vecErrPx": 0.572
+    },
+    {
+      "frame": 366,
+      "aeVel": [
+        0,
+        -0.01
+      ],
+      "portVel": [
+        0,
+        0
+      ],
+      "speedErr": -0.007,
+      "vecErrPx": 0.007
+    }
+  ]
+}
