@@ -1,13 +1,14 @@
 import React from "react";
 import type { CompSpec, FootageSpec, LayerSpec, PropNode } from "../../../pv/types.ts";
 import { child, children, evalProp } from "./eval.ts";
-import { VectorShapes, vectorSilhouette } from "./shapes.tsx";
+import { VectorShapes, collectUnionFills, projectPathD, vectorSilhouette, type UnionFill } from "./shapes.tsx";
 import { LayerEffects } from "./effects.tsx";
 import { TextLayer } from "./text.tsx";
 import { compByIndex, footageByName, footageSize } from "./project.ts";
 import { cssMatrix3d, mMultiply, mScreenFromClip, mLookAt, mPerspective, type Mat4 } from "./mat4.ts";
-import { worldMatrix, layerTransform } from "./transform.ts";
+import { worldMatrix } from "./transform.ts";
 import { staticFile, useCurrentFrame, Sequence } from "remotion";
+import { useId } from "react";
 import { Video, Audio, Img } from "remotion";
 
 export interface RenderCtx {
@@ -24,6 +25,9 @@ export interface RenderCtx {
 // ---- camera -----------------------------------------------------------------
 // AE renders 3D layers with an implicit default camera when the comp has none.
 // Approximation: pinhole at comp center, `distance` px along -z, `fov` degrees.
+// Extra pixels around each shape SVG. CompView still clips to the comp.
+const SHAPE_RASTER_PAD = 8;
+
 export function cameraMatrices(comp: CompSpec, camera: RenderCtx["camera"]): { view: Mat4; proj: Mat4; screen: Mat4 } {
   const cx = comp.width / 2;
   const cy = comp.height / 2;
@@ -40,19 +44,20 @@ function layerScreenMatrix(
   layer: LayerSpec,
   t: number,
   cam: RenderCtx["camera"],
-): { css: string; opacity: number; is3D: boolean } {
+): { css: string; opacity: number; is3D: boolean; screen?: Mat4 } {
   const cache = new Map<number, ReturnType<typeof worldMatrix>>();
   const w = worldMatrix(layer, layers, t, cache);
-  const tr = layerTransform(layer, t);
   if (!w.is3D) {
     // AE draws non-3D layers in comp space; the camera does not apply.
+    // Shape outlines are projected with this matrix so rasterization happens
+    // in screen space, matching the 3D path and avoiding CSS-transform AA.
     const m = w.matrix;
     const css = `matrix(${m[0].toFixed(6)},${m[1].toFixed(6)},${m[4].toFixed(6)},${m[5].toFixed(6)},${m[12].toFixed(6)},${m[13].toFixed(6)})`;
-    return { css, opacity: w.opacity * tr.opacity, is3D: false };
+    return { css, opacity: w.opacity, is3D: false, screen: m };
   }
   const { view, proj, screen } = cameraMatrices(comp, cam);
   const h = mMultiply(screen, mMultiply(proj, mMultiply(view, w.matrix)));
-  return { css: cssMatrix3d(h), opacity: w.opacity * tr.opacity, is3D: true };
+  return { css: cssMatrix3d(h), opacity: w.opacity, is3D: true, screen: h };
 }
 
 // ---- masks ------------------------------------------------------------------
@@ -86,14 +91,36 @@ function maskPaths(node: PropNode | undefined, t: number): { d: string; mode: nu
 }
 
 // ---- content ----------------------------------------------------------------
-function LayerContent({ layer, ctx, t, comp }: { layer: LayerSpec; ctx: RenderCtx; t: number; comp: CompSpec }): React.ReactNode {
+function LayerContent({
+  layer,
+  ctx,
+  t,
+  comp,
+  screen,
+  skipFills = false,
+}: {
+  layer: LayerSpec;
+  ctx: RenderCtx;
+  t: number;
+  comp: CompSpec;
+  screen?: Mat4;
+  skipFills?: boolean;
+}): React.ReactNode {
   const frame = useCurrentFrame();
   switch (layer.kind) {
     case "shape": {
       const shapes = layer.shapes;
+      // Pad the SVG so edge pixels keep coverage from geometry that
+      // continues past the comp. The parent clips back to the comp.
+      const pad = SHAPE_RASTER_PAD;
       return shapes ? (
-        <svg width={comp.width} height={comp.height} viewBox={`0 0 ${comp.width} ${comp.height}`} style={{ overflow: "visible", position: "absolute", left: 0, top: 0 }}>
-          <VectorShapes node={shapes} t={t} />
+        <svg
+          width={comp.width + pad * 2}
+          height={comp.height + pad * 2}
+          viewBox={`${-pad} ${-pad} ${comp.width + pad * 2} ${comp.height + pad * 2}`}
+          style={{ overflow: "visible", position: "absolute", left: -pad, top: -pad }}
+        >
+          <VectorShapes node={shapes} t={t} screen={screen} skipFills={skipFills} />
         </svg>
       ) : null;
     }
@@ -175,26 +202,107 @@ function layerVisible(layer: LayerSpec, comp: CompSpec, t: number): boolean {
   return true;
 }
 
+// Adjacent shape layers rasterize independently, so two strokes that share
+// an edge leave a sub-pixel seam that AE's union coverage does not produce.
+// Eligible shape layers in a run therefore give up their fills to a single
+// merged-path SVG underneath: one <path> per (color, rule) group lets the
+// rasterizer treat coincident edges as interior, while genuine gaps between
+// strokes stay open. Strokes, masked layers and effected layers keep their
+// own rendering.
+
+
+function unionFillSvg(comp: CompSpec, fills: UnionFill[]): React.ReactElement | null {
+  if (!fills.length) return null;
+  const groups = new Map<string, UnionFill>();
+  for (const f of fills) {
+    const key = `${f.fill}|${f.fillRule}`;
+    const g = groups.get(key);
+    if (g) g.d += ` ${f.d}`;
+    else groups.set(key, { d: f.d, fill: f.fill, fillRule: f.fillRule });
+  }
+  const pad = SHAPE_RASTER_PAD;
+  return (
+    <svg
+      width={comp.width + pad * 2}
+      height={comp.height + pad * 2}
+      viewBox={`${-pad} ${-pad} ${comp.width + pad * 2} ${comp.height + pad * 2}`}
+      style={{ overflow: "visible", position: "absolute", left: -pad, top: -pad }}
+    >
+      {[...groups.values()].map((g, i) => (
+        <path key={i} d={g.d} fill={g.fill} fillRule={g.fillRule as never} />
+      ))}
+    </svg>
+  );
+}
+
+function ShapeUnionRun({
+  comp,
+  fills,
+  children,
+}: {
+  comp: CompSpec;
+  fills: UnionFill[];
+  children: React.ReactNode;
+}): React.ReactElement {
+  return (
+    <div
+      style={{
+        position: "absolute",
+        left: 0,
+        top: 0,
+        width: comp.width,
+        height: comp.height,
+        overflow: "visible",
+      }}
+    >
+      {unionFillSvg(comp, fills)}
+      {children}
+    </div>
+  );
+}
+
 export function CompView({ comp, ctx, t, isRoot = false }: { comp: CompSpec; ctx: RenderCtx; t: number; isRoot?: boolean }): React.ReactElement {
   const layers = comp.layers;
+  const closeId = useId();
   // Track matte pairing: legacy rule = layer directly above (index-1).
   // Selectable mattes (matteMap) override when the dump provides them.
   const rendered: React.ReactNode[] = [];
+  let shapeRun: React.ReactNode[] = [];
+  let unionFills: UnionFill[] = [];
+  const flushShapeRun = () => {
+    if (!shapeRun.length) return;
+    rendered.push(
+      <ShapeUnionRun key={`shape-union-${closeId}-${rendered.length}`} comp={comp} fills={unionFills}>
+        {shapeRun}
+      </ShapeUnionRun>,
+    );
+    shapeRun = [];
+    unionFills = [];
+  };
   for (let i = layers.length - 1; i >= 0; i--) {
     const layer = layers[i];
     if (!layerVisible(layer, comp, t)) continue;
     if (ctx.layerFilter && !ctx.layerFilter(comp, layer, t)) continue;
     if (layer.isTrackMatte) continue; // consumed as matte; not drawn
-    const { css, opacity } = layerScreenMatrix(comp, layers, layer, t, ctx.camera);
-    const box = contentBox(layer, comp);
+    const { css, opacity, screen } = layerScreenMatrix(comp, layers, layer, t, ctx.camera);
     const masks = maskPaths(layer.masks, t);
+    const hasEffects = children(layer.effects).some((e) => e.enabled !== false && e.active !== false);
+    const hasMatte = !!layer.trackMatteType && layer.trackMatteType !== 5012;
+    const isUnionShape =
+      layer.kind === "shape" && !!layer.shapes && !masks.length && !hasEffects && !hasMatte && !!screen;
+    const isNull = layer.kind === "null" || layer.kind === undefined;
+    if (!isUnionShape && !isNull) flushShapeRun();
+    const projectShape = layer.kind === "shape" && !!screen;
+    const box = contentBox(layer, comp);
     let maskImage: string | undefined;
     if (masks.length) {
-      // masks in layer space; build one SVG covering comp bounds
+      // 2D masks stay in layer space and ride the layer transform. 3D shape
+      // masks are projected into screen space because that layer is no longer
+      // CSS-transformed.
       const maskSvg =
         `<svg xmlns="http://www.w3.org/2000/svg" width="${comp.width}" height="${comp.height}">` +
         `<g fill="#fff" fill-rule="${masks.some((m) => m.mode === 6815) ? "evenodd" : "nonzero"}">` +
-        masks.map((m) => `<path d="${m.d}"/>`).join("") +
+        masks.map((m) => `<path d="${projectShape ? projectPathD(m.d, screen) : m.d}"/>`).join("") +
         `</g></svg>`;
       maskImage = `url("data:image/svg+xml;utf8,${encodeURIComponent(maskSvg)}")`;
     }
@@ -212,17 +320,19 @@ export function CompView({ comp, ctx, t, isRoot = false }: { comp: CompSpec; ctx
       // layer 235's matte source; honouring it would cut ink AE shows.
       if (ml && !layerVisible(ml, comp, t)) ml = undefined;
       if (ml) {
-        const svg = matteSvg(comp, layers, ml, t, tm === 5014 || tm === 5016);
+        const svg = matteSvg(comp, layers, ml, t, tm === 5014 || tm === 5016, ctx.camera);
         if (svg) {
           matteImage = `url("data:image/svg+xml;utf8,${encodeURIComponent(svg)}")`;
         }
       }
     }
-    // Regular layer masks live in layer space and move with the layer
+    // Regular 2D layer masks live in layer space and move with the layer
     // transform, so they stay on the inner (transformed) box. Track-matte
-    // silhouettes are rasterized in comp space, so they go on the outer
-    // untransformed comp-sized box where comp coordinates align directly.
-    rendered.push(
+    // silhouettes and projected 3D shape masks are rasterized in screen
+    // space, so they go on the outer untransformed comp-sized box.
+    const outerMask = matteImage ?? (projectShape ? maskImage : undefined);
+    const innerMask = projectShape ? undefined : maskImage;
+    const node = (
       <div
         key={layer.index}
         style={{
@@ -232,9 +342,9 @@ export function CompView({ comp, ctx, t, isRoot = false }: { comp: CompSpec; ctx
           width: comp.width,
           height: comp.height,
           overflow: "visible",
-          maskImage: matteImage,
-          maskMode: matteImage ? "luminance" : undefined,
-          WebkitMaskImage: matteImage,
+          maskImage: outerMask,
+          maskMode: outerMask ? "luminance" : undefined,
+          WebkitMaskImage: outerMask,
         }}
       >
         <div
@@ -244,23 +354,30 @@ export function CompView({ comp, ctx, t, isRoot = false }: { comp: CompSpec; ctx
             top: 0,
             width: box.width,
             height: box.height,
-            transform: css,
+            transform: projectShape ? undefined : css,
             transformOrigin: "0 0",
             opacity,
             overflow: "visible",
-            maskImage,
-            WebkitMaskImage: maskImage,
+            maskImage: innerMask,
+            WebkitMaskImage: innerMask,
           }}
         >
           <LayerEffects layer={layer} t={t} box={box}>
-            <LayerContent layer={layer} ctx={ctx} t={t} comp={comp} />
+            <LayerContent layer={layer} ctx={ctx} t={t} comp={comp} screen={projectShape ? screen : undefined} skipFills={isUnionShape} />
           </LayerEffects>
         </div>
-      </div>,
+      </div>
     );
+    if (isUnionShape) {
+      shapeRun.push(node);
+      if (screen) unionFills.push(...collectUnionFills(layer.shapes!, t, screen, undefined, opacity));
+    } else {
+      rendered.push(node);
+    }
   }
+  flushShapeRun();
   return (
-    <div style={{ position: "absolute", left: 0, top: 0, width: comp.width, height: comp.height, background: isRoot ? bg(comp) : "transparent", overflow: "hidden" }}>
+    <div style={{ position: "absolute", left: 0, top: 0, width: comp.width, height: comp.height, background: isRoot ? bg(comp) : "transparent", overflow: "visible" }}>
       {rendered}
     </div>
   );
@@ -304,9 +421,22 @@ function matteSvg(
   ml: LayerSpec,
   t: number,
   inverted: boolean,
+  camera: RenderCtx["camera"],
 ): string | null {
   const cache = new Map<number, ReturnType<typeof worldMatrix>>();
   const w = worldMatrix(ml, layers, t, cache);
+  if (w.is3D && ml.kind === "shape" && ml.shapes) {
+    const { view, proj, screen } = cameraMatrices(comp, camera);
+    const h = mMultiply(screen, mMultiply(proj, mMultiply(view, w.matrix)));
+    const inner = vectorSilhouette(ml.shapes, t, h);
+    if (!inner || !/<(path|rect|ellipse|circle|polygon|line)[\s/>]/.test(inner)) return null;
+    return (
+      `<svg xmlns="http://www.w3.org/2000/svg" width="${comp.width}" height="${comp.height}">` +
+      `<rect width="${comp.width}" height="${comp.height}" fill="${inverted ? "#fff" : "#000"}"/>` +
+      `<g fill="${inverted ? "#000" : "#fff"}" fill-rule="evenodd">${inner}</g>` +
+      `</svg>`
+    );
+  }
   const inner = matteContent(ml, t, 0);
   if (!inner || !/<(path|rect|ellipse|circle|polygon|line)[\s/>]/.test(inner)) return null;
   const affine = affine2d(w.matrix);

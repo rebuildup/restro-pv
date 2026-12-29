@@ -326,8 +326,18 @@ export interface EvalCtx {
   layerName?: string;
 }
 
+// AE 2027 scripting evaluation quantizes comp time to 24 fps × 1024 ticks.
+// Frame times n/24 already land on that grid; off-grid valueAtTime samples
+// match the port only after the same rounding.
+const AE_EVAL_HZ = 24 * 1024;
+
+export function aeEvalTime(t: number): number {
+  return Math.round(t * AE_EVAL_HZ) / AE_EVAL_HZ;
+}
+
 export function evalProp(node: PropNode | undefined, t: number, ctx?: EvalCtx): unknown {
   if (!node) return undefined;
+  t = aeEvalTime(t);
   // Expressions take precedence: the dumped static value is stale when an
   // expression drives the property.
   if (typeof node.expression === "string" && node.expression.length > 0) {

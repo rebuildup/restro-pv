@@ -40,13 +40,15 @@ import {
 //      Outside the band, `筆` remains 100% raw solid #0A0A0A ink on #F5F5F5.
 //      Before f154, the band sweeps ALL THE WAY past glyphBottomY (y = 655+)
 //      and unmounts completely (zero filter, mask, or scanline residue at f154..f177).
-//   2. Hidden interior vertices + borderless auxiliary plate (f130..f151):
-//      Inside the band, `S05 x S06` reveals `S05`'s hidden interior segment and
-//      2 real hidden vertices glowing strictly inside `S06`'s filled interior.
-//      Strictly below `筆` (88px clear vertical air, ZERO occlusion), a
-//      borderless darkroom slab (x = 480..1080, y = 706..1016, 2.5x zoom) frames
-//      `S06` + `S05` + the 2 glowing vertices cleanly with symmetric ~56px
-//      padding and connects via a single right-margin #E51515 hairline at x=1044.
+//   2. Hidden-tip reconstruction + borderless auxiliary plate (f126..f147):
+//      Inside the band, `S05 x S06` first shows the unified crossing without
+//      `S05`'s hidden tip. The missing tip then fills along the real `S05`
+//      geometry from `S06`'s lower edge toward the hidden top. The filled
+//      stroke later leaves as one piece. Two real interior vertices stay
+//      secondary. Strictly below `筆` (88px clear vertical air, ZERO occlusion),
+//      a borderless darkroom slab (x = 480..1080, y = 706..1016, 2.5x zoom)
+//      frames the same crossing with symmetric ~56px padding and connects via
+//      a single right-margin #E51515 hairline at x=1044.
 //   3. Sculptural 13-stroke elastic separation (f154..f177):
 //      Starting smoothly from sep = 0 at f154 at the EXACT SAME scale (0.64)
 //      and centroid (cx = 780, cy = 395) — ZERO scale pop — all 13 real Restro
@@ -111,6 +113,10 @@ const OUTER_CONTOUR_FILTER_ID = "scene-b-outer-contour";
 const EXTEND_CLIP_ID = "scene-b-extend-clip";
 const S06_INTERIOR_CLIP_ID = "scene-b-s06-interior-clip";
 const S06_INSET_CLIP_ID = "scene-b-s06-inset-clip";
+const S05_FILL_CLIP_ID = "scene-b-s05-fill-clip";
+const S05_FILL_INSET_CLIP_ID = "scene-b-s05-fill-inset-clip";
+const S05_VISIBLE_MASK_ID = "scene-b-s05-visible-mask";
+const S05_VISIBLE_INSET_MASK_ID = "scene-b-s05-visible-inset-mask";
 
 function hexToRgb01(hex: string): [number, number, number] {
   const n = Number.parseInt(hex.slice(1), 16);
@@ -120,7 +126,6 @@ function hexToRgb01(hex: string): [number, number, number] {
 const RGB_RAW = hexToRgb01(TOKENS.raw);
 const RGB_CHARCOAL = hexToRgb01(CHARCOAL_INK_HEX);
 const RGB_ACCENT = hexToRgb01(TOKENS.accent);
-const RGB_COBALT = hexToRgb01(TOKENS.secondary);
 
 // ---- pure geometric helpers for real hidden interior vertices ----------------
 
@@ -239,6 +244,8 @@ interface SceneBPack {
   strokeContourList: ContourPath[][];
   s05Contours: ContourPath[];
   s06Contours: ContourPath[];
+  s05Bbox: [number, number, number, number];
+  s06Bbox: [number, number, number, number];
   hiddenVertices: [number, number][];
   insetFocus: [number, number];
   verticalIndex: number;
@@ -313,14 +320,13 @@ function buildPack(): SceneBPack {
   ];
 
   // Crisp architectural ink hierarchy for the 13 independent strokes:
-  //   - #E51515: central vertical hero stroke (`FUDE S13`)
-  //   - #1D4ED8: bamboo-crown diagonal (`FUDE S05`) — preserves exact visual continuity
-  //              with the hidden-tip estimation & inset so the revealed tip stays traceable!
+  //   - #E51515: central vertical hero (`FUDE S13`) and reconstructed diagonal
+  //              (`FUDE S05`), so the filled hidden tip leaves as the same stroke
   //   - #0A0A0A: primary structural bars & major sweeps (fold-bar, widest bars, crown sweeps)
   //   - #27272A: secondary bars, fold-stem, and crown bars/dots
   const targetRgbList: [number, number, number][] = strokes.map((_s, i) => {
     if (i === verticalIndex) return RGB_ACCENT;
-    if (i === s05Index) return RGB_COBALT;
+    if (i === s05Index) return RGB_ACCENT;
     const info = roles[i];
     if (
       info.role === "fold-bar" ||
@@ -457,12 +463,32 @@ function buildPack(): SceneBPack {
     strokeContourList: strokes.map((s) => strokeContours(comp, s, POSE_T)),
     s05Contours: strokeContours(comp, s05, POSE_T),
     s06Contours: strokeContours(comp, s06, POSE_T),
+    s05Bbox: s05.bbox,
+    s06Bbox: s06.bbox,
     hiddenVertices,
     insetFocus,
     verticalIndex,
     s05Index,
     resolvedStrokes,
     strokeMotions,
+  };
+}
+
+function hiddenTipFillRect(
+  s05Bbox: [number, number, number, number],
+  s06Bbox: [number, number, number, number],
+  fillU: number,
+): { x: number; y: number; w: number; h: number } {
+  const pad = 6;
+  const hiddenTop = s05Bbox[1];
+  const hiddenBottom = s06Bbox[3];
+  const span = Math.max(1, hiddenBottom - hiddenTop);
+  const y = hiddenBottom - clamp01(fillU) * span - pad;
+  return {
+    x: s05Bbox[0] - pad,
+    y,
+    w: s05Bbox[2] - s05Bbox[0] + pad * 2,
+    h: hiddenBottom - y + pad,
   };
 }
 
@@ -526,6 +552,8 @@ export const SceneB: React.FC<{ t: number }> = ({ t }) => {
     strokeContourList,
     s05Contours,
     s06Contours,
+    s05Bbox,
+    s06Bbox,
     hiddenVertices,
     insetFocus,
     verticalIndex,
@@ -553,9 +581,11 @@ export const SceneB: React.FC<{ t: number }> = ({ t }) => {
   const extReveal = expoOut(seg(b, 10.05, 11.4));
   const inferredReveal = expoOut(seg(b, 10.35, 11.6));
 
-  // Phase 2 (f128..f143): S05 x S06 crossing + 2 hidden interior vertices
-  const crossReveal = expoOut(seg(b, 11.5, 12.2));
-  const vertexReveal = expoOut(seg(b, 11.85, 12.45));
+  // Phase 2: unfilled crossing, then hidden-tip fill along real S05 geometry.
+  const crossReveal = expoOut(seg(frame, 126, 132));
+  const fillU = easeInOutCubic(seg(frame, 132, 142));
+  const fillRect = hiddenTipFillRect(s05Bbox, s06Bbox, fillU);
+  const vertexReveal = expoOut(seg(frame, 138, 144));
 
   // Darkroom optical band vertical sweep (strictly pre-f154):
   // - f111: starts at 0 height (seamless with Cut A2 f110).
@@ -565,9 +595,9 @@ export const SceneB: React.FC<{ t: number }> = ({ t }) => {
   // - f144..f153: sweeps ALL THE WAY down past glyphBottomY (618) and past y = 655
   //   to BAND_SWEEP_EXIT_Y (678), collapsing to 0 height & 0 opacity by f153.
   // - f154..f177: preSepWindow === false -> 100% unmounted (ZERO residue).
-  const phase2Sweep = easeInOutCubic(seg(b, 11.4, 12.8));
-  const sweepBottom = easeInOutCubic(seg(b, 12.86, 13.12));
-  const sweepTop = easeInOutCubic(seg(b, 12.9, 13.26));
+  const phase2Sweep = easeInOutCubic(seg(frame, 122, 142));
+  const sweepBottom = easeInOutCubic(seg(frame, 145.5, 152));
+  const sweepTop = easeInOutCubic(seg(frame, 146, 153));
   const bandStartY = glyphTopY - 22; // ~149.9
   const bandTop =
     bandStartY +
@@ -585,15 +615,15 @@ export const SceneB: React.FC<{ t: number }> = ({ t }) => {
   // Phase 3 (f128..f146): Borderless darkroom auxiliary slab strictly below `筆`
   // (x = 480..1080, y = 706..1016). Crisp vertical clip-wipe reveal and clean
   // retraction BEFORE the darkroom band exits (zero dangling callout line).
-  const insetIn = expoOut(seg(b, 11.4, 11.95));
-  const insetOut = easeInOutCubic(seg(b, 12.86, 13.12));
+  const insetIn = expoOut(seg(frame, 126, 132));
+  const insetOut = easeInOutCubic(seg(frame, 145.5, 147.6));
   const insetReveal = preSepWindow ? clamp01(insetIn * (1 - insetOut)) : 0;
   const insetOp = insetReveal > 0.01 ? 1 : 0;
   const insetDy = (1 - insetIn) * 10 + insetOut * 10;
 
   // Phase 4 (f148..f177): Smooth 13-stroke elastic separation starting IMMEDIATELY
-  // at f148 with S05 (cobalt blue) & S13 (brand red) already unveiled directly
-  // above the exiting darkroom band across f144..f147 (ZERO plain-black reset!).
+  // at f148 with reconstructed S05 and central S13 already unveiled as the same
+  // filled strokes directly above the exiting darkroom band (ZERO plain-black reset!).
   const showResolved = !preSepWindow;
   const activeStrokes = resolvedStrokes;
 
@@ -837,6 +867,31 @@ export const SceneB: React.FC<{ t: number }> = ({ t }) => {
                     <path key={idx} d={cp.d} transform={cp.matrix} />
                   ))}
                 </clipPath>
+                <clipPath id={S05_FILL_CLIP_ID}>
+                  <rect
+                    x={fillRect.x}
+                    y={fillRect.y}
+                    width={fillRect.w}
+                    height={fillRect.h}
+                  />
+                </clipPath>
+                <mask id={S05_VISIBLE_MASK_ID}>
+                  <rect
+                    x={0}
+                    y={0}
+                    width={COMP_SVG_W}
+                    height={COMP_SVG_H}
+                    fill="#FFFFFF"
+                  />
+                  {s06Contours.map((cp, idx) => (
+                    <path
+                      key={idx}
+                      d={cp.d}
+                      transform={cp.matrix}
+                      fill="#000000"
+                    />
+                  ))}
+                </mask>
               </defs>
 
               {/* Subtle luminous silhouette + razor-sharp #F5F5F5 unified outer contour */}
@@ -882,31 +937,38 @@ export const SceneB: React.FC<{ t: number }> = ({ t }) => {
                 </g>
               )}
 
-              {/* Phase 2: S05 x S06 crossing directly on the fixed `筆` inside the darkroom band */}
+              {/* Phase 2: unfilled crossing, then hidden tip fills along real S05 */}
               {crossReveal > 0.01 && (
                 <g opacity={crossReveal}>
                   <PathGroup
                     paths={s06Contours}
                     fill={BLUEPRINT_S06_FILL}
-                    fillOpacity={0.28}
+                    fillOpacity={0.42}
                     stroke={BLUEPRINT_S06_STROKE}
                     strokeWidth={3.0}
                   />
-                  <PathGroup
-                    paths={s05Contours}
-                    fill={BLUEPRINT_EXT_CORE}
-                    fillOpacity={0.34}
-                    stroke={BLUEPRINT_EXT_CORE}
-                    strokeWidth={3.6}
-                  />
-                  <PathGroup
-                    paths={s05Contours}
-                    fill={TOKENS.accent}
-                    fillOpacity={0.62}
-                    stroke={TOKENS.accent}
-                    strokeWidth={4.8}
-                    clipPath={`url(#${S06_INTERIOR_CLIP_ID})`}
-                  />
+                  <g mask={fillU < 0.999 ? `url(#${S05_VISIBLE_MASK_ID})` : undefined}>
+                    <PathGroup
+                      paths={s05Contours}
+                      fill={BLUEPRINT_EXT_CORE}
+                      fillOpacity={0.34}
+                      stroke={BLUEPRINT_EXT_CORE}
+                      strokeWidth={3.6}
+                    />
+                  </g>
+                  {fillU > 0.001 && (
+                    <g clipPath={`url(#${S06_INTERIOR_CLIP_ID})`}>
+                      <g clipPath={`url(#${S05_FILL_CLIP_ID})`}>
+                        <PathGroup
+                          paths={s05Contours}
+                          fill={TOKENS.accent}
+                          fillOpacity={0.78}
+                          stroke={TOKENS.accent}
+                          strokeWidth={4.8}
+                        />
+                      </g>
+                    </g>
+                  )}
                 </g>
               )}
 
@@ -1036,6 +1098,31 @@ export const SceneB: React.FC<{ t: number }> = ({ t }) => {
                     <path key={idx} d={cp.d} transform={cp.matrix} />
                   ))}
                 </clipPath>
+                <clipPath id={S05_FILL_INSET_CLIP_ID}>
+                  <rect
+                    x={fillRect.x}
+                    y={fillRect.y}
+                    width={fillRect.w}
+                    height={fillRect.h}
+                  />
+                </clipPath>
+                <mask id={S05_VISIBLE_INSET_MASK_ID}>
+                  <rect
+                    x={0}
+                    y={0}
+                    width={COMP_SVG_W}
+                    height={COMP_SVG_H}
+                    fill="#FFFFFF"
+                  />
+                  {s06Contours.map((cp, idx) => (
+                    <path
+                      key={idx}
+                      d={cp.d}
+                      transform={cp.matrix}
+                      fill="#000000"
+                    />
+                  ))}
+                </mask>
               </defs>
 
               {/* Magnified real FUDE S05 x S06 geometry (2.5x) centered cleanly with ~56px padding */}
@@ -1045,27 +1132,34 @@ export const SceneB: React.FC<{ t: number }> = ({ t }) => {
                 <PathGroup
                   paths={s06Contours}
                   fill={BLUEPRINT_S06_FILL}
-                  fillOpacity={0.28}
+                  fillOpacity={0.42}
                   stroke={BLUEPRINT_S06_STROKE}
                   strokeWidth={2.0}
                 />
 
-                <PathGroup
-                  paths={s05Contours}
-                  fill={BLUEPRINT_EXT_CORE}
-                  fillOpacity={0.36}
-                  stroke={BLUEPRINT_EXT_CORE}
-                  strokeWidth={2.4}
-                />
+                <g mask={fillU < 0.999 ? `url(#${S05_VISIBLE_INSET_MASK_ID})` : undefined}>
+                  <PathGroup
+                    paths={s05Contours}
+                    fill={BLUEPRINT_EXT_CORE}
+                    fillOpacity={0.36}
+                    stroke={BLUEPRINT_EXT_CORE}
+                    strokeWidth={2.4}
+                  />
+                </g>
 
-                <PathGroup
-                  paths={s05Contours}
-                  fill={TOKENS.accent}
-                  fillOpacity={0.65}
-                  stroke={TOKENS.accent}
-                  strokeWidth={3.2}
-                  clipPath={`url(#${S06_INSET_CLIP_ID})`}
-                />
+                {fillU > 0.001 && (
+                  <g clipPath={`url(#${S06_INSET_CLIP_ID})`}>
+                    <g clipPath={`url(#${S05_FILL_INSET_CLIP_ID})`}>
+                      <PathGroup
+                        paths={s05Contours}
+                        fill={TOKENS.accent}
+                        fillOpacity={0.82}
+                        stroke={TOKENS.accent}
+                        strokeWidth={3.2}
+                      />
+                    </g>
+                  </g>
+                )}
 
                 {vertexReveal > 0.01 &&
                   hiddenVertices.map(([vx, vy], idx) => {

@@ -41,3 +41,24 @@ test("inherited motion matches AE at every measured frame", () => {
   expect(seen.size).toBe(157);
   expect(count).toBe(18792);
 });
+
+test("off-grid AE valueAtTime samples match after 24576 Hz quantization", () => {
+  applyMasterPatches();
+  const stroke = unpatchedMasterComp()?.layers.find((layer) => layer.name === "STROKE_016_runs4");
+  const baseline = compByName("Baseline")?.layers.find((layer) =>
+    layer.name.startsWith("FUDE S13"),
+  );
+  if (!stroke || !baseline) throw new Error("reproduction layers missing");
+  expect(
+    Math.abs(layerTransform(stroke, 7 / 24 - 0.0001).position[1]! - 215.463445966063),
+  ).toBeLessThanOrEqual(0.01);
+  expect(
+    Math.abs(layerTransform(stroke, 7 / 24 + 0.0001).position[1]! - 215.945453119247),
+  ).toBeLessThanOrEqual(0.01);
+  expect(
+    Math.abs(layerTransform(stroke, 0.282).position[1]! - 202.935260213151),
+  ).toBeLessThanOrEqual(0.01);
+  expect(
+    Math.abs(layerTransform(baseline, 7.142).position[0]! - 950.385914721362),
+  ).toBeLessThanOrEqual(0.01);
+});

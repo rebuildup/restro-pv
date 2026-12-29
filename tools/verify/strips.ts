@@ -62,6 +62,13 @@ export const STRIP_SPECS: readonly StripSpec[] = [
     frames: [115, 121, 130, 138, 143, 152, 157, 162, 167, 174],
   },
   {
+    id: "B2",
+    file: "strip-b2.webp",
+    title: "Cut B hidden-tip fill f124-f152, 2f step: unfilled crossing to reconstructed stroke",
+    cols: 5,
+    frames: [124, 126, 128, 130, 132, 134, 136, 138, 140, 142, 144, 146, 148, 150, 152],
+  },
+  {
     id: "C1",
     file: "strip-c1.webp",
     title: "Cut C ribbon stage f178-f214, 4f step: 10 works on stage, tiles filled with glyphs",
@@ -96,6 +103,13 @@ export const STRIP_SPECS: readonly StripSpec[] = [
       "Cut D f330-f358, 4f step: merged shape held in Layer Contents, lower window whips first",
     cols: 4,
     frames: [330, 334, 338, 342, 346, 350, 354, 358],
+  },
+  {
+    id: "D0",
+    file: "strip-d0.webp",
+    title: "Cut D merge selection f330-f358, 2f step: selected strokes to one merged shape",
+    cols: 5,
+    frames: [330, 332, 334, 336, 338, 340, 342, 344, 346, 348, 350, 352, 354, 356, 358],
   },
   {
     id: "D3",

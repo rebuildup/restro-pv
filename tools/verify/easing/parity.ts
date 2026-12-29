@@ -2,7 +2,7 @@
 // Compare the PORT's evaluation of the original project's motion with
 // After Effects' OWN evaluated values, frame by frame.
 //
-//   bun tools/verify-easing-parity.ts \
+//   bun tools/verify/easing/parity.ts \
 //     --reference verification/easing/ae-reference.json \
 //     --out verification/easing/parity.json
 //
@@ -25,12 +25,12 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { GENERATED_COMPS } from "../../pv/generated/index.ts";
-import { child, evalNum, evalVec } from "../../video/src/ae/eval.ts";
-import { applyMasterPatches } from "../../video/src/ae/masterPatch.ts";
-import { masterComp } from "../../video/src/ae/project.ts";
+import { GENERATED_COMPS } from "../../../pv/generated/index.ts";
+import { child, evalNum, evalVec } from "../../../video/src/ae/eval.ts";
+import { applyMasterPatches } from "../../../video/src/ae/masterPatch.ts";
+import { masterComp } from "../../../video/src/ae/project.ts";
 
-const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..", "..");
+const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..", "..", "..");
 
 const args = process.argv.slice(2);
 const opt = (flag: string, dflt: string) => {

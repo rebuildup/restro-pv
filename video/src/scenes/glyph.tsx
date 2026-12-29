@@ -7,7 +7,6 @@ import { worldMatrix } from "../ae/transform.ts";
 import { VectorShapes, shapeToD } from "../ae/shapes.tsx";
 import { child, children, evalNum, evalProp, evalVec } from "../ae/eval.ts";
 import {
-  cssMatrix3d,
   mIdentity,
   mMultiply,
   mRotateZ,
@@ -246,10 +245,13 @@ export const StrokeField: React.FC<StrokeFieldProps> = ({
         // matrix (including its depth) goes through the camera chain, so
         // a 3D stroke keeps the perspective the original project drew.
         const motion = strokeMatrix?.(item, i);
-        const css = camera
-          ? cssMatrix3d(
-              motion ? mMultiply(camera, mMultiply(motion, m)) : mMultiply(camera, m),
-            )
+        const projected = camera
+          ? motion
+            ? mMultiply(camera, mMultiply(motion, m))
+            : mMultiply(camera, m)
+          : undefined;
+        const css = projected
+          ? undefined
           : `matrix(${m[0].toFixed(6)},${m[1].toFixed(6)},${m[4].toFixed(6)},${m[5].toFixed(6)},${m[12].toFixed(6)},${m[13].toFixed(6)})`;
         const extra = strokeTransform?.(item, i);
         const mask = strokeMask?.(item, i);
@@ -295,7 +297,7 @@ export const StrokeField: React.FC<StrokeFieldProps> = ({
                   top: 0,
                 }}
               >
-                <VectorShapes node={item.layer.shapes!} t={poseT} />
+                <VectorShapes node={item.layer.shapes!} t={poseT} screen={projected} />
               </svg>
             </div>
           </div>

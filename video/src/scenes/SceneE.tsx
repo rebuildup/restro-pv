@@ -1,15 +1,11 @@
 import React from "react";
-import { CompView, type RenderCtx } from "../ae/layer.tsx";
-import { HERO_GROUP } from "../ae/masterPatch.ts";
+import { CompView } from "../ae/layer.tsx";
+import { chromeBaseCtx } from "../layout/Chrome.tsx";
 import {
   type CompSpec,
   compByName,
-  GENERATED_COMPS,
-  GENERATED_FOOTAGE,
   masterComp,
-  mattePairs,
 } from "../ae/project.ts";
-import { AE_RENDER_CAMERA } from "../design/rig.ts";
 import {
   beatToFrame,
   CUT_FRAMES,
@@ -342,13 +338,13 @@ function loadE1Groups(): E1StrokeGroup[] {
   return cachedGroups;
 }
 
-const heroReturnCtx: RenderCtx = {
-  comps: GENERATED_COMPS,
-  footage: GENERATED_FOOTAGE,
-  camera: AE_RENDER_CAMERA,
-  matteMap: mattePairs(),
-  layerFilter: (c, layer) => c.name === "master" && HERO_GROUP.has(layer.index),
-};
+// The loop return must reproduce frame 0's stage pixels exactly. Frame 0 is
+// painted by PvChromeBase with chromeBaseCtx, so E2 renders the same comp
+// through the same context at t=0 — identical layer set, identical union
+// fill grouping, identical rasterization. A HERO_GROUP-only filter would
+// change which shape layers are consecutive and therefore how their fills
+// merge, breaking pixel parity at the seam.
+const heroReturnCtx = chromeBaseCtx;
 
 export const SceneE: React.FC<{ t: number }> = ({ t }) => {
   const e1Live = t >= T_E1 && t < T_E2;

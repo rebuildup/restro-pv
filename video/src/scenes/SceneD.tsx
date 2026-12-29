@@ -89,15 +89,17 @@ const DECOMPOSE_FEED: FeedSpec = {
   src: "assets/rec/decompose-drag.mp4",
   srcW: 2560,
   srcH: 1440,
-  // rows appear ~5-6.5s; crown drag 8.4-10.5s (source frames at 24fps)
+  // Hold the original 筆, then show 13 generated strokes, crown selection,
+  // and the drag that leaves the lower strokes in place.
   keys: [
-    [0, 110],
-    [8, 144],
-    [15, 200],
-    [20, 216],
-    [27, 250],
-    [40, 302],
-    [68, 306],
+    [0, 0],
+    [16, 110],
+    [20, 120],
+    [26, 132],
+    [34, 200],
+    [42, 216],
+    [52, 250],
+    [64, 302],
     [95, 310],
   ],
 };
@@ -106,8 +108,15 @@ const MERGE_FEED: FeedSpec = {
   src: "assets/rec/merge-ui.mp4",
   srcW: 2576,
   srcH: 1456,
-  // The merged shape appears at source f85 and its whole-glyph handles at f87.
-  keys: [[0, 36], [95, 131]],
+  // Hold the 13 selected stroke rows, then the merged shape and one handle set.
+  keys: [
+    [0, 0],
+    [28, 66],
+    [36, 78],
+    [44, 84],
+    [50, 87],
+    [95, 131],
+  ],
 };
 
 const TIER_MOTION: Record<DepthTier, TierMotion> = {
@@ -149,9 +158,9 @@ const TIER_MOTION: Record<DepthTier, TierMotion> = {
 
 // Keep room for both the lifted crown and the base of the central stroke.
 const UPPER_VIEWER: Roi = { x: 640, y: 154, w: 1120, h: 693 };
-const UPPER_LIST: Roi = { x: 68, y: 974, w: 316, h: 72 };
+const UPPER_LIST: Roi = { x: 40, y: 918, w: 620, h: 292 };
 const LOWER_VIEWER: Roi = { x: 374, y: 158, w: 970, h: 580 };
-const LOWER_LIST: Roi = { x: 66, y: 840, w: 556, h: 278 };
+const LOWER_LIST: Roi = { x: 48, y: 812, w: 980, h: 340 };
 
 const WINDOWS: readonly WindowSpec[] = [
   {
@@ -162,7 +171,7 @@ const WINDOWS: readonly WindowSpec[] = [
     y: 40,
     w: 566,
     h: 480,
-    topH: 350,
+    topH: 268,
     feed: DECOMPOSE_FEED,
     top: { roi: UPPER_VIEWER, filter: "brightness(0.95) contrast(1.06)" },
     bottom: { roi: UPPER_LIST, anchor: "topleft" },
@@ -293,11 +302,11 @@ const DepthWindow: React.FC<{
     (1 - seg(localFrame, win.op[1] - 4, win.op[1]));
 
   // Move into the actual selection, keeping the corresponding layer name in view.
-  const zoom = win.zoomResult ? easeInOutCubic(seg(globalFrame, 334, 346)) : 0;
+  const zoom = win.zoomResult ? easeInOutCubic(seg(globalFrame, 344, 356)) : 0;
   const topH = win.topH + 154 * zoom;
   const bottomH = win.h - topH - PANE_DIVIDER;
-  const follow = easeInOutCubic(seg(globalFrame, 302, 313));
-  const list = win.hero ? { ...win.bottom, roi: { ...UPPER_LIST, y: UPPER_LIST.y + 152 * follow } } : zoom ? { ...win.bottom, roi: { ...win.bottom.roi, w: LOWER_LIST.w - 308 * zoom } } : win.bottom;
+  const follow = easeInOutCubic(seg(globalFrame, 318, 330));
+  const list = win.hero ? { ...win.bottom, roi: { ...UPPER_LIST, y: UPPER_LIST.y + 48 * follow } } : zoom ? { ...win.bottom, roi: { ...win.bottom.roi, w: LOWER_LIST.w - 220 * zoom } } : win.bottom;
   const viewer = win.zoomResult ? { ...win.top, roi: { ...LOWER_VIEWER, x: 859 - 290 * win.w / topH, w: 580 * win.w / topH } } : win.top;
 
   return (

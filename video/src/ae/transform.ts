@@ -37,14 +37,14 @@ export function layerTransform(layer: LayerSpec, t: number): LayerTransform {
   if (position.length === 0) {
     separated = true;
     position = [
-      evalNum(propOf(tr, "ADBE Position_0"), t),
-      evalNum(propOf(tr, "ADBE Position_1"), t),
-      evalNum(propOf(tr, "ADBE Position_2"), t),
+      evalNum(propOf(tr, "ADBE Position_0"), t, 0, ectx),
+      evalNum(propOf(tr, "ADBE Position_1"), t, 0, ectx),
+      evalNum(propOf(tr, "ADBE Position_2"), t, 0, ectx),
     ];
   }
   while (position.length < 3) position.push(0);
 
-  const scaleRaw = evalVec(propOf(tr, "ADBE Scale"), t, 3);
+  const scaleRaw = evalVec(propOf(tr, "ADBE Scale"), t, 3, ectx);
   const scale = [0, 1, 2].map((i) => {
     const v = scaleRaw[i];
     return typeof v === "number" ? v / 100 : 1;
@@ -52,10 +52,10 @@ export function layerTransform(layer: LayerSpec, t: number): LayerTransform {
 
   // Orientation (euler XYZ) and Rotate X/Y/Z are alternative parametrizations
   // of the same rotation; use whichever carries non-default values.
-  const orient = evalVec(propOf(tr, "ADBE Orientation"), t, 3);
-  const rx = evalNum(propOf(tr, "ADBE Rotate X"), t);
-  const ry = evalNum(propOf(tr, "ADBE Rotate Y"), t);
-  const rz = evalNum(propOf(tr, "ADBE Rotate Z"), t);
+  const orient = evalVec(propOf(tr, "ADBE Orientation"), t, 3, ectx);
+  const rx = evalNum(propOf(tr, "ADBE Rotate X"), t, 0, ectx);
+  const ry = evalNum(propOf(tr, "ADBE Rotate Y"), t, 0, ectx);
+  const rz = evalNum(propOf(tr, "ADBE Rotate Z"), t, 0, ectx);
   let rotateX = rx;
   let rotateY = ry;
   let rotateZ = rz;
@@ -65,7 +65,7 @@ export function layerTransform(layer: LayerSpec, t: number): LayerTransform {
     rotateZ = orient[2] ?? 0;
   }
 
-  const opacity = evalNum(propOf(tr, "ADBE Opacity"), t, 100) / 100;
+  const opacity = evalNum(propOf(tr, "ADBE Opacity"), t, 100, ectx) / 100;
 
   return { anchor, position, scale, rotateX, rotateY, rotateZ, opacity, separatedPosition: separated };
 }
