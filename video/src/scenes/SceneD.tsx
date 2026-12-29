@@ -1,7 +1,7 @@
 import React from "react";
 import { OffthreadVideo, Sequence, staticFile } from "remotion";
-import { aepTravel, easeInOutCubic, seg } from "../design/easing.ts";
-import { CUT_FRAMES, FPS, beatToSec, expoOut } from "../design/timeScore.ts";
+import { easeInOutCubic, seg } from "../design/easing.ts";
+import { CUT_FRAMES, FPS, expoOut } from "../design/timeScore.ts";
 import { TOKENS } from "../design/tokens.ts";
 import { STAGE_MIN_X } from "../layout/zones.ts";
 
@@ -93,14 +93,13 @@ const DECOMPOSE_FEED: FeedSpec = {
   // and the drag that leaves the lower strokes in place.
   keys: [
     [0, 0],
-    [16, 110],
-    [20, 120],
-    [26, 132],
-    [34, 200],
-    [42, 216],
-    [52, 250],
-    [64, 302],
-    [95, 310],
+    [7, 110],
+    [12, 132],
+    [17, 200],
+    [21, 250],
+    [24, 293],
+    [33, 314],
+    [89, 320],
   ],
 };
 
@@ -111,16 +110,19 @@ const MERGE_FEED: FeedSpec = {
   // The take shows the unselected layer list, then 4 contiguous STROKE names
   // highlight in the name column at src f25, Restro: Merge collapses them
   // through intermediate states at src f369 to one Ae_Restro merged shape at
-  // src f372, and the result holds to the end.
+  // src f372, and the result holds to the end. The [46,33]->[47,357] key is an
+  // explicit source cut that drops only idle take time; a 1-frame segment
+  // samples s0 alone (see CropFeed playbackRate).
   keys: [
     [0, 0],
-    [24, 24],
-    [25, 25],
-    [46, 358],
-    [49, 367],
-    [50, 369],
-    [52, 372],
-    [89, 409],
+    [37, 24],
+    [38, 25],
+    [46, 33],
+    [47, 357],
+    [50, 366],
+    [53, 369],
+    [56, 372],
+    [89, 405],
   ],
 };
 
@@ -183,7 +185,7 @@ const WINDOWS: readonly WindowSpec[] = [
     feed: DECOMPOSE_FEED,
     top: { roi: UPPER_VIEWER, filter: "brightness(0.95) contrast(1.06)" },
     bottom: { roi: UPPER_LIST, anchor: "topleft" },
-    op: [10, 72],
+    op: [3, 37],
     settle: { dx: 34, dy: -10, dScale: 0.022 },
   },
   {
@@ -197,7 +199,7 @@ const WINDOWS: readonly WindowSpec[] = [
     feed: MERGE_FEED,
     top: { roi: LOWER_VIEWER, filter: "saturate(3) contrast(1.12)" },
     bottom: { roi: LOWER_LIST, anchor: "topleft" },
-    op: [16, 70],
+    op: [34, 70],
     settle: { dx: 26, dy: 4, dScale: 0.016 },
   },
 ];
@@ -263,7 +265,7 @@ const CropFeed: React.FC<{
             <OffthreadVideo
               src={staticFile(feed.src)}
               trimBefore={s0}
-              playbackRate={(s1 - s0) / (k1 - k0)}
+              playbackRate={k1 - k0 === 1 ? 1 : (s1 - s0) / (k1 - k0)}
               muted
               style={{ width: "100%", height: "100%", display: "block" }}
             />
@@ -311,7 +313,7 @@ const DepthWindow: React.FC<{
 
   const topH = win.topH;
   const bottomH = win.h - topH - PANE_DIVIDER;
-  const follow = easeInOutCubic(seg(globalFrame, 318, 330));
+  const follow = easeInOutCubic(seg(globalFrame, 302, 311));
   const list = win.hero ? { ...win.bottom, roi: { ...UPPER_LIST, y: UPPER_LIST.y + 48 * follow } } : win.bottom;
   const viewer = win.top;
 
@@ -330,7 +332,9 @@ const DepthWindow: React.FC<{
         borderRadius: 0,
         boxShadow: tier.shadow,
         overflow: "hidden",
-        filter: blurFilter,
+        filter: [blurFilter, `brightness(${(0.66 + 0.34 * opRamp).toFixed(3)})`]
+          .filter(Boolean)
+          .join(" "),
         transformOrigin: "50% 50%",
         transform: `translate3d(${dx.toFixed(2)}px, ${dy.toFixed(2)}px, 0) scale(${scale.toFixed(4)}) scaleX(${stretchX.toFixed(4)}) rotate(${rotateDeg.toFixed(3)}deg)`,
       }}
@@ -374,22 +378,6 @@ const DepthWindow: React.FC<{
       >
         <CropFeed feed={win.feed} pane={list} w={win.w} h={bottomH} />
       </div>
-
-      {/* 2px brand-red active edge on the hero window during execution */}
-      {win.hero && opRamp > 0 && (
-        <div
-          style={{
-            position: "absolute",
-            left: 0,
-            top: 0,
-            right: 0,
-            height: 2,
-            background: TOKENS.accent,
-            opacity: opRamp,
-            zIndex: 4,
-          }}
-        />
-      )}
     </div>
   );
 };
@@ -404,10 +392,9 @@ export const SceneD: React.FC<{ t: number }> = ({ t }) => {
   const scrimU = seg(globalFrame, 372, 378);
   const scrimWhip = Math.min(1, expWhip(scrimU) * 1.45);
 
-  const travel = aepTravel(seg(t, T0, beatToSec(32.3)), {
-    head: 0.25,
-    tail: 0.35,
-  });
+  // Parallax drifts subtly until f301, then freezes so the windows hold
+  // still while the merge evidence plays out.
+  const travel = 0.15 * easeInOutCubic(seg(globalFrame, 290, 301));
 
   const scrimSpan = STAGE_W - STAGE_MIN_X;
   const scrimLeft = STAGE_MIN_X - STAGE_CLIP_LEFT + scrimSpan * scrimWhip;
