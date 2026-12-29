@@ -1,6 +1,6 @@
 {
   "composition": "PV-Master",
-  "generatedAt": "2026-12-29T12:25:22.955Z",
+  "generatedAt": "2026-12-29T14:20:02.928Z",
   "contactSheet": "docs/verification/master/contact-sheet.webp",
   "contactSheetBytes": 368096,
   "sheetFrames": [
@@ -188,8 +188,8 @@
         "name": "C->D (B26.0)",
         "prevFrame": 289,
         "nextFrame": 290,
-        "meanDelta": 116.75,
-        "changedRatio": 0.9227,
+        "meanDelta": 135.48,
+        "changedRatio": 0.9705,
         "pass": true
       },
       {
