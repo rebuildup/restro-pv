@@ -7,6 +7,7 @@ import { TextLayer } from "./text.tsx";
 import { compByIndex, footageByName, footageSize } from "./project.ts";
 import { cssMatrix3d, mMultiply, mScreenFromClip, mLookAt, mPerspective, type Mat4 } from "./mat4.ts";
 import { worldMatrix } from "./transform.ts";
+import { bakedMaskPaths } from "./baked/maskBake.ts";
 import { staticFile, useCurrentFrame, Sequence } from "remotion";
 import { useId } from "react";
 import { Video, Audio, Img } from "remotion";
@@ -285,7 +286,11 @@ export function CompView({ comp, ctx, t, isRoot = false }: { comp: CompSpec; ctx
     if (ctx.layerFilter && !ctx.layerFilter(comp, layer, t)) continue;
     if (layer.isTrackMatte) continue; // consumed as matte; not drawn
     const { css, opacity, screen } = layerScreenMatrix(comp, layers, layer, t, ctx.camera);
-    const masks = maskPaths(layer.masks, t);
+    const evaledMasks = maskPaths(layer.masks, t);
+    const masks =
+      evaledMasks.length || !layer.masks
+        ? evaledMasks
+        : (bakedMaskPaths(comp.name, layer.name, t) ?? []);
     const hasEffects = children(layer.effects).some((e) => e.enabled !== false && e.active !== false);
     const hasMatte = !!layer.trackMatteType && layer.trackMatteType !== 5012;
     const isUnionShape =

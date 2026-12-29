@@ -680,8 +680,7 @@ const centroidTravel = {
   p90: quant(aeCentroidSteps, 0.9),
   max: aeCentroidSteps.length ? Math.max(...aeCentroidSteps) : null,
 };
-const hasMotion =
-  motion >= TOL.minMotion || (centroidTravel.max ?? 0) >= TOL.minCentroidStepPx;
+const hasMotion = motion >= TOL.minMotion || (centroidTravel.max ?? 0) >= TOL.minCentroidStepPx;
 if (!hasMotion && !TOL.allowStatic)
   failures.push(
     `ae frame-to-frame motion ${motion.toFixed(4)} < minMotion ${TOL.minMotion} and centroid travel max ${centroidTravel.max ?? 0}px < minCentroidStepPx ${TOL.minCentroidStepPx} (static set is not easing evidence)`,

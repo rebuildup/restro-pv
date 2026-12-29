@@ -1,13 +1,13 @@
-# Restro PV R19 検証索引
+# Restro PV R20 検証索引
 
 [20秒の映像](preview.mp4) ・ [一覧](contact-sheet.webp) ・ [独立レビュー原文 R16〜R12](reviews.md) ・ [監督の再監査 R18](https://github.com/rebuildup/restro-pv/pull/27#issuecomment-8173940056) ・ [AE 連続再現の検証索引](../easing/README.md)
 
-**IN_PROGRESS（READY 未達）**。R19 は監督再監査（issuecomment-8173940056）の #43・#45 指摘への対応候補。#43 は merge-ui.mp4 の実機時間軸を突き合わせ、13選択バーの保持→一段階統合→結果保持が最終 MP4 上で追えることを画素計測で確認した。#45 は計測法（minMotion・ink 集計・時刻対応）を訂正し position 系統を現行コードで全32枚再測したが、輪郭 ≤0.5px は依然未達（§3.2 に記録）。本環境に画像を解釈できるモデルがなく独立初見レビューは未実施。PR #27 は Draft。オーナー受入前。
+**IN_PROGRESS（READY 未達）**。R20 は R19 候補への追加対応。#43（D merge feed）は R19 で解消済み。#45 は FUDE Q10 マスクの AE 実測ベイク（`video/src/ae/baked/baselineMaskBake.ts` + `maskBake.ts`）を導入し、ink 系統の構造差（重心中央 575px→0.095px・IoU 0.11→0.9991）を解消した。easeOut 進行曲線は AE `valueAtTime` 実測で現行近似 `u+u²(1-u)` が全域 0.001 未満と確認し、cubic-bezier 近似は単調性を欠くため棄却した。輪郭 ≤0.5px は依然未達（§3.2 に記録）。本環境に画像を解釈できるモデルがなく独立初見レビューは未実施。PR #27 は Draft。オーナー受入前。
 
 ## P0　候補の識別
 
-- 制作コミットは本索引と同一コミット（SceneD フィード再配列と pixels.ts 計測修正を含む）。MP4 はその木から `bun run render:remotion` で再生成した。
-- MP4 は 3,782,745 B、SHA-256 `5714ecb580b1553a739a1117e2d726ba5bc83586793aa1e9ded9358605c6afe9`。H.264、1080×1080、24 fps、480f、映像20秒。AAC 48 kHz ステレオ（`ffprobe` 確認）。音声は `astats` で peak -1.86 dB・RMS -17.4 dB・無音区間なしを確認し、等速 24fps のデコードで実音声の存在を検証した。
+- 制作コミットは本索引と同一コミット（SceneD フィード再配列・pixels.ts 計測修正・FUDE マスクベイクを含む）。MP4 はその木から `bun run render:remotion` で再生成した。
+- MP4 は 3,780,185 B、SHA-256 `5b8ba7e93612ded546529a9071716c4e81a3ca80d0e6777a5ec67ebbf7f23923`。H.264、1080×1080、24 fps、480f、映像20秒。AAC 48 kHz ステレオ（`ffprobe` 確認）。音声は `astats` で peak -1.86 dB・RMS -17.4 dB・無音区間なしを確認し、等速 24fps のデコードで実音声の存在を検証した。
 - 再現コマンド: `bun install --frozen-lockfile` → `bun run render:remotion`（内部で `tools/sync-assets.ts` → `cd video && bunx remotion render src/index.ts PV-Master ../.tmp/pv-remotion.mp4 --codec=h264 --audio-codec=aac`）。同期済みの public/assets を使う場合は video で同じ render コマンドを直接実行する。[入力のサイズとハッシュ](../render-assets.json)。
 
 ## P1・P2　全編と構図（G1・G2・G3・G4）
@@ -23,6 +23,13 @@
 | [384–428](view-09.webp)・[432–476](view-10.webp) | E1 組上げ・保持・退場・冒頭構図への帰還 |
 
 モーションストリップ: [A1→A2](strip-a.webp)・[A2→B](strip-ab.webp)・[B](strip-b.webp)・[B 隠れ先端の充填](strip-b2.webp)・[C1](strip-c1.webp)・[C2](strip-c2.webp)・[C3](strip-c3.webp)・[D 分解](strip-d1.webp)・[D 統合の選択→結果](strip-d0.webp)・[D 統合保持・退場](strip-d2.webp)・[D 退場](strip-d3.webp)・[E](strip-e.webp)。
+
+### R20 の変更点（#45 追加対応）
+
+- **FUDE マスクの実測ベイク**: FUDE 各層の Q10 マスクは `comp("master")` の Linked Quad レイヤーコントロールを参照する式で、ポート側の式評価では解けない。AE JSX で 120fps・t≤10 s の `valueAtTime` を採取して `video/src/ae/baked/baselineMaskBake.ts` に固定し、`video/src/ae/baked/maskBake.ts` がコンプ時刻で線形補間する。`layer.tsx` はスペック上マスクを持つのに評価結果が空の層にだけベイクを適用し、マスクを持たない isolate レンダー（position 系統）には適用しない。ink 系統の構造差はこれで解消した（重心中央 575px→0.095px・IoU 中央 0.11→0.9991）。詳細は [../easing/README.md](../easing/README.md)。
+- **easeOut 進行曲線の実測照合**: FUDE scatter の `easeOut(time,7.142,7.611,0,1)` を AE `valueAtTime` で走査し、現行近似 `u+u²(1-u)` が AE 実測と全域で進行率差 0.001 未満と確認。cubic-bezier 近似は立ち上がり部で最大 0.005 乖離・非単調のため棄却し `expr.ts` は変更なし。
+- **Windows レンダー修正**: Bun の bundle サーバが ::1 で accept するが応答しないため、`video/remotion.config.ts` に `Config.setIPv4(true)` を追加（`selectComposition` の 600s タイムアウトを解消）。
+- **証跡の再生成**: view-01〜10・exit・全12ストリップは最終 MP4 のデコード画素から再生成。contact-sheet と master-proof は `tools/verify/master.ts` が PV-Master/PV-Chrome の renderStill で再測（ループ diffPixels=0・左列ガード 8/8・6境界 PASS）。
 
 ### R19 の変更点（監査 R18 #43・#45 対応）
 
@@ -57,27 +64,30 @@
 
 | 比較 | 判定 | 輪郭 max / p95 (draw px) | 主因 |
 | --- | --- | --- | --- |
-| hero f000–035（36枚） | FAIL | 7.25 / 0.25 | f020 に実ベクター上のサブピクセル隙間が残る（下記） |
-| position f160–191（32枚） | FAIL | 1.52 / 0.25 | 薄いグレー画のラスタライズ差 |
-| window f166–189（24枚） | FAIL | 1.52 / 0.25 | 静止区間のため運動証拠としては不足（別要因） |
+| hero f000–035（36枚） | FAIL | 29.26 / 0.35 | f018・f020 に実ベクター上のサブピクセル隙間が残る（下記）。その他は port 側へ約 1–2 px の縁差 |
+| position f160–191（32枚） | FAIL | 1.52 / 0.25 | 運動区間 f172–182 に局所残存（最大 f181 の 1.52 px）。静止区間は 0.559 px |
+| position scale=2 補助（32枚） | FAIL | 1.35 / 0.25 | 静止区間は全て ≤0.5 px。運動区間 6/32 枚に port 側の縁張り出し（最大 f180 の 1.35 px） |
+| window f166–189（24枚） | FAIL | 1.28 / 0.25 | マスク込み比較。構造指標は ink と同等（重心中央 0.095 px・IoU 中央 0.9991） |
 | dense f343–366（48fps、24枚） | FAIL | 1.52 / 0.25 | position と同一の物理特徴 |
-| ink f160–191（マスク込み） | FAIL | 575.25 / 426.75 | マスク式を移植側が評価できない既知の限界 |
+| ink f160–191（マスク込み） | FAIL | 1.28 / 0.25 | マスクベイクで構造差は解消（旧: 重心中央 575 px・IoU 0.11）。残るは輪郭の AA 差のみ |
 
-位置再現系（hero・position・window・dense）では重心・IoU・速度は良好（hero: 重心中央 0.037px・最大 0.131px、IoU 中央 0.9982、速度ベクトル最大 0.167px）。一方 ink 系統はマスク式を移植側が評価できないため構造差が大きく、重心中央 17.962px・p90 138.267px、速度ベクトル p90 41.383px、IoU 中央 0.8915 であり「良好」とは言えない。ink は位置再現の証拠ではなく、マスク込み比較の限界記録として分離して扱う。輪郭の超過は描画ピクセル 0.5px の許容差を超えた箇所であり、差分系列（フレーム・位置・実測値）は各 JSON の `rows` に残した。「再現」とは称さない。
+位置再現系（hero・position・window・dense）では重心・IoU・速度は良好（hero: 重心中央 0.037px・最大 0.131px、IoU 中央 0.9982、速度ベクトル最大 0.167px）。R20 でマスクベイクを適用した ink / window 系統も構造指標は同等（重心中央 0.095 px・IoU 中央 0.9991）まで改善し、残る差は輪郭のアンチエイリアス差と、ベクター上で実際に分離しているサブピクセル隙間・stroke 交差部の被覆差に限定される。輪郭の超過は描画ピクセル 0.5px の許容差を超えた箇所であり、差分系列（フレーム・位置・実測値）は各 JSON の `rows` に残した。「再現」とは称さない。
 
 #### ラスタ継ぎ目の対処
 
 AE は同一レイヤー群の塗りを重ねて評価するため共有辺が一体の被覆になるが、Chrome は各レイヤーの SVG フィルを独立にラスタライズし約1pxの継ぎ目が残っていた。`video/src/ae/layer.tsx` はマスク・有効エフェクト・既定以外のトラックマットを持たない連続シェイプレイヤーを `shapeRun` にまとめ、`collectUnionFills`（`video/src/ae/shapes.tsx`）が集めた同一 (fill, fillRule) のパスを1つの `<path>` に併合して下層に描く。一致辺は内部として扱われ、実際の隙間は開いたまま残る。残る輪郭誤差の主因はベクター上で実際に分離しているサブピクセルの隙間と、AE と Chrome のラスタライザ固有のアンチエイリアス差である。feMorphology closing や一様なブラー・スケール拡大はいずれも正当な隙間を潰すため検証のうえ棄却した（`.tmp/runs/r18-p3/decisions.tsv`）。
 
-併合のグルーピングは描画対象のレイヤー集合に依存するため、E2 のループ帰還を HERO_GROUP 限定フィルタで描くと f000（chromeBaseCtx の全レイヤー）と継ぎ目処理が変わり f479≠f000 になった。[SceneE.tsx](../../../video/src/scenes/SceneE.tsx) は E2 を `chromeBaseCtx` の t=0 再描画へ変更し、`tools/verify/master.ts` のループ検査は diffPixels=0 で PASS（R18 再測）。
+併合のグルーピングは描画対象のレイヤー集合に依存するため、E2 のループ帰還を HERO_GROUP 限定フィルタで描くと f000（chromeBaseCtx の全レイヤー）と継ぎ目処理が変わり f479≠f000 になった。[SceneE.tsx](../../../video/src/scenes/SceneE.tsx) は E2 を `chromeBaseCtx` の t=0 再描画へ変更し、`tools/verify/master.ts` のループ検査は diffPixels=0 で PASS（R18 再測、R20 でも PASS）。
+
+R20 ではさらに、式評価できない FUDE Q10 マスクを AE 実測値のベイク（`maskBake.ts`）で補い、ink 系統の構造差を解消した。ベイクは `layer.masks` が存在するのに評価結果が空の層にのみ適用され、isolate 位置再現レンダーには影響しない。
 
 ## P4　監督指摘と初見所見（G1〜G5）
 
-| 指摘 | R18 での対応と残る限界 |
+| 指摘 | 対応と残る限界 |
 | --- | --- |
 | #41 B の形が補われる過程 | 上記のとおり同一交差部で未充填→実形状に沿った充填→一画として離脱へ再構成。実装意図は確認したが、連続画像での視覚判定は独立レビュー未実施のため保留。 |
-| #43 D の選択と結果 | 上段は一文字保持→個別筆画の生成・選択・ドラッグ、下段は複数筆画選択→一シェイプ化の対応へ再配列。視覚判定は同上。 |
-| #45 技術証拠 | runs4/Baseline の24fps連続描画・区間境界・評価値を `docs/verification/easing/` に索引化。輪郭0.5pxは未達箇所を全件記録し「再現」と称していない。48fpsは補助として併記。 |
+| #43 D の選択と結果 | 上段は一文字保持→個別筆画の生成・選択・ドラッグ、下段は複数筆画選択→一シェイプ化の対応へ再配列（R19）。merge-ui.mp4 の実機時間軸と突き合わせ、統合が master f336 に落ちることを画素計測で確認。視覚判定は同上。 |
+| #45 技術証拠 | runs4/Baseline の24fps連続描画・区間境界・評価値を `docs/verification/easing/` に索引化。R20 で FUDE マスクを AE 実測ベイク化し ink 系統の構造差を解消、easeOut は実測照合で現行式を維持。輪郭0.5pxは未達箇所を全件記録し「再現」と称していない。48fps・scale=2 は補助として併記。 |
 | 独立初見レビュー | **未実施**。本環境のモデルは画像を解釈できず（read ツールが画像非対応を返す）、補助エージェント経路でも同じ制約を確認した。視覚対応モデルでの実施が必要。 |
 
 ## ゲート

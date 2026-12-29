@@ -22,6 +22,28 @@
 - 上記修正は MP4・ストリップ・一覧シート・コンタクトシートの全証跡を再生成した（MP4 SHA-256 は P0 参照）。
 - `docs/verification/easing/` の AE 連続再現証拠（#45）は本コミットのコードで生成・再測したもの。輪郭 0.5px 未達は [easing/README.md](../easing/README.md) の判定表どおり FAIL のまま記録し、「再現」とは称していない。
 
+# R20 品質ゲート
+
+R19 候補（`198edbb`）に FUDE マスクベイク・easeOut 実測照合・IPv4 レンダー修正を重ねた候補。対象 MP4 の SHA-256 は `5b8ba7e93612ded546529a9071716c4e81a3ca80d0e6777a5ec67ebbf7f23923`（3,780,185 B）。
+
+| 実行 | 結果 |
+| --- | --- |
+| bun run typecheck | exit 0 |
+| bun run lint（biome check .） | exit 0、56ファイル、警告32件（いずれも既存の診断レベル）。`tools/verify/easing/pixels.ts` の format エラー1件を修正済み |
+| bunx oxlint | exit 0、警告なし（maskBake.ts の `new Array(n)` を `Array.from` へ修正済み） |
+| bun test | 11ファイル、63 pass、0 fail（motion.test.ts・easing.test.ts を含む） |
+| bun run build:jsx / bun run jsx:check | exit 0 / 0 error・0 warning（dist/pv.jsx 再生成） |
+| bun tools/verify/master.ts | ループ diffPixels=0、左列ガード 8/8、6境界 PASS（[測定値](master-proof.txt)） |
+| bun tools/verify/strips.ts | 12ストリップ再生成。view-01〜10・exit は最終 MP4 のデコード画素から再生成し libwebp で符号化（全て 512 KiB 未満） |
+| bun run render:remotion | exit 0。H.264 1080×1080 24fps 480f + AAC 48kHz（[MP4](preview.mp4)）。`Config.setIPv4(true)` で bundle サーバの ::1 無応答を回避 |
+| 音声検証 | ffprobe: AAC 48kHz stereo。astats: peak -1.86/-1.82 dB・RMS -17.4/-17.1 dB。silencedetect(-40dB,0.5s): 無音区間なし |
+
+## R20 での検証上の出来事
+
+- FUDE Q10 マスクは `comp("master")` の Linked Quad レイヤーコントロールを参照する式でポート側評価不能と判明し、AE JSX の `valueAtTime` 採取（120fps・t≤10s）を `video/src/ae/baked/baselineMaskBake.ts` へ固定、`maskBake.ts` で線形補間する方式へ変更。`layer.tsx` はマスク仕様があるのに評価結果が空の層にのみ適用し、isolate レンダーへは波及しない。ink 系統の構造差（重心中央 575px→0.095px・IoU 0.11→0.9991）を解消したが、輪郭 ≤0.5px は引き続き FAIL（[判定表](../easing/README.md)）。
+- easeOut 進行曲線は AE 実測との照合で現行近似 `u+u²(1-u)` が全域 0.001 未満と確認。cubic-bezier 近似 `[0.20396,0.15851,0.6723,1.02242]` は立ち上がり部で最大 0.005 乖離・非単調（`easing.test.ts` が検出）のため棄却し、`expr.ts` は無変更。
+- Windows ホストで Bun bundle サーバが ::1 を accept するが応答せず `selectComposition` が 600s タイムアウトした問題を `Config.setIPv4(true)` で解消。
+
 ## 残る未実施項目
 
 - 独立初見レビュー（G1〜G5 の視覚判定）: 本環境のモデルは画像を解釈できず未実施。ストリップ・view シート・MP4 は提出物として揃っている。
