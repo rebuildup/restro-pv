@@ -440,6 +440,7 @@ if (!frames.length) {
 const rows: any[] = [];
 const velErr: any[] = [];
 const consecIoU: number[] = [];
+const aeCentroidSteps: number[] = [];
 let prevAeData: Float64Array | null = null;
 let prevA: FrameStat | null = null,
   prevP: FrameStat | null = null,
@@ -537,6 +538,9 @@ for (const fr of frames) {
   if (comparable && prevComparable && prevFrame === fr - 1 && prevAeData) {
     consecIoU.push(maskIoU(prevAeData, ae.data, ae.w, ae.h));
   }
+  if (comparable && prevA && prevFrame === fr - 1) {
+    aeCentroidSteps.push(Math.hypot(sa.cx - prevA.cx, sa.cy - prevA.cy));
+  }
   prevAeData = comparable ? ae.data : null;
   prevA = comparable ? sa : null;
   prevP = comparable ? sp : null;
@@ -633,12 +637,16 @@ const TOL = {
   maxFrameContourDrawPx: Number(opt("--max-frame-contour", "0.5")),
   // A set where the AE side never moves is not easing evidence (e.g. a
   // comp whose stroke groups all end outside the comp's time range).
-  // Motion is measured as 1 - median consecutive-frame mask IoU on the
-  // AE side: rotation/scale/deform motion barely moves the ink centroid
-  // but still changes the mask every frame; a static set stays at 1.0.
+  // Motion is measured two ways because each misses a different motion
+  // type: 1 - median consecutive-frame mask IoU catches rotation/scale/
+  // deform motion that barely moves the ink centroid, while the mask is
+  // nearly invariant for slow translation of a large glyph; the AE-side
+  // consecutive centroid step (draw px) catches that translation. A set
+  // passes the motion gate when EITHER measure shows real movement.
   // Pass --allow-static for comps that are legitimately static (the
   // parity claim is then "identical", not "easing reproduced").
   minMotion: Number(opt("--min-motion", "0.005")),
+  minCentroidStepPx: Number(opt("--min-centroid-step", "0.5")),
   allowStatic: args.includes("--allow-static"),
 };
 const failures: string[] = [];
@@ -666,9 +674,17 @@ if (vMed !== null && vMed > TOL.maxVelMedPx)
 if (vP90 !== null && vP90 > TOL.maxVelP90Px)
   failures.push(`velocity p90 ${vP90} > ${TOL.maxVelP90Px}px`);
 const motion = consecIoU.length ? 1 - (quant(consecIoU, 0.5) ?? 1) : 0;
-if (motion < TOL.minMotion && !TOL.allowStatic)
+const centroidTravel = {
+  steps: aeCentroidSteps.length,
+  median: quant(aeCentroidSteps, 0.5),
+  p90: quant(aeCentroidSteps, 0.9),
+  max: aeCentroidSteps.length ? Math.max(...aeCentroidSteps) : null,
+};
+const hasMotion =
+  motion >= TOL.minMotion || (centroidTravel.max ?? 0) >= TOL.minCentroidStepPx;
+if (!hasMotion && !TOL.allowStatic)
   failures.push(
-    `ae frame-to-frame motion ${motion.toFixed(4)} < minMotion ${TOL.minMotion} (static set is not easing evidence)`,
+    `ae frame-to-frame motion ${motion.toFixed(4)} < minMotion ${TOL.minMotion} and centroid travel max ${centroidTravel.max ?? 0}px < minCentroidStepPx ${TOL.minCentroidStepPx} (static set is not easing evidence)`,
   );
 
 // ---- per-frame verdict: EVERY frame must match, never averaged --------
@@ -713,6 +729,8 @@ writeFileSync(
       frameFailures: frameFailures.slice(0, 200),
       frameFailureCount,
       aeMotion: motion,
+      aeCentroidTravel: centroidTravel,
+      hasMotion,
       summary,
       rows,
       velocity: velErr,

@@ -1,13 +1,13 @@
-# Restro PV R18 検証索引
+# Restro PV R19 検証索引
 
-[20秒の映像](preview.mp4) ・ [一覧](contact-sheet.webp) ・ [独立レビュー原文 R16〜R12](reviews.md) ・ [監督の再監査](https://github.com/rebuildup/restro-pv/pull/27#issuecomment-8109700587) ・ [AE 連続再現の検証索引](../easing/README.md)
+[20秒の映像](preview.mp4) ・ [一覧](contact-sheet.webp) ・ [独立レビュー原文 R16〜R12](reviews.md) ・ [監督の再監査 R18](https://github.com/rebuildup/restro-pv/pull/27#issuecomment-8173940056) ・ [AE 連続再現の検証索引](../easing/README.md)
 
-**IN_PROGRESS（READY 未達）**。R18 は監督差し戻し #41・#43・#45 への技術対応を含む統合候補。描画・評価値の機械的証拠は下記のとおり揃ったが、(1) AE ラスタライザとの差による輪郭未達箇所が残り（§3.2 の「超過時の扱い」に従い未再現として記録）、(2) 本環境に画像を解釈できるモデルがなく独立初見レビューを実行できていない。PR #27 は Draft。オーナー受入前。
+**IN_PROGRESS（READY 未達）**。R19 は監督再監査（issuecomment-8173940056）の #43・#45 指摘への対応候補。#43 は merge-ui.mp4 の実機時間軸を突き合わせ、13選択バーの保持→一段階統合→結果保持が最終 MP4 上で追えることを画素計測で確認した。#45 は計測法（minMotion・ink 集計・時刻対応）を訂正し position 系統を現行コードで全32枚再測したが、輪郭 ≤0.5px は依然未達（§3.2 に記録）。本環境に画像を解釈できるモデルがなく独立初見レビューは未実施。PR #27 は Draft。オーナー受入前。
 
 ## P0　候補の識別
 
-- 制作コミット a92db85434d66ea871364750d03b98039ed52970（ブランチ 23）。本索引と MP4 を含む後続コミットは証跡のみで、レンダーに使ったソースは制作コミットの木と同一。
-- MP4 は 3,930,441 B、SHA-256 `ec15355dfee07973a4a3bfcf3ca4734e5ee9cf802bfe97d600698be840e60e77`。H.264、1080×1080、24 fps、480f、映像20秒。AAC 48 kHz ステレオ。`ffprobe` で codec・解像度・fps・フレーム数を確認済み。
+- 制作コミットは本索引と同一コミット（SceneD フィード再配列と pixels.ts 計測修正を含む）。MP4 はその木から `bun run render:remotion` で再生成した。
+- MP4 は 3,782,745 B、SHA-256 `5714ecb580b1553a739a1117e2d726ba5bc83586793aa1e9ded9358605c6afe9`。H.264、1080×1080、24 fps、480f、映像20秒。AAC 48 kHz ステレオ（`ffprobe` 確認）。音声は `astats` で peak -1.86 dB・RMS -17.4 dB・無音区間なしを確認し、等速 24fps のデコードで実音声の存在を検証した。
 - 再現コマンド: `bun install --frozen-lockfile` → `bun run render:remotion`（内部で `tools/sync-assets.ts` → `cd video && bunx remotion render src/index.ts PV-Master ../.tmp/pv-remotion.mp4 --codec=h264 --audio-codec=aac`）。同期済みの public/assets を使う場合は video で同じ render コマンドを直接実行する。[入力のサイズとハッシュ](../render-assets.json)。
 
 ## P1・P2　全編と構図（G1・G2・G3・G4）
@@ -23,6 +23,11 @@
 | [384–428](view-09.webp)・[432–476](view-10.webp) | E1 組上げ・保持・退場・冒頭構図への帰還 |
 
 モーションストリップ: [A1→A2](strip-a.webp)・[A2→B](strip-ab.webp)・[B](strip-b.webp)・[B 隠れ先端の充填](strip-b2.webp)・[C1](strip-c1.webp)・[C2](strip-c2.webp)・[C3](strip-c3.webp)・[D 分解](strip-d1.webp)・[D 統合の選択→結果](strip-d0.webp)・[D 統合保持・退場](strip-d2.webp)・[D 退場](strip-d3.webp)・[E](strip-e.webp)。
+
+### R19 の変更点（監査 R18 #43・#45 対応）
+
+- **D 下段（#43）**: `assets/rec/merge-ui.mp4`（2576×1456・319f）を全デコードして実機時間軸を確定した。選択状態は src f0–83 の間 13 本の赤い選択バー（層バー列）として保持され、src f84 で `Ae_Restro merged shape` + `[BG]` へ一段階で統合、以降結果を保持する。`MERGE_FEED` のキーを `[0,0][14,20][44,80][48,88][72,120][89,131]` へ再配列し、統合が出力 f46（master f336）に落ちるようにした。`LOWER_LIST` ROI を `{x:980,y:780,w:760,h:400}` へ変更し、名前列を外して層バーの赤ハイライトを読める範囲に絞った。最終 MP4 のデコード画素で、master f330/334 に赤画素 約6.8–7.0万・バンド行 142–147（13バー保持）、f336 以降 約1.0万・バンド行 20–23（統合結果保持）への遷移を計測確認した。[strip-d0.webp](strip-d0.webp)（f330–358・2f 刻み）と [view-07](view-07.webp)・[view-08](view-08.webp)・[exit](exit.webp)・[contact-sheet](contact-sheet.webp) は最終 MP4 から再生成した。
+- **#45 計測法**: `tools/verify/easing/pixels.ts` の運動検出を mask IoU 差分と重心移動（`minCentroidStepPx`=0.5px）の併用へ修正し、position 系統が `hasMotion=true`（AE 側重心移動 p90 0.96px・最大 1.36px）となることを確認した。ink 系統の「全系統で良好」という集計誤りを訂正し、マスク込み比較と位置再現を分離した（[easing/README.md](../easing/README.md)・[master README](README.md)）。position は現行コードで全32枚を再測したが輪郭は依然 FAIL（静止部 0.559px・運動部最大 1.521px）。詳細は [../easing/README.md](../easing/README.md)。
 
 ### R18 の変更点（#41・#43 対応）
 
@@ -58,7 +63,7 @@
 | dense f343–366（48fps、24枚） | FAIL | 1.52 / 0.25 | position と同一の物理特徴 |
 | ink f160–191（マスク込み） | FAIL | 575.25 / 426.75 | マスク式を移植側が評価できない既知の限界 |
 
-重心・IoU・速度は全系統で良好（hero: 重心中央 0.037px・最大 0.131px、IoU 中央 0.9982、速度ベクトル最大 0.167px）。輪郭の超過は描画ピクセル 0.5px の許容差を超えた箇所であり、差分系列（フレーム・位置・実測値）は各 JSON の `rows` に残した。「再現」とは称さない。
+位置再現系（hero・position・window・dense）では重心・IoU・速度は良好（hero: 重心中央 0.037px・最大 0.131px、IoU 中央 0.9982、速度ベクトル最大 0.167px）。一方 ink 系統はマスク式を移植側が評価できないため構造差が大きく、重心中央 17.962px・p90 138.267px、速度ベクトル p90 41.383px、IoU 中央 0.8915 であり「良好」とは言えない。ink は位置再現の証拠ではなく、マスク込み比較の限界記録として分離して扱う。輪郭の超過は描画ピクセル 0.5px の許容差を超えた箇所であり、差分系列（フレーム・位置・実測値）は各 JSON の `rows` に残した。「再現」とは称さない。
 
 #### ラスタ継ぎ目の対処
 

@@ -108,14 +108,18 @@ const MERGE_FEED: FeedSpec = {
   src: "assets/rec/merge-ui.mp4",
   srcW: 2576,
   srcH: 1456,
-  // Hold the 13 selected stroke rows, then the merged shape and one handle set.
+  // The take holds 13 selected stroke rows from src f0 to f83, then the
+  // Restro Merge collapses them to the merged shape + [BG] in a single
+  // step at src f84, and holds the result to the end. The pre-merge
+  // hold is long enough to read the selection; the collapse lands near
+  // output f46 and the result holds until the window's exit fade.
   keys: [
     [0, 0],
-    [28, 66],
-    [36, 78],
-    [44, 84],
-    [50, 87],
-    [95, 131],
+    [14, 20],
+    [44, 80],
+    [48, 88],
+    [72, 120],
+    [89, 131],
   ],
 };
 
@@ -160,7 +164,13 @@ const TIER_MOTION: Record<DepthTier, TierMotion> = {
 const UPPER_VIEWER: Roi = { x: 640, y: 154, w: 1120, h: 693 };
 const UPPER_LIST: Roi = { x: 40, y: 918, w: 620, h: 292 };
 const LOWER_VIEWER: Roi = { x: 374, y: 158, w: 970, h: 580 };
-const LOWER_LIST: Roi = { x: 48, y: 812, w: 980, h: 340 };
+// The selection evidence lives in the timeline's layer-bar column: the
+// 13 selected strokes render as red bars (src x~1050-2180, y~860-1100)
+// that collapse to the merged layer at src f84. The name column
+// (x~140-950) is cropped out because the bar highlight is the readable
+// signal; this ROI frames the time ruler plus the left part of the bar
+// block so each row stays countable at pane scale.
+const LOWER_LIST: Roi = { x: 980, y: 780, w: 760, h: 400 };
 
 const WINDOWS: readonly WindowSpec[] = [
   {
