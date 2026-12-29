@@ -1,4 +1,13 @@
-# R18 品質ゲート
+# R22 品質ゲート
+
+[候補と再現条件](README.md) ・ [再生ログ](playback.json) ・ [画面の測定値](master-proof.txt)
+
+- `bun run typecheck`、`bun test tests`（63件成功）、`bun run build:jsx`、`bun run jsx:check` は正常終了。`bun run lint` はエラー0・警告34、`bunx oxlint` はエラー0・警告3。
+- `node tools/verify/master.ts` は冒頭と末尾の差分0画素、左列8点と6境界が基準内。`node tools/verify/strips.ts` は本編から復号した480枚を入力に12枚を生成。`PV_PROOF_DIR` に新規の作業先を指定し、復号画像を `frames/f000.png` から順に置いた。
+- `mise x ffmpeg@9.0.2 -- bun tools/verify/playback.ts` でWASAPIへ出力。ドロップ1、音声時計19.96秒。再生ログは主観的な聴取の証拠にはならない。
+- 本編出力後にPNGを8枚ずつのディレクトリへ移した。100枚とも生成元・同期先とバイト一致し、型検査は通過。空き容量が8.3 GiBで運用下限20 GiBを下回り、移動後の全編再レンダーは未実施。
+
+## 旧候補 R18 品質ゲート
 
 [候補と検証索引](README.md) の制作コミットは a92db85434d66ea871364750d03b98039ed52970。対象 MP4 の SHA-256 は `ec15355dfee07973a4a3bfcf3ca4734e5ee9cf802bfe97d600698be840e60e77`（3,930,441 B）。
 

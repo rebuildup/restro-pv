@@ -1,0 +1,122 @@
+{
+  "sha256": "173d3df25deb215671a365131fc195952791a7291e2301ecb0561b5127f28db5",
+  "player": "ffplay version 9.0.2",
+  "audioDriver": "wasapi",
+  "sync": "audio",
+  "volume": 35,
+  "elapsedMs": 21197,
+  "first": {
+    "clock": 0.1,
+    "av": 0.043,
+    "dropped": 1
+  },
+  "last": {
+    "clock": 19.96,
+    "av": 0.002,
+    "dropped": 1
+  },
+  "samples": 587,
+  "peakAbsAvSeconds": 0.043,
+  "trace": [
+    {
+      "clock": 0.1,
+      "av": 0.043,
+      "dropped": 1
+    },
+    {
+      "clock": 1,
+      "av": -0.001,
+      "dropped": 1
+    },
+    {
+      "clock": 2.01,
+      "av": 0.002,
+      "dropped": 1
+    },
+    {
+      "clock": 3,
+      "av": 0.004,
+      "dropped": 1
+    },
+    {
+      "clock": 4.02,
+      "av": -0.003,
+      "dropped": 1
+    },
+    {
+      "clock": 5.02,
+      "av": 0,
+      "dropped": 1
+    },
+    {
+      "clock": 6,
+      "av": 0.001,
+      "dropped": 1
+    },
+    {
+      "clock": 7,
+      "av": 0.001,
+      "dropped": 1
+    },
+    {
+      "clock": 8.01,
+      "av": -0.005,
+      "dropped": 1
+    },
+    {
+      "clock": 9.01,
+      "av": 0,
+      "dropped": 1
+    },
+    {
+      "clock": 10.01,
+      "av": 0.002,
+      "dropped": 1
+    },
+    {
+      "clock": 11.01,
+      "av": 0.001,
+      "dropped": 1
+    },
+    {
+      "clock": 12,
+      "av": -0.003,
+      "dropped": 1
+    },
+    {
+      "clock": 13.01,
+      "av": -0.003,
+      "dropped": 1
+    },
+    {
+      "clock": 14,
+      "av": 0.002,
+      "dropped": 1
+    },
+    {
+      "clock": 15.02,
+      "av": 0.003,
+      "dropped": 1
+    },
+    {
+      "clock": 16,
+      "av": -0.005,
+      "dropped": 1
+    },
+    {
+      "clock": 17.03,
+      "av": 0.001,
+      "dropped": 1
+    },
+    {
+      "clock": 18.02,
+      "av": 0.003,
+      "dropped": 1
+    },
+    {
+      "clock": 19.02,
+      "av": 0.005,
+      "dropped": 1
+    }
+  ]
+}

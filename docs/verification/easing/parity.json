@@ -1,6 +1,7 @@
 {
   "schema": "restro-pv.easing-parity.v1",
-  "reference": "C:\\Users\\rebui\\work\\restro-pv\\.tmp\\runs\\r18-p3\\verification\\easing\\ae-reference.json",
+  "reference": "docs/verification/easing/ae-reference.json",
+  "motion": "docs/verification/master/motion.json",
   "tolerances": {
     "positionPx": 0.01,
     "rotationDeg": 0.01,
@@ -8,9 +9,17 @@
     "slope": 0.01
   },
   "compared": 144,
+  "missing": 0,
   "overTolerance": 0,
   "maxDifference": 0,
-  "maxDifferenceAt": null,
+  "maxDifferenceAt": {
+    "frame": 0,
+    "t": 0,
+    "layer": "Null 3 (runs4)",
+    "field": "rotY",
+    "ae": 20,
+    "port": 20
+  },
   "misses": [],
   "series": [
     {
@@ -18,9 +27,9 @@
       "t": 0,
       "layer": "Null 3 (runs4)",
       "field": "rotY",
-      "ae": null,
+      "ae": 20,
       "port": 20,
-      "diff": null,
+      "diff": 0,
       "over": false
     },
     {
@@ -28,9 +37,9 @@
       "t": 0,
       "layer": "Null 3 (runs4)",
       "field": "rotX",
-      "ae": null,
+      "ae": 0,
       "port": 0,
-      "diff": null,
+      "diff": 0,
       "over": false
     },
     {
@@ -38,9 +47,9 @@
       "t": 0.04166666666667,
       "layer": "Null 3 (runs4)",
       "field": "rotY",
-      "ae": null,
+      "ae": 20,
       "port": 20,
-      "diff": null,
+      "diff": 0,
       "over": false
     },
     {
@@ -48,9 +57,9 @@
       "t": 0.04166666666667,
       "layer": "Null 3 (runs4)",
       "field": "rotX",
-      "ae": null,
+      "ae": 0,
       "port": 0,
-      "diff": null,
+      "diff": 0,
       "over": false
     },
     {
@@ -58,9 +67,9 @@
       "t": 0.08333333333333,
       "layer": "Null 3 (runs4)",
       "field": "rotY",
-      "ae": null,
+      "ae": 20,
       "port": 20,
-      "diff": null,
+      "diff": 0,
       "over": false
     },
     {
@@ -68,9 +77,9 @@
       "t": 0.08333333333333,
       "layer": "Null 3 (runs4)",
       "field": "rotX",
-      "ae": null,
+      "ae": 0,
       "port": 0,
-      "diff": null,
+      "diff": 0,
       "over": false
     },
     {
@@ -78,9 +87,9 @@
       "t": 0.125,
       "layer": "Null 3 (runs4)",
       "field": "rotY",
-      "ae": null,
+      "ae": 20,
       "port": 20,
-      "diff": null,
+      "diff": 0,
       "over": false
     },
     {
@@ -88,9 +97,9 @@
       "t": 0.125,
       "layer": "Null 3 (runs4)",
       "field": "rotX",
-      "ae": null,
+      "ae": 0,
       "port": 0,
-      "diff": null,
+      "diff": 0,
       "over": false
     },
     {
@@ -98,9 +107,9 @@
       "t": 0.16666666666667,
       "layer": "Null 3 (runs4)",
       "field": "rotY",
-      "ae": null,
+      "ae": 20,
       "port": 20,
-      "diff": null,
+      "diff": 0,
       "over": false
     },
     {
@@ -108,9 +117,9 @@
       "t": 0.16666666666667,
       "layer": "Null 3 (runs4)",
       "field": "rotX",
-      "ae": null,
+      "ae": 0,
       "port": 0,
-      "diff": null,
+      "diff": 0,
       "over": false
     },
     {
@@ -118,9 +127,9 @@
       "t": 0.20833333333333,
       "layer": "Null 3 (runs4)",
       "field": "rotY",
-      "ae": null,
+      "ae": 20,
       "port": 20,
-      "diff": null,
+      "diff": 0,
       "over": false
     },
     {
@@ -128,9 +137,9 @@
       "t": 0.20833333333333,
       "layer": "Null 3 (runs4)",
       "field": "rotX",
-      "ae": null,
+      "ae": 0,
       "port": 0,
-      "diff": null,
+      "diff": 0,
       "over": false
     },
     {
@@ -138,9 +147,9 @@
       "t": 0.25,
       "layer": "Null 3 (runs4)",
       "field": "rotY",
-      "ae": null,
+      "ae": 20,
       "port": 20,
-      "diff": null,
+      "diff": 0,
       "over": false
     },
     {
@@ -148,9 +157,9 @@
       "t": 0.25,
       "layer": "Null 3 (runs4)",
       "field": "rotX",
-      "ae": null,
+      "ae": 0,
       "port": 0,
-      "diff": null,
+      "diff": 0,
       "over": false
     },
     {
@@ -158,9 +167,9 @@
       "t": 0.29166666666667,
       "layer": "Null 3 (runs4)",
       "field": "rotY",
-      "ae": null,
+      "ae": 20,
       "port": 20,
-      "diff": null,
+      "diff": 0,
       "over": false
     },
     {
@@ -168,9 +177,9 @@
       "t": 0.29166666666667,
       "layer": "Null 3 (runs4)",
       "field": "rotX",
-      "ae": null,
+      "ae": 0,
       "port": 0,
-      "diff": null,
+      "diff": 0,
       "over": false
     },
     {
@@ -178,9 +187,9 @@
       "t": 0.33333333333333,
       "layer": "Null 3 (runs4)",
       "field": "rotY",
-      "ae": null,
+      "ae": 20,
       "port": 20,
-      "diff": null,
+      "diff": 0,
       "over": false
     },
     {
@@ -188,9 +197,9 @@
       "t": 0.33333333333333,
       "layer": "Null 3 (runs4)",
       "field": "rotX",
-      "ae": null,
+      "ae": 0,
       "port": 0,
-      "diff": null,
+      "diff": 0,
       "over": false
     },
     {
@@ -198,9 +207,9 @@
       "t": 0.375,
       "layer": "Null 3 (runs4)",
       "field": "rotY",
-      "ae": null,
+      "ae": 20,
       "port": 20,
-      "diff": null,
+      "diff": 0,
       "over": false
     },
     {
@@ -208,9 +217,9 @@
       "t": 0.375,
       "layer": "Null 3 (runs4)",
       "field": "rotX",
-      "ae": null,
+      "ae": 0,
       "port": 0,
-      "diff": null,
+      "diff": 0,
       "over": false
     },
     {
@@ -218,9 +227,9 @@
       "t": 0.41666666666667,
       "layer": "Null 3 (runs4)",
       "field": "rotY",
-      "ae": null,
+      "ae": 20,
       "port": 20,
-      "diff": null,
+      "diff": 0,
       "over": false
     },
     {
@@ -228,9 +237,9 @@
       "t": 0.41666666666667,
       "layer": "Null 3 (runs4)",
       "field": "rotX",
-      "ae": null,
+      "ae": 0,
       "port": 0,
-      "diff": null,
+      "diff": 0,
       "over": false
     },
     {
@@ -238,9 +247,9 @@
       "t": 0.45833333333333,
       "layer": "Null 3 (runs4)",
       "field": "rotY",
-      "ae": null,
+      "ae": 20,
       "port": 20,
-      "diff": null,
+      "diff": 0,
       "over": false
     },
     {
@@ -248,9 +257,9 @@
       "t": 0.45833333333333,
       "layer": "Null 3 (runs4)",
       "field": "rotX",
-      "ae": null,
+      "ae": 0,
       "port": 0,
-      "diff": null,
+      "diff": 0,
       "over": false
     },
     {
@@ -258,9 +267,9 @@
       "t": 0.5,
       "layer": "Null 3 (runs4)",
       "field": "rotY",
-      "ae": null,
+      "ae": 20,
       "port": 20,
-      "diff": null,
+      "diff": 0,
       "over": false
     },
     {
@@ -268,9 +277,9 @@
       "t": 0.5,
       "layer": "Null 3 (runs4)",
       "field": "rotX",
-      "ae": null,
+      "ae": 0,
       "port": 0,
-      "diff": null,
+      "diff": 0,
       "over": false
     },
     {
@@ -278,9 +287,9 @@
       "t": 0.54166666666667,
       "layer": "Null 3 (runs4)",
       "field": "rotY",
-      "ae": null,
+      "ae": 20,
       "port": 20,
-      "diff": null,
+      "diff": 0,
       "over": false
     },
     {
@@ -288,9 +297,9 @@
       "t": 0.54166666666667,
       "layer": "Null 3 (runs4)",
       "field": "rotX",
-      "ae": null,
+      "ae": 0,
       "port": 0,
-      "diff": null,
+      "diff": 0,
       "over": false
     },
     {
@@ -298,9 +307,9 @@
       "t": 0.58333333333333,
       "layer": "Null 3 (runs4)",
       "field": "rotY",
-      "ae": null,
+      "ae": 20,
       "port": 20,
-      "diff": null,
+      "diff": 0,
       "over": false
     },
     {
@@ -308,9 +317,9 @@
       "t": 0.58333333333333,
       "layer": "Null 3 (runs4)",
       "field": "rotX",
-      "ae": null,
+      "ae": 0,
       "port": 0,
-      "diff": null,
+      "diff": 0,
       "over": false
     },
     {
@@ -318,9 +327,9 @@
       "t": 0.625,
       "layer": "Null 3 (runs4)",
       "field": "rotY",
-      "ae": null,
+      "ae": 20,
       "port": 20,
-      "diff": null,
+      "diff": 0,
       "over": false
     },
     {
@@ -328,9 +337,9 @@
       "t": 0.625,
       "layer": "Null 3 (runs4)",
       "field": "rotX",
-      "ae": null,
+      "ae": 0,
       "port": 0,
-      "diff": null,
+      "diff": 0,
       "over": false
     },
     {
@@ -338,9 +347,9 @@
       "t": 0.66666666666667,
       "layer": "Null 3 (runs4)",
       "field": "rotY",
-      "ae": null,
+      "ae": 20,
       "port": 20,
-      "diff": null,
+      "diff": 0,
       "over": false
     },
     {
@@ -348,9 +357,9 @@
       "t": 0.66666666666667,
       "layer": "Null 3 (runs4)",
       "field": "rotX",
-      "ae": null,
+      "ae": 0,
       "port": 0,
-      "diff": null,
+      "diff": 0,
       "over": false
     },
     {
@@ -358,9 +367,9 @@
       "t": 0.70833333333333,
       "layer": "Null 3 (runs4)",
       "field": "rotY",
-      "ae": null,
+      "ae": 20,
       "port": 20,
-      "diff": null,
+      "diff": 0,
       "over": false
     },
     {
@@ -368,9 +377,9 @@
       "t": 0.70833333333333,
       "layer": "Null 3 (runs4)",
       "field": "rotX",
-      "ae": null,
+      "ae": 0,
       "port": 0,
-      "diff": null,
+      "diff": 0,
       "over": false
     },
     {
@@ -378,9 +387,9 @@
       "t": 0.75,
       "layer": "Null 3 (runs4)",
       "field": "rotY",
-      "ae": null,
+      "ae": 20,
       "port": 20,
-      "diff": null,
+      "diff": 0,
       "over": false
     },
     {
@@ -388,9 +397,9 @@
       "t": 0.75,
       "layer": "Null 3 (runs4)",
       "field": "rotX",
-      "ae": null,
+      "ae": 0,
       "port": 0,
-      "diff": null,
+      "diff": 0,
       "over": false
     },
     {
@@ -398,9 +407,9 @@
       "t": 0.79166666666667,
       "layer": "Null 3 (runs4)",
       "field": "rotY",
-      "ae": null,
+      "ae": 20,
       "port": 20,
-      "diff": null,
+      "diff": 0,
       "over": false
     },
     {
@@ -408,9 +417,9 @@
       "t": 0.79166666666667,
       "layer": "Null 3 (runs4)",
       "field": "rotX",
-      "ae": null,
+      "ae": 0,
       "port": 0,
-      "diff": null,
+      "diff": 0,
       "over": false
     },
     {
@@ -418,9 +427,9 @@
       "t": 0.83333333333333,
       "layer": "Null 3 (runs4)",
       "field": "rotY",
-      "ae": null,
+      "ae": 20,
       "port": 20,
-      "diff": null,
+      "diff": 0,
       "over": false
     },
     {
@@ -428,9 +437,9 @@
       "t": 0.83333333333333,
       "layer": "Null 3 (runs4)",
       "field": "rotX",
-      "ae": null,
+      "ae": 0,
       "port": 0,
-      "diff": null,
+      "diff": 0,
       "over": false
     },
     {
@@ -438,9 +447,9 @@
       "t": 0.875,
       "layer": "Null 3 (runs4)",
       "field": "rotY",
-      "ae": null,
+      "ae": 20,
       "port": 20,
-      "diff": null,
+      "diff": 0,
       "over": false
     },
     {
@@ -448,9 +457,9 @@
       "t": 0.875,
       "layer": "Null 3 (runs4)",
       "field": "rotX",
-      "ae": null,
+      "ae": 0,
       "port": 0,
-      "diff": null,
+      "diff": 0,
       "over": false
     },
     {
@@ -458,9 +467,9 @@
       "t": 0.91666666666667,
       "layer": "Null 3 (runs4)",
       "field": "rotY",
-      "ae": null,
+      "ae": 20,
       "port": 20,
-      "diff": null,
+      "diff": 0,
       "over": false
     },
     {
@@ -468,9 +477,9 @@
       "t": 0.91666666666667,
       "layer": "Null 3 (runs4)",
       "field": "rotX",
-      "ae": null,
+      "ae": 0,
       "port": 0,
-      "diff": null,
+      "diff": 0,
       "over": false
     },
     {
@@ -478,9 +487,9 @@
       "t": 0.95833333333333,
       "layer": "Null 3 (runs4)",
       "field": "rotY",
-      "ae": null,
+      "ae": 20,
       "port": 20,
-      "diff": null,
+      "diff": 0,
       "over": false
     },
     {
@@ -488,9 +497,9 @@
       "t": 0.95833333333333,
       "layer": "Null 3 (runs4)",
       "field": "rotX",
-      "ae": null,
+      "ae": 0,
       "port": 0,
-      "diff": null,
+      "diff": 0,
       "over": false
     },
     {
@@ -498,9 +507,9 @@
       "t": 1,
       "layer": "Null 3 (runs4)",
       "field": "rotY",
-      "ae": null,
+      "ae": 20,
       "port": 20,
-      "diff": null,
+      "diff": 0,
       "over": false
     },
     {
@@ -508,9 +517,9 @@
       "t": 1,
       "layer": "Null 3 (runs4)",
       "field": "rotX",
-      "ae": null,
+      "ae": 0,
       "port": 0,
-      "diff": null,
+      "diff": 0,
       "over": false
     },
     {
@@ -518,9 +527,9 @@
       "t": 1.04166666666667,
       "layer": "Null 3 (runs4)",
       "field": "rotY",
-      "ae": null,
+      "ae": 20,
       "port": 20,
-      "diff": null,
+      "diff": 0,
       "over": false
     },
     {
@@ -528,9 +537,9 @@
       "t": 1.04166666666667,
       "layer": "Null 3 (runs4)",
       "field": "rotX",
-      "ae": null,
+      "ae": 0,
       "port": 0,
-      "diff": null,
+      "diff": 0,
       "over": false
     },
     {
@@ -538,9 +547,9 @@
       "t": 1.08333333333333,
       "layer": "Null 3 (runs4)",
       "field": "rotY",
-      "ae": null,
+      "ae": 20,
       "port": 20,
-      "diff": null,
+      "diff": 0,
       "over": false
     },
     {
@@ -548,9 +557,9 @@
       "t": 1.08333333333333,
       "layer": "Null 3 (runs4)",
       "field": "rotX",
-      "ae": null,
+      "ae": 0,
       "port": 0,
-      "diff": null,
+      "diff": 0,
       "over": false
     },
     {
@@ -558,9 +567,9 @@
       "t": 1.125,
       "layer": "Null 3 (runs4)",
       "field": "rotY",
-      "ae": null,
+      "ae": 20,
       "port": 20,
-      "diff": null,
+      "diff": 0,
       "over": false
     },
     {
@@ -568,9 +577,9 @@
       "t": 1.125,
       "layer": "Null 3 (runs4)",
       "field": "rotX",
-      "ae": null,
+      "ae": 0,
       "port": 0,
-      "diff": null,
+      "diff": 0,
       "over": false
     },
     {
@@ -578,9 +587,9 @@
       "t": 1.16666666666667,
       "layer": "Null 3 (runs4)",
       "field": "rotY",
-      "ae": null,
+      "ae": 20,
       "port": 20,
-      "diff": null,
+      "diff": 0,
       "over": false
     },
     {
@@ -588,9 +597,9 @@
       "t": 1.16666666666667,
       "layer": "Null 3 (runs4)",
       "field": "rotX",
-      "ae": null,
+      "ae": 0,
       "port": 0,
-      "diff": null,
+      "diff": 0,
       "over": false
     },
     {
@@ -598,9 +607,9 @@
       "t": 1.20833333333333,
       "layer": "Null 3 (runs4)",
       "field": "rotY",
-      "ae": null,
+      "ae": 20,
       "port": 20,
-      "diff": null,
+      "diff": 0,
       "over": false
     },
     {
@@ -608,9 +617,9 @@
       "t": 1.20833333333333,
       "layer": "Null 3 (runs4)",
       "field": "rotX",
-      "ae": null,
+      "ae": 0,
       "port": 0,
-      "diff": null,
+      "diff": 0,
       "over": false
     },
     {
@@ -618,9 +627,9 @@
       "t": 1.25,
       "layer": "Null 3 (runs4)",
       "field": "rotY",
-      "ae": null,
+      "ae": 20,
       "port": 20,
-      "diff": null,
+      "diff": 0,
       "over": false
     },
     {
@@ -628,9 +637,9 @@
       "t": 1.25,
       "layer": "Null 3 (runs4)",
       "field": "rotX",
-      "ae": null,
+      "ae": 0,
       "port": 0,
-      "diff": null,
+      "diff": 0,
       "over": false
     },
     {
@@ -638,9 +647,9 @@
       "t": 1.29166666666667,
       "layer": "Null 3 (runs4)",
       "field": "rotY",
-      "ae": null,
+      "ae": 20,
       "port": 20,
-      "diff": null,
+      "diff": 0,
       "over": false
     },
     {
@@ -648,9 +657,9 @@
       "t": 1.29166666666667,
       "layer": "Null 3 (runs4)",
       "field": "rotX",
-      "ae": null,
+      "ae": 0,
       "port": 0,
-      "diff": null,
+      "diff": 0,
       "over": false
     },
     {
@@ -658,9 +667,9 @@
       "t": 1.33333333333333,
       "layer": "Null 3 (runs4)",
       "field": "rotY",
-      "ae": null,
+      "ae": 20,
       "port": 20,
-      "diff": null,
+      "diff": 0,
       "over": false
     },
     {
@@ -668,9 +677,9 @@
       "t": 1.33333333333333,
       "layer": "Null 3 (runs4)",
       "field": "rotX",
-      "ae": null,
+      "ae": 0,
       "port": 0,
-      "diff": null,
+      "diff": 0,
       "over": false
     },
     {
@@ -678,9 +687,9 @@
       "t": 1.375,
       "layer": "Null 3 (runs4)",
       "field": "rotY",
-      "ae": null,
+      "ae": 20,
       "port": 20,
-      "diff": null,
+      "diff": 0,
       "over": false
     },
     {
@@ -688,9 +697,9 @@
       "t": 1.375,
       "layer": "Null 3 (runs4)",
       "field": "rotX",
-      "ae": null,
+      "ae": 0,
       "port": 0,
-      "diff": null,
+      "diff": 0,
       "over": false
     },
     {
@@ -698,9 +707,9 @@
       "t": 1.41666666666667,
       "layer": "Null 3 (runs4)",
       "field": "rotY",
-      "ae": null,
+      "ae": 20,
       "port": 20,
-      "diff": null,
+      "diff": 0,
       "over": false
     },
     {
@@ -708,9 +717,9 @@
       "t": 1.41666666666667,
       "layer": "Null 3 (runs4)",
       "field": "rotX",
-      "ae": null,
+      "ae": 0,
       "port": 0,
-      "diff": null,
+      "diff": 0,
       "over": false
     },
     {
@@ -718,9 +727,9 @@
       "t": 1.45833333333333,
       "layer": "Null 3 (runs4)",
       "field": "rotY",
-      "ae": null,
+      "ae": 20,
       "port": 20,
-      "diff": null,
+      "diff": 0,
       "over": false
     },
     {
@@ -728,9 +737,9 @@
       "t": 1.45833333333333,
       "layer": "Null 3 (runs4)",
       "field": "rotX",
-      "ae": null,
+      "ae": 0,
       "port": 0,
-      "diff": null,
+      "diff": 0,
       "over": false
     },
     {
@@ -738,9 +747,9 @@
       "t": 1.5,
       "layer": "Null 3 (runs4)",
       "field": "rotY",
-      "ae": null,
+      "ae": 20,
       "port": 20,
-      "diff": null,
+      "diff": 0,
       "over": false
     },
     {
@@ -748,9 +757,9 @@
       "t": 1.5,
       "layer": "Null 3 (runs4)",
       "field": "rotX",
-      "ae": null,
+      "ae": 0,
       "port": 0,
-      "diff": null,
+      "diff": 0,
       "over": false
     },
     {
@@ -758,9 +767,9 @@
       "t": 1.54166666666667,
       "layer": "Null 3 (runs4)",
       "field": "rotY",
-      "ae": null,
+      "ae": 20,
       "port": 20,
-      "diff": null,
+      "diff": 0,
       "over": false
     },
     {
@@ -768,9 +777,9 @@
       "t": 1.54166666666667,
       "layer": "Null 3 (runs4)",
       "field": "rotX",
-      "ae": null,
+      "ae": 0,
       "port": 0,
-      "diff": null,
+      "diff": 0,
       "over": false
     },
     {
@@ -778,9 +787,9 @@
       "t": 1.58333333333333,
       "layer": "Null 3 (runs4)",
       "field": "rotY",
-      "ae": null,
+      "ae": 20,
       "port": 20,
-      "diff": null,
+      "diff": 0,
       "over": false
     },
     {
@@ -788,9 +797,9 @@
       "t": 1.58333333333333,
       "layer": "Null 3 (runs4)",
       "field": "rotX",
-      "ae": null,
+      "ae": 0,
       "port": 0,
-      "diff": null,
+      "diff": 0,
       "over": false
     },
     {
@@ -798,9 +807,9 @@
       "t": 1.625,
       "layer": "Null 3 (runs4)",
       "field": "rotY",
-      "ae": null,
+      "ae": 20,
       "port": 20,
-      "diff": null,
+      "diff": 0,
       "over": false
     },
     {
@@ -808,9 +817,9 @@
       "t": 1.625,
       "layer": "Null 3 (runs4)",
       "field": "rotX",
-      "ae": null,
+      "ae": 0,
       "port": 0,
-      "diff": null,
+      "diff": 0,
       "over": false
     },
     {
@@ -818,9 +827,9 @@
       "t": 1.66666666666667,
       "layer": "Null 3 (runs4)",
       "field": "rotY",
-      "ae": null,
+      "ae": 20,
       "port": 20,
-      "diff": null,
+      "diff": 0,
       "over": false
     },
     {
@@ -828,9 +837,9 @@
       "t": 1.66666666666667,
       "layer": "Null 3 (runs4)",
       "field": "rotX",
-      "ae": null,
+      "ae": 0,
       "port": 0,
-      "diff": null,
+      "diff": 0,
       "over": false
     },
     {
@@ -838,9 +847,9 @@
       "t": 1.70833333333333,
       "layer": "Null 3 (runs4)",
       "field": "rotY",
-      "ae": null,
+      "ae": 20,
       "port": 20,
-      "diff": null,
+      "diff": 0,
       "over": false
     },
     {
@@ -848,9 +857,9 @@
       "t": 1.70833333333333,
       "layer": "Null 3 (runs4)",
       "field": "rotX",
-      "ae": null,
+      "ae": 0,
       "port": 0,
-      "diff": null,
+      "diff": 0,
       "over": false
     },
     {
@@ -858,9 +867,9 @@
       "t": 1.75,
       "layer": "Null 3 (runs4)",
       "field": "rotY",
-      "ae": null,
+      "ae": 20,
       "port": 20,
-      "diff": null,
+      "diff": 0,
       "over": false
     },
     {
@@ -868,9 +877,9 @@
       "t": 1.75,
       "layer": "Null 3 (runs4)",
       "field": "rotX",
-      "ae": null,
+      "ae": 0,
       "port": 0,
-      "diff": null,
+      "diff": 0,
       "over": false
     },
     {
@@ -878,9 +887,9 @@
       "t": 1.79166666666667,
       "layer": "Null 3 (runs4)",
       "field": "rotY",
-      "ae": null,
+      "ae": 20,
       "port": 20,
-      "diff": null,
+      "diff": 0,
       "over": false
     },
     {
@@ -888,9 +897,9 @@
       "t": 1.79166666666667,
       "layer": "Null 3 (runs4)",
       "field": "rotX",
-      "ae": null,
+      "ae": 0,
       "port": 0,
-      "diff": null,
+      "diff": 0,
       "over": false
     },
     {
@@ -898,9 +907,9 @@
       "t": 1.83333333333333,
       "layer": "Null 3 (runs4)",
       "field": "rotY",
-      "ae": null,
+      "ae": 20,
       "port": 20,
-      "diff": null,
+      "diff": 0,
       "over": false
     },
     {
@@ -908,9 +917,9 @@
       "t": 1.83333333333333,
       "layer": "Null 3 (runs4)",
       "field": "rotX",
-      "ae": null,
+      "ae": 0,
       "port": 0,
-      "diff": null,
+      "diff": 0,
       "over": false
     },
     {
@@ -918,9 +927,9 @@
       "t": 1.875,
       "layer": "Null 3 (runs4)",
       "field": "rotY",
-      "ae": null,
+      "ae": 20,
       "port": 20,
-      "diff": null,
+      "diff": 0,
       "over": false
     },
     {
@@ -928,9 +937,9 @@
       "t": 1.875,
       "layer": "Null 3 (runs4)",
       "field": "rotX",
-      "ae": null,
+      "ae": 0,
       "port": 0,
-      "diff": null,
+      "diff": 0,
       "over": false
     },
     {
@@ -938,9 +947,9 @@
       "t": 1.91666666666667,
       "layer": "Null 3 (runs4)",
       "field": "rotY",
-      "ae": null,
+      "ae": 20,
       "port": 20,
-      "diff": null,
+      "diff": 0,
       "over": false
     },
     {
@@ -948,9 +957,9 @@
       "t": 1.91666666666667,
       "layer": "Null 3 (runs4)",
       "field": "rotX",
-      "ae": null,
+      "ae": 0,
       "port": 0,
-      "diff": null,
+      "diff": 0,
       "over": false
     },
     {
@@ -958,9 +967,9 @@
       "t": 1.95833333333333,
       "layer": "Null 3 (runs4)",
       "field": "rotY",
-      "ae": null,
+      "ae": 20,
       "port": 20,
-      "diff": null,
+      "diff": 0,
       "over": false
     },
     {
@@ -968,9 +977,9 @@
       "t": 1.95833333333333,
       "layer": "Null 3 (runs4)",
       "field": "rotX",
-      "ae": null,
+      "ae": 0,
       "port": 0,
-      "diff": null,
+      "diff": 0,
       "over": false
     },
     {
@@ -978,9 +987,9 @@
       "t": 2,
       "layer": "Null 3 (runs4)",
       "field": "rotY",
-      "ae": null,
+      "ae": 20,
       "port": 20,
-      "diff": null,
+      "diff": 0,
       "over": false
     },
     {
@@ -988,9 +997,9 @@
       "t": 2,
       "layer": "Null 3 (runs4)",
       "field": "rotX",
-      "ae": null,
+      "ae": 0,
       "port": 0,
-      "diff": null,
+      "diff": 0,
       "over": false
     },
     {
@@ -998,9 +1007,9 @@
       "t": 2.04166666666667,
       "layer": "Null 3 (runs4)",
       "field": "rotY",
-      "ae": null,
+      "ae": 20,
       "port": 20,
-      "diff": null,
+      "diff": 0,
       "over": false
     },
     {
@@ -1008,9 +1017,9 @@
       "t": 2.04166666666667,
       "layer": "Null 3 (runs4)",
       "field": "rotX",
-      "ae": null,
+      "ae": 0,
       "port": 0,
-      "diff": null,
+      "diff": 0,
       "over": false
     },
     {
@@ -1018,9 +1027,9 @@
       "t": 2.08333333333333,
       "layer": "Null 3 (runs4)",
       "field": "rotY",
-      "ae": null,
+      "ae": 20,
       "port": 20,
-      "diff": null,
+      "diff": 0,
       "over": false
     },
     {
@@ -1028,9 +1037,9 @@
       "t": 2.08333333333333,
       "layer": "Null 3 (runs4)",
       "field": "rotX",
-      "ae": null,
+      "ae": 0,
       "port": 0,
-      "diff": null,
+      "diff": 0,
       "over": false
     },
     {
@@ -1038,9 +1047,9 @@
       "t": 2.125,
       "layer": "Null 3 (runs4)",
       "field": "rotY",
-      "ae": null,
+      "ae": 20,
       "port": 20,
-      "diff": null,
+      "diff": 0,
       "over": false
     },
     {
@@ -1048,9 +1057,9 @@
       "t": 2.125,
       "layer": "Null 3 (runs4)",
       "field": "rotX",
-      "ae": null,
+      "ae": 0,
       "port": 0,
-      "diff": null,
+      "diff": 0,
       "over": false
     },
     {
@@ -1058,9 +1067,9 @@
       "t": 2.16666666666667,
       "layer": "Null 3 (runs4)",
       "field": "rotY",
-      "ae": null,
+      "ae": 20,
       "port": 20,
-      "diff": null,
+      "diff": 0,
       "over": false
     },
     {
@@ -1068,9 +1077,9 @@
       "t": 2.16666666666667,
       "layer": "Null 3 (runs4)",
       "field": "rotX",
-      "ae": null,
+      "ae": 0,
       "port": 0,
-      "diff": null,
+      "diff": 0,
       "over": false
     },
     {
@@ -1078,9 +1087,9 @@
       "t": 2.20833333333333,
       "layer": "Null 3 (runs4)",
       "field": "rotY",
-      "ae": null,
+      "ae": 20,
       "port": 20,
-      "diff": null,
+      "diff": 0,
       "over": false
     },
     {
@@ -1088,9 +1097,9 @@
       "t": 2.20833333333333,
       "layer": "Null 3 (runs4)",
       "field": "rotX",
-      "ae": null,
+      "ae": 0,
       "port": 0,
-      "diff": null,
+      "diff": 0,
       "over": false
     },
     {
@@ -1098,9 +1107,9 @@
       "t": 2.25,
       "layer": "Null 3 (runs4)",
       "field": "rotY",
-      "ae": null,
+      "ae": 20,
       "port": 20,
-      "diff": null,
+      "diff": 0,
       "over": false
     },
     {
@@ -1108,9 +1117,9 @@
       "t": 2.25,
       "layer": "Null 3 (runs4)",
       "field": "rotX",
-      "ae": null,
+      "ae": 0,
       "port": 0,
-      "diff": null,
+      "diff": 0,
       "over": false
     },
     {
@@ -1118,9 +1127,9 @@
       "t": 2.29166666666667,
       "layer": "Null 3 (runs4)",
       "field": "rotY",
-      "ae": null,
+      "ae": 20,
       "port": 20,
-      "diff": null,
+      "diff": 0,
       "over": false
     },
     {
@@ -1128,9 +1137,9 @@
       "t": 2.29166666666667,
       "layer": "Null 3 (runs4)",
       "field": "rotX",
-      "ae": null,
+      "ae": 0,
       "port": 0,
-      "diff": null,
+      "diff": 0,
       "over": false
     },
     {
@@ -1138,9 +1147,9 @@
       "t": 2.33333333333333,
       "layer": "Null 3 (runs4)",
       "field": "rotY",
-      "ae": null,
+      "ae": 20,
       "port": 20,
-      "diff": null,
+      "diff": 0,
       "over": false
     },
     {
@@ -1148,9 +1157,9 @@
       "t": 2.33333333333333,
       "layer": "Null 3 (runs4)",
       "field": "rotX",
-      "ae": null,
+      "ae": 0,
       "port": 0,
-      "diff": null,
+      "diff": 0,
       "over": false
     },
     {
@@ -1158,9 +1167,9 @@
       "t": 2.375,
       "layer": "Null 3 (runs4)",
       "field": "rotY",
-      "ae": null,
+      "ae": 20,
       "port": 20,
-      "diff": null,
+      "diff": 0,
       "over": false
     },
     {
@@ -1168,9 +1177,9 @@
       "t": 2.375,
       "layer": "Null 3 (runs4)",
       "field": "rotX",
-      "ae": null,
+      "ae": 0,
       "port": 0,
-      "diff": null,
+      "diff": 0,
       "over": false
     },
     {
@@ -1178,9 +1187,9 @@
       "t": 2.41666666666667,
       "layer": "Null 3 (runs4)",
       "field": "rotY",
-      "ae": null,
+      "ae": 20,
       "port": 20,
-      "diff": null,
+      "diff": 0,
       "over": false
     },
     {
@@ -1188,9 +1197,9 @@
       "t": 2.41666666666667,
       "layer": "Null 3 (runs4)",
       "field": "rotX",
-      "ae": null,
+      "ae": 0,
       "port": 0,
-      "diff": null,
+      "diff": 0,
       "over": false
     },
     {
@@ -1198,9 +1207,9 @@
       "t": 2.45833333333333,
       "layer": "Null 3 (runs4)",
       "field": "rotY",
-      "ae": null,
+      "ae": 20,
       "port": 20,
-      "diff": null,
+      "diff": 0,
       "over": false
     },
     {
@@ -1208,9 +1217,9 @@
       "t": 2.45833333333333,
       "layer": "Null 3 (runs4)",
       "field": "rotX",
-      "ae": null,
+      "ae": 0,
       "port": 0,
-      "diff": null,
+      "diff": 0,
       "over": false
     },
     {
@@ -1218,9 +1227,9 @@
       "t": 2.5,
       "layer": "Null 3 (runs4)",
       "field": "rotY",
-      "ae": null,
+      "ae": 20,
       "port": 20,
-      "diff": null,
+      "diff": 0,
       "over": false
     },
     {
@@ -1228,9 +1237,9 @@
       "t": 2.5,
       "layer": "Null 3 (runs4)",
       "field": "rotX",
-      "ae": null,
+      "ae": 0,
       "port": 0,
-      "diff": null,
+      "diff": 0,
       "over": false
     },
     {
@@ -1238,9 +1247,9 @@
       "t": 2.54166666666667,
       "layer": "Null 3 (runs4)",
       "field": "rotY",
-      "ae": null,
+      "ae": 20,
       "port": 20,
-      "diff": null,
+      "diff": 0,
       "over": false
     },
     {
@@ -1248,9 +1257,9 @@
       "t": 2.54166666666667,
       "layer": "Null 3 (runs4)",
       "field": "rotX",
-      "ae": null,
+      "ae": 0,
       "port": 0,
-      "diff": null,
+      "diff": 0,
       "over": false
     },
     {
@@ -1258,9 +1267,9 @@
       "t": 2.58333333333333,
       "layer": "Null 3 (runs4)",
       "field": "rotY",
-      "ae": null,
+      "ae": 20,
       "port": 20,
-      "diff": null,
+      "diff": 0,
       "over": false
     },
     {
@@ -1268,9 +1277,9 @@
       "t": 2.58333333333333,
       "layer": "Null 3 (runs4)",
       "field": "rotX",
-      "ae": null,
+      "ae": 0,
       "port": 0,
-      "diff": null,
+      "diff": 0,
       "over": false
     },
     {
@@ -1278,9 +1287,9 @@
       "t": 2.625,
       "layer": "Null 3 (runs4)",
       "field": "rotY",
-      "ae": null,
+      "ae": 20,
       "port": 20,
-      "diff": null,
+      "diff": 0,
       "over": false
     },
     {
@@ -1288,9 +1297,9 @@
       "t": 2.625,
       "layer": "Null 3 (runs4)",
       "field": "rotX",
-      "ae": null,
+      "ae": 0,
       "port": 0,
-      "diff": null,
+      "diff": 0,
       "over": false
     },
     {
@@ -1298,9 +1307,9 @@
       "t": 2.66666666666667,
       "layer": "Null 3 (runs4)",
       "field": "rotY",
-      "ae": null,
+      "ae": 20,
       "port": 20,
-      "diff": null,
+      "diff": 0,
       "over": false
     },
     {
@@ -1308,9 +1317,9 @@
       "t": 2.66666666666667,
       "layer": "Null 3 (runs4)",
       "field": "rotX",
-      "ae": null,
+      "ae": 0,
       "port": 0,
-      "diff": null,
+      "diff": 0,
       "over": false
     },
     {
@@ -1318,9 +1327,9 @@
       "t": 2.70833333333333,
       "layer": "Null 3 (runs4)",
       "field": "rotY",
-      "ae": null,
+      "ae": 20,
       "port": 20,
-      "diff": null,
+      "diff": 0,
       "over": false
     },
     {
@@ -1328,9 +1337,9 @@
       "t": 2.70833333333333,
       "layer": "Null 3 (runs4)",
       "field": "rotX",
-      "ae": null,
+      "ae": 0,
       "port": 0,
-      "diff": null,
+      "diff": 0,
       "over": false
     },
     {
@@ -1338,9 +1347,9 @@
       "t": 2.75,
       "layer": "Null 3 (runs4)",
       "field": "rotY",
-      "ae": null,
+      "ae": 20,
       "port": 20,
-      "diff": null,
+      "diff": 0,
       "over": false
     },
     {
@@ -1348,9 +1357,9 @@
       "t": 2.75,
       "layer": "Null 3 (runs4)",
       "field": "rotX",
-      "ae": null,
+      "ae": 0,
       "port": 0,
-      "diff": null,
+      "diff": 0,
       "over": false
     },
     {
@@ -1358,9 +1367,9 @@
       "t": 2.79166666666667,
       "layer": "Null 3 (runs4)",
       "field": "rotY",
-      "ae": null,
+      "ae": 20,
       "port": 20,
-      "diff": null,
+      "diff": 0,
       "over": false
     },
     {
@@ -1368,9 +1377,9 @@
       "t": 2.79166666666667,
       "layer": "Null 3 (runs4)",
       "field": "rotX",
-      "ae": null,
+      "ae": 0,
       "port": 0,
-      "diff": null,
+      "diff": 0,
       "over": false
     },
     {
@@ -1378,9 +1387,9 @@
       "t": 2.83333333333333,
       "layer": "Null 3 (runs4)",
       "field": "rotY",
-      "ae": null,
+      "ae": 20,
       "port": 20,
-      "diff": null,
+      "diff": 0,
       "over": false
     },
     {
@@ -1388,9 +1397,9 @@
       "t": 2.83333333333333,
       "layer": "Null 3 (runs4)",
       "field": "rotX",
-      "ae": null,
+      "ae": 0,
       "port": 0,
-      "diff": null,
+      "diff": 0,
       "over": false
     },
     {
@@ -1398,9 +1407,9 @@
       "t": 2.875,
       "layer": "Null 3 (runs4)",
       "field": "rotY",
-      "ae": null,
+      "ae": 20,
       "port": 20,
-      "diff": null,
+      "diff": 0,
       "over": false
     },
     {
@@ -1408,9 +1417,9 @@
       "t": 2.875,
       "layer": "Null 3 (runs4)",
       "field": "rotX",
-      "ae": null,
+      "ae": 0,
       "port": 0,
-      "diff": null,
+      "diff": 0,
       "over": false
     },
     {
@@ -1418,9 +1427,9 @@
       "t": 2.91666666666667,
       "layer": "Null 3 (runs4)",
       "field": "rotY",
-      "ae": null,
+      "ae": 20,
       "port": 20,
-      "diff": null,
+      "diff": 0,
       "over": false
     },
     {
@@ -1428,9 +1437,9 @@
       "t": 2.91666666666667,
       "layer": "Null 3 (runs4)",
       "field": "rotX",
-      "ae": null,
+      "ae": 0,
       "port": 0,
-      "diff": null,
+      "diff": 0,
       "over": false
     },
     {
@@ -1438,9 +1447,9 @@
       "t": 2.95833333333333,
       "layer": "Null 3 (runs4)",
       "field": "rotY",
-      "ae": null,
+      "ae": 20,
       "port": 20,
-      "diff": null,
+      "diff": 0,
       "over": false
     },
     {
@@ -1448,9 +1457,9 @@
       "t": 2.95833333333333,
       "layer": "Null 3 (runs4)",
       "field": "rotX",
-      "ae": null,
+      "ae": 0,
       "port": 0,
-      "diff": null,
+      "diff": 0,
       "over": false
     }
   ]
