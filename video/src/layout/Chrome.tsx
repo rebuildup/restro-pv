@@ -17,14 +17,7 @@ import {
   C_WINDOW,
   D_HIDDEN,
   D_WINDOW,
-  A2_HIDDEN,
-  A2_WINDOW,
-  A1_TAIL_HIDDEN,
-  A1_TAIL_WINDOW,
-  A2B_HIDDEN,
-  A2B_WINDOW,
-  A2T_HIDDEN,
-  A2T_WINDOW,
+  OPENING_SOURCES,
   HERO_GROUP,
 } from "../ae/masterPatch.ts";
 import { LeftCopy } from "./LeftPanel.tsx";
@@ -112,18 +105,12 @@ const sceneWindowFilter =
   };
 
 const HIDE_WINDOWS: [Set<number>, [number, number]][] = [
-  [A1_TAIL_HIDDEN, A1_TAIL_WINDOW],
+  [OPENING_SOURCES, [0, 20]],
   [B_HIDDEN, B_WINDOW],
   [E_HIDDEN, E_WINDOW],
   [C_HIDDEN, C_WINDOW],
   [D_HIDDEN, D_WINDOW],
-  [A2_HIDDEN, A2_WINDOW],
-  [A2B_HIDDEN, A2B_WINDOW],
-  [A2T_HIDDEN, A2T_WINDOW],
-  // The A1 hero group is the confirmed thumbnail's character. Frame 0
-  // renders it directly in PvChromeBase (untouched samune-v1-master.png);
-  // from f1 onward SceneA2 owns A1 hold/3D-push-in and SceneE owns the
-  // E2 100% loop return at t=0 so f479 matches f000 with diffPixels=0.
+  // Frame zero belongs to the base; later poses are owned by the stage.
   [HERO_GROUP, [1 / 24, 20]],
 ];
 

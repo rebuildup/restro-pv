@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-29T14:11:01.667Z",
+  "syncedAt": "2026-12-29T15:59:00.447Z",
   "source": "assets/",
   "renderTarget": "public/assets/",
   "files": [
@@ -367,6 +367,321 @@
       "path": "motion/ink/g23/f191.png",
       "bytes": 16155,
       "sha256_16": "c3f6b54e5e09bc4e"
+    },
+    {
+      "path": "motion/opening/g10/f80.png",
+      "bytes": 18349,
+      "sha256_16": "1466c34af42f1954"
+    },
+    {
+      "path": "motion/opening/g10/f81.png",
+      "bytes": 18349,
+      "sha256_16": "1466c34af42f1954"
+    },
+    {
+      "path": "motion/opening/g10/f82.png",
+      "bytes": 51770,
+      "sha256_16": "327c4ddb53dd649f"
+    },
+    {
+      "path": "motion/opening/g10/f83.png",
+      "bytes": 45041,
+      "sha256_16": "97500065c95de0d8"
+    },
+    {
+      "path": "motion/opening/g10/f84.png",
+      "bytes": 43903,
+      "sha256_16": "3845695226176c22"
+    },
+    {
+      "path": "motion/opening/g10/f85.png",
+      "bytes": 43850,
+      "sha256_16": "d1c8fe43de136d2e"
+    },
+    {
+      "path": "motion/opening/g10/f86.png",
+      "bytes": 43849,
+      "sha256_16": "a4b0e4575f37eec7"
+    },
+    {
+      "path": "motion/opening/g10/f87.png",
+      "bytes": 43861,
+      "sha256_16": "fe941bc5b546ec67"
+    },
+    {
+      "path": "motion/opening/g11/f88.png",
+      "bytes": 45672,
+      "sha256_16": "bcd3d6f65a57e203"
+    },
+    {
+      "path": "motion/opening/g11/f89.png",
+      "bytes": 44963,
+      "sha256_16": "fe3ad445c14079ee"
+    },
+    {
+      "path": "motion/opening/g11/f90.png",
+      "bytes": 43994,
+      "sha256_16": "49b3d7af80027086"
+    },
+    {
+      "path": "motion/opening/g11/f91.png",
+      "bytes": 43739,
+      "sha256_16": "850a722f30d9cc2a"
+    },
+    {
+      "path": "motion/opening/g11/f92.png",
+      "bytes": 43569,
+      "sha256_16": "ccef0d5b18326b8c"
+    },
+    {
+      "path": "motion/opening/g11/f93.png",
+      "bytes": 43253,
+      "sha256_16": "1c15791317ba3ba5"
+    },
+    {
+      "path": "motion/opening/g11/f94.png",
+      "bytes": 43437,
+      "sha256_16": "3cbc6afc4b572202"
+    },
+    {
+      "path": "motion/opening/g11/f95.png",
+      "bytes": 43191,
+      "sha256_16": "7085633f5238cc14"
+    },
+    {
+      "path": "motion/opening/g12/f96.png",
+      "bytes": 43068,
+      "sha256_16": "26851d99f8dab3a2"
+    },
+    {
+      "path": "motion/opening/g12/f97.png",
+      "bytes": 43190,
+      "sha256_16": "8275941f9a2cdd13"
+    },
+    {
+      "path": "motion/opening/g12/f98.png",
+      "bytes": 42847,
+      "sha256_16": "848794c90516f058"
+    },
+    {
+      "path": "motion/opening/g4/f36.png",
+      "bytes": 21418,
+      "sha256_16": "473ee3951877e554"
+    },
+    {
+      "path": "motion/opening/g4/f37.png",
+      "bytes": 21225,
+      "sha256_16": "a716d72c78891f8e"
+    },
+    {
+      "path": "motion/opening/g4/f38.png",
+      "bytes": 21280,
+      "sha256_16": "8c8db52202357441"
+    },
+    {
+      "path": "motion/opening/g4/f39.png",
+      "bytes": 21791,
+      "sha256_16": "2f79fd7d23693405"
+    },
+    {
+      "path": "motion/opening/g5/f40.png",
+      "bytes": 22136,
+      "sha256_16": "2ae462e9806403b2"
+    },
+    {
+      "path": "motion/opening/g5/f41.png",
+      "bytes": 22504,
+      "sha256_16": "b425c97eb367c39a"
+    },
+    {
+      "path": "motion/opening/g5/f42.png",
+      "bytes": 30342,
+      "sha256_16": "cf5f8a31cb367165"
+    },
+    {
+      "path": "motion/opening/g5/f43.png",
+      "bytes": 30581,
+      "sha256_16": "07a7eec2b9b1fceb"
+    },
+    {
+      "path": "motion/opening/g5/f44.png",
+      "bytes": 23480,
+      "sha256_16": "30063be03514ae3a"
+    },
+    {
+      "path": "motion/opening/g5/f45.png",
+      "bytes": 23824,
+      "sha256_16": "63ee3e5435b32652"
+    },
+    {
+      "path": "motion/opening/g5/f46.png",
+      "bytes": 31976,
+      "sha256_16": "8129a1202e671adb"
+    },
+    {
+      "path": "motion/opening/g5/f47.png",
+      "bytes": 24415,
+      "sha256_16": "6ca4a55f40122d5a"
+    },
+    {
+      "path": "motion/opening/g6/f48.png",
+      "bytes": 23969,
+      "sha256_16": "0be0b3a8507af641"
+    },
+    {
+      "path": "motion/opening/g6/f49.png",
+      "bytes": 28021,
+      "sha256_16": "51b8645be27cf480"
+    },
+    {
+      "path": "motion/opening/g6/f50.png",
+      "bytes": 28825,
+      "sha256_16": "187b6604dfe978d7"
+    },
+    {
+      "path": "motion/opening/g6/f51.png",
+      "bytes": 23969,
+      "sha256_16": "0be0b3a8507af641"
+    },
+    {
+      "path": "motion/opening/g6/f52.png",
+      "bytes": 23969,
+      "sha256_16": "0be0b3a8507af641"
+    },
+    {
+      "path": "motion/opening/g6/f53.png",
+      "bytes": 28021,
+      "sha256_16": "51b8645be27cf480"
+    },
+    {
+      "path": "motion/opening/g6/f54.png",
+      "bytes": 23969,
+      "sha256_16": "0be0b3a8507af641"
+    },
+    {
+      "path": "motion/opening/g6/f55.png",
+      "bytes": 23969,
+      "sha256_16": "0be0b3a8507af641"
+    },
+    {
+      "path": "motion/opening/g7/f56.png",
+      "bytes": 23969,
+      "sha256_16": "0be0b3a8507af641"
+    },
+    {
+      "path": "motion/opening/g7/f57.png",
+      "bytes": 23969,
+      "sha256_16": "0be0b3a8507af641"
+    },
+    {
+      "path": "motion/opening/g7/f58.png",
+      "bytes": 23969,
+      "sha256_16": "0be0b3a8507af641"
+    },
+    {
+      "path": "motion/opening/g7/f59.png",
+      "bytes": 23969,
+      "sha256_16": "0be0b3a8507af641"
+    },
+    {
+      "path": "motion/opening/g7/f60.png",
+      "bytes": 23969,
+      "sha256_16": "0be0b3a8507af641"
+    },
+    {
+      "path": "motion/opening/g7/f61.png",
+      "bytes": 23969,
+      "sha256_16": "0be0b3a8507af641"
+    },
+    {
+      "path": "motion/opening/g7/f62.png",
+      "bytes": 23969,
+      "sha256_16": "0be0b3a8507af641"
+    },
+    {
+      "path": "motion/opening/g7/f63.png",
+      "bytes": 23969,
+      "sha256_16": "0be0b3a8507af641"
+    },
+    {
+      "path": "motion/opening/g8/f64.png",
+      "bytes": 23969,
+      "sha256_16": "0be0b3a8507af641"
+    },
+    {
+      "path": "motion/opening/g8/f65.png",
+      "bytes": 23969,
+      "sha256_16": "0be0b3a8507af641"
+    },
+    {
+      "path": "motion/opening/g8/f66.png",
+      "bytes": 23969,
+      "sha256_16": "0be0b3a8507af641"
+    },
+    {
+      "path": "motion/opening/g8/f67.png",
+      "bytes": 23969,
+      "sha256_16": "0be0b3a8507af641"
+    },
+    {
+      "path": "motion/opening/g8/f68.png",
+      "bytes": 23969,
+      "sha256_16": "0be0b3a8507af641"
+    },
+    {
+      "path": "motion/opening/g8/f69.png",
+      "bytes": 23969,
+      "sha256_16": "0be0b3a8507af641"
+    },
+    {
+      "path": "motion/opening/g8/f70.png",
+      "bytes": 23969,
+      "sha256_16": "0be0b3a8507af641"
+    },
+    {
+      "path": "motion/opening/g8/f71.png",
+      "bytes": 23969,
+      "sha256_16": "0be0b3a8507af641"
+    },
+    {
+      "path": "motion/opening/g9/f72.png",
+      "bytes": 22736,
+      "sha256_16": "43f4747853e90484"
+    },
+    {
+      "path": "motion/opening/g9/f73.png",
+      "bytes": 21520,
+      "sha256_16": "2c624270495065da"
+    },
+    {
+      "path": "motion/opening/g9/f74.png",
+      "bytes": 20062,
+      "sha256_16": "1be9a59799bd48a4"
+    },
+    {
+      "path": "motion/opening/g9/f75.png",
+      "bytes": 18349,
+      "sha256_16": "1466c34af42f1954"
+    },
+    {
+      "path": "motion/opening/g9/f76.png",
+      "bytes": 18349,
+      "sha256_16": "1466c34af42f1954"
+    },
+    {
+      "path": "motion/opening/g9/f77.png",
+      "bytes": 18349,
+      "sha256_16": "1466c34af42f1954"
+    },
+    {
+      "path": "motion/opening/g9/f78.png",
+      "bytes": 18349,
+      "sha256_16": "1466c34af42f1954"
+    },
+    {
+      "path": "motion/opening/g9/f79.png",
+      "bytes": 18349,
+      "sha256_16": "1466c34af42f1954"
     },
     {
       "path": "motion/position/g20/f160.png",

@@ -1,7 +1,8 @@
 # Goal: Restro PV の視覚受入候補を完成させる
 
-状態: ACTIVE / 未達成（r37・r50 のオーナー視覚受入不合格を反映）  
-対象: PR #27、branch `23`。開始基準: `ddec6a4d8a6ddd30cb24cab20cb508ce3699a012`。比較映像: r50（production `8a3c581`、候補 `verification/pv-r50.mp4`、視覚受入不合格）。
+状態: ACTIVE。[#48](https://github.com/rebuildup/restro-pv/issues/48) により R23 は全編不受入。対象は Draft PR #27、branch `23`。[比較映像](https://github.com/rebuildup/restro-pv/blob/1acc2ef/docs/verification/master/preview.mp4)は制作 `0dbbc8f`、証跡 `1acc2ef`。r50 は作例数と表現の比較に残す。
+
+本番の20秒で、一体の字から隠れていた一画が現れ、その形が作品・実演・販売告知にどう活きるかを通して評価する。旧候補の実素材と実測は同条件の範囲で使えるが、各区間の演出や音との関係に旧判定を引き継がない。P3では元の立体運動と最終合成、P4では初見回答と精査後の観察、実音の知覚と機器の計測を区別する。
 
 ## 1. Goal と権威
 

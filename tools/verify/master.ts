@@ -3,7 +3,12 @@ import { join } from "node:path";
 import { bundle } from "@remotion/bundler";
 import { openBrowser, renderStill, selectComposition } from "@remotion/renderer";
 import { PNG } from "pngjs";
-import { beatToFrame, CUT_FRAMES, STORYBOARD_BOARDS } from "../../video/src/design/timeScore.ts";
+import {
+  beatToFrame,
+  CUT_BEATS,
+  CUT_FRAMES,
+  STORYBOARD_BOARDS,
+} from "../../video/src/design/timeScore.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const VIDEO_DIR = join(ROOT, "video");
@@ -22,7 +27,7 @@ mkdirSync(OUT_DIR, { recursive: true });
 mkdirSync(TMP_MASTER, { recursive: true });
 mkdirSync(TMP_CHROME, { recursive: true });
 
-// 18 representative frames covering all 6 acts of PV-Master on the 43-beat SSOT
+// 18 representative frames covering all 6 acts of PV-Master on the soundtrack score
 const SHEET_FRAMES = STORYBOARD_BOARDS.map((b) => ({
   label: `${b.cut} ${b.key}`,
   beat: b.beat,
@@ -30,12 +35,12 @@ const SHEET_FRAMES = STORYBOARD_BOARDS.map((b) => ({
 }));
 
 const BOUNDARIES = [
-  { name: "A1->A2 (B4.0)", beat: 4, frame: CUT_FRAMES.A2[0] },
-  { name: "A2->B (B10.0)", beat: 10, frame: CUT_FRAMES.B[0] },
-  { name: "B->C (B16.0)", beat: 16, frame: CUT_FRAMES.C[0] },
-  { name: "C->D (B26.0)", beat: 26, frame: CUT_FRAMES.D[0] },
-  { name: "D->E (B34.0)", beat: 34, frame: CUT_FRAMES.E[0] },
-  { name: "E1->E2 (B40.0)", beat: 40, frame: CUT_FRAMES.E2[0] },
+  { name: "A1->A2", beat: CUT_BEATS.A2[0], frame: CUT_FRAMES.A2[0] },
+  { name: "A2->B", beat: CUT_BEATS.B[0], frame: CUT_FRAMES.B[0] },
+  { name: "B->C", beat: CUT_BEATS.C[0], frame: CUT_FRAMES.C[0] },
+  { name: "C->D", beat: CUT_BEATS.D[0], frame: CUT_FRAMES.D[0] },
+  { name: "D->E", beat: CUT_BEATS.E[0], frame: CUT_FRAMES.E[0] },
+  { name: "E1->E2", beat: CUT_BEATS.E2[0], frame: CUT_FRAMES.E2[0] },
 ] as const;
 
 const GUARD_FRAMES = [
@@ -342,7 +347,7 @@ writeFileSync(join(OUT_DIR, "master-proof.json"), JSON.stringify(proof, null, 2)
 
 const lines = [
   "=== PV-Master Integration Proof (#45) ===",
-  `Contact sheet: ${proof.contactSheet} (18 frames, 6x3, 43-beat SSOT)`,
+  `Contact sheet: ${proof.contactSheet} (18 frames, 6x3, soundtrack score)`,
   `Loop check (f000 vs f479): SSIM=${proof.loopCheck.ssim.toFixed(6)}, diffPixels=${proof.loopCheck.diffPixels}, meanDelta=${proof.loopCheck.meanDelta.toFixed(4)} [${proof.loopCheck.pass ? "PASS" : "FAIL"}]`,
   `Left column guard (x < 460, threshold >= 0.999): ${proof.leftColumnGuard.pass ? "PASS" : "FAIL"}`,
   ...guardChecks.map(

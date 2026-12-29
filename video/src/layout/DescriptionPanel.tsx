@@ -39,12 +39,12 @@ import {
 
 const grid = new GridRef(MASTER_GRID);
 
-/** The acts that carry an explanation, synced to the 43-beat SSOT. */
-const B_START = CUT_FRAMES.B[0] / FPS; // f111 (B10.0) — column already open by f108
+/** The acts that carry an explanation, synced to the CUT_FRAMES SSOT. */
+const B_START = CUT_FRAMES.B[0] / FPS;
 const B_ARRIVE = B_START;
-const B_END = CUT_FRAMES.B[1] / FPS; // f178 (B16.0)
-const C_START = CUT_FRAMES.C[0] / FPS; // f178 (B16.0) — exact frame sync with Scene C
-const C_END = CUT_FRAMES.C[1] / FPS; // f290 (B26.0) — crisp hand-off to Scene D
+const B_END = CUT_FRAMES.B[1] / FPS;
+const C_START = CUT_FRAMES.C[0] / FPS;
+const C_END = CUT_FRAMES.C[1] / FPS;
 
 /** The B act's copy — concise, legible Japanese hierarchy (no tiny EN ghost lines). */
 const B_COPY = {
@@ -135,8 +135,8 @@ export const DescriptionCopy: React.FC<{ t: number }> = ({ t }) => {
   const inC = t >= C_START && t < C_END;
   if (!inB && !inC) return null;
 
-  // Synced to the exact cut boundary: Scene C copy lands crisp at B16.0 (f178)
-  // so left-column copy and Scene C start on the exact same frame (#42).
+  // Synced to the exact cut boundary: Scene C copy lands crisp on C's first
+  // frame so left-column copy and Scene C start on the exact same frame (#42).
   const actStart = inB ? B_ARRIVE : C_START;
   const u = inC ? 1 : aepSettle(clamp01((t - actStart) / 0.35));
   const opacity = inC ? 1 : clamp01((t - actStart) / 0.12);

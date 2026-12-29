@@ -16,33 +16,24 @@ import { GRID, TOKENS } from "../video/src/design/tokens.ts";
 
 const ROOT = join(import.meta.dirname, "..");
 
-test("PV-Master unified 43-beat timebase constants and beatToFrame boundaries", () => {
-  assert.equal(BPM, 129.2);
+test("the soundtrack grid covers 20 seconds once and in narrative order", () => {
   assert.equal(FPS, 24);
-  assert.equal(TOTAL_BEATS, 43);
   assert.equal(TOTAL_FRAMES, 480);
-  assert.ok(Math.abs(SEC_PER_BEAT - 60 / 129.2) < 1e-12);
-
-  assert.equal(beatToFrame(0), 0);
-  assert.equal(beatToFrame(4), 45);
-  assert.equal(beatToFrame(10), 111);
-  assert.equal(beatToFrame(16), 178);
-  assert.equal(beatToFrame(26), 290);
-  assert.equal(beatToFrame(34), 379);
-  assert.equal(beatToFrame(40), 446);
-  assert.equal(beatToFrame(43), 480);
-
-  assert.deepEqual(CUT_FRAMES.A1, [0, 45]);
-  assert.deepEqual(CUT_FRAMES.A2, [45, 111]);
-  assert.deepEqual(CUT_FRAMES.B, [111, 178]);
-  assert.deepEqual(CUT_FRAMES.C, [178, 290]);
-  assert.deepEqual(CUT_FRAMES.D, [290, 379]);
-  assert.deepEqual(CUT_FRAMES.E, [379, 480]);
-  assert.deepEqual(CUT_FRAMES.E1, [379, 446]);
-  assert.deepEqual(CUT_FRAMES.E2, [446, 480]);
-
-  assert.equal(CUT_BEATS.A1[0], 0);
-  assert.equal(CUT_BEATS.E[1], TOTAL_BEATS);
+  assert.equal(beatToFrame(TOTAL_BEATS), TOTAL_FRAMES);
+  assert.equal(SEC_PER_BEAT * BPM, 60);
+  assert.equal(beatToFrame(8), 90);
+  let cursor = 0;
+  for (const id of ["A1", "A2", "B", "C", "D", "E1", "E2"] as const) {
+    const [from, to] = CUT_FRAMES[id];
+    assert.equal(from, cursor, id);
+    assert.ok(to > from);
+    assert.deepEqual(CUT_BEATS[id].map(beatToFrame), [from, to]);
+    cursor = to;
+  }
+  assert.equal(cursor, TOTAL_FRAMES);
+  assert.deepEqual(CUT_FRAMES.E, [CUT_FRAMES.E1[0], CUT_FRAMES.E2[1]]);
+  assert.equal(CUT_FRAMES.D[0] - CUT_FRAMES.B[0], 180);
+  assert.equal(CUT_FRAMES.E[0] - CUT_FRAMES.D[0], 90);
 });
 
 test("PV-Master tokens and grid constants", () => {

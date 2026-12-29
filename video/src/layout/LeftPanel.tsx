@@ -17,7 +17,7 @@ import { COLOR, TYPE } from "../design/tokens.ts";
 import { CUT_FRAMES, FPS } from "../design/timeScore.ts";
 
 const JP = TYPE.uiFont;
-const T0_D = CUT_FRAMES.D[0] / FPS; // f290 (B26.0)
+const T0_D = CUT_FRAMES.D[0] / FPS;
 // Fade out cleanly across f364..f372 (15.17..15.50s) BEFORE the left matte
 // begins closing at 15.50s so D->E (f378->f379) never shows a 1-frame snap.
 const T_OUT_START = 358 / FPS;

@@ -51,6 +51,7 @@ const outPath = resolve(ROOT, opt("--out", "verification/easing/pixel-parity.jso
 const INK_LUMA = 128;
 const nativeSet = opt("--native-set", "");
 const nativeRanges = new Map([
+  ["opening", [0, 53]],
   ["hero", [0, 35]],
   ["position", [160, 191]],
   ["ink", [160, 191]],
@@ -470,8 +471,10 @@ const fMax = Number(opt("--frame-max", "999999"));
 if (fMin >= 0 || fMax < 999999) frames = frames.filter((n) => n >= fMin && n <= fMax);
 if (nativeRange) {
   const [start, end] = nativeRange;
-  if (frames.length !== end - start + 1 || frames.some((f, i) => f !== start + i)) {
-    throw new Error(`Expected every ${nativeSet} frame ${start}-${end} on both sides`);
+  const expected = Array.from({ length: end - start + 1 }, (_, i) => start + i);
+  if (nativeSet === "opening") expected.push(...Array.from({ length: 17 }, (_, i) => 82 + i));
+  if (frames.length !== expected.length || frames.some((f, i) => f !== expected[i])) {
+    throw new Error(`Expected every ${nativeSet} sample on both sides: ${expected.join(",")}`);
   }
 }
 if (!frames.length) {
