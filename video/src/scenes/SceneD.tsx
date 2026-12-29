@@ -98,8 +98,8 @@ const DECOMPOSE_FEED: FeedSpec = {
     [17, 200],
     [21, 250],
     [24, 293],
-    [33, 314],
-    [89, 320],
+    [33, 320],
+    [89, 348],
   ],
 };
 
@@ -164,13 +164,13 @@ const TIER_MOTION: Record<DepthTier, TierMotion> = {
 };
 
 // Keep room for both the lifted crown and the base of the central stroke.
-const UPPER_VIEWER: Roi = { x: 640, y: 154, w: 1120, h: 693 };
+const UPPER_VIEWER: Roi = { x: 510, y: 176, w: 1380, h: 660 };
 const UPPER_LIST: Roi = { x: 40, y: 918, w: 620, h: 292 };
 const LOWER_VIEWER: Roi = { x: 557, y: 244, w: 1456, h: 592 };
 // The name column carries the evidence now: 4 selected STROKE names highlight
 // in place, then collapse to the single merged row while the other strokes
-// stay put.
-const LOWER_LIST: Roi = { x: 65, y: 1026, w: 320, h: 160 };
+// stay put. x78..336 covers the full name highlight (src x150..293) and 6 rows.
+const LOWER_LIST: Roi = { x: 78, y: 1026, w: 258, h: 132 };
 
 const WINDOWS: readonly WindowSpec[] = [
   {
@@ -198,8 +198,8 @@ const WINDOWS: readonly WindowSpec[] = [
     topH: 228,
     feed: MERGE_FEED,
     top: { roi: LOWER_VIEWER, filter: "saturate(3) contrast(1.12)" },
-    bottom: { roi: LOWER_LIST, anchor: "topleft" },
-    op: [34, 70],
+    bottom: { roi: LOWER_LIST, anchor: "topleft", filter: "contrast(1.18)" },
+    op: [34, 74],
     settle: { dx: 26, dy: 4, dScale: 0.016 },
   },
 ];
