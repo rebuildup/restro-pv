@@ -1,7 +1,7 @@
 import React from "react";
 import { CompView } from "../ae/layer.tsx";
 import { masterComp } from "../ae/project.ts";
-import { aepSettle, easeInOutCubic, easeOutCubic, rampQuadratic, seg } from "../design/easing.ts";
+import { aepRelease, aepSettle, easeInOutCubic, easeOutCubic, seg } from "../design/easing.ts";
 import { CUT_FRAMES, FPS } from "../design/timeScore.ts";
 import { COLOR } from "../design/tokens.ts";
 import { chromeBaseCtx } from "../layout/Chrome.tsx";
@@ -85,7 +85,8 @@ const Unit: React.FC<{
   zoom?: number;
   offset?: number;
   age?: number;
-}> = ({ group, x, y, zoom = 1, offset = 0, age }) => (
+  frame: number;
+}> = ({ group, x, y, zoom = 1, offset = 0, age, frame }) => (
   <div
     style={{
       position: "absolute",
@@ -100,8 +101,16 @@ const Unit: React.FC<{
       strokes={group.members}
       poseT={0.5}
       strokeTransform={(s, i) => {
+        const center = (s.bbox[1] + s.bbox[3]) / 2;
+        const delay =
+          s.name === spine ? 7 : age === undefined ? 5 : (i % 3) + (group.y > 550 ? 2 : 0);
+        const out = aepRelease(frame, [
+          returnStart - 7 + delay,
+          returnStart + 3 + delay,
+        ]);
+        const lift = (850 * out) / (group.scale * zoom);
         if (age === undefined) {
-          return s.name === spine ? `translateY(${offset}px)` : undefined;
+          return `translateY(${(s.name === spine ? offset : 0) - lift}px)`;
         }
         const q =
           1 -
@@ -109,7 +118,8 @@ const Unit: React.FC<{
             pullback: 0,
             overshoot: 0.04,
           });
-        return `translateY(${(i % 2 ? -1 : 1) * 245 * q}px) scaleY(${Math.max(0, 1 - q)})`;
+        const dy = (i % 2 ? -1 : 1) * 105 * q - lift;
+        return `translateY(${center + dy}px) scaleY(${Math.max(0, 1 - q)}) translateY(${-center}px)`;
       }}
       // The red spine threads BEHIND top bar #20 but in front of #24.
       zIndex={(s) => {
@@ -135,20 +145,25 @@ export const SceneE: React.FC<{ t: number }> = ({ t }) => {
   const seat = 1 - easeInOutCubic(seg(local, 2, 14));
   const travel = 1 - easeInOutCubic(seg(local, 12, 25));
   const zoom = 1 + 1.05 * travel;
-  // Lift the lockup as a whole. The aperture opens at the seated spine's
-  // original position; the thumbnail camera, grid and character never pan.
-  const lift = 740 * 2 * rampQuadratic(seg(frame, returnStart - 7, returnStart + 5));
   const radius = 800 * easeOutCubic(seg(frame, returnStart - 1, land));
   return (
     <>
-      {lift < 700 && (
+      {frame >= returnStart && (
+        <div style={{ position: "absolute", inset: 0, clipPath: `inset(0 0 0 ${LEFT_COLUMN_MAX_X}px)` }}>
+          <div style={{ position: "absolute", inset: 0, clipPath: `circle(${radius}px at ${lead.x}px ${lead.y}px)` }}>
+            {thumbnail}
+          </div>
+        </div>
+      )}
+      {frame < returnStart + 10 && (
         <div style={{ position: "absolute", inset: 0, clipPath: `inset(0 0 0 ${STAGE_MIN_X}px)` }}>
           <Unit
             group={lead}
             x={lead.x + (780 - lead.x) * travel}
-            y={lead.y + (524 - lead.y) * travel - lift}
+            y={lead.y + (524 - lead.y) * travel}
             zoom={zoom}
             offset={-242 * seat}
+            frame={frame}
           />
           {runs.map(({ group, from }) => {
             if (local < from) return null;
@@ -157,18 +172,12 @@ export const SceneE: React.FC<{ t: number }> = ({ t }) => {
                 key={`${group.comp.name}-${group.members[0].name}`}
                 group={group}
                 x={group.x}
-                y={group.y - lift}
+                y={group.y}
                 age={local - from}
+                frame={frame}
               />
             );
           })}
-        </div>
-      )}
-      {frame >= returnStart && (
-        <div style={{ position: "absolute", inset: 0, clipPath: `inset(0 0 0 ${LEFT_COLUMN_MAX_X}px)` }}>
-          <div style={{ position: "absolute", inset: 0, clipPath: `circle(${radius}px at ${lead.x}px ${lead.y}px)` }}>
-            {thumbnail}
-          </div>
         </div>
       )}
     </>
