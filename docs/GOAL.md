@@ -1,6 +1,6 @@
 # Goal: Restro PV の視覚受入候補を完成させる
 
-状態: ACTIVE。[#48](https://github.com/rebuildup/restro-pv/issues/48) により R23 は全編不受入。対象は Draft PR #27、branch `23`。[比較映像](https://github.com/rebuildup/restro-pv/blob/1acc2ef/docs/verification/master/preview.mp4)は制作 `0dbbc8f`、証跡 `1acc2ef`。r50 は作例数と表現の比較に残す。
+状態: ACTIVE。[改訂 #48](https://github.com/rebuildup/restro-pv/issues/48) により、R23 はオーナー不受入、[R24](https://github.com/rebuildup/restro-pv/blob/ad71e5d/docs/verification/master/preview.mp4) は監督差し戻し。対象は Draft PR #27、branch `23`。元映像は `legacy/pv-2dc99e1.aep` の全層・元カメラ・元音声で確認する。8495026 の動画や分離比較は代用しない。r50 は作例数と表現の比較に残す。
 
 本番の20秒で、一体の字から隠れていた一画が現れ、その形が作品・実演・販売告知にどう活きるかを通して評価する。旧候補の実素材と実測は同条件の範囲で使えるが、各区間の演出や音との関係に旧判定を引き継がない。P3では元の立体運動と最終合成、P4では初見回答と精査後の観察、実音の知覚と機器の計測を区別する。
 

@@ -12,7 +12,22 @@
 | `legacy/pv-worktree-20261120.aep` | 73 | 261 | **破綻した途中状態**。master から `PV frame C`/`PV matte C`/`PV showreel`/`PV end`/`PV reel C`/`PV A2` の6レイヤーが外れている。`build-a2b.jsx`・`build-scene-c2.jsx`・`build-scene-e2.jsx`（commit `4085083` で追加）の適用途中と思われる。再現対象にしない |
 
 beats は `8495026` 時点のもので、`2dc99e1` の A2/C/E 再構築を**含まない**。
-映像比較の正本は beats だが、構造の正本は `pv-2dc99e1.aep` とする。
+構造と演出の参照元は `pv-2dc99e1.aep`。[元の master 全編](verification/master/original.mp4) は、作業用コピーを After Effects 27.0.1x10 で書き出したもの。層の表示状態、カメラ、音声は原本のまま。43拍画像や白地の輪郭比較とは用途が違う。
+
+### 全編を再現するには
+
+作業用の `promotion/` 直下に `pv.aep` として複製し、同じ階層に `assets/images/Ae.png` と移管時の音源を元の名前で置く。音源は移管コミット `39e59a3` の `assets/audio/drums-and-somps-background-music-458414.mp3`（Git blob `6ba62142e56254b39b5947695834c35c9716192f`）。本編用の `assets/media/bgm.mp3` は音量と終端を調整した別ファイル。音源単体は配布しない。`promotion/assets/rec/` には `decompose-ops.mp4`、`stroke-animate.mp4`、`reprocess.mp4` をそれぞれ `ae-` 付きの元の名前で置く。
+
+```sh
+aerender -project promotion/pv.aep -comp master -s 0 -e 479 -OMtemplate Lossless -output master.avi
+ffmpeg -i master.avi -c:v libx264 -crf 16 -pix_fmt yuv420p -c:a aac -b:a 256k -movflags +faststart original.mp4
+```
+
+AEP の SHA-256 は `d562a9c85bb4a6558095025f6988cd05b805f9ede30e796151e61a0f9e168c7b`、参照 MP4 は `1c2709a3dda2c4bfc06b02c7b85d8c81ebc2c05e0804ea8dfa9b88ff06172bf7`。素材のリンク切れは解消したが、AE は `kg_LayoutGrid` とフォントの欠損を警告した。原制作環境と同じ書体・効果の再現は保証しない。
+
+### 絵コンテと実際の重なり
+
+原尺では左が問いに変わり、f036から「角」の寄りに大きな「筆」が重なる。f060付近で手前の「筆」が薄れ、f076には寄りの像も退く。続いて「解」が奥行き方向に開く。f102以降は左が開き、同じ字の上で工程の色とレンズが切り替わる。後半には「筆」を繰り返す作例、実機の小窓、左のロゴと重なる終幕がある。再制作で引き継ぐのは、問いから拡大、全体の再展開へと視線を移す順序であり、二重の字形や仮作例ではない。
 
 ## master コンポ
 
