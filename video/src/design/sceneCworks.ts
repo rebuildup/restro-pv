@@ -12,7 +12,7 @@ export const WORK_SOURCES = [
   { id: "rain", ...restored("NEWMAT 無 mincho", 12), x: 710, y: 510, size: 346, act: [0, 18] },
   { id: "canopy", ...restored("NEWMAT 森 gothic", 12), x: 858, y: 939, size: 370, act: [25, 49] },
   { id: "gust", ...restored("NEWMAT 風 gothic", 9), x: 700, y: 1378, size: 380, act: [50, 73] },
-  { id: "loom", ...restored("NEWMAT 織 mincho", 21), x: 784, y: 1834, size: 448, act: [82, 98] },
+  { id: "loom", ...restored("NEWMAT 織 mincho", 21), x: 736, y: 1834, size: 448, act: [82, 98] },
 ] as const;
 
 export type Work = (typeof WORK_SOURCES)[number];

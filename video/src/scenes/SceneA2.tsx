@@ -51,12 +51,12 @@ export const SceneA2: React.FC<{ t: number }> = ({ t }) => {
           <g opacity={0.87 * (1 - u)}>{part(20)}</g>
           <g transform={`translate(${-32 * u} ${136 * u})`}>{part(7)}</g>
           <g
-            transform={`translate(${14 * u} ${-78 * u})`}
+            transform={`translate(${24 * u} ${-78 * u})`}
             fill={blend(TOKENS.raw, TOKENS.accent, u)}
           >
             {part(13)}
           </g>
-          <g transform={`translate(${-66 * u} 0)`}>{part(19)}</g>
+          <g transform={`translate(${-45 * u} 0)`}>{part(19)}</g>
         </g>
       </svg>
     );
