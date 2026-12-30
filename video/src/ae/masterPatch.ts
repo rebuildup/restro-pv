@@ -300,7 +300,7 @@ export function applyMasterPatches(): void {
   // originally rose to y=268 -> Logo top y=280, touching Ae.png bottom (280)
   // with 0px gap. Lowering ONLY the open-state keys 268 -> 292 gives Ae.png
   // and Restro a clean 24px gap during B..D while leaving t=0 and t>=16.17
-  // (y=423) untouched so f000 and f479 stay pixel-identical to the thumbnail.
+  // (y=423) untouched so f000 and f479 keep the thumbnail's reference geometry.
   {
     const p5 = m.layers.find((l) => l.index === 136);
     const posY = p5 ? child(p5.transform, "ADBE Position_1") : undefined;
@@ -317,7 +317,7 @@ export function applyMasterPatches(): void {
     // Pull AFTER EFFECTS PLUGIN (layer 16) slightly inward during the open
     // state (t=4.5..15.5) so its trailing 'S' keeps generous clearance from
     // the right stage seam (x=460/480) in Cuts B, C, and D, while keeping
-    // f000 and f479 100% pixel-identical to samune-master.png.
+    // f000 and f479 at samune-master.png's reference geometry.
     const l16 = m.layers.find((l) => l.index === 16);
     const l16Scale = l16 ? child(l16.transform, "ADBE Scale") : undefined;
     if (l16Scale && Array.isArray(l16Scale.value)) {

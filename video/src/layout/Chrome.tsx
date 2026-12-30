@@ -24,7 +24,7 @@ import { LeftCopy } from "./LeftPanel.tsx";
 import { EndCopy } from "./EndPanel.tsx";
 import { DescriptionCopy } from "./DescriptionPanel.tsx";
 import { LEFT_COLUMN_MAX_X } from "./zones.ts";
-import { AE_RENDER_CAMERA } from "../design/rig.ts";
+import { AE_RENDER_CAMERA, leftChromeOpenProgress } from "../design/rig.ts";
 
 // The authoritative common composition (Issue #30): background grid,
 // brand lockup, left information column (dumped description/Heading plus
@@ -140,6 +140,28 @@ export const chromeOverlayCtx: RenderCtx = {
   },
 };
 
+// The closed lockup does not sit where the open state left it: against
+// samune-master.png each protected layer carries its own small offset.
+// Each layer is painted on its own registration plane that eases back to
+// the confirmed closed position as the left chrome closes.
+const closedRegistration = [
+  [18, -6, -6],
+  [17, -6, -18],
+  [16, -18, -1],
+  [15, -6, -3],
+] as const;
+const lockup = closedRegistration.map(([index, x, y]) => ({
+  index,
+  x,
+  y,
+  ctx: {
+    ...chromeOverlayCtx,
+    layerFilter: (comp, layer, t) =>
+      (comp.name !== "master" || layer.index === index) &&
+      chromeOverlayCtx.layerFilter!(comp, layer, t),
+  } satisfies RenderCtx,
+}));
+
 // Background-only context for the left-column guard: keeps just the
 // confirmed backdrop layers so they can be repainted over stage paint
 // inside the left column. Everything else (including stage mattes) is
@@ -176,7 +198,21 @@ export const PvChromeOverlay: React.FC<{ t: number }> = ({ t }) => {
       {/* not isRoot: this plane must stay transparent outside the
           protected layers — an opaque comp background would cover the
           stage below it */}
-      <CompView comp={comp} ctx={chromeOverlayCtx} t={t} />
+      {lockup.map(({ index, x, y, ctx }) => {
+        const closed = 1 - leftChromeOpenProgress(t);
+        return (
+          <div
+            key={index}
+            style={{
+              position: "absolute",
+              inset: 0,
+              transform: `translate(${x * closed}px, ${y * closed}px)`,
+            }}
+          >
+            <CompView comp={comp} ctx={ctx} t={t} />
+          </div>
+        );
+      })}
       {/* The per-act explanation, set in the shared type scale
           (SPEC §4 G4). The AEP's own description comp is not drawn: it
           is set at 13/15pt, which is ~11px on the 1080 output. */}
