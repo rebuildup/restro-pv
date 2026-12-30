@@ -1,19 +1,19 @@
 === PV-Master Integration Proof (#45) ===
-Contact sheet: docs/verification/master/contact-sheet.webp (18 frames, 6x3, 43-beat SSOT)
+Contact sheet: docs/verification/master/contact-sheet.webp (18 frames, 6x3, soundtrack score)
 Loop check (f000 vs f479): SSIM=1.000000, diffPixels=0, meanDelta=0.0000 [PASS]
 Left column guard (x < 460, threshold >= 0.999): PASS
   - f000: SSIM=1.000000, diffPixels=0 [PASS]
-  - f045: SSIM=1.000000, diffPixels=0 [PASS]
-  - f111: SSIM=1.000000, diffPixels=0 [PASS]
-  - f178: SSIM=1.000000, diffPixels=0 [PASS]
-  - f290: SSIM=1.000000, diffPixels=0 [PASS]
-  - f379: SSIM=1.000000, diffPixels=0 [PASS]
-  - f446: SSIM=1.000000, diffPixels=0 [PASS]
+  - f036: SSIM=1.000000, diffPixels=0 [PASS]
+  - f102: SSIM=1.000000, diffPixels=0 [PASS]
+  - f180: SSIM=1.000000, diffPixels=0 [PASS]
+  - f282: SSIM=1.000000, diffPixels=0 [PASS]
+  - f372: SSIM=1.000000, diffPixels=0 [PASS]
+  - f442: SSIM=1.000000, diffPixels=0 [PASS]
   - f479: SSIM=1.000000, diffPixels=0 [PASS]
 6 Boundaries (right stage x >= 460): PASS
-  - A1->A2 (B4.0) (44f->45f): delta=17.75, changed=18.2% [PASS]
-  - A2->B (B10.0) (110f->111f): delta=1.04, changed=1.1% [PASS]
-  - B->C (B16.0) (177f->178f): delta=84.11, changed=96.4% [PASS]
-  - C->D (B26.0) (289f->290f): delta=135.48, changed=97.0% [PASS]
-  - D->E (B34.0) (378f->379f): delta=2.98, changed=1.4% [PASS]
-  - E1->E2 (B40.0) (445f->446f): delta=39.37, changed=32.0% [PASS]
+  - A1->A2 (35f->36f): delta=88.32, changed=59.4% [PASS]
+  - A2->B (101f->102f): delta=73.31, changed=35.2% [PASS]
+  - B->C (179f->180f): delta=12.95, changed=7.9% [PASS]
+  - C->D (281f->282f): delta=86.39, changed=96.7% [PASS]
+  - D->E (371f->372f): delta=7.96, changed=6.2% [PASS]
+  - E1->E2 (441f->442f): delta=31.32, changed=14.6% [PASS]

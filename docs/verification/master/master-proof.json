@@ -1,8 +1,8 @@
 {
   "composition": "PV-Master",
-  "generatedAt": "2026-12-29T14:20:02.928Z",
+  "generatedAt": "2026-12-30T03:20:50.082Z",
   "contactSheet": "docs/verification/master/contact-sheet.webp",
-  "contactSheetBytes": 368096,
+  "contactSheetBytes": 365458,
   "sheetFrames": [
     {
       "label": "A1 IN",
@@ -11,88 +11,88 @@
     },
     {
       "label": "A1 PEAK",
-      "beat": 2,
-      "frame": 22
+      "beat": 1.7777777777777777,
+      "frame": 20
     },
     {
       "label": "A1 OUT",
-      "beat": 3.5,
-      "frame": 39
+      "beat": 3.111111111111111,
+      "frame": 35
     },
     {
       "label": "A2 IN",
-      "beat": 4,
-      "frame": 45
+      "beat": 3.2,
+      "frame": 36
     },
     {
       "label": "A2 PEAK",
-      "beat": 7,
-      "frame": 78
+      "beat": 5.511111111111111,
+      "frame": 62
     },
     {
       "label": "A2 OUT",
-      "beat": 9.5,
-      "frame": 106
+      "beat": 8.088888888888889,
+      "frame": 91
     },
     {
       "label": "B IN",
-      "beat": 10.5,
-      "frame": 117
+      "beat": 9.066666666666666,
+      "frame": 102
     },
     {
       "label": "B PEAK",
-      "beat": 12.8,
+      "beat": 12.71111111111111,
       "frame": 143
     },
     {
       "label": "B OUT",
-      "beat": 15,
-      "frame": 167
+      "beat": 15.911111111111111,
+      "frame": 179
     },
     {
       "label": "C IN",
       "beat": 16,
-      "frame": 178
+      "frame": 180
     },
     {
       "label": "C PEAK",
-      "beat": 21,
-      "frame": 234
+      "beat": 20.08888888888889,
+      "frame": 226
     },
     {
       "label": "C OUT",
-      "beat": 25.5,
-      "frame": 284
+      "beat": 24.977777777777778,
+      "frame": 281
     },
     {
       "label": "D IN",
-      "beat": 27.5,
-      "frame": 307
+      "beat": 25.066666666666666,
+      "frame": 282
     },
     {
       "label": "D PEAK",
-      "beat": 31.2,
-      "frame": 348
+      "beat": 29.77777777777778,
+      "frame": 335
     },
     {
       "label": "D OUT",
-      "beat": 33.2,
-      "frame": 370
+      "beat": 31.466666666666665,
+      "frame": 354
     },
     {
       "label": "E IN",
-      "beat": 34.8,
-      "frame": 388
+      "beat": 33.06666666666667,
+      "frame": 372
     },
     {
       "label": "E PEAK",
-      "beat": 37.5,
-      "frame": 418
+      "beat": 36.53333333333333,
+      "frame": 411
     },
     {
       "label": "E OUT",
-      "beat": 41.5,
-      "frame": 463
+      "beat": 42.577777777777776,
+      "frame": 479
     }
   ],
   "loopCheck": {
@@ -114,37 +114,37 @@
         "pass": true
       },
       {
-        "frame": 45,
+        "frame": 36,
         "ssim": 1,
         "diffPixels": 0,
         "pass": true
       },
       {
-        "frame": 111,
+        "frame": 102,
         "ssim": 1,
         "diffPixels": 0,
         "pass": true
       },
       {
-        "frame": 178,
+        "frame": 180,
         "ssim": 1,
         "diffPixels": 0,
         "pass": true
       },
       {
-        "frame": 290,
+        "frame": 282,
         "ssim": 1,
         "diffPixels": 0,
         "pass": true
       },
       {
-        "frame": 379,
+        "frame": 372,
         "ssim": 1,
         "diffPixels": 0,
         "pass": true
       },
       {
-        "frame": 446,
+        "frame": 442,
         "ssim": 1,
         "diffPixels": 0,
         "pass": true
@@ -161,51 +161,51 @@
   "boundaryChecks": {
     "checks": [
       {
-        "name": "A1->A2 (B4.0)",
-        "prevFrame": 44,
-        "nextFrame": 45,
-        "meanDelta": 17.75,
-        "changedRatio": 0.1821,
+        "name": "A1->A2",
+        "prevFrame": 35,
+        "nextFrame": 36,
+        "meanDelta": 88.32,
+        "changedRatio": 0.5944,
         "pass": true
       },
       {
-        "name": "A2->B (B10.0)",
-        "prevFrame": 110,
-        "nextFrame": 111,
-        "meanDelta": 1.04,
-        "changedRatio": 0.0111,
+        "name": "A2->B",
+        "prevFrame": 101,
+        "nextFrame": 102,
+        "meanDelta": 73.31,
+        "changedRatio": 0.3522,
         "pass": true
       },
       {
-        "name": "B->C (B16.0)",
-        "prevFrame": 177,
-        "nextFrame": 178,
-        "meanDelta": 84.11,
-        "changedRatio": 0.9636,
+        "name": "B->C",
+        "prevFrame": 179,
+        "nextFrame": 180,
+        "meanDelta": 12.95,
+        "changedRatio": 0.0789,
         "pass": true
       },
       {
-        "name": "C->D (B26.0)",
-        "prevFrame": 289,
-        "nextFrame": 290,
-        "meanDelta": 135.48,
-        "changedRatio": 0.9705,
+        "name": "C->D",
+        "prevFrame": 281,
+        "nextFrame": 282,
+        "meanDelta": 86.39,
+        "changedRatio": 0.9669,
         "pass": true
       },
       {
-        "name": "D->E (B34.0)",
-        "prevFrame": 378,
-        "nextFrame": 379,
-        "meanDelta": 2.98,
-        "changedRatio": 0.0135,
+        "name": "D->E",
+        "prevFrame": 371,
+        "nextFrame": 372,
+        "meanDelta": 7.96,
+        "changedRatio": 0.0619,
         "pass": true
       },
       {
-        "name": "E1->E2 (B40.0)",
-        "prevFrame": 445,
-        "nextFrame": 446,
-        "meanDelta": 39.37,
-        "changedRatio": 0.32,
+        "name": "E1->E2",
+        "prevFrame": 441,
+        "nextFrame": 442,
+        "meanDelta": 31.32,
+        "changedRatio": 0.1461,
         "pass": true
       }
     ],
