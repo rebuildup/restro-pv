@@ -1,10 +1,7 @@
 import React from "react";
 import type { CompSpec } from "../../../pv/types.ts";
 import { aepSettle } from "../design/easing.ts";
-import {
-  deriveFudeRoles,
-  type StrokeRoleInfo,
-} from "../design/strokeSemantics.ts";
+import { deriveFudeRoles } from "../design/strokeSemantics.ts";
 import {
   clamp01,
   CUT_FRAMES,
@@ -24,32 +21,13 @@ import {
   tintedStrokes,
 } from "./glyph.tsx";
 
-// Scene B — Cut B (frames 102..180 at 24fps).
+// Scene B — Cut B.
 //
-// Causal chain on a fixed monumental `筆` (right stage strictly inside
-// x >= 480 so the left column's "AFTER EFFECTS" right edge at x ≈ 466 is never
-// clipped by even 1px):
-//   1. Plain ink entry + darkroom optical band (f102..f157):
-//      `筆` enters as raw solid #0A0A0A ink on #F5F5F5 at f102. A full-bleed deep
-//      obsidian (#0D0F14) architectural band reveals across the right stage
-//      (x = 480..1080) from f108 to f121 with razor-sharp 2px horizontal
-//      scanner hairlines ONLY on top/bottom edges. Inside the band, `筆` inverts
-//      into a luminous #F5F5F5 contour + cobalt blueprint extensions
-//      (`FUDE extend A/B`) + inferred zones (`FUDE inferred`).
-//      The band retracts completely by f157 (zero residue from f158 on).
-//   2. Lenses on the `S05 x S06` crossing (f120..f155):
-//      Both the in-band view and the borderless darkroom slab below `筆`
-//      (88px clear vertical air, 2.5x zoom) hold on the crossing while the
-//      hidden tip fills along the real `S05` geometry at f134..f145. Once the
-//      tip is in, `S05` reads as ONE full #E51515 silhouette — identical in the
-//      band view, the slab lens, and the resolved glyph on the main stage.
-//   3. ResolvedFude handoff (f158..f180):
-//      The 13 real Restro strokes (`FUDE S01..S13`) keep separating until f170.
-//      `S05` — the focal stroke, not the vertical — travels further away in
-//      front of `S06` so its actual restored tip stays fully readable, then the
-//      whole piece glides down and hands off to Scene C, where the same
-//      `ResolvedFude` component continues through f220 (anamorphic independent
-//      parallax aligned on f192, real contours only).
+// A fixed monumental `筆` on the right stage (x >= 480): plain-ink entry,
+// then a darkroom optical band reveals the reconstructed crossing and
+// sweeps off by f155. The magnified inset's S05 fill precedes the main
+// band's fill; ResolvedFude then lifts S05 into open space before the
+// other strokes fan out.
 
 const PROC_COMP = "STEP3 infer [checkpoint before wipe removal]";
 const POSE_T = 6.0;
@@ -57,9 +35,9 @@ const POSE_T = 6.0;
 const B_START_SEC = CUT_FRAMES.B[0] / FPS;
 const B_END_SEC = CUT_FRAMES.B[1] / FPS;
 
-// Frame 158: ResolvedFude mounts and the separation continues out of the
-// darkroom analysis with ZERO plain-black reset frame.
-const RESOLVE_START = 158;
+// Frame 156: ResolvedFude mounts once the band sweep has completed
+// (by f155) with ZERO plain-black reset frame.
+const RESOLVE_START = 156;
 
 // Fixed `筆` framing matching Cut A2's outgoing handoff 1:1:
 // occupies screen x ≈ 560..1000, y ≈ 172..618, leaving 88px+ clear vertical air
@@ -191,50 +169,16 @@ function findDeepInteriorVertices(
   return picked;
 }
 
-// ---- center-pivot transform helpers (comp space, constant scale = 1) --------
-
-function cssStrokeTransform(
-  center: [number, number],
-  dx: number,
-  dy: number,
-  rotDeg: number,
-): string {
-  const [cx, cy] = center;
-  return `translate(${(cx + dx).toFixed(2)}px, ${(cy + dy).toFixed(2)}px) rotate(${rotDeg.toFixed(2)}deg) translate(${(-cx).toFixed(2)}px, ${(-cy).toFixed(2)}px)`;
-}
-
-function svgStrokeTransform(
-  center: [number, number],
-  dx: number,
-  dy: number,
-  rotDeg: number,
-): string {
-  const [cx, cy] = center;
-  return `translate(${(cx + dx).toFixed(2)}, ${(cy + dy).toFixed(2)}) rotate(${rotDeg.toFixed(2)}) translate(${(-cx).toFixed(2)}, ${(-cy).toFixed(2)})`;
-}
-
 // ---- cached real Restro asset pack ------------------------------------------
-
-interface StrokeMotionSpec {
-  /** Target comp-space displacement [dx, dy] during elastic separation. */
-  offset: [number, number];
-  /** Target calligraphic rotation in degrees around the stroke's real center. */
-  rotateDeg: number;
-  /** Beat stagger offset for wave release (crown & spine first, then bars). */
-  stagger: number;
-}
 
 interface SceneBPack {
   comp: CompSpec;
-  strokes: StrokeItem[];
-  roles: StrokeRoleInfo[];
   glyphBbox: [number, number, number, number];
   glyphCenter: [number, number];
   outlineBaseContours: ContourPath[];
   extendAContours: ContourPath[];
   extendBContours: ContourPath[];
   inferredContours: ContourPath[];
-  strokeContourList: ContourPath[][];
   s05Contours: ContourPath[];
   s06Contours: ContourPath[];
   s05Bbox: [number, number, number, number];
@@ -244,14 +188,9 @@ interface SceneBPack {
   verticalIndex: number;
   s05Index: number;
   fudeStrokes: StrokeItem[];
-  strokeMotions: StrokeMotionSpec[];
 }
 
 let cachedPack: SceneBPack | null = null;
-
-function screenToCompOffset(dxScreen: number, dyScreen: number): [number, number] {
-  return [dxScreen / GLYPH_SCALE, dyScreen / GLYPH_SCALE];
-}
 
 function buildPack(): SceneBPack {
   const { comp, strokes } = compStrokes(PROC_COMP, {
@@ -331,125 +270,14 @@ function buildPack(): SceneBPack {
     return RGB_CHARCOAL;
   });
 
-  // Balanced symmetric elastic separation (±28..52px screen, mean ≈ [0, -5]px)
-  // + lively calligraphic tilt (±5.5°..±10.5°) at constant scale = 0.64.
-  // Verified across full overshoot (k = 1.14): every vertex stays strictly
-  // inside x ∈ [515, 1048] ⊂ [492, 1064] and y ∈ [112, 648] ⊂ [50, 1015].
-  const strokeMotions: StrokeMotionSpec[] = strokes.map((_s, i) => {
-    const info = roles[i];
-    if (i === verticalIndex) {
-      return { offset: screenToCompOffset(0, -42), rotateDeg: 0, stagger: 0.06 };
-    }
-    // Left bamboo radical (orders 1..3): fans outward up-left & drops dot cleanly
-    if (info.order === 1) {
-      return {
-        offset: screenToCompOffset(-46, -50),
-        rotateDeg: -10.0,
-        stagger: 0.0,
-      };
-    }
-    if (info.order === 2) {
-      return {
-        offset: screenToCompOffset(-22, -46),
-        rotateDeg: -6.0,
-        stagger: 0.04,
-      };
-    }
-    if (info.order === 3) {
-      return {
-        offset: screenToCompOffset(-30, 2),
-        rotateDeg: 10.5,
-        stagger: 0.08,
-      };
-    }
-    // Right bamboo radical (orders 4..6):
-    // S06 (horizontal bar, order 5) lifts decisively UP-RIGHT (dy=-68 screen -> -106 comp)
-    // while S05 (estimated diagonal) slides decisively DOWN-RIGHT (dy=+22 screen -> +34 comp),
-    // opening >=52px of pure open #F5F5F5 daylight so 100% of S05's newly-estimated
-    // hidden top tip stands completely unobstructed by S06 or any other stroke!
-    if (i === s05Index) {
-      return {
-        offset: screenToCompOffset(52, 22),
-        rotateDeg: 11.0,
-        stagger: 0.0,
-      };
-    }
-    if (info.order === 4) {
-      return {
-        offset: screenToCompOffset(16, -62),
-        rotateDeg: -8.0,
-        stagger: 0.02,
-      };
-    }
-    if (info.order === 5) {
-      return {
-        offset: screenToCompOffset(44, -68),
-        rotateDeg: -6.5,
-        stagger: 0.01,
-      };
-    }
-    if (info.order === 6) {
-      return {
-        offset: screenToCompOffset(48, 28),
-        rotateDeg: -10.5,
-        stagger: 0.08,
-      };
-    }
-    // Body fold-bar & fold-stem: opens wide daylight channel clear of S05's bottom
-    if (info.role === "fold-bar") {
-      return {
-        offset: screenToCompOffset(-44, 6),
-        rotateDeg: -5.5,
-        stagger: 0.1,
-      };
-    }
-    if (info.role === "fold-stem") {
-      return {
-        offset: screenToCompOffset(52, 34),
-        rotateDeg: 8.0,
-        stagger: 0.12,
-      };
-    }
-    // Remaining 4 horizontal bars (orders 8..11): alternating left/right cascade
-    if (info.order === 8) {
-      return {
-        offset: screenToCompOffset(-40, 16),
-        rotateDeg: 5.5,
-        stagger: 0.18,
-      };
-    }
-    if (info.order === 9) {
-      return {
-        offset: screenToCompOffset(40, 30),
-        rotateDeg: -6.5,
-        stagger: 0.21,
-      };
-    }
-    if (info.order === 10) {
-      return {
-        offset: screenToCompOffset(-42, 44),
-        rotateDeg: 6.5,
-        stagger: 0.24,
-      };
-    }
-    return {
-      offset: screenToCompOffset(36, 52),
-      rotateDeg: -6.0,
-      stagger: 0.27,
-    };
-  });
-
   return {
     comp,
-    strokes,
-    roles,
     glyphBbox,
     glyphCenter,
     outlineBaseContours: strokeContours(comp, outlineBase, POSE_T),
     extendAContours: strokeContours(comp, extendA, POSE_T),
     extendBContours: strokeContours(comp, extendB, POSE_T),
     inferredContours: strokeContours(comp, inferred, POSE_T),
-    strokeContourList: strokes.map((s) => strokeContours(comp, s, POSE_T)),
     s05Contours: strokeContours(comp, s05, POSE_T),
     s06Contours: strokeContours(comp, s06, POSE_T),
     s05Bbox: s05.bbox,
@@ -459,7 +287,6 @@ function buildPack(): SceneBPack {
     verticalIndex,
     s05Index,
     fudeStrokes,
-    strokeMotions,
   };
 }
 
@@ -523,107 +350,48 @@ const PathGroup: React.FC<{
   </g>
 );
 
-// ---- ResolvedFude: the separated reconstructed `筆`, shared with Scene C ----
+// ---- ResolvedFude: the separated reconstructed `筆` ------------------------------
 //
-// One real component renders the resolved 13-stroke `筆` from the moment it
-// leaves Scene B's darkroom (f158) through its ride up the work strip in
-// Scene C (to f220), so the same stroke — S05's restored tip included — stays
-// continuous across the cut:
-//   - Center x = 780, y = 395 through f168, then eases to y = 500 by f180 and
-//     continues y = 500 - 16 * (frame - 180) (y = 308 at f192) through f220.
-//   - ~420px wide (comp scale 0.64 -> 0.60 during f158..f168), clear of the
-//     next work centered at y = 920.
-//   - Separation springs finish by f170; S05 travels further away in front
-//     of S06 so its actual restored tip stays fully readable (S05 is the focal
-//     stroke, not the vertical).
-//   - f172..f192 every separation offset/rotation releases back to zero while
-//     an anamorphic independent parallax (per-depth x drift + slight
-//     horizontal stretch) takes over and aligns exactly on f192 — slants at
-//     different depths pass through one another, all on the real contours.
-//     The piece diminishes as it leaves.
+// Independent separation in real comp units at the glyph's constant original
+// center and scale: S05 (the reconstructed stroke) extracts up into open
+// space first, its neighbors fan out after. All parallel horizontal strokes
+// stay parallel and the vertical stays continuous; nothing resets.
 
-const RESOLVE_SCALE_IN = GLYPH_SCALE;
-const RESOLVE_SCALE = 0.6;
-const RESOLVE_EXIT_START = 206;
+// Per-stroke comp-space displacement, keyed by the numeric id in `FUDE S<id>`.
+const STROKE_DISPLACEMENTS: readonly (readonly [number, number])[] = [
+  [0, 0],
+  [-58, -58],
+  [-35, 24],
+  [-50, -48],
+  [-26, -62],
+  [62, -172],
+  [34, -8],
+  [-24, 18],
+  [36, 25],
+  [20, 47],
+  [-10, 80],
+  [12, 111],
+  [-20, 146],
+  [0, 180],
+];
+
+const strokeIdOf = (name: string) =>
+  Number(/^FUDE S(\d+)/.exec(name)![1]);
 
 export const ResolvedFude: React.FC<{ frame: number }> = ({ frame }) => {
   const pack = (cachedPack ??= buildPack());
-  const {
-    comp,
-    strokes,
-    roles,
-    glyphCenter,
-    strokeContourList,
-    strokeMotions,
-    s05Index,
-    fudeStrokes,
-  } = pack;
+  const { comp, glyphCenter, s05Index, fudeStrokes } = pack;
 
-  const cx = GLYPH_SCREEN_CX;
-  const cy =
-    frame <= 168
-      ? GLYPH_SCREEN_CY
-      : frame <= 180
-        ? GLYPH_SCREEN_CY +
-          (500 - GLYPH_SCREEN_CY) * easeInOutCubic(seg(frame, 168, 180))
-        : 500 - 16 * (frame - 180);
-  const scale =
-    RESOLVE_SCALE +
-    (RESOLVE_SCALE_IN - RESOLVE_SCALE) *
-      (1 - easeInOutCubic(seg(frame, RESOLVE_START, 168)));
+  const tx = GLYPH_SCREEN_CX - glyphCenter[0] * GLYPH_SCALE;
+  const ty = GLYPH_SCREEN_CY - glyphCenter[1] * GLYPH_SCALE;
 
-  const gone = seg(frame, RESOLVE_EXIT_START, 220);
-  const opacity = 1 - gone;
-  const outScale = 1 - 0.28 * easeInOutCubic(gone);
-
-  // Separation springs: stagger delay <= 4f, 8f duration — all settle by f170.
-  const sepOf = (i: number) => {
-    const st = strokeMotions[i].stagger;
-    const uSpring = seg(frame, RESOLVE_START + st * 14, RESOLVE_START + st * 14 + 8);
-    return aepSettle(uSpring, {
-      anticipate: 0.1,
-      pullback: 0.02,
-      overshoot: 0.08,
-    });
-  };
-
-  const s05Free = easeInOutCubic(seg(frame, RESOLVE_START, 170));
-
-  // Release: every separation offset/rotation (S05's free travel and the
-  // paper rims included — parallax excluded) collapses f172..f192 so the
-  // strokes realign exactly where the parallax aligns.
-  const release = 1 - easeInOutCubic(seg(frame, 172, 192));
-
-  // Depth per stroke for the anamorphic parallax: opposing slants carry
-  // opposite signs so they pass through each other right at f192. The ramp
-  // keeps parallax and anamorphic stretch at zero entering f158 (no jump).
-  const depthOf = (i: number): number => {
-    if (i === s05Index) return 1;
-    const info = roles[i];
-    if (info.order === 4 || info.order === 6) return -1;
-    if (info.order === 5) return -0.75;
-    if (info.role === "fold-stem") return 0.5;
-    if (info.role === "fold-bar") return -0.5;
-    return 0;
-  };
-  const paraRamp = easeInOutCubic(seg(frame, RESOLVE_START, 172));
-  const parallax = (frame - 192) * 2.2 * paraRamp;
-  const anaX = 1 + 0.07 * Math.tanh((frame - 192) / 20) * paraRamp;
-
-  const motionOf = (i: number): { dx: number; dy: number; rotDeg: number } => {
-    const m = strokeMotions[i];
-    const sep = sepOf(i) * release;
-    let dx = m.offset[0] * sep + depthOf(i) * parallax;
-    let dy = m.offset[1] * sep;
-    if (i === s05Index) {
-      dx += 40 * s05Free * release;
-      dy += 55 * s05Free * release;
-    }
-    return { dx, dy, rotDeg: m.rotateDeg * sep };
-  };
-
-  const tx = cx - glyphCenter[0] * scale;
-  const ty = cy - glyphCenter[1] * scale;
+  const amountOf = (id: number) =>
+    id === 5
+      ? aepSettle(seg(frame, 157, 168), { pullback: 0.01, overshoot: 0.03 })
+      : aepSettle(seg(frame, 169 + (id % 3), 180 + (id % 3)), {
+          pullback: 0,
+          overshoot: 0.03,
+        });
 
   return (
     <div
@@ -631,54 +399,23 @@ export const ResolvedFude: React.FC<{ frame: number }> = ({ frame }) => {
         position: "absolute",
         left: 0,
         top: 0,
-        opacity,
         pointerEvents: "none",
-        transform: `translate(${tx.toFixed(3)}px, ${ty.toFixed(3)}px) scale(${scale.toFixed(4)})`,
+        transform: `translate(${tx.toFixed(3)}px, ${ty.toFixed(3)}px) scale(${GLYPH_SCALE})`,
         transformOrigin: "0 0",
       }}
     >
-      {/* Inner pivot at the glyph center so outScale and the anamorphic
-          stretchX never shift the center */}
-      <div
-        style={{
-          position: "absolute",
-          left: 0,
-          top: 0,
-          transform: `translate(${glyphCenter[0].toFixed(2)}px, ${glyphCenter[1].toFixed(2)}px) scaleX(${anaX.toFixed(4)}) scale(${outScale.toFixed(4)}) translate(${(-glyphCenter[0]).toFixed(2)}px, ${(-glyphCenter[1]).toFixed(2)}px)`,
-          transformOrigin: "0 0",
-        }}
-      >
-      <svg
-        width={COMP_SVG_W}
-        height={COMP_SVG_H}
-        viewBox={`0 0 ${COMP_SVG_W} ${COMP_SVG_H}`}
-        style={{ position: "absolute", left: 0, top: 0, overflow: "visible" }}
-      >
-        {strokeContourList.map((paths, i) => {
-          const { dx, dy, rotDeg } = motionOf(i);
-          const rimW = 6.4 * clamp01(sepOf(i) * release);
-          if (rimW < 0.05) return null;
-          return (
-            <g
-              key={i}
-              transform={svgStrokeTransform(strokes[i].center, dx, dy, rotDeg)}
-            >
-              <PathGroup paths={paths} stroke={TOKENS.paper} strokeWidth={rimW} />
-            </g>
-          );
-        })}
-      </svg>
       <StrokeField
         comp={comp}
         strokes={fudeStrokes}
         poseT={POSE_T}
         zIndex={(_item, i) => (i === s05Index ? 10 : 1)}
-        strokeTransform={(item, i) => {
-          const { dx, dy, rotDeg } = motionOf(i);
-          return cssStrokeTransform(item.center, dx, dy, rotDeg);
+        strokeTransform={(item) => {
+          const id = strokeIdOf(item.name);
+          const amount = amountOf(id);
+          const [dx, dy] = STROKE_DISPLACEMENTS[id];
+          return `translate(${(dx * amount).toFixed(2)}px, ${(dy * amount).toFixed(2)}px)`;
         }}
       />
-      </div>
     </div>
   );
 };
@@ -727,21 +464,26 @@ export const SceneB: React.FC<{ t: number }> = ({ t }) => {
   const inferredReveal = expoOut(seg(frame, 112, 124));
 
   // Phase 2 (f120..f155): lenses hold the unfilled crossing, then the hidden
-  // tip fills along real S05 geometry at f134..f145.
+  // tip fills along real S05 geometry — the magnified inset fills first
+  // (f130..f139, vertices f134..f139), the main band follows (fill
+  // f145..f149, vertices f146..f150).
   const crossReveal = expoOut(seg(frame, 120, 128));
-  const fillU = easeInOutCubic(seg(frame, 134, 145));
+  const fillU = easeInOutCubic(seg(frame, 145, 149));
   const fillRect = hiddenTipFillRect(s05Bbox, s06Bbox, fillU);
-  const vertexReveal = expoOut(seg(frame, 138, 144));
+  const vertexReveal = expoOut(seg(frame, 146, 150));
+  const insetFillU = easeInOutCubic(seg(frame, 130, 139));
+  const insetFillRect = hiddenTipFillRect(s05Bbox, s06Bbox, insetFillU);
+  const insetVertexReveal = expoOut(seg(frame, 134, 139));
 
-  // Darkroom optical band vertical sweep (strictly pre-f157):
+  // Darkroom optical band vertical sweep (strictly pre-f156):
   // - f108: starts at 0 height (seamless with the plain-ink entry).
   // - f120..f155: covers the S05 x S06 crossing while the lenses are on.
-  // - f148..f157: sweeps ALL THE WAY down past glyphBottomY (618) and past
-  //   y = 655 to BAND_SWEEP_EXIT_Y (678), collapsing to 0 height & 0 opacity
-  //   by f157 — fully retracted before ResolvedFude mounts at f158.
+  // - sweeps ALL THE WAY down past glyphBottomY (618) and past y = 655 to
+  //   BAND_SWEEP_EXIT_Y (678), collapsing to 0 height & 0 opacity by f155 —
+  //   fully retracted before ResolvedFude mounts at f156.
   const phase2Sweep = easeInOutCubic(seg(frame, 120, 130));
-  const sweepBottom = easeInOutCubic(seg(frame, 148, 155));
-  const sweepTop = easeInOutCubic(seg(frame, 149, 157));
+  const sweepBottom = easeInOutCubic(seg(frame, 146, 153));
+  const sweepTop = easeInOutCubic(seg(frame, 147, 155));
   const bandStartY = glyphTopY - 22; // ~149.9
   const bandTop =
     bandStartY +
@@ -752,15 +494,15 @@ export const SceneB: React.FC<{ t: number }> = ({ t }) => {
     250 * bandEntry +
     44 * phase2Sweep +
     (BAND_SWEEP_EXIT_Y - (bandStartY + 294)) * sweepBottom;
-  const bandActiveOp = preSepWindow ? 1 - seg(frame, 153, 157) : 0;
+  const bandActiveOp = preSepWindow ? 1 - seg(frame, 151, 155) : 0;
   const bandVisible =
     preSepWindow && bandActiveOp > 0.001 && bandBottom > bandTop + 2;
 
-  // Phase 3 (f120..f153): Borderless darkroom auxiliary slab strictly below `筆`
+  // Phase 3 (f120..f146): Borderless darkroom auxiliary slab strictly below `筆`
   // (x = 480..1080, y = 706..1016). Crisp vertical clip-wipe reveal and clean
   // retraction BEFORE the darkroom band exits (zero dangling callout line).
   const insetIn = expoOut(seg(frame, 120, 128));
-  const insetOut = easeInOutCubic(seg(frame, 148, 153));
+  const insetOut = easeInOutCubic(seg(frame, 141, 146));
   const insetReveal = preSepWindow ? clamp01(insetIn * (1 - insetOut)) : 0;
   const insetOp = insetReveal > 0.01 ? 1 : 0;
   const insetDy = (1 - insetIn) * 10 + insetOut * 10;
@@ -892,7 +634,7 @@ export const SceneB: React.FC<{ t: number }> = ({ t }) => {
           renderRawBlackGlyph("inset(0px 0px 0px 0px)", "raw-full")
         ))}
 
-      {/* 2. DARKROOM ARCHITECTURAL OPTICAL BAND (f108..f157) — FULL-BLEED x=480..1080 */}
+      {/* 2. DARKROOM ARCHITECTURAL OPTICAL BAND (f108..f155) — FULL-BLEED x=480..1080 */}
       {bandVisible && (
         <div
           style={{
@@ -1159,7 +901,7 @@ export const SceneB: React.FC<{ t: number }> = ({ t }) => {
         </svg>
       )}
 
-      {/* 3. BORDERLESS DARKROOM AUXILIARY PLATE (f120..f153) — 88PX+ CLEAR BELOW `筆` */}
+      {/* 3. BORDERLESS DARKROOM AUXILIARY PLATE (f120..f146) — 88PX+ CLEAR BELOW `筆` */}
       {insetOp > 0.005 && (
         <>
           {/* Single razor-clean solid right-margin #E51515 alignment hairline at x = 1044 */}
@@ -1217,10 +959,10 @@ export const SceneB: React.FC<{ t: number }> = ({ t }) => {
                 </clipPath>
                 <clipPath id={S05_FILL_INSET_CLIP_ID}>
                   <rect
-                    x={fillRect.x}
-                    y={fillRect.y}
-                    width={fillRect.w}
-                    height={fillRect.h}
+                    x={insetFillRect.x}
+                    y={insetFillRect.y}
+                    width={insetFillRect.w}
+                    height={insetFillRect.h}
                   />
                 </clipPath>
                 <mask id={S05_VISIBLE_INSET_MASK_ID}>
@@ -1254,7 +996,7 @@ export const SceneB: React.FC<{ t: number }> = ({ t }) => {
                   strokeWidth={2.0}
                 />
 
-                <g mask={fillU < 0.999 ? `url(#${S05_VISIBLE_INSET_MASK_ID})` : undefined}>
+                <g mask={insetFillU < 0.999 ? `url(#${S05_VISIBLE_INSET_MASK_ID})` : undefined}>
                   <PathGroup
                     paths={s05Contours}
                     fill={BLUEPRINT_EXT_CORE}
@@ -1264,7 +1006,7 @@ export const SceneB: React.FC<{ t: number }> = ({ t }) => {
                   />
                 </g>
 
-                {fillU > 0.001 && (
+                {insetFillU > 0.001 && (
                   <g clipPath={`url(#${S06_INSET_CLIP_ID})`}>
                     <g clipPath={`url(#${S05_FILL_INSET_CLIP_ID})`}>
                       <PathGroup
@@ -1278,20 +1020,20 @@ export const SceneB: React.FC<{ t: number }> = ({ t }) => {
                   </g>
                 )}
 
-                {fillU > 0.5 && (
+                {insetFillU > 0.5 && (
                   <PathGroup
                     paths={s05Contours}
                     fill={TOKENS.accent}
-                    fillOpacity={0.9 * seg(fillU, 0.5, 1)}
+                    fillOpacity={0.9 * seg(insetFillU, 0.5, 1)}
                   />
                 )}
 
-                {vertexReveal > 0.01 &&
+                {insetVertexReveal > 0.01 &&
                   hiddenVertices.map(([vx, vy], idx) => {
-                    const dotR = (8.6 / INSET_COMP_SCALE) * vertexReveal;
-                    const haloR = (17.2 / INSET_COMP_SCALE) * vertexReveal;
+                    const dotR = (8.6 / INSET_COMP_SCALE) * insetVertexReveal;
+                    const haloR = (17.2 / INSET_COMP_SCALE) * insetVertexReveal;
                     return (
-                      <g key={idx} opacity={vertexReveal}>
+                      <g key={idx} opacity={insetVertexReveal}>
                         <circle
                           cx={vx}
                           cy={vy}
@@ -1337,7 +1079,7 @@ export const SceneB: React.FC<{ t: number }> = ({ t }) => {
         </>
       )}
 
-      {/* 4. RESOLVEDFUDE (f158..) — SAME COMPONENT SCENE C RIDES THROUGH f220 */}
+      {/* 4. RESOLVEDFUDE (f156..) — INDEPENDENT SEPARATION IN COMP UNITS */}
       {frame >= RESOLVE_START && <ResolvedFude frame={frame} />}
 
     </div>

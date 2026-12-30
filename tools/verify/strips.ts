@@ -12,8 +12,8 @@ import { PNG } from "pngjs";
 //   docs/verification/master/strip-a.webp   (A1->A2 match-cut & crossing proof)
 //   docs/verification/master/strip-ab.webp  (A2->B directional transition)
 //   docs/verification/master/strip-b.webp   (B optical plane, inset & 13-stroke burst)
-//   docs/verification/master/strip-c1.webp .. strip-c3.webp  (C ribbon stage, f178..f289, 4f step)
-//   docs/verification/master/strip-d1.webp .. strip-d3.webp  (D two AE windows & exit, f290..f378, 4f step)
+//   docs/verification/master/strip-c1.webp .. strip-c3.webp  (C continuous works)
+//   docs/verification/master/strip-d1.webp .. strip-d3.webp  (D two AE windows & exit)
 //   docs/verification/master/strip-e.webp   (E1 assembly, hold relief, sweep-out & E2 loop)
 //
 // Also caches full 1080x1080 PNGs in .tmp/strip-verify/frames/ for close inspection.
@@ -44,9 +44,9 @@ export const STRIP_SPECS: readonly StripSpec[] = [
   {
     id: "A1-A2",
     file: "strip-a.webp",
-    title: "Cut A1->A2 push-in, match-cut & authored hidden-hook interlude f54-f81",
+    title: "Cut A1->A2 push-in, hidden end of the crossbar and return to depth",
     cols: 5,
-    frames: [0, 8, 20, 35, 36, 46, 55, 68, 74, 81, 89, 98],
+    frames: [0, 8, 20, 23, 35, 36, 42, 46, 53, 54, 57, 61, 65, 68, 74, 79, 81, 82, 89, 98],
   },
   {
     id: "A2-B",
@@ -60,7 +60,7 @@ export const STRIP_SPECS: readonly StripSpec[] = [
     file: "strip-b.webp",
     title: "Cut B darkroom filter plane, hidden interior vertices & 13-stroke burst",
     cols: 5,
-    frames: [115, 121, 130, 138, 143, 152, 157, 162, 167, 174],
+    frames: [115, 121, 130, 138, 143, 148, 152, 156, 160, 164, 168, 171, 175, 180, 185],
   },
   {
     id: "B2",
@@ -72,59 +72,61 @@ export const STRIP_SPECS: readonly StripSpec[] = [
   {
     id: "C1",
     file: "strip-c1.webp",
-    title: "Cut C f178-f214, 4f step: ResolvedFude first alignment as works arrive",
+    title: "Cut B->C: detached tip, falling dots and opening branches",
     cols: 5,
-    frames: [178, 182, 186, 190, 194, 198, 202, 206, 210, 214],
+    frames: [178, 182, 185, 186, 190, 194, 198, 202, 206, 210, 214, 218, 222, 226, 230],
   },
   {
     id: "C2",
     file: "strip-c2.webp",
-    title: "Cut C ribbon stage f218-f254, 4f step: per-work artwork actions and camera push",
+    title: "Cut C: three canopies settle while the interior of the next work turns",
     cols: 5,
-    frames: [218, 222, 226, 230, 234, 238, 242, 246, 250, 254],
+    frames: [226, 230, 234, 238, 242, 246, 250, 254, 258, 262],
   },
   {
     id: "C3",
     file: "strip-c3.webp",
-    title: "Cut C ribbon stage f258-f289: settled rest pose matched into Cut D",
+    title: "Cut C->D: alternating weft above and below the uprights, then the AE workspace",
     cols: 5,
-    frames: [258, 262, 266, 270, 274, 278, 281, 282, 286, 289],
+    frames: [264, 268, 270, 272, 274, 276, 278, 280, 282, 284, 287, 290, 294, 295, 298],
   },
   {
     id: "D1",
     file: "strip-d1.webp",
-    title: "Cut D f290-f326, 4f step: decompose layers appear, upper crown drag, merge begins",
+    title: "Cut D: new layers appear and the crown moves in the upper take",
     cols: 5,
-    frames: [290, 294, 298, 302, 306, 310, 314, 318, 322, 326],
+    frames: [295, 299, 303, 307, 311, 315, 319, 323, 327, 331],
   },
   {
     id: "D2",
     file: "strip-d2.webp",
-    title:
-      "Cut D f330-f358, 4f step: four selected layers become one while adjacent strokes remain",
+    title: "Cut D: lower take and transfer of focus",
     cols: 4,
-    frames: [330, 334, 338, 342, 346, 350, 354, 358],
+    frames: [330, 334, 338, 342, 346, 350, 354, 358, 362, 365, 368, 371],
   },
   {
     id: "D0",
     file: "strip-d0.webp",
-    title: "Cut D merge selection f330-f358, 2f step: selected strokes to one merged shape",
+    title: "Cut D: selection and result in the lower viewer and timeline",
     cols: 5,
-    frames: [330, 332, 334, 336, 338, 340, 342, 344, 346, 348, 350, 352, 354, 356, 358],
+    frames: [
+      332, 334, 336, 338, 340, 342, 344, 346, 348, 350, 352, 354, 356, 358, 360, 362, 364, 366, 368,
+      370,
+    ],
   },
   {
     id: "D3",
     file: "strip-d3.webp",
-    title: "Cut D exit f362-f378, 4f step: windows and scrim clear into the sales lead",
+    title: "Cut D->E: windows clear and the red stroke enters the enclosure",
     cols: 5,
-    frames: [362, 366, 370, 374, 378],
+    frames: [362, 366, 369, 371, 373, 374, 377, 381, 384, 388],
   },
   {
     id: "E",
     file: "strip-e.webp",
     title: "Cut E1 orderly assembly, hold relief, sweep-out & E2 thumbnail return",
     cols: 5,
-    frames: [381, 385, 389, 395, 404, 418, 436, 446, 452, 463],
+    frames: [374, 381, 385, 389, 395, 399, 404, 410, 418, 436, 446, 452, 463, 465, 479],
   },
 ];
 

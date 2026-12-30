@@ -18,10 +18,8 @@ import { CUT_FRAMES, FPS } from "../design/timeScore.ts";
 
 const JP = TYPE.uiFont;
 const T0_D = CUT_FRAMES.D[0] / FPS;
-// Fade out cleanly across f364..f372 (15.17..15.50s) BEFORE the left matte
-// begins closing at 15.50s so D->E (f378->f379) never shows a 1-frame snap.
-const T_OUT_START = 358 / FPS;
-const T_OUT_END = 365 / FPS;
+const T_OUT_START = (CUT_FRAMES.D[1] - 9) / FPS;
+const T_OUT_END = (CUT_FRAMES.D[1] - 2) / FPS;
 const GRID_HALO =
   "0 0 6px #f7f7f7, 0 0 12px #f7f7f7, 0 0 2px #f7f7f7";
 
@@ -83,7 +81,7 @@ export const LeftCopy: React.FC<{ t: number }> = ({ t }) => {
         </div>
         <div
           style={{
-            fontSize: 32,
+            fontSize: TYPE.scale.heading,
             fontWeight: TYPE.uiBold,
             lineHeight: TYPE.leading.heading,
             letterSpacing: TYPE.tracking.heading,
@@ -94,7 +92,7 @@ export const LeftCopy: React.FC<{ t: number }> = ({ t }) => {
         </div>
         <div
           style={{
-            fontSize: 32,
+            fontSize: TYPE.scale.heading,
             fontWeight: TYPE.uiBold,
             lineHeight: TYPE.leading.heading,
             letterSpacing: TYPE.tracking.heading,

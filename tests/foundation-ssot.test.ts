@@ -8,6 +8,7 @@ import {
   CUT_BEATS,
   CUT_FRAMES,
   FPS,
+  frameToBeat,
   SEC_PER_BEAT,
   TOTAL_BEATS,
   TOTAL_FRAMES,
@@ -21,7 +22,9 @@ test("the soundtrack grid covers 20 seconds once and in narrative order", () => 
   assert.equal(TOTAL_FRAMES, 480);
   assert.equal(beatToFrame(TOTAL_BEATS), TOTAL_FRAMES);
   assert.equal(SEC_PER_BEAT * BPM, 60);
-  assert.equal(beatToFrame(8), 90);
+  for (let frame = 0; frame <= TOTAL_FRAMES; frame++) {
+    assert.equal(beatToFrame(frameToBeat(frame)), frame);
+  }
   let cursor = 0;
   for (const id of ["A1", "A2", "B", "C", "D", "E1", "E2"] as const) {
     const [from, to] = CUT_FRAMES[id];
@@ -32,8 +35,8 @@ test("the soundtrack grid covers 20 seconds once and in narrative order", () => 
   }
   assert.equal(cursor, TOTAL_FRAMES);
   assert.deepEqual(CUT_FRAMES.E, [CUT_FRAMES.E1[0], CUT_FRAMES.E2[1]]);
-  assert.equal(CUT_FRAMES.D[0] - CUT_FRAMES.B[0], 180);
-  assert.equal(CUT_FRAMES.E[0] - CUT_FRAMES.D[0], 90);
+  assert.equal(CUT_FRAMES.D[0], CUT_FRAMES.C[1]);
+  assert.equal(CUT_FRAMES.E[0], CUT_FRAMES.D[1]);
 });
 
 test("PV-Master tokens and grid constants", () => {

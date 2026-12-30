@@ -2,26 +2,17 @@ import { compByName } from "../ae/project.ts";
 import { compStrokes, strokeContours } from "../scenes/glyph.tsx";
 import { CUT_FRAMES } from "./timeScore.ts";
 
-const fude = {
-  comp: "STEP3 infer [checkpoint before wipe removal]",
-  pattern: /^FUDE S(\d+)\b/,
-  poseT: 6,
-  count: 13,
-};
 const restored = (comp: string, count: number) => ({
   comp, count, pattern: /^STROKE_(\d+)_/, poseT: 0.5,
 });
 
-// Rest-pose centres in the open strip at B's exit. The two 筆 are bookends,
-// not two different acquisitions. Wind is a cropped counterweight, not a
-// sixth foreground cue. Action windows are frame offsets from the cut.
+// Rest-pose centres in the open strip. Action windows are frame offsets
+// from the cut.
 export const WORK_SOURCES = [
-  { id: "resolve", ...fude, x: 780, y: 500, size: 420, act: [0, 12] },
-  { id: "rain", ...restored("NEWMAT 無 mincho", 12), x: 695, y: 920, size: 318, act: [12, 35] },
-  { id: "canopy", ...restored("NEWMAT 森 gothic", 12), x: 908, y: 1222, size: 304, act: [30, 54] },
-  { id: "loom", ...restored("NEWMAT 織 mincho", 21), x: 664, y: 1522, size: 342, act: [48, 75] },
-  { id: "crown", ...fude, x: 770, y: 1816, size: 230, act: [78, 101] },
-  { id: "gust", ...restored("NEWMAT 風 gothic", 9), x: 973, y: 2150, size: 378, act: [72, 88] },
+  { id: "rain", ...restored("NEWMAT 無 mincho", 12), x: 710, y: 510, size: 346, act: [0, 18] },
+  { id: "canopy", ...restored("NEWMAT 森 gothic", 12), x: 858, y: 939, size: 370, act: [25, 49] },
+  { id: "gust", ...restored("NEWMAT 風 gothic", 9), x: 700, y: 1378, size: 380, act: [50, 73] },
+  { id: "loom", ...restored("NEWMAT 織 mincho", 21), x: 784, y: 1834, size: 448, act: [82, 98] },
 ] as const;
 
 export type Work = (typeof WORK_SOURCES)[number];
@@ -33,7 +24,7 @@ export function sceneCWorkSources(has = (name: string) => !!compByName(name)) {
 }
 
 export function sceneCScroll(frame: number) {
-  return 16 * (frame - CUT_FRAMES.C[0]);
+  return 12 * (frame - CUT_FRAMES.C[0]);
 }
 
 export function placement(work: Work, frame: number) {
@@ -49,9 +40,8 @@ export function loadArtwork(work: Work) {
     paths: strokeContours(comp, stroke, poseT),
   }));
   const ids = new Set(pieces.map((p) => p.id));
-  const first = work.comp === fude.comp ? 1 : 0;
   if (pieces.length !== count || ids.size !== count ||
-      pieces.some(({ id, paths }) => id < first || id >= first + count || !paths.length)) {
+      pieces.some(({ id, paths }) => id < 0 || id >= count || !paths.length)) {
     throw new Error(`Incomplete Restro extraction: ${work.comp}`);
   }
   const left = Math.min(...strokes.map((s) => s.bbox[0]));

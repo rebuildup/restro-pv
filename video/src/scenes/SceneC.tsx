@@ -1,5 +1,5 @@
 import React from "react";
-import { aepRelease, aepSettle, aepTravel, easeInOutCubic, seg } from "../design/easing.ts";
+import { aepRelease, aepSettle, aepTravel, seg } from "../design/easing.ts";
 import {
   type Artwork,
   loadArtwork,
@@ -9,7 +9,6 @@ import {
 } from "../design/sceneCworks.ts";
 import { CUT_FRAMES, FPS } from "../design/timeScore.ts";
 import { TOKENS } from "../design/tokens.ts";
-import { ResolvedFude } from "./SceneB.tsx";
 
 type Piece = Artwork["pieces"][number];
 type Action = { pieces: Piece[]; age: number };
@@ -31,8 +30,8 @@ const pivot = (x: number, y: number, motion: string) =>
 function Rain({ pieces, age }: Action) {
   const drops = pieces.filter((p) => p.id >= 8).map((p) => {
     // Left to right in this dump: 008, 011, 009, 010.
-    const lag = [0, 6, 9, 3][p.id - 8];
-    const fall = aepSettle(seg(age, lag, lag + 14), { pullback: 0.03, overshoot: 0.09 });
+    const lag = [0, 4, 6, 2][p.id - 8];
+    const fall = aepSettle(seg(age, lag, lag + 12), { pullback: 0.03, overshoot: 0.09 });
     const dx = [97, -34, -93, 38][p.id - 8];
     const dy = [178, 246, 182, 267][p.id - 8];
     return ink(p, `translate(${dx * (1 - fall)} ${-dy * (1 - fall)})`);
@@ -79,15 +78,40 @@ function Canopy({ pieces, age }: Action) {
   ));
 }
 
+// An outer frame of 風 (ids 0, 1, 8) stays fixed in black while the inner
+// rotor (ids 2..7) unwinds around (638, 400); the per-stroke angle resolves
+// the blob into the insect-like rest pose.
+function Gust({ pieces, age }: Action) {
+  return (
+    <>
+      {pieces.map((p) => {
+        if (p.id === 0 || p.id === 1 || p.id === 8) {
+          return ink(p, undefined, TOKENS.raw);
+        }
+        const spin = 1 - aepRelease(age, [0, 23]);
+        const motion = pivot(
+          638,
+          400,
+          `rotate(${-(90 + p.id * 11) * spin}) scale(${1 - 0.32 * spin})`,
+        );
+        return ink(p, motion, TOKENS.secondary);
+      })}
+    </>
+  );
+}
+
 // The shuttles pass under one upright of 日 and over the other.
 // Cut the moving weft in *loom space*, not local stroke space, so the
 // occlusion switches precisely at the warp even during the throw.
 function Loom({ pieces, age }: Action) {
   const rows = [15, 16, 20].map((id, i) => {
-    const u = aepTravel(seg(age, i * 5, i * 5 + 14));
+    const u = aepTravel(seg(age, i * 2, i * 2 + 12));
     const side = i === 1 ? -1 : 1;
-    return ink(pieces.find((p) => p.id === id)!,
-      `translate(${side * 124 * (1 - u)} 0)`, TOKENS.secondary);
+    return ink(
+      pieces.find((p) => p.id === id)!,
+      `translate(${side * 165 * (1 - u)} 0)`,
+      i === 1 ? TOKENS.accent : TOKENS.secondary,
+    );
   });
   const thread = (front: boolean) => rows.map((row, i) => (
     <g key={i} clipPath={(i === 1) === front ? "url(#c-left)" : "url(#c-right)"}>{row}</g>
@@ -101,79 +125,40 @@ function Loom({ pieces, age }: Action) {
       {pieces.filter((p) => ![15, 16, 17, 18, 20].includes(p.id)).map((p) => {
         if (p.id !== 14) return ink(p);
         // The long curved slash tightens the final pick from above.
-        const loose = 1 - aepRelease(age, [14, 27]);
+        const loose = 1 - aepRelease(age, [6, 16]);
         return ink(p, `rotate(${-16 * loose} 752 178)`, TOKENS.muted);
       })}
       {thread(false)}
-      {pieces.filter((p) => p.id === 17 || p.id === 18).map((p) => ink(p))}
+      {pieces
+        .filter((p) => p.id === 17 || p.id === 18)
+        .map((p) => ink(p, undefined, TOKENS.raw))}
       {thread(true)}
     </>
   );
 }
 
-function Gust({ pieces, age }: Action) {
-  // The roof and outer uprights shelter an interior blown sideways.
-  return (
-    <g fill={TOKENS.mutedLight}>
-      {pieces.map((p) => {
-        if (p.id < 2 || p.id === 8) return ink(p);
-        const wind = 1 - aepRelease(age, [p.id - 2, p.id + 9]);
-        return ink(p, pivot(636, 525, `skewX(${-28 * wind})`));
-      })}
-    </g>
-  );
-}
-
-function Crown({ pieces, age }: Action) {
-  // Keep S05's slant upright and uncover the buried tip from S06.
-  const lift = aepRelease(age, [0, 14]);
-  const retract = aepTravel(seg(age, 0, 23), { head: 0.42, tail: 0.24 });
-  // Settle the crown back to its real rest pose (the same pose D selects) by
-  // f23, cueing the upper drag before the cut.
-  const settle = 1 - easeInOutCubic(seg(age, 15, 23));
-  const raise = -46 * lift * settle;
-  return (
-    <>
-      {pieces.filter((p) => p.id !== 5).map((p) => ink(p,
-        p.id >= 1 && p.id <= 6
-          ? `translate(${p.id === 6 ? -35 * retract * settle : 0} ${(p.id === 6 ? -84 * lift * settle : 0) + raise})`
-          : undefined))}
-      {ink(pieces.find((p) => p.id === 5)!, `translate(${103 * lift * settle} ${6 * lift * settle + raise})`, TOKENS.accent)}
-    </>
-  );
-}
-
-const actions = { rain: Rain, canopy: Canopy, loom: Loom, crown: Crown, gust: Gust };
+const actions = { rain: Rain, canopy: Canopy, gust: Gust, loom: Loom };
 const works = sceneCWorkSources();
 const cache = new Map<Work, Artwork>();
 
 export const SceneC: React.FC<{ t: number }> = ({ t }) => {
   const frame = Math.round(t * FPS);
   const local = frame - CUT_FRAMES.C[0];
-  // Mounted 12 frames early from Stage so the gallery entrance rises from
-  // below during B's tail instead of popping on at the cut; ResolvedFude is
-  // drawn only from local 0 so B and C never show two copies of the glyph.
-  if (local < -12 || frame >= CUT_FRAMES.C[1]) return null;
+  if (local < 0 || frame >= CUT_FRAMES.C[1]) return null;
   return (
-    <>
-      <svg width={1080} height={1080} style={{ position: "absolute", inset: 0 }} fill={TOKENS.raw}>
-        {works.map((work) => {
-          if (work.id === "resolve") return null;
-          const { x, y, size } = placement(work, frame);
-          if (y - size > 1080 || y + size < 0) return null;
-          const art = cache.get(work) ?? loadArtwork(work);
-          cache.set(work, art);
-          const Action = actions[work.id];
-          return (
-            <g key={work.id} transform={`translate(${x} ${y}) scale(${art.scale}) translate(${-art.cx} ${-art.cy})`}>
-              <Action pieces={art.pieces} age={local - work.act[0]} />
-            </g>
-          );
-        })}
-      </svg>
-      {local >= 0 && local <= 40 && works.some((w) => w.id === "resolve") && (
-        <ResolvedFude frame={frame} />
-      )}
-    </>
+    <svg width={1080} height={1080} style={{ position: "absolute", inset: 0 }} fill={TOKENS.raw}>
+      {works.map((work) => {
+        const { x, y, size } = placement(work, frame);
+        if (y - size > 1080 || y + size < 0) return null;
+        const art = cache.get(work) ?? loadArtwork(work);
+        cache.set(work, art);
+        const Action = actions[work.id as keyof typeof actions];
+        return (
+          <g key={work.id} transform={`translate(${x} ${y}) scale(${art.scale}) translate(${-art.cx} ${-art.cy})`}>
+            <Action pieces={art.pieces} age={local - work.act[0]} />
+          </g>
+        );
+      })}
+    </svg>
   );
 };

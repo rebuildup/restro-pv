@@ -1,6 +1,6 @@
 import React from "react";
 import { clamp01, easeInOutCubic, seg } from "../design/easing.ts";
-import { CUT_FRAMES, FPS, SALES_PREVIEW } from "../design/timeScore.ts";
+import { CUT_FRAMES, FPS } from "../design/timeScore.ts";
 import { SceneA2 } from "../scenes/SceneA2.tsx";
 import { SceneB } from "../scenes/SceneB.tsx";
 import { SceneC } from "../scenes/SceneC.tsx";
@@ -29,13 +29,12 @@ export interface StageScene {
   Component: React.FC<{ t: number; leadIn?: number }>;
 }
 
-// The purchase strokes enter as the two live windows leave.
 export const STAGE_SCENES: readonly StageScene[] = [
   { id: "A2", window: [1 / FPS, CUT_FRAMES.A2[1] / FPS], Component: SceneA2 },
   { id: "B", window: [CUT_FRAMES.B[0] / FPS, CUT_FRAMES.B[1] / FPS], Component: SceneB },
-  { id: "C", window: [(CUT_FRAMES.C[0] - 12) / FPS, CUT_FRAMES.C[1] / FPS], Component: SceneC },
+  { id: "C", window: [CUT_FRAMES.C[0] / FPS, CUT_FRAMES.C[1] / FPS], Component: SceneC },
   { id: "D", window: [CUT_FRAMES.D[0] / FPS, CUT_FRAMES.D[1] / FPS], Component: SceneD },
-  { id: "E", window: [SALES_PREVIEW / FPS, CUT_FRAMES.E[1] / FPS], Component: SceneE },
+  { id: "E", window: [CUT_FRAMES.E[0] / FPS, CUT_FRAMES.E[1] / FPS], Component: SceneE },
 ];
 
 export const PvStage: React.FC<{ t: number }> = ({ t }) => {

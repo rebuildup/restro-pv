@@ -6,9 +6,9 @@ import { TOKENS } from "../design/tokens.ts";
 import { LEFT_COLUMN_MAX_X } from "../layout/zones.ts";
 import { compStrokes, strokeContours } from "./glyph.tsx";
 
-// The authored A2 interlude frees the hidden hook (#7's shoulder lives
-// behind #13, the long left stroke #19 masks the far side) instead of
-// holding the plate flat. Geometry is the real kai-zoom comp at rest.
+// The authored A2 interlude frees the hidden left end of #13 from
+// behind #19 instead of holding the plate flat. Geometry is the real
+// kai-zoom comp at rest.
 const { comp, strokes } = compStrokes("kai-zoom", { indices: [7, 20], poseT: 1 });
 const part = (index: number) => {
   const stroke = strokes.find((s) => s.layer.index === index);
@@ -34,22 +34,29 @@ const blend = (a: string, b: string, u: number) => {
 export const SceneA2: React.FC<{ t: number }> = ({ t }) => {
   const frame = Math.round(t * FPS);
   if (frame >= 54 && frame < 82) {
-    const u = aepTravel(seg(frame, 55, 69)) * (1 - aepTravel(seg(frame, 73, 82)));
+    // The hidden left end of #13 emerges from behind #19; nothing returns.
+    const u = aepTravel(seg(frame, 57, 68));
+    const retire = aepTravel(seg(frame, 75, 82));
     return (
       <svg
         width={1080}
         height={1080}
         style={{ position: "absolute", inset: 0, clipPath: `inset(0 0 0 ${LEFT_COLUMN_MAX_X}px)` }}
       >
-        <g transform="translate(474.3336 164.96) scale(1.32276)" fill={TOKENS.raw}>
-          <g opacity={0.18}>{part(20)}</g>
-          <g transform={`translate(${-42 * u} ${-114 * u})`} fill={blend(TOKENS.raw, TOKENS.accent, u)}>
-            {part(7)}
-          </g>
-          <g transform={`translate(${-42 * u} 0)`}>
+        <g
+          transform="translate(474.3336 164.96) scale(1.32276)"
+          fill={TOKENS.raw}
+          opacity={1 - retire}
+        >
+          <g opacity={0.87 * (1 - u)}>{part(20)}</g>
+          <g transform={`translate(${-32 * u} ${136 * u})`}>{part(7)}</g>
+          <g
+            transform={`translate(${14 * u} ${-78 * u})`}
+            fill={blend(TOKENS.raw, TOKENS.accent, u)}
+          >
             {part(13)}
-            {part(19)}
           </g>
+          <g transform={`translate(${-66 * u} 0)`}>{part(19)}</g>
         </g>
       </svg>
     );

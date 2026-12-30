@@ -25,6 +25,8 @@ import { EndCopy } from "./EndPanel.tsx";
 import { DescriptionCopy } from "./DescriptionPanel.tsx";
 import { LEFT_COLUMN_MAX_X } from "./zones.ts";
 import { AE_RENDER_CAMERA, leftChromeOpenProgress } from "../design/rig.ts";
+import { COLOR, TYPE } from "../design/tokens.ts";
+import { FPS } from "../design/timeScore.ts";
 
 // The authoritative common composition (Issue #30): background grid,
 // brand lockup, left information column (dumped description/Heading plus
@@ -144,6 +146,12 @@ export const chromeOverlayCtx: RenderCtx = {
 // samune-master.png each protected layer carries its own small offset.
 // Each layer is painted on its own registration plane that eases back to
 // the confirmed closed position as the left chrome closes.
+// During Scene A2's interlude (f23..f91) the Heading layer is replaced by
+// the authored two-line question copy; the lockup plane for index 15 is
+// filtered off for that window so the re-typeset text is the only heading.
+const HEADING_LAYER = 15;
+const showQuestion = (t: number) => t * FPS >= 23 && t * FPS < 92;
+
 const closedRegistration = [
   [18, -6, -6],
   [17, -6, -18],
@@ -157,7 +165,9 @@ const lockup = closedRegistration.map(([index, x, y]) => ({
   ctx: {
     ...chromeOverlayCtx,
     layerFilter: (comp, layer, t) =>
-      (comp.name !== "master" || layer.index === index) &&
+      (comp.name !== "master" ||
+        (layer.index === index &&
+          !(index === HEADING_LAYER && showQuestion(t)))) &&
       chromeOverlayCtx.layerFilter!(comp, layer, t),
   } satisfies RenderCtx,
 }));
@@ -213,6 +223,25 @@ export const PvChromeOverlay: React.FC<{ t: number }> = ({ t }) => {
           </div>
         );
       })}
+      {showQuestion(t) && (
+        <div
+          style={{
+            position: "absolute",
+            left: 33,
+            top: 736,
+            fontFamily: TYPE.uiFont,
+            fontSize: TYPE.scale.heading,
+            fontWeight: TYPE.uiBold,
+            lineHeight: TYPE.leading.heading,
+            letterSpacing: TYPE.tracking.heading,
+            color: COLOR.ink,
+            pointerEvents: "none",
+          }}
+        >
+          <div>重なった先は、</div>
+          <div>どんな形？</div>
+        </div>
+      )}
       {/* The per-act explanation, set in the shared type scale
           (SPEC §4 G4). The AEP's own description comp is not drawn: it
           is set at 13/15pt, which is ~11px on the 1080 output. */}

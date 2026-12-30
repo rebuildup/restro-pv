@@ -1,8 +1,8 @@
 import React from "react";
 import { CompView } from "../ae/layer.tsx";
 import { masterComp } from "../ae/project.ts";
-import { easeInOutCubic, easeOutCubic, rampQuadratic, seg } from "../design/easing.ts";
-import { CUT_FRAMES, FPS, SALES_PREVIEW } from "../design/timeScore.ts";
+import { aepSettle, easeInOutCubic, easeOutCubic, rampQuadratic, seg } from "../design/easing.ts";
+import { CUT_FRAMES, FPS } from "../design/timeScore.ts";
 import { COLOR } from "../design/tokens.ts";
 import { chromeBaseCtx } from "../layout/Chrome.tsx";
 import { LEFT_COLUMN_MAX_X, STAGE_MIN_X } from "../layout/zones.ts";
@@ -61,11 +61,11 @@ function announcement() {
   return {
     lead,
     runs: [
-      { group: jp(11, 19), from: 0, to: 15 }, // 売
-      { group: jp(0, 10), from: 6, to: 21 }, // 販
-      { group: en(3, 7), from: 2, to: 16 }, // TH
-      { group: en(1, 2), from: 6, to: 20 }, // OO
-      { group: en(0, 0), from: 10, to: 23 }, // B
+      { group: jp(11, 19), from: 13 }, // 売
+      { group: jp(0, 10), from: 16 }, // 販
+      { group: en(3, 7), from: 18 }, // TH
+      { group: en(1, 2), from: 20 }, // OO
+      { group: en(0, 0), from: 22 }, // B
     ],
   };
 }
@@ -73,16 +73,19 @@ function announcement() {
 type Group = ReturnType<typeof announcement>["lead"];
 let cached: ReturnType<typeof announcement> | undefined;
 
-// One parent transform per assembled unit. Only the incoming 中 has a
-// relative move: seat the vertical through the box, then carry all five
-// strokes as one. These are sales shapes, never samples of the filmed 筆.
+// One parent transform per assembled unit. The lead 中 keeps its single
+// spine seat; every other unit animates stroke-by-stroke with age, each
+// stroke dropping in vertically (alternating sides) and un-squashing on
+// the stroke's own center. These are sales shapes, never samples of the
+// filmed 筆.
 const Unit: React.FC<{
   group: Group;
   x: number;
   y: number;
   zoom?: number;
   offset?: number;
-}> = ({ group, x, y, zoom = 1, offset = 0 }) => (
+  age?: number;
+}> = ({ group, x, y, zoom = 1, offset = 0, age }) => (
   <div
     style={{
       position: "absolute",
@@ -96,15 +99,32 @@ const Unit: React.FC<{
       comp={group.comp}
       strokes={group.members}
       poseT={0.5}
-      strokeTransform={(s) => offset && s.name === spine ? `translateY(${offset}px)` : undefined}
-      zIndex={(s) => s.name === spine ? 1 : 0}
+      strokeTransform={(s, i) => {
+        if (age === undefined) {
+          return s.name === spine ? `translateY(${offset}px)` : undefined;
+        }
+        const q =
+          1 -
+          aepSettle(seg(age, (i % 4) * 2, (i % 4) * 2 + 11), {
+            pullback: 0,
+            overshoot: 0.04,
+          });
+        return `translateY(${(i % 2 ? -1 : 1) * 245 * q}px) scaleY(${Math.max(0, 1 - q)})`;
+      }}
+      // The red spine threads BEHIND top bar #20 but in front of #24.
+      zIndex={(s) => {
+        const id = Number(s.name.split("_")[1]);
+        if (id === 24) return 0;
+        if (s.name === spine) return 1;
+        return 2;
+      }}
     />
   </div>
 );
 
 export const SceneE: React.FC<{ t: number }> = ({ t }) => {
   const frame = Math.round(t * FPS);
-  if (frame < SALES_PREVIEW || frame >= end) return null;
+  if (frame < salesStart || frame >= end) return null;
   // Reuse the entire base plane at the loop pose. Filtering the master to
   // just the character changes the union of consecutive vector fills.
   const thumbnail = <CompView comp={masterComp()} ctx={chromeBaseCtx} t={0} />;
@@ -112,9 +132,9 @@ export const SceneE: React.FC<{ t: number }> = ({ t }) => {
 
   const { lead, runs } = (cached ??= announcement());
   const local = frame - salesStart;
-  const travel = 1 - easeOutCubic(seg(frame, SALES_PREVIEW, salesStart + 10));
-  const seat = 1 - easeInOutCubic(seg(frame, SALES_PREVIEW, salesStart - 1));
-  const zoom = 1 + 0.42 * (1 - easeInOutCubic(seg(local, -2, 10)));
+  const seat = 1 - easeInOutCubic(seg(local, 2, 14));
+  const travel = 1 - easeInOutCubic(seg(local, 12, 25));
+  const zoom = 1 + 1.05 * travel;
   // Lift the lockup as a whole. The aperture opens at the seated spine's
   // original position; the thumbnail camera, grid and character never pan.
   const lift = 740 * 2 * rampQuadratic(seg(frame, returnStart - 7, returnStart + 5));
@@ -125,21 +145,20 @@ export const SceneE: React.FC<{ t: number }> = ({ t }) => {
         <div style={{ position: "absolute", inset: 0, clipPath: `inset(0 0 0 ${STAGE_MIN_X}px)` }}>
           <Unit
             group={lead}
-            x={lead.x - (lead.x - 512) * travel}
-            y={lead.y - 32 * travel - lift}
+            x={lead.x + (780 - lead.x) * travel}
+            y={lead.y + (524 - lead.y) * travel - lift}
             zoom={zoom}
-            offset={122 * seat}
+            offset={-242 * seat}
           />
-          {runs.map(({ group, from, to }) => {
+          {runs.map(({ group, from }) => {
             if (local < from) return null;
-            const right = group.x + (group.pivot.right - group.pivot.x) * group.scale;
-            const remaining = 1 - easeOutCubic(seg(local, from, to));
             return (
               <Unit
                 key={`${group.comp.name}-${group.members[0].name}`}
                 group={group}
-                x={group.x - (right - STAGE_MIN_X) * remaining}
+                x={group.x}
                 y={group.y - lift}
+                age={local - from}
               />
             );
           })}

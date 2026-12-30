@@ -36,14 +36,14 @@ const merge: Feed = {
   height: 1352,
   keys: [
     [start, 0],
-    [start + 45, 24],
-    [start + 46, 25], // four highlighted names
-    [start + 54, 33],
-    [start + 55, 357], // omit idle time in this take, not the operation
-    [start + 64, 366],
-    [start + 67, 369],
-    [start + 68, 372], // Ae_Restro merged shape
-    [end, 394],
+    [start + 41, 24],
+    [start + 42, 25], // four highlighted names
+    [start + 49, 33],
+    [start + 50, 357], // omit idle time in this take, not the operation
+    [start + 59, 366],
+    [start + 61, 369],
+    [start + 62, 372], // Ae_Restro merged shape
+    [start + 79, 394],
   ],
 };
 
@@ -91,7 +91,7 @@ const Window: React.FC<{
   const upper = feed === decompose;
   const exit = upper
     ? easeInOutCubic(seg(frame, end - 15, end - 6))
-    : easeOutCubic(seg(frame, end - 8, end - 1));
+    : easeInOutCubic(seg(frame, end - 6, end));
   if (exit === 1) return null;
 
   // Trade space around a moving gutter. The small windows sit on opposite
@@ -116,8 +116,8 @@ const Window: React.FC<{
         filter: `brightness(${0.7 + 0.3 * focus})`,
       }}
     >
-      {/* Upper source center (1202,545) maps to (770,200), matching C.
-          Below, the full selected glyph with its crown over the timeline. */}
+      {/* Below, the full selected glyph with its crown over the
+          timeline. */}
       <Crop
         feed={feed}
         x={612}
@@ -142,7 +142,7 @@ const Window: React.FC<{
 export const SceneD: React.FC<{ t: number }> = ({ t }) => {
   const frame = Math.round(t * FPS);
   if (frame < start || frame >= end) return null;
-  const handoff = easeInOutCubic(seg(frame, crownHold, crownHold + 10));
+  const handoff = easeInOutCubic(seg(frame, crownHold, crownHold + 6));
   const uncover = easeInOutCubic(seg(frame, end - 5, end));
   return (
     <div style={{ position: "absolute", inset: 0, clipPath: `inset(0 0 0 ${STAGE_MIN_X}px)` }}>
