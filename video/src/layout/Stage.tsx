@@ -32,7 +32,9 @@ export interface StageScene {
 export const STAGE_SCENES: readonly StageScene[] = [
   { id: "A2", window: [1 / FPS, CUT_FRAMES.A2[1] / FPS], Component: SceneA2 },
   { id: "B", window: [CUT_FRAMES.B[0] / FPS, CUT_FRAMES.B[1] / FPS], Component: SceneB },
-  { id: "C", window: [CUT_FRAMES.C[0] / FPS, CUT_FRAMES.C[1] / FPS], Component: SceneC },
+  // C mounts ten frames early: it enters on the same +600 push that
+  // carries B out of the stage, so it must exist before the cut frame.
+  { id: "C", window: [(CUT_FRAMES.C[0] - 10) / FPS, CUT_FRAMES.C[1] / FPS], Component: SceneC },
   { id: "D", window: [CUT_FRAMES.D[0] / FPS, CUT_FRAMES.D[1] / FPS], Component: SceneD },
   { id: "E", window: [CUT_FRAMES.E[0] / FPS, CUT_FRAMES.E[1] / FPS], Component: SceneE },
 ];

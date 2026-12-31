@@ -3,7 +3,8 @@ import { test } from "node:test";
 import {
   loadArtwork,
   placement,
-  sceneCScroll,
+  ROW_PITCH,
+  ROW_SPEED,
   sceneCWorkSources,
   WORK_SOURCES,
 } from "../video/src/design/sceneCworks.ts";
@@ -11,19 +12,28 @@ import { CUT_FRAMES } from "../video/src/design/timeScore.ts";
 
 const start = CUT_FRAMES.C[0];
 const last = CUT_FRAMES.C[1] - 1;
+const STAGE: readonly [number, number] = [480, 1080];
 
-test("four distinct finished works use complete Restro extractions", () => {
+const EXPECTED: readonly (readonly [string, string, number])[] = [
+  ["rain", "NEWMAT 無 mincho", 12],
+  ["canopy", "NEWMAT 森 gothic", 12],
+  ["gust", "NEWMAT 風 gothic", 9],
+  ["loom", "NEWMAT 織 mincho", 21],
+  ["dance", "NEWMAT 舞 gothic", 16],
+  ["east", "NEWMAT 東 gothic", 7],
+  ["dream", "NEWMAT 夢 mincho", 14],
+  ["dew", "NEWMAT 露 gothic", 22],
+  ["write", "NEWMAT 書 gothic", 12],
+  ["fude", "STEP3 infer [checkpoint before wipe removal]", 13],
+];
+
+test("ten distinct finished works use complete Restro extractions", () => {
   const works = sceneCWorkSources();
   assert.deepEqual(
     works.map((w) => [w.id, w.comp, loadArtwork(w).pieces.length]),
-    [
-      ["rain", "NEWMAT 無 mincho", 12],
-      ["canopy", "NEWMAT 森 gothic", 12],
-      ["gust", "NEWMAT 風 gothic", 9],
-      ["loom", "NEWMAT 織 mincho", 21],
-    ],
+    EXPECTED,
   );
-  assert.ok(new Set(works.map((w) => w.comp)).size > 3);
+  assert.equal(new Set(works.map((w) => w.comp)).size, 10);
   for (const work of works) {
     const { pieces, scale } = loadArtwork(work);
     assert.ok(Number.isFinite(scale) && scale > 0);
@@ -53,39 +63,68 @@ test("missing data never substitutes a logo, another face or a differently numbe
   );
 });
 
-test("neighboring works have room between their complete silhouettes", () => {
-  for (const [i, work] of WORK_SOURCES.entries()) {
-    if (!i) continue;
-    const above = WORK_SOURCES[i - 1];
-    assert.ok(work.y - above.y - (work.size + above.size) / 2 >= 32);
-  }
-});
-
-test("one linear travel through the last frame, with multiple works and live articulation", () => {
-  assert.equal(sceneCScroll(start), 0);
-  const step = sceneCScroll(start + 1);
-  assert.ok(step > 0);
-  for (let frame = start; frame <= last; frame++) {
-    const visible = WORK_SOURCES.filter((work) => {
-      const { y } = placement(work, frame);
-      assert.equal(placement(work, frame + 1).y - y, -step);
-      return y >= 0 && y <= 1080;
-    });
-    assert.ok(visible.length >= 2, `f${frame}: fewer than two centres on stage`);
-    assert.ok(visible.some(({ act: [a, b] }) => frame >= start + a && frame <= start + b + 10));
-  }
-});
-
-test("each feature has a readable finish, not a reveal off the edge", () => {
-  for (const work of WORK_SOURCES) {
-    const [a, b] = work.act;
-    assert.ok(a < b && start + b <= last);
-    const finish = start + b;
-    assert.ok(finish + 9 <= last);
-    for (let frame = start + a; frame <= finish + 9; frame++) {
-      const { x, y, size } = placement(work, frame);
-      assert.ok(y >= size / 2 && y + size / 2 <= 1080, `${work.id} clipped at f${frame}`);
-      assert.ok(x - size / 2 >= 480 && x + size / 2 <= 1080);
+test("each row travels at its own constant speed on an even pitch", () => {
+  assert.notEqual(ROW_SPEED[0], ROW_SPEED[1]);
+  for (const row of [0, 1] as const) {
+    const rowWorks = WORK_SOURCES.filter((w) => w.row === row);
+    assert.equal(rowWorks.length, 5);
+    for (const work of rowWorks) {
+      for (let frame = start; frame <= last; frame++) {
+        assert.equal(
+          placement(work, frame + 1).x - placement(work, frame).x,
+          -ROW_SPEED[row],
+          `${work.id}: row ${row} velocity is not constant at f${frame}`,
+        );
+      }
+    }
+    const byColumn = [...rowWorks].sort((a, b) => a.col - b.col);
+    for (let i = 1; i < byColumn.length; i++) {
+      assert.equal(
+        placement(byColumn[i], start).x - placement(byColumn[i - 1], start).x,
+        ROW_PITCH[row],
+        `row ${row}: pitch between columns ${i - 1} and ${i}`,
+      );
     }
   }
+});
+
+const fullyVisible = (work: (typeof WORK_SOURCES)[number], frame: number) => {
+  const { x, size } = placement(work, frame);
+  return x - size / 2 >= STAGE[0] && x + size / 2 <= STAGE[1];
+};
+
+test("every work is fully visible for a stretch that includes a readable landing", () => {
+  for (const work of WORK_SOURCES) {
+    let longest = 0;
+    let run = 0;
+    let landed = 0;
+    for (let frame = start; frame <= last; frame++) {
+      const local = frame - start;
+      if (fullyVisible(work, frame)) {
+        run++;
+        longest = Math.max(longest, run);
+        if (local >= work.act[1]) landed++;
+      } else {
+        run = 0;
+      }
+    }
+    assert.ok(longest >= 12, `${work.id}: fully visible for only ${longest} consecutive frames`);
+    assert.ok(landed >= 4, `${work.id}: only ${landed} readable landing frames after its action`);
+  }
+});
+
+test("the majority of the cut shows multiple internal actions at once", () => {
+  let simultaneous = 0;
+  const total = last - start + 1;
+  for (let frame = start; frame <= last; frame++) {
+    const local = frame - start;
+    const live = WORK_SOURCES.filter(
+      (work) => fullyVisible(work, frame) && local > work.act[0] && local < work.act[1],
+    );
+    if (live.length >= 2) simultaneous++;
+  }
+  assert.ok(
+    simultaneous > total / 2,
+    `only ${simultaneous}/${total} frames have two live internal actions`,
+  );
 });

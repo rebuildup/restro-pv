@@ -1,11 +1,18 @@
 import React from "react";
-import { aepRelease, aepSettle, aepTravel, seg } from "../design/easing.ts";
+import {
+  aepRelease,
+  aepSettle,
+  aepTravel,
+  easeInOutCubic,
+  seg,
+} from "../design/easing.ts";
 import {
   type Artwork,
   loadArtwork,
   placement,
-  sceneCWorkSources,
+  ROW_PITCH,
   type Work,
+  WORK_SOURCES,
 } from "../design/sceneCworks.ts";
 import { CUT_FRAMES, FPS } from "../design/timeScore.ts";
 import { TOKENS } from "../design/tokens.ts";
@@ -24,16 +31,28 @@ function ink(piece: Piece, transform?: string, fill?: string) {
 const pivot = (x: number, y: number, motion: string) =>
   `translate(${x} ${y}) ${motion} translate(${-x} ${-y})`;
 
+const byId = (pieces: Piece[], id: number) =>
+  pieces.find((p) => p.id === id)!;
+
 // The four lower marks first exist as holes in the lattice. As each
 // punches through the last rule, the negative becomes a positive drop.
-// Use the very same transformed contours for both sides of the edge.
+// The first drop shoots out of the lattice's own crossing — the same
+// release Scene B gives its reconstructed stroke — before it lands.
 function Rain({ pieces, age }: Action) {
+  const lattice = pieces.filter((p) => p.id < 8);
+  const crossX = lattice.reduce((s, p) => s + p.cx, 0) / lattice.length;
+  const crossY = lattice.reduce((s, p) => s + p.cy, 0) / lattice.length;
   const drops = pieces.filter((p) => p.id >= 8).map((p) => {
     // Left to right in this dump: 008, 011, 009, 010.
     const lag = [0, 4, 6, 2][p.id - 8];
     const fall = aepSettle(seg(age, lag, lag + 12), { pullback: 0.03, overshoot: 0.09 });
-    const dx = [97, -34, -93, 38][p.id - 8];
-    const dy = [178, 246, 182, 267][p.id - 8];
+    let dx = [97, -34, -93, 38][p.id - 8];
+    let dy = [178, 246, 182, 267][p.id - 8];
+    if (p.id === 8) {
+      // First drop starts at the crossing and fires out of it like B's S05.
+      dx = crossX - p.cx;
+      dy = p.cy - crossY;
+    }
     return ink(p, `translate(${dx * (1 - fall)} ${-dy * (1 - fall)})`);
   });
   return (
@@ -46,7 +65,7 @@ function Rain({ pieces, age }: Action) {
         <clipPath id="c-spill"><rect x={360} y={476} width={570} height={210} /></clipPath>
       </defs>
       <g mask="url(#c-perforation)">
-        {pieces.filter((p) => p.id < 8).map((p) => ink(p))}
+        {lattice.map((p) => ink(p))}
       </g>
       <g clipPath="url(#c-spill)" fill={TOKENS.accent}>{drops}</g>
     </>
@@ -137,28 +156,222 @@ function Loom({ pieces, age }: Action) {
   );
 }
 
-const actions = { rain: Rain, canopy: Canopy, gust: Gust, loom: Loom };
-const works = sceneCWorkSources();
+// The two legs of 舛 are opposing fans: each opens around its own foot,
+// the left first, and they lock into the glyph's rest pose together.
+function Dance({ pieces, age }: Action) {
+  const footL: [number, number] = [byId(pieces, 14).bbox[2] - 34, byId(pieces, 14).bbox[3]];
+  const footR: [number, number] = [byId(pieces, 13).bbox[0] + 19, byId(pieces, 13).bbox[3]];
+  const leftIds = [8, 9, 11, 14];
+  const rightIds = [10, 12, 13, 15];
+  const uL = aepSettle(seg(age, 0, 12), { pullback: 0.03, overshoot: 0.08 });
+  const uR = aepSettle(seg(age, 4, 16), { pullback: 0.03, overshoot: 0.08 });
+  return (
+    <>
+      {pieces
+        .filter((p) => !leftIds.includes(p.id) && !rightIds.includes(p.id))
+        .map((p) => ink(p))}
+      {leftIds.map((id) =>
+        ink(byId(pieces, id), pivot(footL[0], footL[1], `rotate(${-34 * (1 - uL)})`)))}
+      {rightIds.map((id) =>
+        ink(byId(pieces, id), pivot(footR[0], footR[1], `rotate(${30 * (1 - uR)})`)))}
+    </>
+  );
+}
+
+// The spine of 東 drops in red while the lateral bars snap in from
+// alternating sides; the boxed 日 is already standing.
+function East({ pieces, age }: Action) {
+  const spine = byId(pieces, 4);
+  const drop = aepSettle(seg(age, 0, 14), { overshoot: 0.05 });
+  const fall = (spine.bbox[3] - spine.bbox[1] + 40) * (1 - drop);
+  const side = (id: number, dir: 1 | -1, lag: number, tone: string) => {
+    const u = aepSettle(seg(age, lag, lag + 8), { overshoot: 0.12 });
+    return ink(byId(pieces, id), `translate(${dir * 135 * (1 - u)} 0)`, tone);
+  };
+  return (
+    <>
+      {side(0, -1, 2, TOKENS.raw)}
+      {side(3, 1, 4, TOKENS.muted)}
+      {ink(byId(pieces, 1), undefined, TOKENS.raw)}
+      {ink(byId(pieces, 2), undefined, TOKENS.muted)}
+      {side(5, -1, 6, TOKENS.secondary)}
+      {side(6, 1, 8, TOKENS.secondary)}
+      {ink(spine, `translate(0 ${-fall})`, TOKENS.accent)}
+    </>
+  );
+}
+
+// Three depth planes open out of one flattened, foreshortened stack:
+// the rear crown first in blueprint blue, then the 冖 canopy, then the
+// front mass of 夕.
+function Dream({ pieces, age }: Action) {
+  const baseY = Math.max(...pieces.map((p) => p.bbox[3]));
+  const planes = [
+    { ids: [0, 1, 2], lag: 0, tone: TOKENS.secondary },
+    { ids: [3, 4, 5, 6, 7, 8, 9], lag: 3, tone: TOKENS.muted },
+    { ids: [10, 11, 12, 13], lag: 6, tone: TOKENS.raw },
+  ];
+  return (
+    <>
+      {planes.map(({ ids, lag, tone }, i) => {
+        const u = aepSettle(seg(age, lag, lag + 12), { pullback: 0.02, overshoot: 0.06 });
+        const squash = 0.22 + 0.78 * u;
+        const stackY = baseY - (planes.length - 1 - i) * 36;
+        return ids.map((id) => {
+          const p = byId(pieces, id);
+          const dy = (stackY - p.bbox[3]) * (1 - u);
+          return ink(
+            p,
+            `translate(0 ${dy}) ` + pivot(p.cx, p.bbox[3], `scale(1 ${squash})`),
+            tone,
+          );
+        });
+      })}
+    </>
+  );
+}
+
+// The drops inside 雨 fall toward the lower half of 路, which rises to
+// meet them; the eaves and the carrier stay put.
+function Dew({ pieces, age }: Action) {
+  const dripIds = [5, 6, 7, 8];
+  const clusterIds = pieces.filter((p) => p.id >= 10).map((p) => p.id);
+  return (
+    <>
+      {pieces
+        .filter((p) => !dripIds.includes(p.id) && p.id < 10)
+        .map((p) => ink(p))}
+      {dripIds.map((id, i) => {
+        const u = aepSettle(seg(age, i * 2, i * 2 + 10), { overshoot: 0.06 });
+        return ink(byId(pieces, id), `translate(0 ${-150 * (1 - u)})`, TOKENS.secondary);
+      })}
+      {clusterIds.map((id, i) => {
+        const u = aepSettle(seg(age, 2 + (i % 4), 12 + (i % 4)), { overshoot: 0.04 });
+        return ink(byId(pieces, id), `translate(0 ${170 * (1 - u)})`);
+      })}
+    </>
+  );
+}
+
+// The horizontal strokes of 書 stretch out around a spine that never
+// moves — alternating ends, like the brush pulling each stroke from a
+// standing post.
+function Write({ pieces, age }: Action) {
+  const horizontals = [0, 1, 4, 5, 6, 7, 9, 11];
+  return (
+    <>
+      {[2, 3, 8, 10].map((id) =>
+        ink(byId(pieces, id), undefined, id === 3 ? TOKENS.accent : TOKENS.raw))}
+      {horizontals.map((id, k) => {
+        const p = byId(pieces, id);
+        const fromLeft = k % 2 === 0;
+        const anchor = fromLeft ? p.bbox[0] : p.bbox[2];
+        const u = aepSettle(seg(age, k * 1.5, k * 1.5 + 10), { overshoot: 0.06 });
+        const sx = 0.06 + 0.94 * u;
+        return ink(
+          p,
+          `translate(${anchor} 0) scale(${sx} 1) translate(${-anchor} 0)`,
+          k % 3 === 2 ? TOKENS.muted : TOKENS.raw,
+        );
+      })}
+    </>
+  );
+}
+
+// The four bottom strokes of 筆 — the three low bars and the long
+// upright — are the take38 selection: they gather from their own
+// directions, lock, and then travel right-down together as one merged
+// shape while the nine neighbours stay behind.
+function Fude({ pieces, age }: Action) {
+  const FOUR = [9, 10, 11, 12];
+  const u1 = aepSettle(seg(age, 0, 10), { overshoot: 0.05 });
+  const u2 = aepTravel(seg(age, 12, 22));
+  const starts: Record<number, [number, number]> = {
+    9: [-170, -90],
+    10: [150, -110],
+    11: [-140, 130],
+    12: [110, 160],
+  };
+  return (
+    <>
+      {pieces
+        .filter((p) => !FOUR.includes(p.id))
+        .map((p) => ink(p, undefined, TOKENS.raw))}
+      {FOUR.map((id) => {
+        const [sx, sy] = starts[id];
+        const x = sx * (1 - u1) + 150 * u2;
+        const y = sy * (1 - u1) + 96 * u2;
+        return ink(byId(pieces, id), `translate(${x} ${y})`, TOKENS.accent);
+      })}
+    </>
+  );
+}
+
+const actions = {
+  rain: Rain, canopy: Canopy, gust: Gust, loom: Loom, dance: Dance,
+  east: East, dream: Dream, dew: Dew, write: Write, fude: Fude,
+};
+
+// Internal action span per work — the normalized clock runs this many
+// units across the work's act window, so each action actually finishes.
+const lengths = {
+  rain: 18, canopy: 24, gust: 23, loom: 16, dance: 16,
+  east: 16, dream: 18, dew: 16, write: 20.5, fude: 22,
+} as const;
+
+const works = WORK_SOURCES;
 const cache = new Map<Work, Artwork>();
+
+// Scene C enters on the same push that carries Scene B off: mounted ten
+// frames early at +600 and eased to rest by the cut's first frame.
+const PUSH_FROM = CUT_FRAMES.C[0] - 10;
+const PUSH_TO = CUT_FRAMES.C[0];
 
 export const SceneC: React.FC<{ t: number }> = ({ t }) => {
   const frame = Math.round(t * FPS);
   const local = frame - CUT_FRAMES.C[0];
-  if (local < 0 || frame >= CUT_FRAMES.C[1]) return null;
+  if (frame < PUSH_FROM || frame >= CUT_FRAMES.C[1]) return null;
+  const push = 600 * (1 - easeInOutCubic(seg(frame, PUSH_FROM, PUSH_TO)));
   return (
-    <svg width={1080} height={1080} style={{ position: "absolute", inset: 0 }} fill={TOKENS.raw}>
-      {works.map((work) => {
-        const { x, y, size } = placement(work, frame);
-        if (y - size > 1080 || y + size < 0) return null;
-        const art = cache.get(work) ?? loadArtwork(work);
-        cache.set(work, art);
-        const Action = actions[work.id as keyof typeof actions];
-        return (
-          <g key={work.id} transform={`translate(${x} ${y}) scale(${art.scale}) translate(${-art.cx} ${-art.cy})`}>
-            <Action pieces={art.pieces} age={local - work.act[0]} />
-          </g>
-        );
-      })}
+    <svg
+      width={1080}
+      height={1080}
+      style={{
+        position: "absolute",
+        inset: 0,
+        clipPath: `inset(0 0 0 ${480 + push}px)`,
+      }}
+      fill={TOKENS.raw}
+    >
+      <g transform={`translate(${push.toFixed(2)} 0)`}>
+        {works.map((work) => {
+          const { x, y, size } = placement(work, frame);
+          const art = cache.get(work) ?? loadArtwork(work);
+          cache.set(work, art);
+          const Action = actions[work.id as keyof typeof actions];
+          const age = lengths[work.id] * seg(local, work.act[0], work.act[1]);
+          // The row is a cyclic strip: the work one full row before (its
+          // last column) fills the left edge while the row is young, the
+          // work one full row after (its first column) fills the right
+          // edge at the end — all copies share the same action clock, and
+          // the copies sit a full row apart so only one is ever on stage.
+          return [-5, 0, 5].map((offset) => {
+            const ox = x + offset * ROW_PITCH[work.row];
+            const screenX = ox + push;
+            if (screenX - size / 2 > 1080 || screenX + size / 2 < 480) {
+              return null;
+            }
+            return (
+              <g
+                key={`${work.id}:${offset}`}
+                transform={`translate(${ox} ${y}) scale(${art.scale}) translate(${-art.cx} ${-art.cy})`}
+              >
+                <Action pieces={art.pieces} age={age} />
+              </g>
+            );
+          });
+        })}
+      </g>
     </svg>
   );
 };

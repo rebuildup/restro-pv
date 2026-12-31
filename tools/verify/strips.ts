@@ -116,9 +116,7 @@ export const STRIP_SPECS: readonly StripSpec[] = [
     file: "strip-d0.webp",
     title: "Cut D: selection and result in the lower viewer and timeline",
     cols: 5,
-    frames: [
-      330, 332, 334, 336, 338, 340, 342, 344, 346, 348, 350, 352, 354,
-    ],
+    frames: [330, 332, 334, 336, 338, 340, 342, 344, 346, 348, 350, 352, 354],
   },
   {
     id: "D3",

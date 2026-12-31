@@ -10,7 +10,7 @@ import {
   FPS,
   seg,
 } from "../design/timeScore.ts";
-import { TOKENS } from "../design/tokens.ts";
+import { TOKENS, TYPE } from "../design/tokens.ts";
 import {
   type ContourPath,
   compStrokes,
@@ -24,10 +24,13 @@ import {
 // Scene B — Cut B.
 //
 // A fixed monumental `筆` on the right stage (x >= 480): plain-ink entry,
-// then a darkroom optical band reveals the reconstructed crossing and
-// sweeps off by f155. The magnified inset's S05 fill precedes the main
-// band's fill; ResolvedFude then lifts S05 into open space before the
-// other strokes fan out.
+// then a darkroom optical band walks the reconstruction steps in order —
+// contour analysis, contour extension, hidden-tip inference, stroke
+// rebuild — with the short step names left above the glyph as the work
+// proceeds. The magnified inset tracks the same hidden tip and leaves as
+// the band sweeps off; ResolvedFude then lifts the red S05 into open
+// space before the other strokes fan out, and the whole group exits left
+// on the push that brings Scene C in.
 
 const PROC_COMP = "STEP3 infer [checkpoint before wipe removal]";
 const POSE_T = 6.0;
@@ -69,6 +72,23 @@ const INSET_COMP_SCALE = GLYPH_SCALE * INSET_ZOOM_REL;
 
 // Pulled inward to x = 1044 for 36px clean margin from the right frame edge (1080).
 const LEADER_RAIL_X = 1044;
+
+// The reconstruction steps in order — short names that accumulate as the
+// work proceeds. Two columns x two rows reading across, above the glyph.
+const STEPS = [
+  [108, "輪郭を解析"],
+  [120, "輪郭線を延長"],
+  [132, "隠れた先端を推定"],
+  [145, "一画として再構成"],
+] as const;
+const STEP_X = 494;
+const STEP_Y = 20;
+const STEP_COL_W = 287;
+
+// The whole Cut B group exits left with Scene C's push-in (f176..f186).
+const PUSH_FROM = 176;
+const PUSH_TO = 186;
+const PUSH_X = 600;
 
 // Darkroom architectural surface, blueprint luminance, and ink hierarchy constants.
 const DARKROOM_BG = "#0D0F14";
@@ -457,23 +477,23 @@ export const SceneB: React.FC<{ t: number }> = ({ t }) => {
 
   const glyphTopY = compToScreenY(glyphBbox[1]); // ~171.9
 
-  // Phase 1 (f108..f121): Darkroom optical band reveals smoothly from the top
-  // of `筆` (height 0 at entry for the seamless plain-ink handoff).
+  // Phase 1 (f108..f141): Darkroom optical band reveals smoothly from the top
+  // of `筆` (height 0 at entry for the seamless plain-ink handoff), then
+  // extends the real contours and marks the inferred zone in step order.
   const bandEntry = expoOut(seg(frame, 108, 121));
-  const extReveal = expoOut(seg(frame, 110, 122));
-  const inferredReveal = expoOut(seg(frame, 112, 124));
+  const extReveal = expoOut(seg(frame, 120, 131));
+  const inferredReveal = expoOut(seg(frame, 132, 141));
 
-  // Phase 2 (f120..f155): lenses hold the unfilled crossing, then the hidden
-  // tip fills along real S05 geometry — the magnified inset fills first
-  // (f130..f139, vertices f134..f139), the main band follows (fill
-  // f145..f149, vertices f146..f150).
+  // Phase 2 (f120..f150): lenses hold the unfilled crossing, then the hidden
+  // tip fills along real S05 geometry — the magnified inset and the main
+  // band read the same fill (f143..f149, vertices f145..f150).
   const crossReveal = expoOut(seg(frame, 120, 128));
-  const fillU = easeInOutCubic(seg(frame, 145, 149));
+  const fillU = easeInOutCubic(seg(frame, 143, 149));
   const fillRect = hiddenTipFillRect(s05Bbox, s06Bbox, fillU);
-  const vertexReveal = expoOut(seg(frame, 146, 150));
-  const insetFillU = easeInOutCubic(seg(frame, 130, 139));
+  const vertexReveal = expoOut(seg(frame, 145, 150));
+  const insetFillU = easeInOutCubic(seg(frame, 143, 149));
   const insetFillRect = hiddenTipFillRect(s05Bbox, s06Bbox, insetFillU);
-  const insetVertexReveal = expoOut(seg(frame, 134, 139));
+  const insetVertexReveal = expoOut(seg(frame, 145, 150));
 
   // Darkroom optical band vertical sweep (strictly pre-f156):
   // - f108: starts at 0 height (seamless with the plain-ink entry).
@@ -498,12 +518,12 @@ export const SceneB: React.FC<{ t: number }> = ({ t }) => {
   const bandVisible =
     preSepWindow && bandActiveOp > 0.001 && bandBottom > bandTop + 2;
 
-  // Phase 3 (f120..f146): Borderless darkroom auxiliary slab strictly below `筆`
-  // (x = 480..1080, y = 706..1016). Crisp vertical clip-wipe reveal and clean
-  // retraction BEFORE the darkroom band exits (zero dangling callout line).
-  const insetIn = expoOut(seg(frame, 120, 128));
-  const insetOut = easeInOutCubic(seg(frame, 141, 146));
-  const insetReveal = preSepWindow ? clamp01(insetIn * (1 - insetOut)) : 0;
+  // Phase 3 (f132..f156): Borderless darkroom auxiliary slab strictly below `筆`
+  // (x = 480..1080, y = 706..1016). It mounts with the inference step and
+  // retracts as the band exits (zero dangling callout line).
+  const insetIn = expoOut(seg(frame, 132, 140));
+  const insetOut = easeInOutCubic(seg(frame, 150, 156));
+  const insetReveal = clamp01(insetIn * (1 - insetOut));
   const insetOp = insetReveal > 0.01 ? 1 : 0;
   const insetDy = (1 - insetIn) * 10 + insetOut * 10;
 
@@ -597,6 +617,10 @@ export const SceneB: React.FC<{ t: number }> = ({ t }) => {
 
   const unveilResolvedAbove = sweepTop > 0.001;
 
+  // The whole group exits left as Scene C pushes in from +600 on the same
+  // ease — the clip above stays fixed on the stage.
+  const push = PUSH_X * easeInOutCubic(seg(frame, PUSH_FROM, PUSH_TO));
+
   return (
     <div
       style={{
@@ -607,6 +631,13 @@ export const SceneB: React.FC<{ t: number }> = ({ t }) => {
         pointerEvents: "none",
       }}
     >
+      <div
+        style={{
+          position: "absolute",
+          inset: 0,
+          transform: `translate(${(-push).toFixed(2)}px, 0px)`,
+        }}
+      >
       {/* 1. FIXED MONUMENTAL `筆` — RAW BLACK BEFORE SWEEP-OUT; UNVEILS RESOLVED COLOR STROKES DIRECTLY ABOVE THE EXITING BAND */}
       {preSepWindow &&
         (bandVisible ? (
@@ -1082,6 +1113,38 @@ export const SceneB: React.FC<{ t: number }> = ({ t }) => {
       {/* 4. RESOLVEDFUDE (f156..) — INDEPENDENT SEPARATION IN COMP UNITS */}
       {frame >= RESOLVE_START && <ResolvedFude frame={frame} />}
 
+      {/* 5. STEP NAMES — cumulative, current in accent / finished in raw.
+          The last step stays accent through the departure push. */}
+      {STEPS.map(([start, label], i) => {
+        const next = i + 1 < STEPS.length ? STEPS[i + 1][0] : RESOLVE_START;
+        const seen = expoOut(seg(frame, start, start + 4));
+        if (seen <= 0.001) return null;
+        const done = i + 1 < STEPS.length && frame >= next;
+        const col = i % 2;
+        const row = Math.floor(i / 2);
+        const y = STEP_Y + row * 42;
+        return (
+          <div
+            key={i}
+            style={{
+              position: "absolute",
+              left: STEP_X + col * STEP_COL_W,
+              top: y,
+              fontFamily: TYPE.uiFont,
+              fontWeight: TYPE.uiBold,
+              fontSize: 28,
+              lineHeight: 1,
+              whiteSpace: "nowrap",
+              color: done ? TOKENS.raw : TOKENS.accent,
+              opacity: seen,
+            }}
+          >
+            {label}
+          </div>
+        );
+      })}
+
+      </div>
     </div>
   );
 };
