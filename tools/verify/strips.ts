@@ -20,7 +20,7 @@ Config.setChromeMode("chrome-for-testing");
 //   docs/verification/master/strip-ab.webp  (A2->B directional transition)
 //   docs/verification/master/strip-b.webp   (B optical plane, inset & 13-stroke burst)
 //   docs/verification/master/strip-c1.webp .. strip-c3.webp  (C continuous works)
-//   docs/verification/master/strip-d1.webp .. strip-d3.webp  (D two AE windows & exit)
+//   docs/verification/master/strip-d1.webp .. strip-d3.webp  (D two AE windows & announcement handoff)
 //   docs/verification/master/strip-e.webp   (E1 assembly, hold relief, sweep-out & E2 loop)
 //
 // Also caches full 1080x1080 PNGs in .tmp/strip-verify/frames/ for close inspection.
@@ -117,16 +117,15 @@ export const STRIP_SPECS: readonly StripSpec[] = [
     title: "Cut D: selection and result in the lower viewer and timeline",
     cols: 5,
     frames: [
-      332, 334, 336, 338, 340, 342, 344, 346, 348, 350, 352, 354, 356, 358, 360, 362, 364, 366, 368,
-      370,
+      330, 332, 334, 336, 338, 340, 342, 344, 346, 348, 350, 352, 354,
     ],
   },
   {
     id: "D3",
     file: "strip-d3.webp",
-    title: "Cut D->E: windows clear and the red stroke enters the enclosure",
-    cols: 5,
-    frames: [362, 366, 369, 371, 373, 374, 377, 381, 384, 388],
+    title: "Cut D->E: the merged shape travels, the result holds, the announcement arrives",
+    cols: 4,
+    frames: [354, 356, 358, 360, 362, 364, 366, 368, 370, 372, 374, 376, 378, 380, 382, 384],
   },
   {
     id: "E",

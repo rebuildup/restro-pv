@@ -1,5 +1,5 @@
 {
-  "sha256": "e7fd6af348493e0addcd95d86a0b3d05c01e26b5773faac1b7c4c7d4686d9553",
+  "sha256": "12a81340c8f9bc4fbca6062eb9e1c84c29fe8de430d0313847c0832899734cb4",
   "worst": {
     "frame": 36,
     "ink": 71751,
@@ -429,87 +429,87 @@
     },
     {
       "frame": 82,
-      "ink": 269103,
-      "intersection": 268718,
-      "union": 270012,
-      "iou": 0.9952076204020562
+      "ink": 268649,
+      "intersection": 268596,
+      "union": 269680,
+      "iou": 0.9959804212399881
     },
     {
       "frame": 83,
-      "ink": 231846,
-      "intersection": 231521,
-      "union": 232793,
-      "iou": 0.9945359181762338
+      "ink": 231431,
+      "intersection": 231397,
+      "union": 232502,
+      "iou": 0.9952473527109444
     },
     {
       "frame": 84,
-      "ink": 224898,
-      "intersection": 224585,
-      "union": 225737,
-      "iou": 0.9948967160899631
+      "ink": 224507,
+      "intersection": 224481,
+      "union": 225450,
+      "iou": 0.9957019294743845
     },
     {
       "frame": 85,
-      "ink": 221438,
-      "intersection": 220983,
-      "union": 222358,
-      "iou": 0.9938162782539868
+      "ink": 220881,
+      "intersection": 220849,
+      "union": 221935,
+      "iou": 0.995106675377926
     },
     {
       "frame": 86,
-      "ink": 219136,
-      "intersection": 218783,
-      "union": 220067,
-      "iou": 0.994165413260507
+      "ink": 218752,
+      "intersection": 218707,
+      "union": 219759,
+      "iou": 0.9952129378091454
     },
     {
       "frame": 87,
-      "ink": 216510,
-      "intersection": 216158,
-      "union": 217399,
-      "iou": 0.9942916020772865
+      "ink": 216073,
+      "intersection": 216050,
+      "union": 217070,
+      "iou": 0.9953010549592297
     },
     {
       "frame": 88,
-      "ink": 209653,
-      "intersection": 209326,
-      "union": 210600,
-      "iou": 0.9939506172839506
+      "ink": 209292,
+      "intersection": 209241,
+      "union": 210324,
+      "iou": 0.9948508016203572
     },
     {
       "frame": 89,
-      "ink": 212439,
-      "intersection": 212083,
-      "union": 213352,
-      "iou": 0.9940520829427425
+      "ink": 212038,
+      "intersection": 211985,
+      "union": 213049,
+      "iou": 0.9950058437260911
     },
     {
       "frame": 90,
-      "ink": 213894,
-      "intersection": 213623,
-      "union": 214839,
-      "iou": 0.9943399475886594
+      "ink": 213530,
+      "intersection": 213498,
+      "union": 214600,
+      "iou": 0.9948648648648649
     },
     {
       "frame": 91,
-      "ink": 214944,
-      "intersection": 214665,
-      "union": 215860,
-      "iou": 0.994464004447327
+      "ink": 214574,
+      "intersection": 214557,
+      "union": 215598,
+      "iou": 0.9951715693095483
     },
     {
       "frame": 92,
-      "ink": 215273,
-      "intersection": 214933,
-      "union": 216230,
-      "iou": 0.9940017573879665
+      "ink": 214866,
+      "intersection": 214819,
+      "union": 215937,
+      "iou": 0.9948225639885707
     },
     {
       "frame": 93,
-      "ink": 215456,
-      "intersection": 215117,
-      "union": 216374,
-      "iou": 0.9941906143991422
+      "ink": 215006,
+      "intersection": 214982,
+      "union": 216059,
+      "iou": 0.9950152504639936
     },
     {
       "frame": 94,
