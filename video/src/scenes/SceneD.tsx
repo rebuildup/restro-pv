@@ -37,19 +37,23 @@ const decompose: Feed = {
 const merge: Feed = {
   src: "assets/rec/merge-take38.mp4",
   height: 1468,
-  // Source frames are the take38 24 fps reel. Beats: picks ~107-206,
-  // merge ~212, merged shape ~256, reselect ~275, move ~297-327, hold 385+.
+  // Source frames are the take38 24 fps reel. Beats: picks at src 113/128/143/158,
+  // merge ~215, merged shape reselected ~268, move ~303-335, held from ~337.
+  // The lower window stays on the pre-op state until the upper crown drag has
+  // frozen at crownHold, so the two operations never move at the same time.
   keys: [
     [start, 100],
-    [start + 9, 168], // strokes being picked one by one
-    [start + 15, 206], // four highlighted names
-    [start + 19, 250], // merge runs, single layer appears
-    [start + 23, 275], // only Ae_Restro merged shape reselected
-    [start + 27, 297], // the one shape starts to move
-    [start + 54, 327], // move ends at the destination
-    [start + 62, 370], // held result, neighbours still (f357 readable point)
-    [start + 71, 425], // continued hold for origin/destination comparison
-    [start + 79, 455],
+    [start + 34, 112], // f329: still the idle four-stroke state
+    [start + 37, 122], // f332: first stroke picked
+    [start + 40, 137], // f335: second stroke picked
+    [start + 43, 152], // f338: third stroke picked
+    [start + 46, 178], // f341: fourth picked, all four names lit
+    [start + 51, 235], // f346: merge runs into a single layer
+    [start + 56, 268], // f351: only Ae_Restro merged shape selected
+    [start + 60, 296], // f355: at the origin, about to move
+    [start + 63, 312], // f358: the one shape travels
+    [start + 74, 335], // f369: arrives at the destination
+    [end, 385], // f374: held result, neighbours still
   ],
 };
 
@@ -130,17 +134,20 @@ const Window: React.FC<{
         feed={feed}
         x={upper ? 612 : 980}
         y={upper ? 155 : 330}
-        sourceWidth={upper ? 1180 : 1040}
-        height={upper ? 324 : 325}
+        sourceWidth={upper ? 1180 : 1020}
+        height={upper ? 324 : 320}
         filter={upper ? "contrast(1.05)" : "saturate(3) contrast(1.12)"}
       />
       <div style={{ height: 2 }} />
+      {/* take38's timeline name column sits at source x~50-370 (the dropdown
+          columns Track Matte / Parent & Link start ~x445), so the lower crop
+          frames the layer names and their selection rows, not the switches. */}
       <Crop
         feed={feed}
-        x={upper ? 12 : 540}
-        y={upper ? 966 + 122 * follow : 1068}
-        sourceWidth={upper ? 380 : 540}
-        height={upper ? 222 : 284}
+        x={upper ? 12 : 50}
+        y={upper ? 966 + 122 * follow : 1005}
+        sourceWidth={upper ? 380 : 320}
+        height={upper ? 222 : 310}
         filter="contrast(1.16)"
       />
     </div>
