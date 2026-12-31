@@ -11,6 +11,9 @@ const width = 564;
 
 // Both takes are 24 fps, 2560 px wide. Each crop uses the same edit as
 // its sibling: the viewer and its timeline are always on one source frame.
+// take38 is a single continuous real-device take: four strokes are selected
+// individually, merged into `Ae_Restro merged shape`, that one layer is
+// reselected and moved while the nine neighbours stay put.
 interface Feed {
   src: string;
   height: number;
@@ -32,18 +35,21 @@ const decompose: Feed = {
 };
 
 const merge: Feed = {
-  src: "assets/rec/merge-selection.mp4",
-  height: 1352,
+  src: "assets/rec/merge-take38.mp4",
+  height: 1468,
+  // Source frames are the take38 24 fps reel. Beats: picks ~107-206,
+  // merge ~212, merged shape ~256, reselect ~275, move ~297-327, hold 385+.
   keys: [
-    [start, 0],
-    [start + 41, 24],
-    [start + 42, 25], // four highlighted names
-    [start + 49, 33],
-    [start + 50, 357], // omit idle time in this take, not the operation
-    [start + 59, 366],
-    [start + 61, 369],
-    [start + 62, 372], // Ae_Restro merged shape
-    [start + 79, 394],
+    [start, 100],
+    [start + 9, 168], // strokes being picked one by one
+    [start + 15, 206], // four highlighted names
+    [start + 19, 250], // merge runs, single layer appears
+    [start + 23, 275], // only Ae_Restro merged shape reselected
+    [start + 27, 297], // the one shape starts to move
+    [start + 54, 327], // move ends at the destination
+    [start + 62, 370], // held result, neighbours still (f357 readable point)
+    [start + 71, 425], // continued hold for origin/destination comparison
+    [start + 79, 455],
   ],
 };
 
@@ -117,22 +123,24 @@ const Window: React.FC<{
       }}
     >
       {/* Below, the full selected glyph with its crown over the
-          timeline. */}
+          timeline. take38's comp viewer sits at x576-2013/y177-984 with the
+          stroke field spanning x~980-2020, so the lower window crops that
+          wider region to keep move origin and destination in frame. */}
       <Crop
         feed={feed}
-        x={612}
-        y={upper ? 155 : 212}
-        sourceWidth={1180}
-        height={upper ? 324 : 300}
+        x={upper ? 612 : 980}
+        y={upper ? 155 : 330}
+        sourceWidth={upper ? 1180 : 1040}
+        height={upper ? 324 : 325}
         filter={upper ? "contrast(1.05)" : "saturate(3) contrast(1.12)"}
       />
       <div style={{ height: 2 }} />
       <Crop
         feed={feed}
-        x={upper ? 12 : 58}
-        y={upper ? 966 + 122 * follow : 1026}
-        sourceWidth={upper ? 380 : 274}
-        height={upper ? 222 : 286}
+        x={upper ? 12 : 540}
+        y={upper ? 966 + 122 * follow : 1068}
+        sourceWidth={upper ? 380 : 540}
+        height={upper ? 222 : 284}
         filter="contrast(1.16)"
       />
     </div>

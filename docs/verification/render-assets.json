@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-30T05:32:40.942Z",
+  "syncedAt": "2026-12-31T07:21:57.356Z",
   "source": "assets/",
   "renderTarget": "public/assets/",
   "files": [
@@ -862,6 +862,11 @@
       "path": "rec/merge-selection.mp4",
       "bytes": 637689,
       "sha256_16": "1d98334cc6517a8b"
+    },
+    {
+      "path": "rec/merge-take38.mp4",
+      "bytes": 595289,
+      "sha256_16": "879a8185deec208d"
     },
     {
       "path": "rec/merge-ui.mp4",
