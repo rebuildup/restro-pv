@@ -6,7 +6,7 @@
 
 ## P0　制作版と評価対象
 
-[制作 9b9a7fc](https://github.com/rebuildup/restro-pv/commit/9b9a7fcd58279d6f9f2e24eea893ed3f09290302) の `PV-Master`。本編と評価対象は同一のファイルで、SHA-256 は `c96f2ba1c7e41992a66b63d7a99e92a337aabd72ba1f1e836a6eb253fb5d21f4`。1080×1080、24fps、480フレーム、H.264、AAC 48kHz ステレオ。[同期記録](../render-assets.json) の177点について原本と配信先の内容、長さ、ハッシュ先頭16桁を照合した。
+[制作 c141536](https://github.com/rebuildup/restro-pv/commit/c141536ecc3ef4d291c713aba88b4c880309875f) の `PV-Master`。本編と評価対象は同一のファイルで、SHA-256 は `3c5fa35cddd9c804f510dcea02fade61eb8a9a665a82ecc354fd752bf1852e22`。1080×1080、24fps、480フレーム、H.264、AAC 48kHz ステレオ。[同期記録](../render-assets.json) の178点について原本と配信先の内容、長さ、ハッシュ先頭16桁を照合した。
 
 制作版で `bun install --frozen-lockfile`、`bun tools/sync-assets.ts` の順に実行し、`video` から次のコマンドで書き出す。
 
@@ -44,7 +44,7 @@ node ../node_modules/@remotion/cli/remotion-cli.js render src/index.ts PV-Master
 
 r50の墨帖・深解・飛白に対し、[採用した実データ](../../../video/src/design/sceneCworks.ts)は筆・無・森・織・風の5字。前後の「筆」は一つと数える。送りは毎フレーム16px。`aepSettle` は分離と枝の展開、`aepTravel` は斜画と織りの移動、`aepRelease` は竹冠や「風」の内側で使う。字の輪郭は変造せず、[作品ごとに支点と遮蔽を変えた](../../../video/src/scenes/SceneC.tsx)。
 
-実演は別収録。[分解と移動](../../../assets/rec/decompose-drag.mp4)は素材f0–320。[部分統合](../../../assets/rec/merge-selection.mp4)は[全尺](merge-take.mp4)のf360–779を使い、切り出し後のf33からf357へ待ち時間を省く。素材f372が本編f350の統合結果にあたる。各窓内のビューアと名前列は[同じ素材時刻](../../../video/src/scenes/SceneD.tsx)。告知は録画の「筆」を変形せず、`NEWMAT 販売中` の25画と `NEWMAT BOOTH` の8画を別に組んだ。
+実演は別収録。[分解と移動](../../../assets/rec/decompose-drag.mp4)は素材f0–320。[部分統合](../../../assets/rec/merge-take38.mp4)は4画の個別選択→実Merge→選択解除→`Ae_Restro merged shape` 一つの再選択→移動→静止までを一つの実機テイクで収めた単一連続録画。ビューアと名前列は[同じ素材時刻](../../../video/src/scenes/SceneD.tsx)で切り出し、移動元と移動先を見比べられる間は上段を静止させる。告知は録画の「筆」を変形せず、`NEWMAT 販売中` の25画と `NEWMAT BOOTH` の8画を別に組んだ。
 
 ## P4　全編の評価
 
