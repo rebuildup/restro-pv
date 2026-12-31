@@ -79,7 +79,7 @@ const STEPS = [
   [108, "輪郭を解析"],
   [120, "輪郭線を延長"],
   [132, "隠れた先端を推定"],
-  [145, "一画として再構成"],
+  [142, "一画として再構成"],
 ] as const;
 const STEP_X = 494;
 const STEP_Y = 20;
@@ -484,16 +484,16 @@ export const SceneB: React.FC<{ t: number }> = ({ t }) => {
   const extReveal = expoOut(seg(frame, 120, 131));
   const inferredReveal = expoOut(seg(frame, 132, 141));
 
-  // Phase 2 (f120..f150): lenses hold the unfilled crossing, then the hidden
+  // Phase 2 (f120..f146): lenses hold the unfilled crossing, then the hidden
   // tip fills along real S05 geometry — the magnified inset and the main
-  // band read the same fill (f143..f149, vertices f145..f150).
+  // band read the same fill (f140..f146, vertices f142..f146).
   const crossReveal = expoOut(seg(frame, 120, 128));
-  const fillU = easeInOutCubic(seg(frame, 143, 149));
+  const fillU = easeInOutCubic(seg(frame, 140, 146));
   const fillRect = hiddenTipFillRect(s05Bbox, s06Bbox, fillU);
-  const vertexReveal = expoOut(seg(frame, 145, 150));
-  const insetFillU = easeInOutCubic(seg(frame, 143, 149));
+  const vertexReveal = expoOut(seg(frame, 142, 146));
+  const insetFillU = easeInOutCubic(seg(frame, 140, 146));
   const insetFillRect = hiddenTipFillRect(s05Bbox, s06Bbox, insetFillU);
-  const insetVertexReveal = expoOut(seg(frame, 145, 150));
+  const insetVertexReveal = expoOut(seg(frame, 142, 146));
 
   // Darkroom optical band vertical sweep (strictly pre-f156):
   // - f108: starts at 0 height (seamless with the plain-ink entry).
@@ -518,11 +518,11 @@ export const SceneB: React.FC<{ t: number }> = ({ t }) => {
   const bandVisible =
     preSepWindow && bandActiveOp > 0.001 && bandBottom > bandTop + 2;
 
-  // Phase 3 (f132..f156): Borderless darkroom auxiliary slab strictly below `筆`
-  // (x = 480..1080, y = 706..1016). It mounts with the inference step and
-  // retracts as the band exits (zero dangling callout line).
-  const insetIn = expoOut(seg(frame, 132, 140));
-  const insetOut = easeInOutCubic(seg(frame, 150, 156));
+  // Phase 3 (f127..f160): Borderless darkroom auxiliary slab strictly below `筆`
+  // (x = 480..1080, y = 706..1016). It mounts ahead of the inference step and
+  // lingers past the band exit so the solid red stays readable longer.
+  const insetIn = expoOut(seg(frame, 127, 134));
+  const insetOut = easeInOutCubic(seg(frame, 154, 160));
   const insetReveal = clamp01(insetIn * (1 - insetOut));
   const insetOp = insetReveal > 0.01 ? 1 : 0;
   const insetDy = (1 - insetIn) * 10 + insetOut * 10;

@@ -115,8 +115,9 @@ const Window: React.FC<{
   const arrive = upper ? 0 : 1 - easeOutCubic(seg(frame, start + 3, start + 14));
   const left = upper ? 492 - 4 * focus : 634 - 132 * focus + 446 * arrive;
   const top = upper ? 10 : 580 - 158 * focus;
-  // Follow the generated layers down to rows 8–13 as the crown is selected.
-  const follow = easeInOutCubic(seg(frame, start + 12, start + 21));
+  // Follow the generated layers down to rows 8–13 as the crown is selected,
+  // late enough that the upper expansion reads before the scroll begins.
+  const follow = easeInOutCubic(seg(frame, start + 17, start + 30));
   return (
     <div
       style={{
@@ -154,34 +155,34 @@ const Window: React.FC<{
             right: 6,
             top: 6,
             width: 146,
-            height: 143,
+            height: 130,
             background: TOKENS.paper,
             padding: 4,
           }}
         >
           <Crop
             feed={feed}
-            x={2360}
-            y={454}
-            sourceWidth={190}
+            x={2398}
+            y={486}
+            sourceWidth={116}
             outWidth={138}
-            height={135}
+            height={122}
             filter="contrast(1.1)"
           />
         </div>
       )}
       <div style={{ height: 2 }} />
-      {/* take38's timeline name column sits at source x~50-370 (the dropdown
-          columns Track Matte / Parent & Link start ~x445), so the lower crop
-          frames the layer names and their selection rows, not the switches.
+      {/* take38's timeline name column is trimmed to source x~94-358 (the
+          dropdown columns Track Matte / Parent & Link start ~x445), so the
+          lower crop frames only the layer names and their selection rows.
           The merged row is the one result this window exists to show, so it
-          gets the taller share. y1050-1336 keeps the four picked rows and
+          gets the taller share. y1062-1348 keeps the four picked rows and
           the merged row inside with margin above and below. */}
       <Crop
         feed={feed}
-        x={upper ? 12 : 50}
-        y={upper ? 966 + 122 * follow : 1050}
-        sourceWidth={upper ? 380 : 320}
+        x={upper ? 12 : 94}
+        y={upper ? 966 + 122 * follow : 1062}
+        sourceWidth={upper ? 380 : 264}
         height={upper ? 222 : 286}
         filter="contrast(1.16)"
       />

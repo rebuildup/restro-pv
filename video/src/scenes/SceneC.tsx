@@ -183,10 +183,18 @@ function Dance({ pieces, age }: Action) {
 function East({ pieces, age }: Action) {
   const spine = byId(pieces, 4);
   const drop = aepSettle(seg(age, 0, 14), { overshoot: 0.05 });
-  const fall = (spine.bbox[3] - spine.bbox[1] + 40) * (1 - drop);
+  const fall = (spine.bbox[3] - spine.bbox[1] + 40) * 0.68 * (1 - drop);
   const side = (id: number, dir: 1 | -1, lag: number, tone: string) => {
     const u = aepSettle(seg(age, lag, lag + 8), { overshoot: 0.12 });
-    return ink(byId(pieces, id), `translate(${dir * 135 * (1 - u)} 0)`, tone);
+    const p = byId(pieces, id);
+    // Bars unfold inward from a narrow slice around their own centre,
+    // with only a short slide so neighbours are never reached.
+    return ink(
+      p,
+      `translate(${dir * 24 * (1 - u)} 0) ` +
+        pivot(p.cx, p.cy, `scale(${0.25 + 0.75 * u} 1)`),
+      tone,
+    );
   };
   return (
     <>
@@ -287,10 +295,10 @@ function Fude({ pieces, age }: Action) {
   const u1 = aepSettle(seg(age, 0, 10), { overshoot: 0.05 });
   const u2 = aepTravel(seg(age, 12, 22));
   const starts: Record<number, [number, number]> = {
-    9: [-170, -90],
-    10: [150, -110],
-    11: [-140, 130],
-    12: [110, 160],
+    9: [-45, -120],
+    10: [42, -80],
+    11: [-30, 140],
+    12: [70, 140],
   };
   return (
     <>
@@ -299,8 +307,8 @@ function Fude({ pieces, age }: Action) {
         .map((p) => ink(p, undefined, TOKENS.raw))}
       {FOUR.map((id) => {
         const [sx, sy] = starts[id];
-        const x = sx * (1 - u1) + 150 * u2;
-        const y = sy * (1 - u1) + 96 * u2;
+        const x = sx * (1 - u1) + 120 * u2;
+        const y = sy * (1 - u1) + 195 * u2;
         return ink(byId(pieces, id), `translate(${x} ${y})`, TOKENS.accent);
       })}
     </>
@@ -353,7 +361,7 @@ export const SceneC: React.FC<{ t: number }> = ({ t }) => {
           // The row is a cyclic strip: the work one full row before (its
           // last column) fills the left edge while the row is young, the
           // work one full row after (its first column) fills the right
-          // edge at the end — all copies share the same action clock, and
+          // edge at the end — off-cycle copies hold the landed form, and
           // the copies sit a full row apart so only one is ever on stage.
           return [-5, 0, 5].map((offset) => {
             const ox = x + offset * ROW_PITCH[work.row];
@@ -361,12 +369,18 @@ export const SceneC: React.FC<{ t: number }> = ({ t }) => {
             if (screenX - size / 2 > 1080 || screenX + size / 2 < 480) {
               return null;
             }
+            // Off-cycle copies hold the landed form. The previous fude
+            // stops at age 11 — converged, still one glyph — instead of
+            // the departed end pose.
+            const held = work.id === "fude" && offset === -5
+              ? 11
+              : lengths[work.id];
             return (
               <g
                 key={`${work.id}:${offset}`}
                 transform={`translate(${ox} ${y}) scale(${art.scale}) translate(${-art.cx} ${-art.cy})`}
               >
-                <Action pieces={art.pieces} age={age} />
+                <Action pieces={art.pieces} age={offset === 0 ? age : held} />
               </g>
             );
           });
