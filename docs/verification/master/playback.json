@@ -1,122 +1,122 @@
 {
-  "sha256": "c96f2ba1c7e41992a66b63d7a99e92a337aabd72ba1f1e836a6eb253fb5d21f4",
+  "sha256": "e7fd6af348493e0addcd95d86a0b3d05c01e26b5773faac1b7c4c7d4686d9553",
   "player": "ffplay version 9.0.2",
   "audioDriver": "wasapi",
   "sync": "audio",
   "volume": 35,
-  "elapsedMs": 21132,
+  "elapsedMs": 21309,
   "first": {
-    "clock": 0.1,
-    "av": 0.059,
+    "clock": 0.07,
+    "av": 0.045,
     "dropped": 0
   },
   "last": {
-    "clock": 19.93,
-    "av": -0.024,
-    "dropped": 1
+    "clock": 19.98,
+    "av": 0.007,
+    "dropped": 0
   },
-  "samples": 620,
-  "peakAbsAvSeconds": 0.059,
+  "samples": 587,
+  "peakAbsAvSeconds": 0.045,
   "trace": [
     {
-      "clock": 0.1,
-      "av": 0.059,
+      "clock": 0.07,
+      "av": 0.045,
       "dropped": 0
     },
     {
-      "clock": 1.03,
-      "av": -0.026,
-      "dropped": 1
+      "clock": 1.01,
+      "av": 0.002,
+      "dropped": 0
     },
     {
-      "clock": 2.01,
-      "av": -0.024,
-      "dropped": 1
+      "clock": 2,
+      "av": 0.004,
+      "dropped": 0
     },
     {
       "clock": 3.01,
-      "av": -0.022,
-      "dropped": 1
+      "av": 0.007,
+      "dropped": 0
     },
     {
       "clock": 4.02,
-      "av": -0.029,
-      "dropped": 1
+      "av": 0.002,
+      "dropped": 0
     },
     {
-      "clock": 5,
-      "av": -0.027,
-      "dropped": 1
+      "clock": 5.03,
+      "av": 0.004,
+      "dropped": 0
     },
     {
-      "clock": 6.01,
-      "av": -0.025,
-      "dropped": 1
+      "clock": 6.02,
+      "av": 0.008,
+      "dropped": 0
     },
     {
       "clock": 7,
-      "av": -0.031,
-      "dropped": 1
+      "av": 0.006,
+      "dropped": 0
     },
     {
-      "clock": 8,
-      "av": -0.03,
-      "dropped": 1
+      "clock": 8.03,
+      "av": 0.002,
+      "dropped": 0
     },
     {
-      "clock": 9.02,
-      "av": -0.026,
-      "dropped": 1
+      "clock": 9.03,
+      "av": 0.004,
+      "dropped": 0
     },
     {
-      "clock": 10.03,
-      "av": -0.023,
-      "dropped": 1
+      "clock": 10.01,
+      "av": 0.007,
+      "dropped": 0
     },
     {
-      "clock": 11.01,
-      "av": -0.025,
-      "dropped": 1
+      "clock": 11.02,
+      "av": 0,
+      "dropped": 0
     },
     {
       "clock": 12.02,
-      "av": -0.03,
-      "dropped": 1
+      "av": 0.001,
+      "dropped": 0
     },
     {
-      "clock": 13.04,
-      "av": -0.026,
-      "dropped": 1
+      "clock": 13.02,
+      "av": 0.004,
+      "dropped": 0
     },
     {
       "clock": 14,
-      "av": -0.024,
-      "dropped": 1
+      "av": 0.006,
+      "dropped": 0
     },
     {
-      "clock": 15,
-      "av": -0.023,
-      "dropped": 1
+      "clock": 15.02,
+      "av": 0.008,
+      "dropped": 0
     },
     {
-      "clock": 16.02,
-      "av": -0.03,
-      "dropped": 1
+      "clock": 16.01,
+      "av": 0.002,
+      "dropped": 0
     },
     {
-      "clock": 17,
-      "av": -0.027,
-      "dropped": 1
+      "clock": 17.01,
+      "av": 0.003,
+      "dropped": 0
     },
     {
       "clock": 18.02,
-      "av": -0.024,
-      "dropped": 1
+      "av": 0.007,
+      "dropped": 0
     },
     {
-      "clock": 19,
-      "av": -0.022,
-      "dropped": 1
+      "clock": 19.01,
+      "av": 0.009,
+      "dropped": 0
     }
   ]
 }

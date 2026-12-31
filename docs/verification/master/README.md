@@ -1,17 +1,17 @@
-# Restro PV R24　輪郭に隠れていた一画を動かす
+# Restro PV R25　分解・作品・実演・告知を一本の動きで
 
-[20秒の本編](preview.mp4) ｜ [全編一覧](contact-sheet.webp) ｜ [初見と精査](review-log.md) ｜ [検証条件](gates.md) ｜ [R23との比較](https://github.com/rebuildup/restro-pv/blob/1acc2ef/docs/verification/master/preview.mp4)
+[20秒の本編](preview.mp4) ｜ [全編一覧](contact-sheet.webp) ｜ [初見と精査](review-log.md) ｜ [検証条件](gates.md) ｜ [R24との比較](https://github.com/rebuildup/restro-pv/tree/ad71e5d/docs/verification/master)
 
 「解」の斜画が横画の下から抜ける。「筆」では、重なったときに見えなかった先端を拡大し、その先端を持つ赤い一画が離れて字に戻るところまでを見せる。二つの字は別の出力で、同じ画を変形してつないだものではない。
 
 ## P0　制作版と評価対象
 
-[制作 c141536](https://github.com/rebuildup/restro-pv/commit/c141536ecc3ef4d291c713aba88b4c880309875f) の `PV-Master`。本編と評価対象は同一のファイルで、SHA-256 は `3c5fa35cddd9c804f510dcea02fade61eb8a9a665a82ecc354fd752bf1852e22`。1080×1080、24fps、480フレーム、H.264、AAC 48kHz ステレオ。[同期記録](../render-assets.json) の178点について原本と配信先の内容、長さ、ハッシュ先頭16桁を照合した。
+[制作 d613325](https://github.com/rebuildup/restro-pv/commit/d613325) の `PV-Master`。本編と評価対象は同一のファイルで、SHA-256 は `e7fd6af348493e0addcd95d86a0b3d05c01e26b5773faac1b7c4c7d4686d9553`。1080×1080、24fps、480フレーム、H.264、AAC 48kHz ステレオ。[同期記録](../render-assets.json) の178点について原本と配信先の内容、長さ、ハッシュ先頭16桁を照合した。
 
 制作版で `bun install --frozen-lockfile`、`bun tools/sync-assets.ts` の順に実行し、`video` から次のコマンドで書き出す。
 
 ```sh
-node ../node_modules/@remotion/cli/remotion-cli.js render src/index.ts PV-Master ../.tmp/preview.mp4 --codec=h264 --audio-codec=aac --concurrency=1 --bundle-cache=false
+node ../node_modules/@remotion/cli/remotion-cli.js render src/index.ts PV-Master ../.tmp/pv-remotion.mp4 --codec=h264 --audio-codec=aac --concurrency=1 --bundle-cache=false
 ```
 
 ## P1・P2　どこを見るか（G1・G2・G3）
@@ -26,8 +26,8 @@ node ../node_modules/@remotion/cli/remotion-cli.js render src/index.ts PV-Master
 | [6–8秒](view-04.webp) | [下の拡大](strip-b2.webp)で横画に隠れた点画の先端を補う。f158から[上の全体像](strip-b.webp)で横画は上へ、点画は右下へ離れる。次の作品は下縁から先に入る。 |
 | [8–10秒](view-05.webp) | [f192で重なる「筆」](strip-c1.webp)を止めずに送る。「無」の下部から四点が落ち、「森」では幹を支点に枝が開く。 |
 | [10–12秒](view-06.webp) | [「織」の横画が縦画の前後を通る](strip-c2.webp)。周辺の「風」は薄く見切らせる。[竹冠が戻る位置で実機へ](strip-c3.webp)切る。 |
-| [12–14秒](view-07.webp) | [上段の竹冠](strip-d1.webp)が離れ、f316で止まる。窓の大きさと明るさを入れ替えてから、f328で下段の選択へ。 |
-| [14–16秒](view-08.webp) | [選択した行](strip-d0.webp)がf350で[一つになる](strip-d2.webp)。f365から「中」の囲いに縦画が入り、実機画面が消える前に[告知へ移る](exit.webp)。 |
+| [12–14秒](view-07.webp) | [上段の竹冠](strip-d1.webp)が f329 で止まり、静止した結果を読ませてから窓の明るさを入れ替える。f332 から下段の4画を一つずつ選ぶ。 |
+| [14–16秒](view-08.webp) | [名前列の選択行](strip-d0.webp)が f346 で一つのレイヤーにまとまり、f358–369 に一つの形だけが移動して保持される。実機画面が消える前に[告知へ移る](exit.webp)。 |
 | [16–18秒](view-09.webp) | 「中」を一組のまま運び、他の文字も組ごとに合流させる。f395–435は BOOTH と販売中の両方を読める時間に充てる。 |
 | [18–20秒](view-10.webp) | 告知を上へ送り、縦画の位置から[元の構図を開く](strip-e.webp)。f462から残響の間は静止。冒頭で再び画が動く。 |
 
@@ -44,15 +44,15 @@ node ../node_modules/@remotion/cli/remotion-cli.js render src/index.ts PV-Master
 
 r50の墨帖・深解・飛白に対し、[採用した実データ](../../../video/src/design/sceneCworks.ts)は筆・無・森・織・風の5字。前後の「筆」は一つと数える。送りは毎フレーム16px。`aepSettle` は分離と枝の展開、`aepTravel` は斜画と織りの移動、`aepRelease` は竹冠や「風」の内側で使う。字の輪郭は変造せず、[作品ごとに支点と遮蔽を変えた](../../../video/src/scenes/SceneC.tsx)。
 
-実演は別収録。[分解と移動](../../../assets/rec/decompose-drag.mp4)は素材f0–320。[部分統合](../../../assets/rec/merge-take38.mp4)は4画の個別選択→実Merge→選択解除→`Ae_Restro merged shape` 一つの再選択→移動→静止までを一つの実機テイクで収めた単一連続録画。ビューアと名前列は[同じ素材時刻](../../../video/src/scenes/SceneD.tsx)で切り出し、移動元と移動先を見比べられる間は上段を静止させる。告知は録画の「筆」を変形せず、`NEWMAT 販売中` の25画と `NEWMAT BOOTH` の8画を別に組んだ。
+実演は別収録。[分解と移動](../../../assets/rec/decompose-drag.mp4)は素材f0–320。[部分統合](../../../assets/rec/merge-take38.mp4)は4画の個別選択→実Merge→選択解除→`Ae_Restro merged shape` 一つの再選択→移動→静止までを一つの実機テイクで収めた単一連続録画。ビューアと名前列は[同じ素材時刻](../../../video/src/scenes/SceneD.tsx)で切り出す。上段の竹冠が f329 で止まって結果を読ませてから、下段の選択→統合→一つの形の移動→保持を主役として受け取り、二つの操作が同時に動くことはない。名前列はレイヤー名と選択行が読める範囲に切り、Track Matte・Parent & Link 等の列は入れない。告知は録画の「筆」を変形せず、`NEWMAT 販売中` の25画と `NEWMAT BOOTH` の8画を別に組んだ。
 
 ## P4　全編の評価
 
-[初見と追加確認](review-log.md)に、確認できた内容と視聴方法の限界を分けて記載した。[品質ゲート](gates.md)と[再生ログ](playback.json)はオーナーの受入判定を代替しない。[旧版の検証記録](https://github.com/rebuildup/restro-pv/tree/1acc2ef/docs/verification/master)は比較用。
+[初見と追加確認](review-log.md)に、確認できた内容と視聴方法の限界を分けて記載した。[品質ゲート](gates.md)と[再生ログ](playback.json)はオーナーの受入判定を代替しない。[旧版の検証記録](https://github.com/rebuildup/restro-pv/tree/ad71e5d/docs/verification/master)は比較用。
 
 | 証拠 | 判定と対象範囲 |
 | --- | --- |
-| P0 | PROVED：制作版、同期した177点、MP4、再生と評価対象の照合 |
-| P1・P2 | PROVED：G1–G3の全編復号画像、境界、原寸の構図と[位置の実測](registration.json) |
+| P0 | PROVED：制作 d613325、同期した178点、MP4、再生と評価対象の照合 |
+| P1・P2 | PROVED：G1–G3の全編静止画、境界、原寸の構図と[位置の実測](registration.json) |
 | P3 | PROVED：G1・G4・G5の実素材、再現区間の連続比較、最終合成への反映。旧採取値は同じ元AEPの参照値として使用 |
-| P4 | PROVED：G1–G5の制作側照合、機器での等速再生、独立した静止画初見。音付き通覧による知覚と審美的な受入は未判定 |
+| P4 | 一部 PROVED：G5 の音付き等速再生（WASAPI、A/V差最大45ms、ドロップ0）と機器ログ、G1–G5の制作側照合。**未実施**：独立した視覚初見と音付き連続知覚の評価。本環境には画像・音声を知覚する評価経路がなく、静止画解析と機器ログのみ。連続視聴の知覚と審美的な受入はオーナー受入に残す |

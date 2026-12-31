@@ -1,6 +1,7 @@
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { bundle } from "@remotion/bundler";
+import { Config } from "@remotion/cli/config";
 import { openBrowser, renderStill, selectComposition } from "@remotion/renderer";
 import { PNG } from "pngjs";
 import {
@@ -12,6 +13,11 @@ import {
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const VIDEO_DIR = join(ROOT, "video");
+// The API path does not auto-load video/remotion.config.ts. Without IPv4 the
+// bundle server binds ::1 where Bun accepts but never answers, so the rec/*.mp4
+// asset proxy returns 500 and the compositor cannot extract frames.
+Config.setIPv4(true);
+Config.setChromeMode("chrome-for-testing");
 const OUT_DIR = join(ROOT, "docs", "verification", "master");
 const TMP = process.env.PV_PROOF_DIR ?? join(ROOT, ".tmp", "master-verify");
 const TMP_MASTER = join(TMP, "master");

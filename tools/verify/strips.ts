@@ -1,8 +1,15 @@
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { bundle } from "@remotion/bundler";
+import { Config } from "@remotion/cli/config";
 import { openBrowser, renderStill, selectComposition } from "@remotion/renderer";
 import { PNG } from "pngjs";
+
+// The API path does not auto-load video/remotion.config.ts; without IPv4 the
+// bundle server binds ::1 where Bun never answers and the rec/*.mp4 asset
+// proxy returns 500. Match the CLI config so stills render like `remotion still`.
+Config.setIPv4(true);
+Config.setChromeMode("chrome-for-testing");
 
 // Generates dense consecutive motion strips (2-4f step across all 6 transitions
 // and major motion zones) plus 1080x1080 high-res representative frames for the
