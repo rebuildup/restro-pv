@@ -23,11 +23,6 @@ const part = (index: number) => {
   );
 };
 
-const blend = (a: string, b: string, u: number) => {
-  const pa = [1, 3, 5].map((i) => parseInt(a.slice(i, i + 2), 16));
-  const pb = [1, 3, 5].map((i) => parseInt(b.slice(i, i + 2), 16));
-  return `rgb(${pa.map((v, i) => Math.round(v + (pb[i] - v) * u)).join(" ")})`;
-};
 
 // The zoom pair shares matte #233. The separate 3D group (#232) takes
 // over at its own in-point, not on top of a second copy of the glyph.
@@ -43,20 +38,25 @@ export const SceneA2: React.FC<{ t: number }> = ({ t }) => {
         height={1080}
         style={{ position: "absolute", inset: 0, clipPath: `inset(0 0 0 ${LEFT_COLUMN_MAX_X}px)` }}
       >
-        <g
-          transform="translate(474.3336 164.96) scale(1.32276)"
-          fill={TOKENS.raw}
-          opacity={1 - retire}
-        >
-          <g opacity={0.87 * (1 - u)}>{part(20)}</g>
-          <g transform={`translate(${-32 * u} ${136 * u})`}>{part(7)}</g>
+        <defs>
+          {/* The region of #13 that #19 covered at rest — the tip that was
+              hidden, highlighted once it emerges. */}
+          <clipPath id="kai-contact">{part(19)}</clipPath>
+        </defs>
+        <g transform="translate(474.3336 164.96) scale(1.32276)" fill={TOKENS.raw}>
           <g
-            transform={`translate(${24 * u} ${-78 * u})`}
-            fill={blend(TOKENS.raw, TOKENS.accent, u)}
+            transform={`translate(${200 * retire} ${120 * retire}) scale(${1 - 0.36 * retire})`}
           >
-            {part(13)}
+            <g opacity={0.87 * (1 - u)}>{part(20)}</g>
+            <g transform={`translate(${-32 * u} ${136 * u})`}>{part(7)}</g>
+            <g transform={`translate(${24 * u} ${-78 * u})`} fill={TOKENS.raw}>
+              {part(13)}
+              <g clipPath="url(#kai-contact)" fill={TOKENS.accent} opacity={u}>
+                {part(13)}
+              </g>
+            </g>
+            <g transform={`translate(${-45 * u} 0)`}>{part(19)}</g>
           </g>
-          <g transform={`translate(${-45 * u} 0)`}>{part(19)}</g>
         </g>
       </svg>
     );

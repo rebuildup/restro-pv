@@ -42,7 +42,10 @@ function Rain({ pieces, age }: Action) {
   const lattice = pieces.filter((p) => p.id < 8);
   const crossX = lattice.reduce((s, p) => s + p.cx, 0) / lattice.length;
   const crossY = lattice.reduce((s, p) => s + p.cy, 0) / lattice.length;
-  const drops = pieces.filter((p) => p.id >= 8).map((p) => {
+  const drops = pieces
+    .filter((p) => p.id >= 8)
+    .sort((a, b) => a.id - b.id)
+    .map((p) => {
     // Left to right in this dump: 008, 011, 009, 010.
     const lag = [0, 4, 6, 2][p.id - 8];
     const fall = aepSettle(seg(age, lag, lag + 12), { pullback: 0.03, overshoot: 0.09 });
@@ -63,10 +66,14 @@ function Rain({ pieces, age }: Action) {
           <g fill="black">{drops}</g>
         </mask>
         <clipPath id="c-spill"><rect x={360} y={476} width={570} height={210} /></clipPath>
+        <clipPath id="c-overhead"><rect x={360} y={140} width={570} height={336} /></clipPath>
       </defs>
       <g mask="url(#c-perforation)">
         {lattice.map((p) => ink(p))}
       </g>
+      {/* B's arriving S05 meets this drop: the first drop stays red and
+          readable while it crosses the lattice, before the spill region. */}
+      <g clipPath="url(#c-overhead)" fill={TOKENS.accent}>{drops[0]}</g>
       <g clipPath="url(#c-spill)" fill={TOKENS.accent}>{drops}</g>
     </>
   );
@@ -101,8 +108,25 @@ function Canopy({ pieces, age }: Action) {
 // rotor (ids 2..7) unwinds around (638, 400); the per-stroke angle resolves
 // the blob into the insect-like rest pose.
 function Gust({ pieces, age }: Action) {
+  const cx = (Math.min(...pieces.map((p) => p.bbox[0])) +
+    Math.max(...pieces.map((p) => p.bbox[2]))) / 2;
+  const cy = (Math.min(...pieces.map((p) => p.bbox[1])) +
+    Math.max(...pieces.map((p) => p.bbox[3]))) / 2;
+  const radius =
+    1.04 *
+    Math.max(
+      ...pieces.flatMap((p) => [
+        cx - p.bbox[0],
+        p.bbox[2] - cx,
+        cy - p.bbox[1],
+        p.bbox[3] - cy,
+      ]),
+    );
   return (
     <>
+      {/* Deep blue field gives 風 its own silhouette; frame stays raw so
+          its corners still read on paper, rotor alternating paper/accent. */}
+      <circle cx={cx} cy={cy} r={radius} fill={TOKENS.secondary} />
       {pieces.map((p) => {
         if (p.id === 0 || p.id === 1 || p.id === 8) {
           return ink(p, undefined, TOKENS.raw);
@@ -113,7 +137,7 @@ function Gust({ pieces, age }: Action) {
           400,
           `rotate(${-(90 + p.id * 11) * spin}) scale(${1 - 0.32 * spin})`,
         );
-        return ink(p, motion, TOKENS.secondary);
+        return ink(p, motion, p.id % 2 === 0 ? TOKENS.paper : TOKENS.accent);
       })}
     </>
   );
@@ -126,9 +150,12 @@ function Loom({ pieces, age }: Action) {
   const rows = [15, 16, 20].map((id, i) => {
     const u = aepTravel(seg(age, i * 2, i * 2 + 12));
     const side = i === 1 ? -1 : 1;
+    const p = pieces.find((q) => q.id === id)!;
+    // Threads stretch horizontally inside their own footprint only.
     return ink(
-      pieces.find((p) => p.id === id)!,
-      `translate(${side * 165 * (1 - u)} 0)`,
+      p,
+      `translate(${side * 165 * (1 - u)} 0) ` +
+        pivot(p.cx, p.cy, `scale(${1 + 0.15 * u} 1)`),
       i === 1 ? TOKENS.accent : TOKENS.secondary,
     );
   });
@@ -171,9 +198,13 @@ function Dance({ pieces, age }: Action) {
         .filter((p) => !leftIds.includes(p.id) && !rightIds.includes(p.id))
         .map((p) => ink(p))}
       {leftIds.map((id) =>
-        ink(byId(pieces, id), pivot(footL[0], footL[1], `rotate(${-34 * (1 - uL)})`)))}
+        ink(
+          byId(pieces, id),
+          pivot(footL[0], footL[1], `rotate(${-34 * (1 - uL) - 12 * uL})`),
+          TOKENS.accent,
+        ))}
       {rightIds.map((id) =>
-        ink(byId(pieces, id), pivot(footR[0], footR[1], `rotate(${30 * (1 - uR)})`)))}
+        ink(byId(pieces, id), pivot(footR[0], footR[1], `rotate(${30 * (1 - uR) + 12 * uR})`)))}
     </>
   );
 }
@@ -204,7 +235,7 @@ function East({ pieces, age }: Action) {
       {ink(byId(pieces, 2), undefined, TOKENS.muted)}
       {side(5, -1, 6, TOKENS.secondary)}
       {side(6, 1, 8, TOKENS.secondary)}
-      {ink(spine, `translate(0 ${-fall})`, TOKENS.accent)}
+      {ink(spine, `translate(0 ${-fall - 60 * drop})`, TOKENS.accent)}
     </>
   );
 }
@@ -223,7 +254,8 @@ function Dream({ pieces, age }: Action) {
     <>
       {planes.map(({ ids, lag, tone }, i) => {
         const u = aepSettle(seg(age, lag, lag + 12), { pullback: 0.02, overshoot: 0.06 });
-        const squash = 0.22 + 0.78 * u;
+        // Overscale past rest to 1.15 so the opened planes read deeper.
+        const squash = 0.22 + 0.93 * u;
         const stackY = baseY - (planes.length - 1 - i) * 36;
         return ids.map((id) => {
           const p = byId(pieces, id);
@@ -255,7 +287,8 @@ function Dew({ pieces, age }: Action) {
       })}
       {clusterIds.map((id, i) => {
         const u = aepSettle(seg(age, 2 + (i % 4), 12 + (i % 4)), { overshoot: 0.04 });
-        return ink(byId(pieces, id), `translate(0 ${170 * (1 - u)})`);
+        // The black cluster settles 55px below rest for a broken silhouette.
+        return ink(byId(pieces, id), `translate(0 ${170 * (1 - u) + 55 * u})`);
       })}
     </>
   );
@@ -358,29 +391,21 @@ export const SceneC: React.FC<{ t: number }> = ({ t }) => {
           cache.set(work, art);
           const Action = actions[work.id as keyof typeof actions];
           const age = lengths[work.id] * seg(local, work.act[0], work.act[1]);
-          // The row is a cyclic strip: the work one full row before (its
-          // last column) fills the left edge while the row is young, the
-          // work one full row after (its first column) fills the right
-          // edge at the end — off-cycle copies hold the landed form, and
-          // the copies sit a full row apart so only one is ever on stage.
-          return [-5, 0, 5].map((offset) => {
+          // The row's next cycle (its first column) fills the right edge
+          // at the end, holding the landed form; the left edge is filled
+          // by the artwork silhouettes, not by repeated copies.
+          return [0, 5].map((offset) => {
             const ox = x + offset * ROW_PITCH[work.row];
             const screenX = ox + push;
             if (screenX - size / 2 > 1080 || screenX + size / 2 < 480) {
               return null;
             }
-            // Off-cycle copies hold the landed form. The previous fude
-            // stops at age 11 — converged, still one glyph — instead of
-            // the departed end pose.
-            const held = work.id === "fude" && offset === -5
-              ? 11
-              : lengths[work.id];
             return (
               <g
                 key={`${work.id}:${offset}`}
                 transform={`translate(${ox} ${y}) scale(${art.scale}) translate(${-art.cx} ${-art.cy})`}
               >
-                <Action pieces={art.pieces} age={offset === 0 ? age : held} />
+                <Action pieces={art.pieces} age={offset === 0 ? age : lengths[work.id]} />
               </g>
             );
           });

@@ -413,6 +413,12 @@ export const ResolvedFude: React.FC<{ frame: number }> = ({ frame }) => {
           overshoot: 0.03,
         });
 
+  // B→C bridge: while the group exits left on the shared push, S05 cancels
+  // that exit and keeps travelling — from its lifted seat (~x890, y160)
+  // toward Rain's first crossing (~x800) and 145px down, in comp units.
+  const handoff = easeInOutCubic(seg(frame, PUSH_FROM, PUSH_TO));
+  const push = PUSH_X * handoff;
+
   return (
     <div
       style={{
@@ -433,7 +439,9 @@ export const ResolvedFude: React.FC<{ frame: number }> = ({ frame }) => {
           const id = strokeIdOf(item.name);
           const amount = amountOf(id);
           const [dx, dy] = STROKE_DISPLACEMENTS[id];
-          return `translate(${(dx * amount).toFixed(2)}px, ${(dy * amount).toFixed(2)}px)`;
+          const bridgeX = id === 5 ? (push + (800 - 890) * handoff) / GLYPH_SCALE : 0;
+          const bridgeY = id === 5 ? (145 * handoff) / GLYPH_SCALE : 0;
+          return `translate(${(dx * amount + bridgeX).toFixed(2)}px, ${(dy * amount + bridgeY).toFixed(2)}px)`;
         }}
       />
     </div>

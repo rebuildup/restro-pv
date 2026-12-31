@@ -2,7 +2,7 @@ import React from "react";
 import { Freeze, OffthreadVideo, Sequence, staticFile } from "remotion";
 import { easeInOutCubic, easeOutCubic, seg } from "../design/easing.ts";
 import { CUT_FRAMES, FPS } from "../design/timeScore.ts";
-import { TOKENS } from "../design/tokens.ts";
+import { TOKENS, TYPE } from "../design/tokens.ts";
 import { STAGE_MIN_X } from "../layout/zones.ts";
 
 const [start, end] = CUT_FRAMES.D;
@@ -112,12 +112,20 @@ const Window: React.FC<{
   // the lower merge over f319..f337 (handoff +24..+42), so the operations
   // overlap out of step but never split attention at the same instant.
   const scale = upper ? 0.73 + 0.27 * focus : 0.74 + 0.26 * focus;
-  const arrive = upper ? 0 : 1 - easeOutCubic(seg(frame, start + 3, start + 14));
+  const arrive = upper ? 0 : 1 - easeOutCubic(seg(frame, start, start + 8));
   const left = upper ? 492 - 4 * focus : 634 - 132 * focus + 446 * arrive;
   const top = upper ? 10 : 580 - 158 * focus;
   // Follow the generated layers down to rows 8–13 as the crown is selected,
   // late enough that the upper expansion reads before the scroll begins.
   const follow = easeInOutCubic(seg(frame, start + 17, start + 30));
+  const event =
+    frame < start + 31
+      ? ""
+      : frame < start + 37
+        ? "selected 4"
+        : frame < start + 49
+          ? "Restro: Merge"
+          : "";
   return (
     <div
       style={{
@@ -145,7 +153,7 @@ const Window: React.FC<{
         height={upper ? 322 : 338}
         filter={upper ? "contrast(1.05)" : "saturate(3) contrast(1.12)"}
       />
-      {upper && (
+      {upper && frame < start + 24 && (
         /* The real Decompose command on the same clock, at the right of
            the viewer over a white margin — the command itself, not the
            glyph. */
@@ -169,6 +177,29 @@ const Window: React.FC<{
             height={122}
             filter="contrast(1.1)"
           />
+        </div>
+      )}
+      {/* take38 was executed via app.findMenuCommandId('Restro: Merge') +
+          app.executeCommand, so no UI click exists to show. Selection is
+          quoted from the take38 log (verification/goal/take38.txt); the
+          command name comes from the capture script — shown as editorial
+          typography on the empty margin right of the glyph, not as UI. */}
+      {!upper && event && (
+        <div
+          style={{
+            position: "absolute",
+            right: 12,
+            top: 24,
+            width: 225,
+            textAlign: "right",
+            fontFamily: TYPE.uiFont,
+            fontWeight: TYPE.uiBold,
+            fontSize: 27,
+            lineHeight: 1.15,
+            color: TOKENS.raw,
+          }}
+        >
+          {event}
         </div>
       )}
       <div style={{ height: 2 }} />

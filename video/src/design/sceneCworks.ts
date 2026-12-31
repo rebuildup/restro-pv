@@ -32,10 +32,10 @@ const act = (row: number, col: number): readonly [number, number] => {
 
 export const WORK_SOURCES = [
   { id: "rain",   ...restored("NEWMAT 無 mincho", 12), row: 0, col: 0, size: 220, act: act(0, 0) },
-  { id: "canopy", ...restored("NEWMAT 森 gothic", 12), row: 0, col: 1, size: 240, act: act(0, 1) },
-  { id: "gust",   ...restored("NEWMAT 風 gothic", 9),  row: 0, col: 2, size: 250, act: act(0, 2) },
-  { id: "loom",   ...restored("NEWMAT 織 mincho", 21), row: 0, col: 3, size: 258, act: act(0, 3) },
-  { id: "dance",  ...restored("NEWMAT 舞 gothic", 16), row: 0, col: 4, size: 236, act: act(0, 4) },
+  { id: "canopy", ...restored("NEWMAT 森 gothic", 12), row: 0, col: 1, size: 240, dy: -42, act: act(0, 1) },
+  { id: "gust",   ...restored("NEWMAT 風 gothic", 9),  row: 0, col: 2, size: 250, dy: 52, act: act(0, 2) },
+  { id: "loom",   ...restored("NEWMAT 織 mincho", 21), row: 0, col: 3, size: 258, dy: -36, act: act(0, 3) },
+  { id: "dance",  ...restored("NEWMAT 舞 gothic", 16), row: 0, col: 4, size: 236, dy: 25, act: act(0, 4) },
   { id: "east",   ...restored("NEWMAT 東 gothic", 7),  row: 1, col: 0, size: 205, act: act(1, 0) },
   { id: "dream",  ...restored("NEWMAT 夢 mincho", 14), row: 1, col: 1, size: 240, dy: 24, act: act(1, 1) },
   { id: "dew",    ...restored("NEWMAT 露 gothic", 22), row: 1, col: 2, size: 225, act: act(1, 2) },
