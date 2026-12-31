@@ -38,22 +38,26 @@ const merge: Feed = {
   src: "assets/rec/merge-take38.mp4",
   height: 1468,
   // Source frames are the take38 24 fps reel. Beats: picks at src 113/128/143/158,
-  // merge ~215, merged shape reselected ~268, move ~303-335, held from ~337.
+  // merge ~200-220, merged shape reselected ~264-275, move ~304-335, held from ~337.
   // The lower window stays on the pre-op state until the upper crown drag has
   // frozen at crownHold, so the two operations never move at the same time.
+  // The move plays src304-335 across f355-367 and the result then holds
+  // src335-380 until the cut, so the merged shape and its nine neighbours
+  // can be compared calmly before the announcement.
   keys: [
-    [start, 100],
+    [start, 105],
     [start + 34, 112], // f329: still the idle four-stroke state
     [start + 37, 122], // f332: first stroke picked
     [start + 40, 137], // f335: second stroke picked
     [start + 43, 152], // f338: third stroke picked
-    [start + 46, 178], // f341: fourth picked, all four names lit
-    [start + 51, 235], // f346: merge runs into a single layer
-    [start + 56, 268], // f351: only Ae_Restro merged shape selected
-    [start + 60, 296], // f355: at the origin, about to move
-    [start + 63, 312], // f358: the one shape travels
-    [start + 74, 335], // f369: arrives at the destination
-    [end, 385], // f374: held result, neighbours still
+    [start + 46, 168], // f341: fourth picked, all four names lit
+    [start + 49, 200], // f344: merge command runs
+    [start + 52, 235], // f347: merge lands as a single layer
+    [start + 56, 278], // f351: only Ae_Restro merged shape selected
+    [start + 58, 300], // f353: settled at the origin
+    [start + 60, 304], // f355: origin hold, move begins next
+    [start + 72, 335], // f367: arrives at the destination
+    [end, 380], // f374: held result, neighbours still
   ],
 };
 
@@ -99,9 +103,10 @@ const Window: React.FC<{
   focus: number;
 }> = ({ feed, frame, focus }) => {
   const upper = feed === decompose;
-  const exit = upper
-    ? easeInOutCubic(seg(frame, end - 15, end - 6))
-    : easeInOutCubic(seg(frame, end - 6, end));
+  // The upper window clears while the lower picks and merge run, so its exit
+  // never overlaps the merged shape's move or the held comparison. The lower
+  // window holds the result until the cut to the announcement.
+  const exit = upper ? easeInOutCubic(seg(frame, start + 40, start + 52)) : 0;
   if (exit === 1) return null;
 
   // Trade space around a moving gutter. The small windows sit on opposite
@@ -128,26 +133,29 @@ const Window: React.FC<{
     >
       {/* Below, the full selected glyph with its crown over the
           timeline. take38's comp viewer sits at x576-2013/y177-984 with the
-          stroke field spanning x~980-2020, so the lower window crops that
-          wider region to keep move origin and destination in frame. */}
+          stroke field spanning x~980-2020; the moved ink reaches y~910, so
+          the crop keeps margin below the destination instead of touching
+          the viewer edge. */}
       <Crop
         feed={feed}
         x={upper ? 612 : 980}
-        y={upper ? 155 : 330}
+        y={upper ? 155 : 320}
         sourceWidth={upper ? 1180 : 1020}
-        height={upper ? 324 : 320}
+        height={upper ? 324 : 354}
         filter={upper ? "contrast(1.05)" : "saturate(3) contrast(1.12)"}
       />
       <div style={{ height: 2 }} />
       {/* take38's timeline name column sits at source x~50-370 (the dropdown
           columns Track Matte / Parent & Link start ~x445), so the lower crop
-          frames the layer names and their selection rows, not the switches. */}
+          frames the layer names and their selection rows, not the switches.
+          y1050-1203 keeps the four picked rows and the merged row inside
+          with margin above and below. */}
       <Crop
         feed={feed}
         x={upper ? 12 : 50}
-        y={upper ? 966 + 122 * follow : 1005}
+        y={upper ? 966 + 122 * follow : 1050}
         sourceWidth={upper ? 380 : 320}
-        height={upper ? 222 : 310}
+        height={upper ? 222 : 270}
         filter="contrast(1.16)"
       />
     </div>
