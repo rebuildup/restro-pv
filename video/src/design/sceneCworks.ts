@@ -31,7 +31,7 @@ const act = (row: number, col: number): readonly [number, number] => {
 };
 
 export const WORK_SOURCES = [
-  { id: "rain",   ...restored("NEWMAT 無 mincho", 12), row: 0, col: 0, size: 200, act: act(0, 0) },
+  { id: "rain",   ...restored("NEWMAT 無 mincho", 12), row: 0, col: 0, size: 200, act: [-4, 10] },
   { id: "canopy", ...restored("NEWMAT 森 gothic", 12), row: 0, col: 1, size: 240, dy: -42, act: act(0, 1) },
   { id: "gust",   ...restored("NEWMAT 風 gothic", 9),  row: 0, col: 2, size: 250, dy: 52, act: act(0, 2) },
   { id: "loom",   ...restored("NEWMAT 織 mincho", 21), row: 0, col: 3, size: 258, dy: -36, act: act(0, 3) },

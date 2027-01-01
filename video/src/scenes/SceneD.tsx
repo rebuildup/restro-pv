@@ -130,6 +130,7 @@ const Window: React.FC<{
         width,
         transformOrigin: "0 0",
         transform: `scale(${scale})`,
+        opacity: upper ? 0.34 + 0.66 * easeInOutCubic(seg(frame, start, start + 5)) : 1,
         background: TOKENS.aeLine,
         boxShadow: `0 ${6 + 9 * focus}px ${16 + 16 * focus}px rgba(0,0,0,0.38)`,
         filter: `brightness(${0.86 + 0.14 * focus})`,
