@@ -2,7 +2,7 @@
 
 現行の表現仕様は [SPEC.md](../SPEC.md)、Goal・Proof・停止条件は [GOAL.md](../GOAL.md)。実測資料・旧案・実装・過去の評価は現行仕様と区別する。
 
-[改訂 #49](https://github.com/rebuildup/restro-pv/issues/49) を競合箇所で優先する。8dfe960 は全編不受入。実機素材は再利用できるが、旧判定や D の操作順・上窓退場時刻は引き継がない。その他の表現は SPEC、証拠と停止条件は GOAL に従う。
+[改訂 #49](https://github.com/rebuildup/restro-pv/issues/49) を競合箇所で優先する。末尾の全編監督再判定が優先する。8dfe960 と 0615165 は全編不受入。旧判定や D の操作順・上窓退場時刻は引き継がない。その他の表現は SPEC、証拠と停止条件は GOAL に従う。
 
 | 役割 | 文書 |
 | --- | --- |
