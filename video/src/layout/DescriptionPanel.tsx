@@ -30,7 +30,7 @@ const B_COPY = {
 
 /** The C act's copy — a heading only. */
 const C_COPY = {
-  heading: ["一画ずつ、", "別々の動きで。"],
+  heading: ["一画ずつ、", "動きはあなた次第。"],
 };
 
 /** The measure of the block: the aperture's own width, minus its inset. */

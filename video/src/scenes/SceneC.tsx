@@ -34,10 +34,8 @@ const pivot = (x: number, y: number, motion: string) =>
 const byId = (pieces: Piece[], id: number) =>
   pieces.find((p) => p.id === id)!;
 
-// The four lower marks first exist as holes in the lattice. As each
-// punches through the last rule, the negative becomes a positive drop.
-// The first drop shoots out of the lattice's own crossing — the same
-// release Scene B gives its reconstructed stroke — before it lands.
+// The first drop emerges from the lattice's crossing; all four travel
+// independently in front of the complete lattice.
 function Rain({ pieces, age }: Action) {
   const lattice = pieces.filter((p) => p.id < 8);
   const crossX = lattice.reduce((s, p) => s + p.cx, 0) / lattice.length;
@@ -46,62 +44,52 @@ function Rain({ pieces, age }: Action) {
     .filter((p) => p.id >= 8)
     .sort((a, b) => a.id - b.id)
     .map((p) => {
-    // Left to right in this dump: 008, 011, 009, 010.
-    const lag = [0, 4, 6, 2][p.id - 8];
-    const fall = aepSettle(seg(age, lag, lag + 12), { pullback: 0.03, overshoot: 0.09 });
-    let dx = [97, -34, -93, 38][p.id - 8];
-    let dy = [178, 246, 182, 267][p.id - 8];
-    if (p.id === 8) {
-      // First drop starts at the crossing and fires out of it like B's S05.
-      dx = crossX - p.cx;
-      dy = p.cy - crossY;
-    }
-    return ink(p, `translate(${dx * (1 - fall)} ${-dy * (1 - fall)})`);
-  });
+      const lag = [0, 4, 6, 2][p.id - 8];
+      const fall = aepSettle(seg(age, lag, lag + 12), { pullback: 0.03, overshoot: 0.09 });
+      let dx = [97, -34, -93, 38][p.id - 8];
+      let dy = [178, 246, 182, 267][p.id - 8];
+      if (p.id === 8) {
+        dx = crossX - p.cx;
+        dy = p.cy - crossY;
+      }
+      const angle = (p.id % 2 ? -34 : 34) * (1 - fall);
+      return ink(p, `translate(${dx * (1 - fall)} ${-dy * (1 - fall)}) ` +
+        pivot(p.cx, p.cy, `rotate(${angle})`));
+    });
   return (
     <>
-      <defs>
-        <mask id="c-perforation" maskUnits="userSpaceOnUse" x={400} y={140} width={500} height={360}>
-          <rect x={400} y={140} width={500} height={360} fill="white" />
-          <g fill="black">{drops}</g>
-        </mask>
-        <clipPath id="c-spill"><rect x={360} y={476} width={570} height={210} /></clipPath>
-        <clipPath id="c-overhead"><rect x={360} y={140} width={570} height={336} /></clipPath>
-      </defs>
-      <g mask="url(#c-perforation)">
-        {lattice.map((p) => ink(p))}
-      </g>
-      {/* B's arriving S05 meets this drop: the first drop stays red and
-          readable while it crosses the lattice, before the spill region. */}
-      <g clipPath="url(#c-overhead)" fill={TOKENS.accent}>{drops[0]}</g>
-      <g clipPath="url(#c-spill)" fill={TOKENS.accent}>{drops}</g>
+      <g opacity={0.83}>{lattice.map((p) => ink(p))}</g>
+      <g fill={TOKENS.accent}>{drops}</g>
     </>
   );
 }
 
-// Three real forks. Project the two arms of each tree from nearly
-// edge-on, rooted at the trunk rather than at the stroke's bounding box.
 // The back crown opens first and the two front boughs overtake it.
 const forks = [
-  { x: 638, y: 241, bar: 0, trunk: 1, left: 2, right: 3, lag: 0, tone: TOKENS.secondary },
+  { x: 638, y: 241, bar: 0, trunk: 1, left: 2, right: 3, lag: 0, tone: TOKENS.raw },
   { x: 535, y: 432, bar: 4, trunk: 6, left: 7, right: 8, lag: 4, tone: TOKENS.muted },
   { x: 734, y: 432, bar: 5, trunk: 9, left: 10, right: 11, lag: 8, tone: TOKENS.raw },
 ];
 
 function Canopy({ pieces, age }: Action) {
-  return forks.map(({ x, y, bar, trunk, left, right, lag, tone }) => (
-    <g key={trunk} fill={tone}>
-      {[trunk, bar, left, right].map((id) => {
-        const piece = pieces.find((p) => p.id === id)!;
-        if (id === trunk) return ink(piece);
-        const start = lag + (id === bar ? 0 : id === left ? 2 : 4);
-        const folded = 1 - aepSettle(seg(age, start, start + 12), { pullback: 0.04 });
-        const width = Math.cos(folded * 1.24);
-        const tilt = id === bar ? 0 : (id === left ? -17 : 17) * folded;
-        return ink(piece, pivot(x, y, `rotate(${tilt}) scale(${width} 1)`));
-      })}
-    </g>
-  ));
+  return (
+    <>
+      <circle cx={638} cy={306 + 45 * (1 - aepTravel(seg(age, 0, 12)))} r={145} fill={TOKENS.accent} />
+      {forks.map(({ x, y, bar, trunk, left, right, lag, tone }) => (
+        <g key={trunk} fill={tone}>
+          {[trunk, bar, left, right].map((id) => {
+            const piece = pieces.find((p) => p.id === id)!;
+            if (id === trunk) return ink(piece);
+            const start = lag + (id === bar ? 0 : id === left ? 2 : 4);
+            const folded = 1 - aepSettle(seg(age, start, start + 12), { pullback: 0.04 });
+            const width = 0.78 + 0.22 * Math.cos(folded * 1.5);
+            const tilt = id === bar ? 0 : (id === left ? -30 : 30) * folded;
+            return ink(piece, pivot(x, y, `rotate(${tilt}) scale(${width} 1)`));
+          })}
+        </g>
+      ))}
+    </>
+  );
 }
 
 // An outer frame of 風 (ids 0, 1, 8) stays fixed in black while the inner
@@ -240,7 +228,7 @@ function East({ pieces, age }: Action) {
   );
 }
 
-// Three depth planes open out of one flattened, foreshortened stack:
+// Three depth planes open out of a foreshortened stack:
 // the rear crown first in blueprint blue, then the 冖 canopy, then the
 // front mass of 夕.
 function Dream({ pieces, age }: Action) {
@@ -254,15 +242,15 @@ function Dream({ pieces, age }: Action) {
     <>
       {planes.map(({ ids, lag, tone }, i) => {
         const u = aepSettle(seg(age, lag, lag + 12), { pullback: 0.02, overshoot: 0.06 });
-        // Overscale past rest to 1.15 so the opened planes read deeper.
-        const squash = 0.22 + 0.93 * u;
+        const squash = 0.78 + 0.28 * u;
         const stackY = baseY - (planes.length - 1 - i) * 36;
         return ids.map((id) => {
           const p = byId(pieces, id);
-          const dy = (stackY - p.bbox[3]) * (1 - u);
+          const dy = (stackY - p.bbox[3]) * 0.22 * (1 - u);
           return ink(
             p,
-            `translate(0 ${dy}) ` + pivot(p.cx, p.bbox[3], `scale(1 ${squash})`),
+            `translate(0 ${dy}) ` +
+              pivot(p.cx, p.bbox[3], `rotate(${(i - 1) * 24 * (1 - u)}) scale(1 ${squash})`),
             tone,
           );
         });
@@ -323,12 +311,11 @@ function Write({ pieces, age }: Action) {
 
 // The four bottom strokes of 筆 — the three low bars and the long
 // upright — are the take38 selection: they gather from their own
-// directions, lock, and then travel right-down together as one merged
-// shape while the nine neighbours stay behind.
+// directions, lock, travel right-down together and return to the selection.
 function Fude({ pieces, age }: Action) {
   const FOUR = [9, 10, 11, 12];
   const u1 = aepSettle(seg(age, 0, 10), { overshoot: 0.05 });
-  const u2 = aepTravel(seg(age, 12, 22));
+  const u2 = aepTravel(seg(age, 8, 14)) * (1 - aepTravel(seg(age, 15, 22)));
   const starts: Record<number, [number, number]> = {
     9: [-45, -120],
     10: [42, -80],
@@ -342,8 +329,8 @@ function Fude({ pieces, age }: Action) {
         .map((p) => ink(p, undefined, TOKENS.raw))}
       {FOUR.map((id) => {
         const [sx, sy] = starts[id];
-        const x = sx * (1 - u1) + 120 * u2;
-        const y = sy * (1 - u1) + 195 * u2;
+        const x = sx * (1 - u1) + 125 * u2;
+        const y = sy * (1 - u1) + 90 * u2;
         return ink(byId(pieces, id), `translate(${x} ${y})`, TOKENS.accent);
       })}
     </>

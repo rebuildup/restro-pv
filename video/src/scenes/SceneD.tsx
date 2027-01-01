@@ -2,7 +2,7 @@ import React from "react";
 import { Freeze, OffthreadVideo, Sequence, staticFile } from "remotion";
 import { easeInOutCubic, seg } from "../design/easing.ts";
 import { CUT_FRAMES, FPS } from "../design/timeScore.ts";
-import { TOKENS, TYPE } from "../design/tokens.ts";
+import { TOKENS } from "../design/tokens.ts";
 import { STAGE_MIN_X } from "../layout/zones.ts";
 
 const [start, end] = CUT_FRAMES.D;
@@ -113,21 +113,14 @@ const Window: React.FC<{
   // overlap out of step but never split attention at the same instant.
   const scale = upper ? 0.73 + 0.27 * focus : 0.74 + 0.26 * focus;
   const left = upper ? 492 - 4 * focus : 600 - 98 * focus;
-  const top = upper ? 10 : 580 - 158 * focus;
+  const reveal = easeInOutCubic(seg(frame, start + 4, start + 16));
+  const top = upper ? 10 : 600 - 20 * reveal - 158 * focus;
   // Zoom the upper viewer onto the decompose detail (final x789..1491,
   // y187..588): the four moving diagonal strokes plus both fixed bars.
   const detail = easeInOutCubic(seg(frame, start + 23, start + 33));
   // Follow the generated layers down to rows 8–13 as the crown is selected,
   // late enough that the upper expansion reads before the scroll begins.
   const follow = easeInOutCubic(seg(frame, start + 17, start + 30));
-  const event =
-    frame < start + 31
-      ? ""
-      : frame < start + 37
-        ? "selected 4"
-        : frame < start + 49
-          ? "Restro: Merge"
-          : "";
   return (
     <div
       style={{
@@ -149,7 +142,7 @@ const Window: React.FC<{
           the viewer edge. */}
       <Crop
         feed={feed}
-        x={upper ? 612 + 177 * detail : 980}
+        x={upper ? 612 + 177 * detail : 782 + 198 * reveal}
         y={upper ? 155 + 32 * detail : 320}
         sourceWidth={upper ? 1180 - 478 * detail : 1020}
         height={upper ? 322 : 338}
@@ -179,29 +172,6 @@ const Window: React.FC<{
             height={122}
             filter="contrast(1.1)"
           />
-        </div>
-      )}
-      {/* take38 was executed via app.findMenuCommandId('Restro: Merge') +
-          app.executeCommand, so no UI click exists to show. Selection is
-          quoted from the take38 log (docs/verification/goal/take38.txt); the
-          command name comes from the capture script — shown as editorial
-          typography on the empty margin right of the glyph, not as UI. */}
-      {!upper && event && (
-        <div
-          style={{
-            position: "absolute",
-            right: 12,
-            top: 24,
-            width: 225,
-            textAlign: "right",
-            fontFamily: TYPE.uiFont,
-            fontWeight: TYPE.uiBold,
-            fontSize: 27,
-            lineHeight: 1.15,
-            color: TOKENS.raw,
-          }}
-        >
-          {event}
         </div>
       )}
       <div style={{ height: 2 }} />

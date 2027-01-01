@@ -1,7 +1,7 @@
 import React from "react";
 import { CompView } from "../ae/layer.tsx";
 import { masterComp } from "../ae/project.ts";
-import { aepRelease, aepSettle, easeInOutCubic, easeOutCubic, seg } from "../design/easing.ts";
+import { aepRelease, aepSettle, easeInOutCubic, seg } from "../design/easing.ts";
 import { CUT_FRAMES, FPS } from "../design/timeScore.ts";
 import { COLOR } from "../design/tokens.ts";
 import { chromeBaseCtx } from "../layout/Chrome.tsx";
@@ -10,7 +10,7 @@ import { compStrokes, StrokeField, type StrokeItem, tintedStrokes } from "./glyp
 
 const [salesStart, end] = CUT_FRAMES.E;
 const returnStart = CUT_FRAMES.E2[0];
-const land = returnStart + 20;
+const land = returnStart + 19;
 const spine = "STROKE_022_runs9";
 
 function bounds(strokes: StrokeItem[]) {
@@ -105,8 +105,8 @@ const Unit: React.FC<{
         const delay =
           s.name === spine ? 7 : age === undefined ? 5 : (i % 3) + (group.y > 550 ? 2 : 0);
         const out = aepRelease(frame, [
-          returnStart - 7 + delay,
-          returnStart + 3 + delay,
+          returnStart + delay,
+          returnStart + 10 + delay,
         ]);
         const lift = (850 * out) / (group.scale * zoom);
         if (age === undefined) {
@@ -145,7 +145,7 @@ export const SceneE: React.FC<{ t: number }> = ({ t }) => {
   const seat = 1 - easeInOutCubic(seg(local, 2, 14));
   const travel = 1 - easeInOutCubic(seg(local, 12, 25));
   const zoom = 1 + 1.05 * travel;
-  const radius = 800 * easeOutCubic(seg(frame, returnStart - 1, land));
+  const radius = 800 * easeInOutCubic(seg(frame, returnStart - 1, land));
   return (
     <>
       {frame >= returnStart && (
@@ -155,7 +155,7 @@ export const SceneE: React.FC<{ t: number }> = ({ t }) => {
           </div>
         </div>
       )}
-      {frame < returnStart + 10 && (
+      {frame < land && (
         <div style={{ position: "absolute", inset: 0, clipPath: `inset(0 0 0 ${STAGE_MIN_X}px)` }}>
           <Unit
             group={lead}

@@ -93,6 +93,26 @@ const fullyVisible = (work: (typeof WORK_SOURCES)[number], frame: number) => {
   return x - size / 2 >= STAGE[0] && x + size / 2 <= STAGE[1];
 };
 
+test("both second works are mostly visible at the start of Scene C", () => {
+  for (const work of WORK_SOURCES.filter((w) => w.col === 1)) {
+    const { x, size } = placement(work, start);
+    const visibleWidth = Math.max(
+      0,
+      Math.min(x + size / 2, STAGE[1]) - Math.max(x - size / 2, STAGE[0]),
+    );
+    assert.ok(visibleWidth >= size * 0.7, `${work.id}: only ${visibleWidth / size} visible`);
+  }
+});
+
+test("the last fude is positioned for the real-device handoff", () => {
+  const work = WORK_SOURCES.find((w) => w.id === "fude");
+  assert.ok(work);
+  const { x, y, size } = placement(work, 294);
+  assert.ok(Math.abs(x - 804) <= 10);
+  assert.ok(Math.abs(y - 701) <= 10);
+  assert.equal(size, 200);
+});
+
 test("every work is fully visible for a stretch that includes a readable landing", () => {
   for (const work of WORK_SOURCES) {
     let longest = 0;

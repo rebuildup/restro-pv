@@ -43,11 +43,11 @@ const B_END_SEC = CUT_FRAMES.B[1] / FPS;
 const RESOLVE_START = 156;
 
 // Fixed `筆` framing matching Cut A2's outgoing handoff 1:1:
-// occupies screen x ≈ 560..1000, y ≈ 172..618, leaving 88px+ clear vertical air
+// occupies screen y ≈ 151..639, leaving 67px+ clear vertical air
 // above the non-occluding auxiliary slab (y = 706..1016).
 const GLYPH_SCREEN_CX = 780;
 const GLYPH_SCREEN_CY = 395;
-const GLYPH_SCALE = 0.64;
+const GLYPH_SCALE = 0.70;
 
 const COMP_SVG_W = 1400;
 const COMP_SVG_H = 1100;
@@ -57,17 +57,17 @@ const COMP_SVG_H = 1100;
 const BAND_LEFT = 480;
 const BAND_RIGHT = 1080;
 
-// Band sweeps cleanly below glyphBottomY (~618) and past y = 655 before unmount.
+// Band sweeps cleanly below glyphBottomY (~639) and past y = 655 before unmount.
 const BAND_SWEEP_EXIT_Y = 678;
 
-// Borderless darkroom auxiliary slab strictly below `筆` (glyph ends at y ≈ 618).
-// At 2.5x relative zoom (comp scale 1.60), S05+S06 (305.7 x 122.2 comp px)
+// Borderless darkroom auxiliary slab strictly below `筆` (glyph ends at y ≈ 639).
+// At comp scale 1.60, S05+S06 (305.7 x 122.2 comp px)
 // renders at 489 x 196 px inside 600 x 310 -> ~56px balanced padding on all sides.
 const INSET_X = 480;
 const INSET_Y = 706;
 const INSET_W = 600;
 const INSET_H = 310;
-const INSET_ZOOM_REL = 2.5;
+const INSET_ZOOM_REL = 1.60 / GLYPH_SCALE;
 const INSET_COMP_SCALE = GLYPH_SCALE * INSET_ZOOM_REL;
 
 // Pulled inward to x = 1044 for 36px clean margin from the right frame edge (1080).
@@ -91,7 +91,7 @@ const PUSH_TO = 186;
 const PUSH_X = 600;
 
 // Darkroom architectural surface, blueprint luminance, and ink hierarchy constants.
-const DARKROOM_BG = "#0D0F14";
+const DARKROOM_BG = "#101b37";
 const DARKROOM_TRAILING_LINE = "rgba(245, 245, 245, 0.28)";
 const DARKROOM_BOTTOM_LINE = "rgba(245, 245, 245, 0.14)";
 const BLUEPRINT_EXT_GLOW = "#3B82F6";
@@ -384,7 +384,7 @@ const STROKE_DISPLACEMENTS: readonly (readonly [number, number])[] = [
   [-35, 24],
   [-50, -48],
   [-26, -62],
-  [62, -172],
+  [82, -104],
   [34, -8],
   [-24, 18],
   [36, 25],
@@ -413,9 +413,7 @@ export const ResolvedFude: React.FC<{ frame: number }> = ({ frame }) => {
           overshoot: 0.03,
         });
 
-  // B→C bridge: while the group exits left on the shared push, S05 cancels
-  // that exit and keeps travelling — from its lifted seat (~x890, y160)
-  // toward Rain's first crossing (~x800) and 145px down, in comp units.
+  // B→C bridge: S05 cancels the group exit and travels toward Rain.
   const handoff = easeInOutCubic(seg(frame, PUSH_FROM, PUSH_TO));
   const push = PUSH_X * handoff;
 
@@ -439,9 +437,14 @@ export const ResolvedFude: React.FC<{ frame: number }> = ({ frame }) => {
           const id = strokeIdOf(item.name);
           const amount = amountOf(id);
           const [dx, dy] = STROKE_DISPLACEMENTS[id];
-          const bridgeX = id === 5 ? (push + (800 - 890) * handoff) / GLYPH_SCALE : 0;
-          const bridgeY = id === 5 ? (145 * handoff) / GLYPH_SCALE : 0;
-          return `translate(${(dx * amount + bridgeX).toFixed(2)}px, ${(dy * amount + bridgeY).toFixed(2)}px)`;
+          const startX = GLYPH_SCREEN_CX + (item.center[0] - glyphCenter[0] + dx * amount) * GLYPH_SCALE;
+          const bridgeX = id === 5 ? (push + (714 - startX) * handoff) / GLYPH_SCALE : 0;
+          const bridgeY = id === 5 ? (110 * handoff) / GLYPH_SCALE : 0;
+          const move = `translate(${(dx * amount + bridgeX).toFixed(2)}px, ${(dy * amount + bridgeY).toFixed(2)}px)`;
+          if (id !== 5) return move;
+          const scale = 1 - 0.95 * easeInOutCubic(seg(frame, 180, 184));
+          const [cx, cy] = item.center;
+          return `${move} translate(${cx}px, ${cy}px) scale(${scale}) translate(${-cx}px, ${-cy}px)`;
         }}
       />
     </div>
@@ -483,7 +486,7 @@ export const SceneB: React.FC<{ t: number }> = ({ t }) => {
   const compToScreenX = (cx: number) => glyphTx + cx * GLYPH_SCALE;
   const compToScreenY = (cy: number) => glyphTy + cy * GLYPH_SCALE;
 
-  const glyphTopY = compToScreenY(glyphBbox[1]); // ~171.9
+  const glyphTopY = compToScreenY(glyphBbox[1]);
 
   // Phase 1 (f108..f141): Darkroom optical band reveals smoothly from the top
   // of `筆` (height 0 at entry for the seamless plain-ink handoff), then
@@ -506,13 +509,13 @@ export const SceneB: React.FC<{ t: number }> = ({ t }) => {
   // Darkroom optical band vertical sweep (strictly pre-f156):
   // - f108: starts at 0 height (seamless with the plain-ink entry).
   // - f120..f155: covers the S05 x S06 crossing while the lenses are on.
-  // - sweeps ALL THE WAY down past glyphBottomY (618) and past y = 655 to
+  // - sweeps ALL THE WAY down past glyphBottomY (~639) and past y = 655 to
   //   BAND_SWEEP_EXIT_Y (678), collapsing to 0 height & 0 opacity by f155 —
   //   fully retracted before ResolvedFude mounts at f156.
   const phase2Sweep = easeInOutCubic(seg(frame, 120, 130));
   const sweepBottom = easeInOutCubic(seg(frame, 146, 153));
   const sweepTop = easeInOutCubic(seg(frame, 147, 155));
-  const bandStartY = glyphTopY - 22; // ~149.9
+  const bandStartY = glyphTopY - 22;
   const bandTop =
     bandStartY +
     8 * phase2Sweep +
@@ -535,7 +538,7 @@ export const SceneB: React.FC<{ t: number }> = ({ t }) => {
   const insetOp = insetReveal > 0.01 ? 1 : 0;
   const insetDy = (1 - insetIn) * 10 + insetOut * 10;
 
-  // Auxiliary slab magnification alignment (2.5x relative zoom centered on S05 + S06).
+  // Auxiliary slab magnification alignment centered on S05 + S06.
   const insetTx = INSET_W / 2 - insetFocus[0] * INSET_COMP_SCALE;
   const insetTy = INSET_H / 2 - insetFocus[1] * INSET_COMP_SCALE;
 
@@ -966,7 +969,7 @@ export const SceneB: React.FC<{ t: number }> = ({ t }) => {
               cy={junctionAnchorY}
               r={2.8}
               fill={TOKENS.accent}
-              stroke={DARKROOM_BG}
+              stroke={TOKENS.raw}
               strokeWidth={1.2}
             />
           </svg>
@@ -1023,7 +1026,7 @@ export const SceneB: React.FC<{ t: number }> = ({ t }) => {
                 </mask>
               </defs>
 
-              {/* Magnified real FUDE S05 x S06 geometry (2.5x) centered cleanly with ~56px padding */}
+              {/* Magnified real FUDE S05 x S06 geometry centered with ~56px padding */}
               <g
                 transform={`translate(${insetTx.toFixed(2)}, ${insetTy.toFixed(2)}) scale(${INSET_COMP_SCALE.toFixed(4)})`}
               >
@@ -1140,11 +1143,11 @@ export const SceneB: React.FC<{ t: number }> = ({ t }) => {
               top: y,
               fontFamily: TYPE.uiFont,
               fontWeight: TYPE.uiBold,
-              fontSize: 28,
+              fontSize: 31,
               lineHeight: 1,
               whiteSpace: "nowrap",
               color: done ? TOKENS.raw : TOKENS.accent,
-              opacity: seen,
+              opacity: seen * (1 - seg(frame, 172, 177)),
             }}
           >
             {label}
