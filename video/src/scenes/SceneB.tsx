@@ -494,12 +494,12 @@ export const SceneB: React.FC<{ t: number }> = ({ t }) => {
 
   // Phase 2 (f120..f146): lenses hold the unfilled crossing, then the hidden
   // tip fills along real S05 geometry — the magnified inset and the main
-  // band read the same fill (f140..f146, vertices f142..f146).
+  // band read the same linear fill (f134..f146, vertices f142..f146).
   const crossReveal = expoOut(seg(frame, 120, 128));
-  const fillU = easeInOutCubic(seg(frame, 140, 146));
+  const fillU = seg(frame, 134, 146);
   const fillRect = hiddenTipFillRect(s05Bbox, s06Bbox, fillU);
   const vertexReveal = expoOut(seg(frame, 142, 146));
-  const insetFillU = easeInOutCubic(seg(frame, 140, 146));
+  const insetFillU = fillU;
   const insetFillRect = hiddenTipFillRect(s05Bbox, s06Bbox, insetFillU);
   const insetVertexReveal = expoOut(seg(frame, 142, 146));
 
@@ -860,11 +860,11 @@ export const SceneB: React.FC<{ t: number }> = ({ t }) => {
                   )}
                   {/* Reconstructed S05 as ONE full #E51515 silhouette — the same
                       read as the slab lens and the resolved glyph on stage */}
-                  {fillU > 0.5 && (
+                  {fillU > 0.67 && (
                     <PathGroup
                       paths={s05Contours}
                       fill={TOKENS.accent}
-                      fillOpacity={0.9 * seg(fillU, 0.5, 1)}
+                      fillOpacity={0.9 * seg(fillU, 0.67, 1)}
                     />
                   )}
                 </g>
@@ -1059,11 +1059,11 @@ export const SceneB: React.FC<{ t: number }> = ({ t }) => {
                   </g>
                 )}
 
-                {insetFillU > 0.5 && (
+                {insetFillU > 0.67 && (
                   <PathGroup
                     paths={s05Contours}
                     fill={TOKENS.accent}
-                    fillOpacity={0.9 * seg(insetFillU, 0.5, 1)}
+                    fillOpacity={0.9 * seg(insetFillU, 0.67, 1)}
                   />
                 )}
 

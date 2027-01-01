@@ -308,7 +308,9 @@ function Write({ pieces, age }: Action) {
         const fromLeft = k % 2 === 0;
         const anchor = fromLeft ? p.bbox[0] : p.bbox[2];
         const u = aepSettle(seg(age, k * 1.5, k * 1.5 + 10), { overshoot: 0.06 });
-        const sx = 0.06 + 0.94 * u;
+        // Traveling tuck-and-release: each stroke dips and lets go rather
+        // than stretching in from a waiting fragment.
+        const sx = 1 - 0.88 * Math.sin(Math.PI * Math.max(0, Math.min(1, u)));
         return ink(
           p,
           `translate(${anchor} 0) scale(${sx} 1) translate(${-anchor} 0)`,

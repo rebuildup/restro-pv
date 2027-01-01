@@ -1,6 +1,6 @@
 import React from "react";
 import { Freeze, OffthreadVideo, Sequence, staticFile } from "remotion";
-import { easeInOutCubic, easeOutCubic, seg } from "../design/easing.ts";
+import { easeInOutCubic, seg } from "../design/easing.ts";
 import { CUT_FRAMES, FPS } from "../design/timeScore.ts";
 import { TOKENS, TYPE } from "../design/tokens.ts";
 import { STAGE_MIN_X } from "../layout/zones.ts";
@@ -112,9 +112,11 @@ const Window: React.FC<{
   // the lower merge over f319..f337 (handoff +24..+42), so the operations
   // overlap out of step but never split attention at the same instant.
   const scale = upper ? 0.73 + 0.27 * focus : 0.74 + 0.26 * focus;
-  const arrive = upper ? 0 : 1 - easeOutCubic(seg(frame, start, start + 8));
-  const left = upper ? 492 - 4 * focus : 634 - 132 * focus + 446 * arrive;
+  const left = upper ? 492 - 4 * focus : 600 - 98 * focus;
   const top = upper ? 10 : 580 - 158 * focus;
+  // Zoom the upper viewer onto the decompose detail (final x789..1491,
+  // y187..588): the four moving diagonal strokes plus both fixed bars.
+  const detail = easeInOutCubic(seg(frame, start + 23, start + 33));
   // Follow the generated layers down to rows 8–13 as the crown is selected,
   // late enough that the upper expansion reads before the scroll begins.
   const follow = easeInOutCubic(seg(frame, start + 17, start + 30));
@@ -147,9 +149,9 @@ const Window: React.FC<{
           the viewer edge. */}
       <Crop
         feed={feed}
-        x={upper ? 612 : 980}
-        y={upper ? 155 : 320}
-        sourceWidth={upper ? 1180 : 1020}
+        x={upper ? 612 + 177 * detail : 980}
+        y={upper ? 155 + 32 * detail : 320}
+        sourceWidth={upper ? 1180 - 478 * detail : 1020}
         height={upper ? 322 : 338}
         filter={upper ? "contrast(1.05)" : "saturate(3) contrast(1.12)"}
       />
