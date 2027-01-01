@@ -183,7 +183,7 @@ const Window: React.FC<{
       )}
       {/* take38 was executed via app.findMenuCommandId('Restro: Merge') +
           app.executeCommand, so no UI click exists to show. Selection is
-          quoted from the take38 log (verification/goal/take38.txt); the
+          quoted from the take38 log (docs/verification/goal/take38.txt); the
           command name comes from the capture script — shown as editorial
           typography on the empty margin right of the glyph, not as UI. */}
       {!upper && event && (
