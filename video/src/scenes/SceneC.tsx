@@ -329,8 +329,8 @@ function Fude({ pieces, age }: Action) {
         .map((p) => ink(p, undefined, TOKENS.raw))}
       {FOUR.map((id) => {
         const [sx, sy] = starts[id];
-        const x = sx * (1 - u1) + 125 * u2;
-        const y = sy * (1 - u1) + 90 * u2;
+        const x = sx * (1 - u1) + 145 * u2;
+        const y = sy * (1 - u1) + 55 * u2;
         return ink(byId(pieces, id), `translate(${x} ${y})`, TOKENS.accent);
       })}
     </>

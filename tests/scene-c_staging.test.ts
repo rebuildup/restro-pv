@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
+import { seg } from "../video/src/design/easing.ts";
 import {
   loadArtwork,
   placement,
@@ -9,7 +10,6 @@ import {
   WORK_SOURCES,
 } from "../video/src/design/sceneCworks.ts";
 import { CUT_FRAMES } from "../video/src/design/timeScore.ts";
-import { seg } from "../video/src/design/easing.ts";
 
 const start = CUT_FRAMES.C[0];
 const last = CUT_FRAMES.C[1] - 1;
@@ -112,6 +112,9 @@ test("the last fude is positioned for the real-device handoff", () => {
   assert.ok(Math.abs(x - 804) <= 10);
   assert.ok(Math.abs(y - 701) <= 10);
   assert.equal(size, 200);
+  assert.deepEqual(work.act, [72, 105]);
+  assert.equal(seg(294 - start, work.act[0], work.act[1]), 1);
+  assert.equal(seg(295 - start, work.act[0], work.act[1]), 1);
 });
 
 test("rain starts in pre-roll and its action clock clamps at both ends", () => {

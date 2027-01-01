@@ -68,18 +68,6 @@ const Plate: React.FC<{ frame: number }> = ({ frame }) => {
   );
 };
 
-const fude = compStrokes("STEP3 infer [checkpoint before wipe removal]", {
-  pattern: /^FUDE S/,
-  poseT: 6,
-});
-const fudeCenter = [
-  (Math.min(...fude.strokes.map((s) => s.bbox[0])) +
-    Math.max(...fude.strokes.map((s) => s.bbox[2]))) / 2,
-  (Math.min(...fude.strokes.map((s) => s.bbox[1])) +
-    Math.max(...fude.strokes.map((s) => s.bbox[3]))) / 2,
-];
-const fudePaths = fude.strokes.flatMap((stroke) => strokeContours(fude.comp, stroke, 6));
-
 export const SceneA2: React.FC<{ t: number }> = ({ t }) => {
   const frame = Math.round(t * FPS);
   const enter = aepTravel(seg(frame, 32, 46));
@@ -99,9 +87,9 @@ export const SceneA2: React.FC<{ t: number }> = ({ t }) => {
           <g
             fill={TOKENS.raw}
             opacity={depth}
-            transform={`translate(${1230 - 425 * enter + 175 * clear} ${390 - 170 * clear}) scale(${0.69 + 0.23 * enter + 0.32 * clear}) translate(${-fudeCenter[0]} ${-fudeCenter[1]})`}
+            transform={`translate(${780 - 305.6664 * enter + 115 * clear} ${200 - 35.04 * enter - 70 * clear}) scale(${0.83 + 0.49276 * enter + 0.16 * clear})`}
           >
-            {fudePaths.map(({ d, matrix }, i) => <path key={i} d={d} transform={matrix} />)}
+            {part(20)}{part(7)}{part(13)}{part(19)}
           </g>
         </svg>
       )}

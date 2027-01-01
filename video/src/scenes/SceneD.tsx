@@ -41,12 +41,11 @@ const merge: Feed = {
   // Source frames are the take38 24 fps reel: the four picks, the merge
   // command, the merged-shape reselect, then the move and the held result.
   keys: [
-    [start, 105],
-    [start + 12, 112],
-    [start + 17, 122], // first stroke picked
-    [start + 22, 137], // second stroke picked
-    [start + 27, 152], // third stroke picked
-    [start + 32, 168], // fourth picked, all four names lit
+    [start, 116],
+    [start + 2, 122], // first stroke picked
+    [start + 8, 137], // second stroke picked
+    [start + 19, 152], // third stroke picked
+    [start + 27, 168], // fourth picked, all four names lit
     [start + 37, 200], // merge command runs
     [start + 42, 235], // merge lands as a single layer
     [start + 47, 278], // only Ae_Restro merged shape selected
@@ -113,7 +112,7 @@ const Window: React.FC<{
   // overlap out of step but never split attention at the same instant.
   const scale = upper ? 0.73 + 0.27 * focus : 0.74 + 0.26 * focus;
   const left = upper ? 492 - 4 * focus : 600 - 98 * focus;
-  const reveal = easeInOutCubic(seg(frame, start + 4, start + 16));
+  const reveal = easeInOutCubic(seg(frame, start + 9, start + 21));
   const top = upper ? 10 : 600 - 20 * reveal - 158 * focus;
   // Zoom the upper viewer onto the decompose detail (final x789..1491,
   // y187..588): the four moving diagonal strokes plus both fixed bars.
@@ -130,7 +129,7 @@ const Window: React.FC<{
         width,
         transformOrigin: "0 0",
         transform: `scale(${scale})`,
-        opacity: upper ? 0.34 + 0.66 * easeInOutCubic(seg(frame, start, start + 5)) : 1,
+        opacity: upper ? 0.34 + 0.66 * easeInOutCubic(seg(frame, start + 3, start + 8)) : 1,
         background: TOKENS.aeLine,
         boxShadow: `0 ${6 + 9 * focus}px ${16 + 16 * focus}px rgba(0,0,0,0.38)`,
         filter: `brightness(${0.86 + 0.14 * focus})`,

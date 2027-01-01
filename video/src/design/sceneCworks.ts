@@ -53,7 +53,7 @@ export const WORK_SOURCES = [
     col: 4,
     size: 200,
     dy: -64,
-    act: act(1, 4),
+    act: [72, 105],
   },
 ] as const;
 
